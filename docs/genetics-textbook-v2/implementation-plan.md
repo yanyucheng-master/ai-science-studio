@@ -6,6 +6,8 @@
 
 正式任务是[Issue #13](https://github.com/yanyucheng-master/ai-science-studio/issues/13)。按[旧PR的综合退回意见](https://github.com/yanyucheng-master/ai-science-studio/pull/12#pullrequestreview-6089895559)，本轮使用从当前master建立的独立功能分支与新Draft；旧PR只保留审查记录。本阶段Draft只交题面、手算与预览，待教学和样式验收后再补产品实现。
 
+2026-11-29复审已通过题源、家系数据与手算，暂缓页面/讲题验收。本轮仅修预览：手机步骤贴近题图、固定代际列、补全p38显隐性条件、p35延后展示答案路径、清除制作说明并标明概率分母。完整题型、组合面板及产品入口不提前进入实现。当前证据见[本轮整改记录](review-20261129/README.md)。
+
 实际fetch后的master为 `ef7af5d8df18e66b2631a4c117abf959c221a0f9`，新分支 `codex/genetics-textbook-v2` 从其建立。该基线已含最新24小时短链、分享和收藏布局改动，后续复用这些实际机制；不从旧系谱分支覆盖回来。实施前再fetch，如master前进先列差异再整合，不重写历史。
 
 ## 样例矩阵与完成度
