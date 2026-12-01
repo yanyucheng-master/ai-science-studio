@@ -114,7 +114,9 @@
     const s=normal(text).replace(/^(?:高中(?:生物)?|生物)/,'');
     const own=markers.some(([,title])=>s.startsWith(normal(title))||/^(?:请)?(?:求|计算|判断)/.test(s)&&s.includes(normal(title)));
     if(!own)return {owned:false};
-    if(/另有(?:一道)?(?:物理|化学|数学)题|只(?:求|回答).*(?:像距|速度|电流)/.test(s)&&!Object.values(D.asks).some(a=>s.includes(normal(a))))return {owned:false};
+    // An explicit module heading also owns unknown/mixed asks. A second subject
+    // is not evidence that an unrecognised biology request was mere background.
+    // General concepts and background prose without this heading remain unowned.
     return {owned:true,ok:false,subject:'生物',localOnly:true,parse:parsed};
   }
   window.MasterLabGeneticsQuestions=Object.freeze({defaults,allowedAsks,locked,issue,notation,label,askLabel,question,parse,plan,normal});
