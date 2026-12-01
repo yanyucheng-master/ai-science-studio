@@ -22,7 +22,7 @@ const server=createServer(async(req,res)=>{
  }catch{res.writeHead(404);res.end();}
 });
 server.listen(0,'127.0.0.1');await once(server,'listening');const base=`http://127.0.0.1:${server.address().port}`;
-const browser=await chromium.launch({channel:'msedge',headless:true,ignoreDefaultArgs:['--disable-back-forward-cache']}),report={sourceSHA:process.env.GENETICS_SOURCE_SHA||'uncommitted',browser:browser.version(),checks:[],errors:[],api:[],screenshots:[],layouts:[]};
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true,ignoreDefaultArgs:['--disable-back-forward-cache']}),report={sourceSHA:process.env.GENETICS_SOURCE_SHA||'uncommitted',browser:browser.version(),checks:[],errors:[],api:[],screenshots:[],layouts:[]};
 let secondary;const contexts=[];
 const check=(v,s)=>{assert.ok(v,s);report.checks.push(s);console.log('PASS',s);};
 async function context(width=1366,height=1000,{engine=browser,routing=true}={}){const c=await engine.newContext({viewport:{width,height},hasTouch:width<=844,isMobile:width<=844,reducedMotion:'reduce'});contexts.push(c);if(routing)await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.pathname.startsWith('/api/')){report.api.push(u.pathname);return r.fulfill({status:503,body:''});}return u.origin===base?r.continue():r.fulfill({status:204,body:''});});await c.addInitScript(base=>{window.MASTER_LAB_API_URL=base;window.MASTER_LAB_SHORT_SHARE_API='';window.__copies=[];Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.__copies.push(text)}});window.addEventListener('pageshow',e=>window.__persisted=e.persisted);},base);c.on('page',p=>{p.on('pageerror',e=>report.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});});return c;}
@@ -36,7 +36,7 @@ async function geometry(page,label){
  const g=await page.evaluate(()=>{const lab=document.querySelector('.genetics-lab'),r=lab.getBoundingClientRect(),scene=document.querySelector('#scene').getBoundingClientRect(),tableParents=[...lab.querySelectorAll('table')].every(t=>t.closest('.gg-table-scroll'));return {pageWidth:document.documentElement.scrollWidth,viewport:innerWidth,lab:r.toJSON(),scene:scene.toJSON(),tablesScrollable:tableParents,bad:[...lab.querySelectorAll('button,select,.gg-explanation,p')].filter(e=>e.checkVisibility()&&!e.closest('.gg-modules')&&!e.closest('.gg-table-scroll')).filter(e=>{const a=e.getBoundingClientRect();return a.left<r.left-1||a.right>r.right+1}).map(e=>e.outerHTML.slice(0,160)),targets:[...lab.querySelectorAll('[data-gg-person] .gg-hit')].map(e=>e.getBoundingClientRect().width)};});
  report.layouts.push({label,...g});check(g.pageWidth<=g.viewport+1&&g.bad.length===0,label+': no page overflow or clipped controls');check(g.tablesScrollable,label+': wide tables have local scrolling');check(g.targets.every(w=>w>=44),label+': family targets >=44 CSS px');
 }
-async function shot(page,name){const path=resolve(out,name+'.png');await page.locator('.genetics-lab').screenshot({path,animations:'disabled'});report.screenshots.push(path);}
+async function shot(page,name){await page.waitForFunction(()=>!document.querySelector('.toast.show'),null,{timeout:6000});const path=resolve(out,name+'.png');await page.locator('.genetics-lab').screenshot({path,animations:'disabled'});report.screenshots.push(path);}
 try{
  for(const [width,height]of [[1366,1000],[820,1000],[390,844],[360,844],[844,390]]){
   const c=await context(width,height),page=await c.newPage();await page.goto(base);await page.waitForFunction(()=>!!window.MasterLabGeneticsTemplates);
@@ -106,7 +106,7 @@ try{
  for(const id of await page.evaluate(()=>MasterLabGeneticsData.modules.map(d=>d.id))){
   const q=await load(page,id);await page.locator('#favoriteButton').click();check(await page.evaluate(q=>JSON.parse(localStorage.getItem('master-lab-favorites-v1')||'[]').some(r=>r.question===q),q),'favorite normal button usable '+id);
   const link=await copyLink(page),ic=await context(),ip=await ic.newPage();await ip.goto(link);await ip.waitForFunction(()=>state.hasGenerated);check(await ip.evaluate(({id,q})=>activeGenericId()===id&&state.generatedQuestion===q&&experimentLevelInfo().content==='senior',{id,q}),'independent share restores module/grade/full question '+id);await ic.close();
-  await page.evaluate(()=>setGradeLevel('junior',{persist:false,announce:false}));const item=page.locator('.favorite-item').filter({has:page.locator(`:scope`)});const favorite=page.locator('.favorite-item').filter({hasText:await page.locator('#experimentTitle').textContent()});
+  await page.evaluate(()=>setGradeLevel('junior',{persist:false,announce:false}));const favorite=page.locator('.favorite-item').filter({hasText:await page.locator('#experimentTitle').textContent()});
   await favorite.first().click();await generate(page,q);check(await page.evaluate(id=>activeGenericId()===id&&experimentLevelInfo().content==='senior',id),'junior selection opens senior favorite '+id);
  }
  // Share A -> B -> A and real BFCache, with native route and no browser interception.
