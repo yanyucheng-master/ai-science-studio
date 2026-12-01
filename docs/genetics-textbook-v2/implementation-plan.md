@@ -2,6 +2,8 @@
 
 ## 状态与基线
 
+**2026-12-01 阶段二已获准实施。** 负责人在[正式复验批准](https://github.com/yanyucheng-master/ai-science-studio/pull/14#pullrequestreview-6131445735)接纳阶段一 `ce4ae9c8543122253726e8948fa4a8cee929b562`，明确按 Issue #13 进入六模块、正式入口与产品回归。开工再次 fetch，master 仍为 `ef7af5d8df18e66b2631a4c117abf959c221a0f9`。以下阶段一“待验收/待实现”是历史记录，当前产品实现与测试结果另见阶段二交付记录；PR #14 继续 Draft，不代表产品已验收或已发布。
+
 本轮本人授权覆盖表列六模块和组合面板；同时明确要求“先提交题面、手算和页面预览，通过样式与教学验收后再完成实现”。因此当前仅完成设计与审阅原型，产品实施条件尚待本轮验收满足。旧P01–P06、旧Draft PR #12的验收条件和截图不等于本轮获准。
 
 正式任务是[Issue #13](https://github.com/yanyucheng-master/ai-science-studio/issues/13)。按[旧PR的综合退回意见](https://github.com/yanyucheng-master/ai-science-studio/pull/12#pullrequestreview-6089895559)，本轮使用从当前master建立的独立功能分支与新Draft；旧PR只保留审查记录。本阶段Draft只交题面、手算与预览，待教学和样式验收后再补产品实现。

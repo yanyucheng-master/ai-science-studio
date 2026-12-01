@@ -3688,6 +3688,19 @@ elements.genericPhysicsVisual?.addEventListener("click", event => {
   seekExperimentStep(Number(step.dataset.experimentStep));
 });
 
+// Genetics controls generate a fully checked local question through the normal
+// entry. They do not change the share schema or invoke a remote generator.
+function applyGeneticsAction(event) {
+  if (event.type === "click" && event.target.closest?.("select")) return;
+  const action = window.MasterLabGeneticsUI?.action(event, elements.genericPhysicsVisual);
+  if (!action) return;
+  $("#questionInput").value = window.MasterLabGeneticsQuestions.question(action.id, action.p1, action.p2, action.fixed);
+  $("#questionInput").dispatchEvent(new Event("input", { bubbles: true }));
+  generateExperiment({ allowAiFallback: false });
+}
+elements.genericPhysicsVisual?.addEventListener("click", applyGeneticsAction);
+elements.genericPhysicsVisual?.addEventListener("change", applyGeneticsAction);
+
 elements.genericPhysicsVisual?.addEventListener("click", event => {
   if (activeGenericId() === "population") {
     const example = event.target.closest?.("[data-population-example]");
@@ -4809,6 +4822,8 @@ function parseBiologyCellQuestion(text, context = {}) {
 function planLocalExperiment(question, context = {}) {
   const conditionIssue = window.MasterLabQuestionConditions?.inspect(question, { forExperiment: true });
   if (conditionIssue) return { ok: false, subject: "物理", parse: { ok: false, ...conditionIssue } };
+  const geneticsPlan = window.MasterLabGeneticsQuestions?.plan(question);
+  if (geneticsPlan?.owned) return geneticsPlan;
   // 学段只用来给双学段实验选讲法（题目没写学段线索时），不影响能否本地生成
   const gradeLevel = normalizeGradeLevel(context.gradeLevel || state.gradeLevel);
   const subjectContext = context.subject ?? state.subject;
@@ -7509,6 +7524,7 @@ function pauseExperiment() {
 
 function resetExperiment({ restoreQuestion = true } = {}) {
   pauseExperiment();
+  window.MasterLabGeneticsUI?.clear(elements.genericPhysicsVisual);
   state.time = 0;
   const resetTemplate = activeGenericTemplate();
   const baseline = state.genericQuestionBaseline;
@@ -8738,6 +8754,7 @@ async function generateExperiment(options = {}) {
   } else if (plan.kind === "extra") {
     // 任一学科的通用模板：学科取自模板登记的 subject
     genericParse = plan.parse;
+    if (window.MasterLabGeneticsData?.byId[genericParse.templateId]) window.MasterLabGeneticsUI?.clearAll();
     const genericSubject = GENERIC_TEMPLATES[genericParse.templateId].subject;
     state.subject = genericSubject;
     setSubjectTemplate(genericSubject, genericParse.templateId);
