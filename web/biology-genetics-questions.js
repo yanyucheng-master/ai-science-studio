@@ -77,7 +77,7 @@
           const marker=rest.match(/^(?:请)?(?:求|计算|判断)/)[0];rest=rest.slice(marker.length);
           const known=[...Object.entries(D.asks),['genotypes','双亲基因型及两病均不患子代基因型']].sort((a,b)=>normal(b[1]).length-normal(a[1]).length);
           const match=known.find(([,value])=>rest.startsWith(normal(value)));
-          if(!match)throw new Error('所问不在当前模块支持范围；请明确物质/个体、事件及概率分母。');
+          if(!match)throw new Error(`所问不在当前模块支持范围：${rest.slice(0,60)}。请明确所问个体、量的类型与概率分母。`);
           put('ask',match[0]);rest=rest.slice(normal(match[1]).length);continue;
         }
         throw new Error(`无法确认条件或附加子问：${source.slice(0,60)}。`);

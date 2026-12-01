@@ -34,6 +34,7 @@ test('whole-text lexer allows reordered conditions and punctuation without swall
   assert.equal(Q.parse(s).ok,false,s);assert.equal(Q.plan(s).owned,true,s);assert.equal(Q.plan(s).localOnly,true);
  }
  assert.equal(Q.parse(q.replace('母方XᴮXᵇ','母方X^BX^b')).ok,true);
+ assert.match(Q.parse(q+'求下一名孩子的身高。').message,/身高/);
 });
 test('narrow local ownership leaves ordinary Mendelian/concept/background questions to existing routing',()=>{
  for(const text of ['孟德尔分离定律，Aa×Aa，求子代基因型比例。','遗传系谱图有什么作用？','平面镜成像，物距20cm物高5cm，求像距。背景介绍红绿色盲家系。','课本的常染色体家系对照展示在墙上。另有一道物理题：平面镜成像，物距20cm，求像距。'])assert.equal(Q.plan(text).owned,false,text);
