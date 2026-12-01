@@ -146,7 +146,6 @@
   }
   function moveStep(step) {
     state.step=step; renderStep();
-    if(state.case==='color')centerRelation();
     revealLesson();
   }
   function centerRelation() {

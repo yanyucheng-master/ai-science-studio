@@ -16,7 +16,7 @@ const server = http.createServer((req,res) => {
   fs.createReadStream(file).pipe(res);
 });
 let browser;
-const report = { scope:'Two review-only textbook previews; no product entry/favorites/share/full regression claims', checks:[], screenshots:[], mobileContinuity:[], recordings:[], outbound:[], posts:[], errors:[] };
+const report = { scope:'Two review-only textbook previews; no product entry/favorites/share/full regression claims', checks:[], screenshots:[], mobileContinuity:[], farEndContinuity:[], recordings:[], outbound:[], posts:[], errors:[] };
 const note = (label, detail) => report.checks.push({label, result:'pass', detail});
 async function snapshot(page, name) {
   const filename = path.join(out, name+'.png');
@@ -65,6 +65,66 @@ async function mobileContinuity(page,width,name,recording=false) {
   await page.locator('[data-step="1"]').tap(); await painted(page);
   await page.locator('#previous').tap(); await painted(page);
   assert.equal(await page.locator('#step-count').innerText(),'1 / 4');
+}
+async function swipeToFarEnd(page) {
+  const session=await page.context().newCDPSession(page);
+  let swipes=0;
+  try {
+    for(;swipes<6;swipes++) {
+      const edge=await page.locator('#graph-viewport').evaluate(e=>({at:e.scrollLeft,max:e.scrollWidth-e.clientWidth}));
+      if(edge.at>=edge.max-1)break;
+      const r=await page.locator('#graph-viewport').boundingBox();
+      const start=r.x+r.width-24,end=r.x+24,y=Math.min(r.y+r.height*.8,820);
+      const point=x=>({x,y,id:1,radiusX:2,radiusY:2,force:1});
+      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(start)]});
+      for(let i=1;i<=8;i++) {
+        await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(start+(end-start)*i/8)]});
+        await page.waitForTimeout(35);
+      }
+      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await page.waitForTimeout(300);
+    }
+    const edge=await page.locator('#graph-viewport').evaluate(e=>({at:e.scrollLeft,max:e.scrollWidth-e.clientWidth}));
+    assert.ok(edge.at>=edge.max-1,`native touch swipe did not reach far end: ${JSON.stringify(edge)}`);
+    return swipes;
+  } finally { await session.detach(); }
+}
+async function farEndContinuity(page,width,recording=false) {
+  await page.locator('[data-case="color"]').tap();
+  const initialScroll=await page.locator('#graph-viewport').evaluate(e=>e.scrollLeft);
+  const swipes=await swipeToFarEnd(page);
+  const shapes=await shapeState(page);
+  await page.locator('[data-person="III-12"]').tap(); await painted(page);
+  const measure=()=>page.evaluate(()=>{
+    const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom};};
+    return {scrollLeft:document.querySelector('#graph-viewport').scrollLeft,viewport:box(document.querySelector('#graph-viewport')),
+      person:box(document.querySelector('[data-person="III-12"] .gp-glyph')),idLabel:box(document.querySelector('[data-person="III-12"] .gp-id')),
+      selected:document.querySelector('[data-person][aria-pressed="true"]')?.dataset.person,info:document.querySelector('#member-info').textContent,
+      step:document.querySelector('#step-count').textContent,height:innerHeight,width:innerWidth};
+  });
+  const before=await measure();
+  if(recording)await page.waitForTimeout(1300);
+  await page.locator('#next').tap(); await painted(page);
+  const after=await measure();
+  report.farEndContinuity.push({width,phase:recording?'recording':'matrix',initialScroll,nativeTouchSwipes:swipes,before,after});
+  await snapshot(page,`p35-far-step2-${width}`);
+  assert.ok(Math.abs(after.scrollLeft-before.scrollLeft)<=1,`step changed manual horizontal position: ${JSON.stringify({before,after})}`);
+  const visible=r=>r.left>=after.viewport.left-1&&r.right<=after.viewport.right+1&&r.top>=Math.max(0,after.viewport.top)-1&&r.bottom<=Math.min(after.height,after.viewport.bottom)+1;
+  assert.ok(visible(before.person)&&visible(after.person)&&visible(after.idLabel),'selected III-12 or label clipped');
+  assert.equal(after.selected,'III-12');assert.match(after.info,/Ⅲ–12/);assert.equal(after.step,'2 / 4');
+  assert.deepEqual(await shapeState(page),shapes);
+  if(recording) { await page.waitForTimeout(2300);return; }
+  await page.locator('#previous').tap();await painted(page);
+  assert.equal((await measure()).step,'1 / 4');
+  assert.ok(Math.abs((await measure()).scrollLeft-before.scrollLeft)<=1);
+  await page.locator('[data-step="1"]').tap();await painted(page);
+  assert.ok(Math.abs((await measure()).scrollLeft-before.scrollLeft)<=1);
+  assert.ok(visible((await measure()).person));
+  await page.locator('#reset').tap();await painted(page);
+  assert.equal(await page.locator('[data-person][aria-pressed="true"]').count(),0);
+  assert.ok(Math.abs((await measure()).scrollLeft-initialScroll)<=1,'reset should center the textbook example');
+  await page.locator('[data-case="combined"]').tap();await page.locator('[data-case="color"]').tap();await painted(page);
+  assert.ok(Math.abs((await measure()).scrollLeft-initialScroll)<=1,'opening the case should center the textbook example');
 }
 (async () => {
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -159,19 +219,19 @@ async function mobileContinuity(page,width,name,recording=false) {
     const vp=await videoContext.newPage();
     vp.on('pageerror',e=>report.errors.push(e.message));
     await vp.goto(origin+'/docs/genetics-textbook-v2/preview/index.html');
-    for(const name of ['color','combined']) {
+    if(!record)for(const name of ['color','combined']) {
       await vp.locator(`[data-case="${name}"]`).tap();
-      if(record)await vp.waitForTimeout(1200);
-      await mobileContinuity(vp,width,name,record);
-      if(record)await vp.waitForTimeout(1400);
+      await mobileContinuity(vp,width,name);
     }
+    await farEndContinuity(vp,width,record);
     const video=vp.video(); await videoContext.close();
     if(record) {
-      const target=path.join(out,`member-to-step2-${width}.webm`);fs.renameSync(await video.path(),target);
+      const target=path.join(out,`far-member-to-step2-${width}.webm`);fs.renameSync(await video.path(),target);
       report.recordings.push({name:path.basename(target),sha256:crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex')});
     }
   }
   note('mobile continuity','360/390 actual taps: selected member -> normal Next -> second step; full current graph, generations, question, heading and first explanation simultaneously visible; selected glyphs unchanged');
+  note('far-end browsing','360/390 native touch swipes to III-12; normal Next/back/numbered step preserve scroll and selected member; reset/reopening center the textbook example');
   assert.deepEqual(report.outbound,[]); assert.deepEqual(report.posts,[]); assert.deepEqual(report.errors,[]);
   note('network and runtime','0 outbound requests, 0 page errors; the preview contains no AI/API/storage integration');
   report.result='pass'; await context.close();
