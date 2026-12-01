@@ -10,7 +10,10 @@
   }
   function allowedAsks(id,f) {
     const key=D.byId[id]?.key;
-    if(key==='family')return ['path','allMembers','son','boy'];
+    // The book asks for named members and allele transmission. Probability
+    // exercises belong to the explicit-parent XR module, never an unnamed pair
+    // silently chosen from this twenty-person family.
+    if(key==='family')return ['path','allMembers'];
     if(key==='auto'&&f.case!=='cross')return f.case==='C'?['candidates','carrier','affected']:['candidates'];
     if(key==='auto')return ['distribution','affected',...(f.mode==='ar'?['carrier']:[])];
     if(key==='mixed')return ['genotypes','neither','albino','colorblind','both','boyBoth'];

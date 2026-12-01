@@ -38,4 +38,5 @@ test('whole-text lexer allows reordered conditions and punctuation without swall
 test('narrow local ownership leaves ordinary Mendelian/concept/background questions to existing routing',()=>{
  for(const text of ['孟德尔分离定律，Aa×Aa，求子代基因型比例。','遗传系谱图有什么作用？','平面镜成像，物距20cm物高5cm，求像距。背景介绍红绿色盲家系。','课本的常染色体家系对照展示在墙上。另有一道物理题：平面镜成像，物距20cm，求像距。'])assert.equal(Q.plan(text).owned,false,text);
  assert.equal(Q.plan('教材红绿色盲家系，求未知样例P02。').localOnly,true);
+ const f={...Q.defaults('geneticsFamily'),ask:'son'};assert.throws(()=>Q.question('geneticsFamily',0,0,f),/所问/);
 });
