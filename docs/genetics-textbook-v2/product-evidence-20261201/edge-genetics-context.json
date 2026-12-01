@@ -1,0 +1,37 @@
+{
+  "sourceSHA": "3c099bd3e1e2970ac6c4c5ba712448124fc7e74b",
+  "browser": "158.0.4370.45",
+  "checks": [
+    "initial family does not expose final answer before guided reasoning",
+    "tutor selection names the actual selected parents, not the default branch",
+    "AI route roundtrip preserves step, far selection and horizontal position",
+    "favorite saves current comparison parent in full natural question",
+    "independent share separates original question and current comparison",
+    "share does not transmit student prediction",
+    "imported reset restores original parent, not last comparison",
+    "refresh restores encoded comparison with initial step",
+    "general combined cross displays affected genotypes when the question asks for all offspring",
+    "final step reveals the shared result",
+    "invalid question tutor receives only new question, no old answer",
+    "active tutor receives specific unsupported clause",
+    "invalid comparison makes zero AI calls",
+    "absent tutor script retains graph on local refusal",
+    "absent tutor still makes zero AI calls",
+    "ordinary concept reaches existing mocked service fallback",
+    "existing Mendel normal entry remains independent",
+    "no uncaught browser errors in context followup"
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "api": [
+    "/api/v1/experiment/generate"
+  ],
+  "screenshots": [],
+  "layouts": [],
+  "concept": {
+    "mockCalls": 1,
+    "feedback": "待重新识别AI 服务暂时不可用，题目和当前实验状态均已保留。"
+  },
+  "complete": true
+}
