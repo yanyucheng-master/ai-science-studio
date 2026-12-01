@@ -41,6 +41,8 @@
 .genetics-lab .gg-person[aria-pressed=true] .gg-halo,.genetics-lab .gg-person:focus-visible .gg-halo { stroke:var(--blue); }
 .genetics-lab .gg-glyph { stroke:#244267; stroke-width:1.6; }
 .genetics-lab .gg-id { text-anchor:middle; font-size:13px; fill:#263e5d; stroke:none; }
+.genetics-lab [data-gg-svg]:not(.gg-wide) .gg-id { font-size:16px; }
+.genetics-lab [data-gg-svg]:not(.gg-wide) .gg-carrier { font-size:13px; }
 .genetics-lab .gg-carrier { font-size:11px; fill:#875026; stroke:none; }
 .genetics-lab .gg-member { min-height:46px; margin:6px 0; font-size:13px; }
 .genetics-lab .gg-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -69,6 +71,8 @@
 .gg-model summary { cursor:pointer; min-height:44px; padding:10px 0; }
 .generic-physics-lab:has(.genetics-lab) .generic-physics-readout { min-width:0; margin-top:16px; padding:12px 0 0; border:0; border-top:1px solid var(--line); border-radius:0; background:none; box-shadow:none; }
 .generic-physics-lab:has(.genetics-lab) .stage-facts { grid-template-columns:minmax(0,1fr); }
+.generic-physics-lab:has(.genetics-lab:not([data-lesson-step="3"])) .generic-physics-readout { display:none; }
+body:has(.genetics-lab) .reasoning-card .reason-step:not(.active):not(.done) p { display:none; }
 @media(max-width:1000px) { .genetics-lab .gg-workspace { grid-template-columns:minmax(0,1fr); gap:10px; } }
 @media(max-width:600px) {
   .generic-physics-lab:has(.genetics-lab) { margin:8px; }

@@ -40,3 +40,7 @@ test('narrow local ownership leaves ordinary Mendelian/concept/background questi
  assert.equal(Q.plan('教材红绿色盲家系，求未知样例P02。').localOnly,true);
  const f={...Q.defaults('geneticsFamily'),ask:'son'};assert.throws(()=>Q.question('geneticsFamily',0,0,f),/所问/);
 });
+test('a general combined cross asks for all possible genotypes, not only unaffected offspring',()=>{
+ const f={...Q.defaults('geneticsCombined'),case:'cross',ask:'genotypes'},m=T.geneticsCombined.model(8,5,f);
+ assert.equal(m.normalGenotypes.length,0);assert.match(m.conclusion,/aa XᵇXᵇ/);assert.match(m.conclusion,/aa XᵇY/);assert.doesNotMatch(m.conclusion,/两病均不患的可能/);
+});

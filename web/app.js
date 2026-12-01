@@ -7217,15 +7217,17 @@ function buildMasterLabAIContext() {
   const generatedQuestion = state.generatedQuestion || "";
   const currentExperimentIsActive = state.hasGenerated && generatedQuestion && inputQuestion === generatedQuestion;
   if (!currentExperimentIsActive) {
+    const genetics = window.MasterLabGeneticsQuestions?.plan(inputQuestion);
+    const localGap = genetics?.owned && !genetics.ok ? genetics : null;
     return {
       mode: "question",
-      subject: state.subject,
+      subject: localGap ? "生物" : state.subject,
       originalQuestion: inputQuestion,
       templateId: "",
       parameters: {},
       deterministicResult: gradeLevelContext(),
       formula: "",
-      currentStep: ""
+      currentStep: localGap ? ("本地核对未通过：" + localGap.parse.message).slice(0, 600) : ""
     };
   }
   const metricText = elements.metricLabels.map((label, index) => {

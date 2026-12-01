@@ -171,6 +171,7 @@
     const el=root.querySelector('.genetics-lab');if(!el)return;el._ggModel=m;bind(el);
     const s=getState(el,m),step=Math.min(3,Math.floor(Math.max(0,Math.min(1,progress))*4));
     const changed=s.step!==step||!s.viewKey||!el._ggPainted;const oldStep=s.step;s.step=step;
+    el.dataset.lessonStep=String(step);
     if(changed){paint(el,m,s);el._ggPainted=true;if(oldStep!==step)reveal(el);}active={m,s};
   }
   function action(event,root) {
@@ -192,6 +193,10 @@
   }
   function clear(root) {const el=root?.querySelector('.genetics-lab');if(el){states.delete(el.dataset.geneticsId);el._ggPainted=false;}active=null;}
   function clearAll(){states.clear();active=null;observer?.disconnect();}
-  function context(id){return active?.m.id===id?`${active.s.selected?'选中成员'+D.idText(active.s.selected)+'；':''}${active.m.steps[active.s.step].text}`:'';}
+  function context(id){
+    if(active?.m.id!==id)return '';
+    const {m,s}=active,person=m.family?.people.find(p=>p.id===s.selected),known=person?alleleInfo(m,s,person.id):[];
+    return `${person?`选中${D.idText(person.id)}：${person.relation}${known.length?'；可能基因型'+known.map(k=>Q.label(k,m.fixed)).join('或'):''}。`:''}${m.steps[s.step].text}`;
+  }
   window.MasterLabGeneticsUI=Object.freeze({steps,visual,renderFrame,action,clear,clearAll,context,phenotypeText});
 })();

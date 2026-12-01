@@ -62,6 +62,12 @@ test('p35 keeps all twenty people and all twelve requested genotype conclusions'
   for(const id of ['I-2','II-1','III-9'])assert.deepEqual(copy(m.possible[id]).sort(),['XBXB','XBXb'].sort());
   assert.equal(D.family.find(p=>p.id==='III-10').sex,'female');assert.equal(D.family.find(p=>p.id==='III-11').sex,'female');
 });
+test('every production p35 person agrees with the accepted stage-one phenotype and genotype set',()=>{
+ const source=readFileSync(new URL('../../docs/genetics-textbook-v2/preview/preview.js',import.meta.url),'utf8');
+ const rows=vm.runInNewContext(source.match(/const colorPeople = (\[[\s\S]*?\n  \]);/)[1]),inference=C.pedigree(D.family,D.unions,'xr');
+ assert.equal(rows.length,20);
+ for(const [id,,,sex,affected,,genotype] of rows){const p=D.family.find(p=>p.id===id);assert.equal(p.sex,sex==='m'?'male':'female');assert.equal(p.status,affected?'affected':'normal');assert.deepEqual(copy(inference.possible[id]).sort(),genotype.normalize('NFKC').split(' 或 ').sort());}
+});
 test('p38 four diagrams distinguish unique and underdetermined inheritance without spouse assumptions',()=>{
   for(const [letter,expected]of [['A',['ar','xr']],['B',['ad','ar','xd','xr']],['C',['ar']],['D',['ad','ar','xd','xr']]]) {
     const f=D.smallFamily(letter),m=C.candidates(f.people,f.unions);
