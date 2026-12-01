@@ -6,15 +6,15 @@ PR #14继续Draft，**产品尚待维护方验收，未合并、未部署**。�
 
 - 基线：`ef7af5d8df18e66b2631a4c117abf959c221a0f9`，当前master再次fetch未前进。原600题按顺序及全部字段与基线相同，只追加21项。
 - 完整48组执行源码：`75316590dfa790c005697e6fa9791fe728439409`。
-- 最终功能源码：`3c099bd3e1e2970ac6c4c5ba712448124fc7e74b`。完整运行后修正联合组合练习的所问、主动导师的具体缺口/成员关系、小图编号和分步显答；又补足未支持子问的原文定位。按影响在最终源码重跑下表9组及Chromium双专项。未把旧提交结果写成最终head全量执行。
+- 最终功能源码：`8e9dc0fb736fa407dc10b8179e7b2622ac6e6fb0`。完整运行后修正联合组合练习的所问、主动导师的具体缺口/成员关系、小图编号和分步显答；又补足未支持子问的原文定位，并确保精确模块开头的未知混合子问本地澄清、不自动转发。按影响在最终源码重跑下表9组及Chromium双专项。未把旧提交结果写成最终head全量执行。
 - Node `v24.22.1`；`Windows_NT 10.0.26200 x64`；Edge `158.0.4370.45`；独立Chromium `151.0.7922.34`，均为新配置、本地服务器及模拟响应。Edge和Chromium属于同引擎，不冒称Firefox/Safari覆盖。
-- 最终功能树为`4c115535010c4063d93e57b53a439a2542a7b2e4`。文件的实测字节与Git规范化blob两套SHA-256见[源码清单](source-manifest.json)；报告时区用Asia/Shanghai，JSON原始时间戳保留UTC。后续证据/公告提交不变更运行JS/CSS/题库；最终head/树在PR与回复另列。
+- 最终功能树为`6297038b23e637233e860bc6a06c2b1562726fe5`。文件的实测字节与Git规范化blob两套SHA-256见[源码清单](source-manifest.json)；报告时区用Asia/Shanghai，JSON原始时间戳保留UTC。后续证据/公告提交不变更运行JS/CSS/题库；最终head/树在PR与回复另列。
 
 ## 新实验结果
 
 - 独立手算表覆盖全部150类结构、165次模式演算；最终12个遗传Node测试全部通过。全部Node为1319条：1317通过、2失败、0跳过；同两条失败在master为1307条中的1305通过、2失败，都是既有光合作用文案断言，不能写全量Node通过。
 - Edge正常按钮专项 445 项通过，Chromium 445 项通过；条件/背景、六模块、全部165模式的实际亲本控件、四步双向同步、360/390/820/1366、844×390、全屏、点选/触控/键盘、预测、收藏、独立分享、A→B→A和真实BFCache均有实际断言。固定流程成功与拒绝的自动AI请求均为0，未出现未捕获异常。
-- 上下文补验Edge 18、Chromium 18项通过：远端选人AI往返不丢位置；分享保存当前比较，重置回原题；刷新不带学生预测；一般联合配子题不会被改答成仅正常基因型；缺项及未支持子问进入主动导师而不携旧答案。导师脚本实际省略时仍本地拒绝并保留原图。
+- 上下文补验Edge 20、Chromium 20项通过：远端选人AI往返不丢位置；分享保存当前比较，重置回原题；刷新不带学生预测；一般联合配子题不会被改答成仅正常基因型；缺项及未支持子问进入主动导师而不携旧答案。导师脚本实际省略时仍本地拒绝并保留原图。
 - 普通概念问答单列：各浏览器有1次**本地模拟**`POST /api/v1/experiment/generate`，服务返回503，页面显示“AI服务暂时不可用，题目和当前实验状态均已保留”。这验证原回退边界，不是成功回答或真实AI测试。原孟德尔正常按钮仍可生成。
 - 可审阅脱敏细项：[Edge主专项](edge-genetics.json)、[Edge上下文](edge-genetics-context.json)、[Chromium主专项](chromium-genetics.json)、[Chromium上下文](chromium-genetics-context.json)。
 
@@ -79,16 +79,16 @@ PR #14继续Draft，**产品尚待维护方验收，未合并、未部署**。�
 
 ## 最终改动后的影响复测
 
-| 最终源码3c099bd复测 | 退出码 |
+| 最终源码8e9dc0f复测 | 退出码 |
 |---|---:|
 | `node --test` | 1 |
 | `node scripts/verify-genetics-context-browser.js` | 0 |
 | `node scripts/verify-tutor-browser.js` | 0 |
-| `node scripts/verify-announcements-browser.js` | 0 |
 | `node scripts/verify-question-bank-browser.js`（题库筛genetics，共15项正例；6拒绝反例已在完整题库及专项覆盖） | 0 |
+| `node scripts/verify-announcements-browser.js` | 0 |
 | `node scripts/verify-ai-quality-browser.js` | 0 |
-| `node scripts/verify-tutor-presentation-browser.js` | 0 |
 | `node scripts/verify-share-browser.js` | 0 |
+| `node scripts/verify-tutor-presentation-browser.js` | 0 |
 | `node scripts/verify-genetics-browser.js` | 0 |
 
 Chromium另执行主专项和上下文专项，均退出0。Node退出1的两个既有失败按原样保留；没有删除、跳过或放松断言。种群只改测试入口控件，不改产品。此前调试中的上下文缺片段失败、旧源码全量运行和最终复测分开保存；本目录精选最终及基线摘要，不提交原始日志或个人配置。

@@ -1,5 +1,5 @@
 {
-  "sourceSHA": "3c099bd3e1e2970ac6c4c5ba712448124fc7e74b",
+  "sourceSHA": "8e9dc0fb736fa407dc10b8179e7b2622ac6e6fb0",
   "files": [
     {
       "path": "web/app.js",
@@ -8,8 +8,8 @@
     },
     {
       "path": "web/index.html",
-      "testedFileSHA256": "e040353a024a68fd3aa6faeaa69b9cb1dae48f02cd6da3c932078ad71570f4f9",
-      "gitBlobSHA256": "32f055e9494913654ba66d75df628e581a019d1d92478200c2008b031e289f6a"
+      "testedFileSHA256": "91675128406c007bdc1f61029dcbf6d491779ef39a1837d184cd2ee51db2cc53",
+      "gitBlobSHA256": "58d7ce4ff488741dd3bbcddfb94cbe23f482c56846336a184fa0b8817ad11afd"
     },
     {
       "path": "web/ui-motion.js",
@@ -28,8 +28,8 @@
     },
     {
       "path": "web/biology-genetics-questions.js",
-      "testedFileSHA256": "ede8508c2da37db52e5adad7706e6ca08502b195b526fa99192289eaeb290c1d",
-      "gitBlobSHA256": "ede8508c2da37db52e5adad7706e6ca08502b195b526fa99192289eaeb290c1d"
+      "testedFileSHA256": "1e82f023c4e6e352bf05c5b2d26f5d79d3b433d8ab843f33b57dcb1c424008b2",
+      "gitBlobSHA256": "1e82f023c4e6e352bf05c5b2d26f5d79d3b433d8ab843f33b57dcb1c424008b2"
     },
     {
       "path": "web/biology-genetics-ui.js",
@@ -58,8 +58,8 @@
     },
     {
       "path": "server/scripts/verify-genetics-context-browser.js",
-      "testedFileSHA256": "3f046439b0f1dfc0f20b2a715726dfcf0e7430f9f778a925af331ddd6dc9403d",
-      "gitBlobSHA256": "01cd739669724d330669cec52cbc366dc29f3882d67e2dc31fc3a28f0f045268"
+      "testedFileSHA256": "313446999aac8b08bd6fb2e88bb74b36911e78ff134d2a69c4ce27f7a292b9a7",
+      "gitBlobSHA256": "07bae444e96f1a5295d5fd7f9c968e4337e57a58d53b5e45750a0a51dcc4820d"
     },
     {
       "path": "server/scripts/verify-population-background-browser.js",
@@ -73,8 +73,8 @@
     },
     {
       "path": "server/test/biology-genetics.test.js",
-      "testedFileSHA256": "f09434acf052e37bf73d846422b2f1472c0eee947403684c4353fb5856a0081f",
-      "gitBlobSHA256": "f09434acf052e37bf73d846422b2f1472c0eee947403684c4353fb5856a0081f"
+      "testedFileSHA256": "7acd9972ca9e621dafecf3fff0b0efe22e85a72ef59899f56f2d91acb79319bc",
+      "gitBlobSHA256": "7acd9972ca9e621dafecf3fff0b0efe22e85a72ef59899f56f2d91acb79319bc"
     }
   ]
 }

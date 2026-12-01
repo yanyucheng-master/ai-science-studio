@@ -1,5 +1,5 @@
 {
-  "sourceSHA": "3c099bd3e1e2970ac6c4c5ba712448124fc7e74b",
+  "sourceSHA": "8e9dc0fb736fa407dc10b8179e7b2622ac6e6fb0",
   "browser": "151.0.7922.34",
   "checks": [
     "1366: p35 all twenty members",
@@ -1194,22 +1194,22 @@
       "viewport": 390,
       "lab": {
         "x": 28,
-        "y": 358.90625,
+        "y": -166.09375,
         "width": 334,
         "height": 2055.578125,
-        "top": 358.90625,
+        "top": -166.09375,
         "right": 362,
-        "bottom": 2414.484375,
+        "bottom": 1889.484375,
         "left": 28
       },
       "scene": {
         "x": 27,
-        "y": 357.90625,
+        "y": -167.09375,
         "width": 336,
         "height": 2057.578125,
-        "top": 357.90625,
+        "top": -167.09375,
         "right": 363,
-        "bottom": 2415.484375,
+        "bottom": 1890.484375,
         "left": 27
       },
       "tableCount": 2,

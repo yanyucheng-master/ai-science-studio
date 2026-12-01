@@ -1,6 +1,6 @@
 {
   "fullSourceSHA": "75316590dfa790c005697e6fa9791fe728439409",
-  "finalFunctionalSourceSHA": "3c099bd3e1e2970ac6c4c5ba712448124fc7e74b",
+  "finalFunctionalSourceSHA": "8e9dc0fb736fa407dc10b8179e7b2622ac6e6fb0",
   "baselineSHA": "ef7af5d8df18e66b2631a4c117abf959c221a0f9",
   "environment": {
     "node": "v24.22.1",
@@ -885,8 +885,8 @@
     {
       "name": "node",
       "command": "node --test",
-      "started": "2026-12-01T13:51:16.255Z",
-      "finished": "2026-12-01T13:51:18.365Z",
+      "started": "2026-12-01T14:03:20.676Z",
+      "finished": "2026-12-01T14:03:22.846Z",
       "code": 1,
       "timeout": false,
       "status": "failed",
@@ -902,8 +902,8 @@
     {
       "name": "genetics-context",
       "command": "node scripts/verify-genetics-context-browser.js",
-      "started": "2026-12-01T13:51:16.246Z",
-      "finished": "2026-12-01T13:51:26.594Z",
+      "started": "2026-12-01T14:03:20.672Z",
+      "finished": "2026-12-01T14:03:31.222Z",
       "code": 0,
       "timeout": false,
       "status": "passed"
@@ -911,17 +911,8 @@
     {
       "name": "tutor",
       "command": "node scripts/verify-tutor-browser.js",
-      "started": "2026-12-01T13:51:26.595Z",
-      "finished": "2026-12-01T13:51:36.881Z",
-      "code": 0,
-      "timeout": false,
-      "status": "passed"
-    },
-    {
-      "name": "announcements",
-      "command": "node scripts/verify-announcements-browser.js",
-      "started": "2026-12-01T13:51:36.882Z",
-      "finished": "2026-12-01T13:51:42.132Z",
+      "started": "2026-12-01T14:03:31.223Z",
+      "finished": "2026-12-01T14:03:41.524Z",
       "code": 0,
       "timeout": false,
       "status": "passed"
@@ -929,8 +920,17 @@
     {
       "name": "question-bank",
       "command": "node scripts/verify-question-bank-browser.js",
-      "started": "2026-12-01T13:51:18.367Z",
-      "finished": "2026-12-01T13:51:42.253Z",
+      "started": "2026-12-01T14:03:22.847Z",
+      "finished": "2026-12-01T14:03:46.716Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "announcements",
+      "command": "node scripts/verify-announcements-browser.js",
+      "started": "2026-12-01T14:03:41.525Z",
+      "finished": "2026-12-01T14:03:46.768Z",
       "code": 0,
       "timeout": false,
       "status": "passed"
@@ -938,17 +938,8 @@
     {
       "name": "ai-quality",
       "command": "node scripts/verify-ai-quality-browser.js",
-      "started": "2026-12-01T13:51:42.132Z",
-      "finished": "2026-12-01T13:52:08.355Z",
-      "code": 0,
-      "timeout": false,
-      "status": "passed"
-    },
-    {
-      "name": "tutor-presentation",
-      "command": "node scripts/verify-tutor-presentation-browser.js",
-      "started": "2026-12-01T13:52:08.356Z",
-      "finished": "2026-12-01T13:52:28.163Z",
+      "started": "2026-12-01T14:03:46.717Z",
+      "finished": "2026-12-01T14:04:12.790Z",
       "code": 0,
       "timeout": false,
       "status": "passed"
@@ -956,8 +947,17 @@
     {
       "name": "share",
       "command": "node scripts/verify-share-browser.js",
-      "started": "2026-12-01T13:51:42.254Z",
-      "finished": "2026-12-01T13:52:28.504Z",
+      "started": "2026-12-01T14:03:46.769Z",
+      "finished": "2026-12-01T14:04:32.093Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "tutor-presentation",
+      "command": "node scripts/verify-tutor-presentation-browser.js",
+      "started": "2026-12-01T14:04:12.791Z",
+      "finished": "2026-12-01T14:04:32.286Z",
       "code": 0,
       "timeout": false,
       "status": "passed"
@@ -965,8 +965,8 @@
     {
       "name": "genetics",
       "command": "node scripts/verify-genetics-browser.js",
-      "started": "2026-12-01T13:51:16.252Z",
-      "finished": "2026-12-01T13:53:22.946Z",
+      "started": "2026-12-01T14:03:20.666Z",
+      "finished": "2026-12-01T14:05:27.461Z",
       "code": 0,
       "timeout": false,
       "status": "passed"
@@ -976,8 +976,8 @@
     {
       "name": "genetics-context",
       "command": "node scripts/verify-genetics-context-browser.js",
-      "started": "2026-12-01T13:51:29.615Z",
-      "finished": "2026-12-01T13:51:39.753Z",
+      "started": "2026-12-01T14:03:35.297Z",
+      "finished": "2026-12-01T14:03:45.641Z",
       "code": 0,
       "timeout": false,
       "status": "passed"
@@ -985,8 +985,8 @@
     {
       "name": "genetics",
       "command": "node scripts/verify-genetics-browser.js",
-      "started": "2026-12-01T13:51:39.754Z",
-      "finished": "2026-12-01T13:53:45.736Z",
+      "started": "2026-12-01T14:03:45.642Z",
+      "finished": "2026-12-01T14:05:51.457Z",
       "code": 0,
       "timeout": false,
       "status": "passed"

@@ -1,5 +1,5 @@
 {
-  "sourceSHA": "3c099bd3e1e2970ac6c4c5ba712448124fc7e74b",
+  "sourceSHA": "8e9dc0fb736fa407dc10b8179e7b2622ac6e6fb0",
   "browser": "158.0.4370.45",
   "checks": [
     "initial family does not expose final answer before guided reasoning",
@@ -15,6 +15,8 @@
     "invalid question tutor receives only new question, no old answer",
     "active tutor receives specific unsupported clause",
     "invalid comparison makes zero AI calls",
+    "explicit genetics heading with unfamiliar mixed ask stays local and keeps current graph",
+    "mixed request tutor retains the complete new question",
     "absent tutor script retains graph on local refusal",
     "absent tutor still makes zero AI calls",
     "ordinary concept reaches existing mocked service fallback",
