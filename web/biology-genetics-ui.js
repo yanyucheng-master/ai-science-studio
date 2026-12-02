@@ -8,7 +8,7 @@
   const labels=['读图找关系','推基因型','列配子','回答所问'];
   const states=new Map();let active=null,observer=null;
   function presets(m) {
-    if(m.module.key==='xr')return [[0,1,'正常纯合母亲 × 患病父亲'],[1,0,'携带母亲 × 正常父亲'],[1,1,'携带母亲 × 患病父亲'],[2,0,'患病母亲 × 正常父亲'],[0,0,'推导：双方正常纯合'],[2,1,'推导：双方患病']];
+    if(m.module.key==='xr')return [[0,1,'正常纯合母亲 × 患病父亲'],[1,0,'携带母亲 × 正常父亲'],[1,1,'携带母亲 × 患病父亲'],[2,0,'患病母亲 × 正常父亲'],[0,0,'正常纯合母亲 × 色觉正常父亲'],[2,1,'推导：双方患病']];
     if(m.module.key==='xd')return [[2,0,'患病父亲 × 正常母亲'],[1,1,'杂合患病母亲 × 正常父亲']];
     if(m.module.key==='auto')return [[1,1,'ar','常隐：Aa × Aa'],[1,2,'ad','多指常显对照：Aa × aa']];
     return [];
@@ -24,17 +24,17 @@
     return row.affected?'患病':row.carrier?'正常携带者':'正常';
   }
   function steps(m) {
-    const f=m.fixed,c=m.cross,g=k=>Q.label(k,f),gametes=()=>`母方：${c.eggs.map(x=>`${g(x.label)}（${p(x.probability)}）`).join('、')}；父方：${c.sperm.map(x=>`${g(x.label)}（${p(x.probability)}）`).join('、')}。`;
+    const f=m.fixed,c=m.cross,g=k=>Q.label(k,f),pair=m.module.key==='family'?['母亲Ⅱ–3','父亲Ⅱ–4']:['母方','父方'],gametes=()=>`${pair[0]}：${c.eggs.map(x=>`${g(x.label)}（${p(x.probability)}）`).join('、')}；${pair[1]}：${c.sperm.map(x=>`${g(x.label)}（${p(x.probability)}）`).join('、')}。`;
     if(m.module.key==='family')return [
       {title:labels[0],text:'先点选Ⅱ–3与Ⅲ–6，读出各自父母和子代；横线连接配偶，同胞线连接子代。男性患者较多只是线索。'},
       {title:labels[1],text:'Ⅰ–1患病，为XᵇY；他给女儿Xᵇ，给儿子Y。Ⅱ–3正常，故为XᴮXᵇ。Ⅰ–2、Ⅱ–1、Ⅲ–9正常仍有两种可能，不能默认不携带。'},
-      {title:labels[2],text:gametes(),note:'儿子的X来自母亲、Y来自父亲。'},
+      {title:labels[2],text:gametes(),note:'这张棋盘只对应Ⅱ–3与Ⅱ–4。Ⅲ–6的Xᵇ来自母亲Ⅱ–3，Y来自父亲Ⅱ–4；浏览其他成员不更换这对亲本。'},
       {title:labels[3],text:m.conclusion}];
     if(m.inferences)return [
       {title:labels[0],text:`对照教材第38页${f.case}图，先识别父母、子代及表型，再预测哪些遗传方式可行。`},
-      {title:labels[1],text:m.conclusion,note:m.feasible.length>1?'正常配偶不能默认不携带致病等位基因。':'正常双亲排除两种显性；正常父亲与患病女儿排除伴X隐性。'},
+      {title:labels[1],text:m.inheritanceConclusion,note:m.feasible.length>1?'正常配偶不能默认不携带致病等位基因。':'先由亲缘和表型推得Aa×Aa，再列配子与子代，不以概率答案替代基因型依据。'},
       {title:labels[2],text:c?gametes():'各候选对应的亲本基因型不唯一，不能选一个默认组合计算概率。'},
-      {title:labels[3],text:m.conclusion}];
+      {title:labels[3],text:m.answer?`Aa×Aa的棋盘给出${c.offspring.map(r=>`${g(r.key)} ${p(r.probability)}`).join('、')}。${f.ask==='carrier'?`已知未患病，先把分母限制为AA或Aa：(${p(m.answer.numerator)}) ÷ (${p(m.answer.denominator)}) = ${p(m.answer.probability)}。`:`患病aa占全部子代的${p(m.answer.numerator)}。`}${m.conclusion}`:m.conclusion}];
     const book=m.module.key==='mixed'&&f.case==='textbook';
     return [
       {title:labels[0],text:book?'白化病为常隐：AA、Aa正常，aa患病；红绿色盲为伴X隐性。双亲正常，题给男孩两病均患。':`${m.parentText}。${m.fixed.mode==='xd'?'D是显性致病基因，杂合女性患病，不能称正常携带者。':m.fixed.mode==='ar'?'A正常、a隐性致病；Aa正常携带。':m.fixed.mode==='ad'?'A为显性致病基因，AA/Aa患病，aa正常。':'先区分各位点与亲本性别角色。'}`},
@@ -99,7 +99,7 @@
   }
   function prediction(m) {
     if(m.module.key==='family')return {title:'Ⅱ–3能确定的基因型是哪一个？',options:['XBXB','XBXb','XbXb','信息不足'],correct:['XBXb'],radio:true,feedback:'她的父亲为XᵇY，给她Xᵇ；她正常，故另一条X带B。'};
-    if(m.inferences)return {title:'哪些遗传方式与这张图同时相容？可多选。',options:['ad','ar','xd','xr'],correct:m.feasible.map(x=>x.mode),feedback:m.conclusion};
+    if(m.inferences)return {title:'哪些遗传方式与这张图同时相容？可多选。',options:['ad','ar','xd','xr'],correct:m.feasible.map(x=>x.mode),feedback:m.inheritanceConclusion};
     const most=m.fixed.mode==='two'?'AaBb':m.fixed.mode==='mixed'?'Aa XBXb':m.fixed.mode==='xr'||m.fixed.mode==='xd'?'XBXb':'Aa';
     return {title:'母方能形成哪些配子？可多选。',options:C.gametes(m.fixed.mode,most,'mother').map(g=>g.label),correct:m.cross.eggs.map(g=>g.label),feedback:'当前母方配子：'+m.cross.eggs.map(g=>Q.label(g.label,m.fixed)+' '+p(g.probability)).join('、')+'。'};
   }
@@ -123,7 +123,7 @@
     if(m.inferences)target.innerHTML=`<h4>支持与排除各模型</h4><div class="gg-candidates">${m.inferences.map(i=>`<button type="button" data-gg-candidate="${i.mode}" aria-pressed="${s.candidate===i.mode}">${esc(D.modeText[i.mode])} · ${i.feasible?'可行':'有冲突'}</button>`).join('')}</div><p>${esc((m.inferences.find(i=>i.mode===s.candidate)?.conflicts||[]).map(c=>c.message).join('；'))}</p>${m.family.people.map(person=>{const i=m.inferences.find(i=>i.mode===(s.candidate||m.feasible[0]?.mode));return `<p>${D.idText(person.id)}：${i?.feasible?(i.possible[person.id]||[]).map(k=>gene(k,{...m.fixed,mode:i.mode})).join(' 或 '):'此模型不能同时满足题图'}</p>`;}).join('')}`;
     if(!m.inferences)target.innerHTML='';
     if(m.cross&&s.step>=2) {
-      target.innerHTML+=`<h4>配子组合棋盘</h4><div class="gg-table-scroll"><table class="gg-punnett"><caption>每格 = 卵细胞概率 × 精子概率</caption><thead><tr><th>母方↓ / 父方→</th>${m.cross.sperm.map(g=>`<th>${gene(g.label,m.fixed)}<small>${p(g.probability)}</small></th>`).join('')}</tr></thead><tbody>${m.cross.eggs.map((g,i)=>`<tr><th>${gene(g.label,m.fixed)}<small>${p(g.probability)}</small></th>${m.cross.cells.filter(c=>c.egg===i).map(c=>`<td>${gene(c.key,m.fixed)}<small>${p(c.probability)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>${table(m)}${m.normalGenotypes?.length?`<h4>两病均不患的可能基因型：${m.normalGenotypes.length}种</h4><div class="gg-normal-types">${m.normalGenotypes.map(r=>`<span>${r.sex==='female'?'女':'男'}：${gene(r.key,m.fixed)} · ${p(r.probability)}（全部子代）</span>`).join('')}</div>`:''}`;
+      target.innerHTML+=`<h4>${m.module.key==='family'?'Ⅱ–3（母）×Ⅱ–4（父）的配子组合棋盘':'配子组合棋盘'}</h4><div class="gg-table-scroll"><table class="gg-punnett"><caption>每格 = 卵细胞概率 × 精子概率</caption><thead><tr><th>母方↓ / 父方→</th>${m.cross.sperm.map(g=>`<th>${gene(g.label,m.fixed)}<small>${p(g.probability)}</small></th>`).join('')}</tr></thead><tbody>${m.cross.eggs.map((g,i)=>`<tr><th>${gene(g.label,m.fixed)}<small>${p(g.probability)}</small></th>${m.cross.cells.filter(c=>c.egg===i).map(c=>`<td>${gene(c.key,m.fixed)}<small>${p(c.probability)}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>${table(m)}${m.normalGenotypes?.length?`<h4>两病均不患的可能基因型：${m.normalGenotypes.length}种</h4><div class="gg-normal-types">${m.normalGenotypes.map(r=>`<span>${r.sex==='female'?'女':'男'}：${gene(r.key,m.fixed)} · ${p(r.probability)}（全部子代）</span>`).join('')}</div>`:''}`;
     }
     if(m.module.key==='family'&&s.step===3)target.innerHTML+=`<details><summary>原问12名成员的可能基因型</summary>${D.targets.map(id=>`<p>${D.idText(id)}：${m.inference.possible[id].map(k=>gene(k,m.fixed)).join(' 或 ')}</p>`).join('')}</details>`;
   }

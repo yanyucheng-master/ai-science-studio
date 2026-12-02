@@ -33,7 +33,7 @@
     {id:'geneticsCombined',key:'mixed',title:'白化病与红绿色盲',mode:'mixed',source:'人教必修2 p38 拓展应用1',defaults:[4,2]}
   ];
   const byId=Object.fromEntries(modules.map(m=>[m.id,m]));
-  const asks={path:'Ⅱ–3的携带原因和Ⅲ–6的b来源',genotypes:'可能的子代基因型',allMembers:'原问12名成员的基因型',candidates:'可行遗传方式和亲子依据',distribution:'配子及子代基因型与表型概率',affected:'患病子代概率',carrier:'已知未患病时为杂合携带者的概率',son:'已知是男孩时患红绿色盲的概率',boy:'生一个红绿色盲男孩的概率',neither:'两病均不患的概率',albino:'只患白化病的概率',colorblind:'只患红绿色盲的概率',both:'两病均患的概率',boyBoth:'已知是男孩时两病均患的概率',peaRatio:'四类豌豆表型的比例'};
+  const asks={path:'Ⅱ–3的携带原因和Ⅲ–6的b来源',genotypes:'可能的子代基因型',unaffectedGenotypes:'双亲基因型及两病均不患子代基因型',allMembers:'原问12名成员的基因型',candidates:'可行遗传方式和亲子依据',distribution:'配子及子代基因型与表型概率',affected:'患病子代概率',carrier:'已知未患病时为杂合携带者的概率',son:'已知是男孩时患红绿色盲的概率',boy:'生一个红绿色盲男孩的概率',neither:'两病均不患的概率',albino:'只患白化病的概率',colorblind:'只患红绿色盲的概率',both:'两病均患的概率',boyBoth:'已知是男孩时两病均患的概率',peaRatio:'四类豌豆表型的比例'};
   const idText=id=>id.replace('III-','Ⅲ–').replace('II-','Ⅱ–').replace('I-','Ⅰ–');
   const modeText={ar:'常染色体隐性',ad:'常染色体显性',xr:'伴X隐性',xd:'伴X显性',two:'两对独立常染色体基因',mixed:'常染色体＋伴X'};
   window.MasterLabGeneticsData=Object.freeze({version:1,family,unions,targets,smallFamily,modules,byId,asks,idText,modeText});

@@ -46,3 +46,29 @@ test('a general combined cross asks for all possible genotypes, not only unaffec
  const f={...Q.defaults('geneticsCombined'),case:'cross',ask:'genotypes'},m=T.geneticsCombined.model(8,5,f);
  assert.equal(m.normalGenotypes.length,0);assert.match(m.conclusion,/aa XᵇXᵇ/);assert.match(m.conclusion,/aa XᵇY/);assert.doesNotMatch(m.conclusion,/两病均不患的可能/);
 });
+test('both combined cases preserve both independently asked genotype sets and canonical wording',()=>{
+ const expectedAll=['AA XBXB','AA XBXb','AA XBY','AA XbY','Aa XBXB','Aa XBXb','Aa XBY','Aa XbY','aa XBXB','aa XBXb','aa XBY','aa XbY'].sort();
+ const expectedNormal=['AA XBXB','AA XBXb','AA XBY','Aa XBXB','Aa XBXb','Aa XBY'].sort(),extract=s=>[...new Set([...s.normalize('NFKC').replace(/\s/g,'').matchAll(/(AA|Aa|aa)(X[Bb]X[Bb]|X[Bb]Y)/g)].map(m=>m[1]+' '+m[2]))].sort();
+ for(const caseId of ['textbook','cross'])for(const [ask,expected]of [['genotypes',expectedAll],['unaffectedGenotypes',expectedNormal]]){
+  const f={...Q.defaults('geneticsCombined'),case:caseId,ask},q=Q.question('geneticsCombined',4,2,f),p=T.geneticsCombined.parseQuestion(q);
+  assert.equal(p.ok,true,p.message);assert.equal(p.fixed.ask,ask);assert.deepEqual(extract(T.geneticsCombined.model(p.p1,p.p2,p.fixed).steps[3].text),expected);
+  assert.equal(T.geneticsCombined.checkQuestion(q,4,2,f).ok,true);assert.equal(T.geneticsCombined.checkQuestion(q,4,2,{...f,ask:ask==='genotypes'?'unaffectedGenotypes':'genotypes'}).ok,false);
+  assert.equal(Q.question('geneticsCombined',p.p1,p.p2,p.fixed),q);
+ }
+ const empty=T.geneticsCombined.model(8,5,{...Q.defaults('geneticsCombined'),case:'cross',ask:'unaffectedGenotypes'});assert.match(empty.conclusion,/共0种/);assert.match(empty.conclusion,/不能产生/);
+});
+test('XD validates declared D/d before choosing any internal B/b keys',()=>{
+ const base='伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XdXd，父方XDY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。';
+ for(const [m,f]of [['XdXd','XDY'],['XᵈXᵈ','XᴰY'],['X^dX^d','X^DY']]){const q=base.replace('母方XdXd','母方'+m).replace('父方XDY','父方'+f),p=Q.parse(q);assert.equal(p.ok,true,p.message);assert.equal(C.text(T.geneticsXD.model(p.p1,p.p2,p.fixed).answer.probability),'1/2');}
+ for(const [m,f]of [['XbXb','XBY'],['XDXb','XDY'],['XBX d','XDY'],['XdXd','XBY'],['X^bX^b','X^BY'],['XDY','XdXd']]){const q=base.replace('母方XdXd','母方'+m).replace('父方XDY','父方'+f),p=Q.parse(q);assert.equal(p.ok,false,q);assert.match(p.message,/D\/d/);assert.equal(Q.plan(q).localOnly,true);}
+ const xr=Q.question('geneticsXR',1,0);assert.equal(Q.parse(xr).ok,true);assert.equal(Q.parse(xr.replace('XᴮXᵇ','XᴰXᵈ')).ok,false);
+ // The same external whitelist also prevents undeclared notation in the peas module.
+ const peas=Q.question('geneticsPeas',4,4);assert.equal(Q.parse(peas).ok,true);assert.equal(Q.parse(peas.replace('母方YyRr','母方AaBb')).ok,false);
+});
+test('C figure inheritance reasoning and prediction input are independent of the requested probability',()=>{
+ for(const ask of ['candidates','carrier','affected']){const f={...Q.defaults('geneticsAuto'),ask},m=T.geneticsAuto.model(0,0,f);assert.match(m.inheritanceConclusion,/常染色体隐性/);assert.match(m.steps[1].text,/双亲均Aa/);assert.doesNotMatch(m.steps[1].text,/2\/3|1\/4/);assert.doesNotMatch(m.inheritanceConclusion,/2\/3|1\/4/);if(ask==='carrier')assert.match(m.steps[3].text,/1\/2.*3\/4.*2\/3/);}
+});
+test('p35 gamete scope and XR terminology identify the actual biological roles',()=>{
+ const m=T.geneticsFamily.model(0,0,Q.defaults('geneticsFamily'));assert.match(m.steps[2].text,/Ⅱ–3/);assert.match(m.steps[2].text,/Ⅱ–4/);assert.match(m.steps[2].note,/Ⅲ–6/);
+ const html=T.geneticsXR.content(1,0,Q.defaults('geneticsXR')).visualHtml;assert.doesNotMatch(html,/双方正常纯合/);assert.match(html,/正常纯合母亲 × 色觉正常父亲/);
+});

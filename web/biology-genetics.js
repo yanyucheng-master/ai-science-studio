@@ -21,6 +21,7 @@
     } else if(module.key==='auto'&&f.case!=='cross') {
       m.family=D.smallFamily(f.case);m.inferences=C.candidates(m.family.people,m.family.unions);
       m.feasible=m.inferences.filter(i=>i.feasible);
+      m.inheritanceConclusion=`可行方式：${m.feasible.map(i=>D.modeText[i.mode]).join('、')||'无'}。${m.feasible.length>1?'还需致病位点、携带状态等信息，不能给唯一方式或概率。':'正常双亲排除两种显性，正常父亲与患病女儿排除伴X隐性；四模型中只符合常染色体隐性。患病女儿为aa，正常双亲各提供a，所以双亲均Aa。'}`;
       if(f.case==='C') {const ar=m.feasible.find(i=>i.mode==='ar');m.cross=C.cross('ar',ar.possible['I-2'][0],ar.possible['I-1'][0]);}
     } else {
       const list=C.parents(f.mode);m.cross=C.cross(f.mode,list.mother[p1],list.father[p2]);
@@ -30,8 +31,12 @@
     const g=key=>Q.label(key,f),cross=m.cross;
     if(m.answer)m.conclusion=`${Q.askLabel(id,f)}：${m.answer.defined?C.text(m.answer.probability):'条件事件概率为0，条件概率未定义'}；分母：${m.answer.denominatorLabel}。`;
     else if(module.key==='family')m.conclusion=f.ask==='allMembers'?D.targets.map(id=>`${D.idText(id)}：${m.inference.possible[id].map(g).join('或')}`).join('；'):'Ⅱ–3为XBXb，b由父亲Ⅰ–1传给她，再由她传给儿子Ⅲ–6；Ⅲ–6为XbY。';
-    else if(m.inferences)m.conclusion=`可行方式：${m.feasible.map(i=>D.modeText[i.mode]).join('、')||'无'}。${m.feasible.length>1?'还需致病位点、携带状态等信息，不能给唯一方式或概率。':'正常双亲生患病女儿，四模型中只符合常染色体隐性；双亲均Aa。'}`;
-    else if(module.key==='mixed'&&f.case==='textbook'&&f.ask==='genotypes')m.conclusion=`母方${g(cross.mother)}，父方${g(cross.father)}；两病均不患的可能子代基因型：${P(cross,r=>!r.albino&&!r.colorblind).matching.map(r=>g(r.key)).join('、')}。`;
+    else if(m.inferences)m.conclusion=m.inheritanceConclusion;
+    else if(module.key==='mixed'&&f.ask==='unaffectedGenotypes'){
+      const matching=P(cross,r=>!r.albino&&!r.colorblind).matching;
+      m.conclusion=`母方${g(cross.mother)}，父方${g(cross.father)}；两病均不患的可能子代基因型共${matching.length}种：${matching.length?matching.map(r=>g(r.key)).join('、'):'无（此亲本组合不能产生两病均不患的子代）'}。`;
+    }
+    else if(module.key==='mixed'&&f.ask==='genotypes')m.conclusion=`可能的子代基因型共${cross.offspring.length}种：${cross.offspring.map(r=>g(r.key)).join('、')}。`;
     else if(f.mode==='two') {
       m.peaPhenotypes=[[true,true],[true,false],[false,true],[false,false]].map(([a,b],i)=>({label:(f.notation==='peas'?['黄色圆粒','黄色皱粒','绿色圆粒','绿色皱粒']:['A_B_','A_bb','aaB_','aabb'])[i],...P(cross,r=>r.dominantA===a&&r.dominantB===b)}));
       const gcd=(a,b)=>b?gcd(b,a%b):a,den=m.peaPhenotypes.reduce((d,r)=>d*r.probability.d/gcd(d,r.probability.d),1),weights=m.peaPhenotypes.map(r=>r.probability.n*den/r.probability.d),common=weights.reduce(gcd);

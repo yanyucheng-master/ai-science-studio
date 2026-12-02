@@ -6,7 +6,7 @@
   const normal=text=>String(text??'').normalize('NFKC').replace(/[−–—]/g,'-').replaceAll('Ⅲ','III').replaceAll('Ⅱ','II').replaceAll('Ⅰ','I').replace(/\^([BbDd])/g,'$1').replace(/\s+/g,'').replace(/[，,。；;？?：:、]/g,'');
   function defaults(id) {
     const m=D.byId[id];if(!m)throw new RangeError('未知遗传模块。');
-    return {version:1,case:m.key==='family'?'p35':m.key==='auto'?'C':m.key==='mixed'?'textbook':'cross',mode:m.mode,ask:m.key==='family'?'path':m.key==='auto'?'candidates':m.key==='mixed'?'genotypes':m.key==='peas'?'peaRatio':'distribution',notation:m.key==='peas'?'peas':'letters'};
+    return {version:1,case:m.key==='family'?'p35':m.key==='auto'?'C':m.key==='mixed'?'textbook':'cross',mode:m.mode,ask:m.key==='family'?'path':m.key==='auto'?'candidates':m.key==='mixed'?'unaffectedGenotypes':m.key==='peas'?'peaRatio':'distribution',notation:m.key==='peas'?'peas':'letters'};
   }
   function allowedAsks(id,f) {
     const key=D.byId[id]?.key;
@@ -16,7 +16,7 @@
     if(key==='family')return ['path','allMembers'];
     if(key==='auto'&&f.case!=='cross')return f.case==='C'?['candidates','carrier','affected']:['candidates'];
     if(key==='auto')return ['distribution','affected',...(f.mode==='ar'?['carrier']:[])];
-    if(key==='mixed')return ['genotypes','neither','albino','colorblind','both','boyBoth'];
+    if(key==='mixed')return ['unaffectedGenotypes','genotypes','neither','albino','colorblind','both','boyBoth'];
     if(key==='xr')return ['distribution','affected','son','boy'];
     if(key==='xd')return ['distribution','affected'];
     return ['distribution','peaRatio'];
@@ -41,7 +41,7 @@
     return key;
   }
   const label=(key,f)=>notation(key,f).replace(/X([BbDd])/g,(_,a)=>'X'+({B:'ᴮ',b:'ᵇ',D:'ᴰ',d:'ᵈ'}[a]));
-  function askLabel(id,f){return D.byId[id].key==='mixed'&&f.case==='textbook'&&f.ask==='genotypes'?'双亲基因型及两病均不患子代基因型':D.asks[f.ask];}
+  function askLabel(id,f){return D.asks[f.ask];}
   const assumptions='完全外显，无新突变，配子等概率，随机受精';
   function question(id,p1,p2,f=defaults(id)) {
     const error=issue(id,f,p1,p2);if(error)throw new RangeError(error);
@@ -75,7 +75,7 @@
           ||take(/^男女机会(?:各半|各为1\/2|相等)/,'sex',true)||take(/^(?:母方|母亲)(?:为|是)?([A-Za-z]+)/,'mother',m=>m[1])||take(/^(?:父方|父亲)(?:为|是)?([A-Za-z]+)/,'father',m=>m[1]))continue;
         if(/^(?:请)?(?:求|计算|判断)/.test(rest)) {
           const marker=rest.match(/^(?:请)?(?:求|计算|判断)/)[0];rest=rest.slice(marker.length);
-          const known=[...Object.entries(D.asks),['genotypes','双亲基因型及两病均不患子代基因型']].sort((a,b)=>normal(b[1]).length-normal(a[1]).length);
+          const known=Object.entries(D.asks).sort((a,b)=>normal(b[1]).length-normal(a[1]).length);
           const match=known.find(([,value])=>rest.startsWith(normal(value)));
           if(!match)throw new Error(`所问不在当前模块支持范围：${rest.slice(0,60)}。请明确所问个体、量的类型与概率分母。`);
           put('ask',match[0]);rest=rest.slice(normal(match[1]).length);continue;
@@ -101,9 +101,12 @@
       const allowed=new Set(['module',...required]);for(const k of Object.keys(seen))if(!allowed.has(k))throw new Error(`条件“${k}”与此模块或案例不一致，不能丢弃。`);
       let [p1,p2]=module.defaults;
       if(f.case==='cross') {
-        const list=C.parents(f.mode),convert=x=>f.mode==='xd'?x.replaceAll('D','B').replaceAll('d','b'):f.mode==='two'&&f.notation==='peas'?x.replaceAll('Y','A').replaceAll('y','a').replaceAll('R','B').replaceAll('r','b'):x;
-        p1=list.mother.findIndex(k=>k.replace(/\s/g,'')===convert(seen.mother));p2=list.father.findIndex(k=>k.replace(/\s/g,'')===convert(seen.father));
-        if(p1<0||p2<0)throw new Error('母方/父方基因型或性别不合法；XYAa等缺少X等位基因的写法不能补齐。');
+        const list=C.parents(f.mode);
+        // Match the declared external symbols and parent role first. Only the
+        // resulting whitelist index can select an internal B/b model key.
+        const external=role=>list[role].map(k=>normal(notation(k,f)));
+        p1=external('mother').indexOf(seen.mother);p2=external('father').indexOf(seen.father);
+        if(p1<0||p2<0){const role=p1<0?'母方':'父方',symbols=f.mode==='xd'?'D/d':f.mode==='two'?(f.notation==='peas'?'Y/y、R/r':'A/a、B/b'):f.mode==='mixed'?'A/a与X上的B/b':f.mode==='xr'?'B/b':'A/a';throw new Error(`${role}基因型与本题定义的${symbols}符号或亲本性别不符，不能隐式改写。`);}
       }
       const error=issue(module.id,f,p1,p2);if(error)throw new Error(error);
       return {ok:true,templateId:module.id,p1,p2,fixed:f};
