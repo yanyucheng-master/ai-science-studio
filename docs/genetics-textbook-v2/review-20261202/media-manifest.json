@@ -1,0 +1,37 @@
+[
+  {
+    "file": "native-textbook-390.png",
+    "width": 390,
+    "height": 844,
+    "sourceSHA": "44e6e0138ef26b78167406fb83d454a1c24bbf51",
+    "sha256": "1244fe607a398e544ef4bb0a76549089034852b5a7be947d3a48f047fb1832e5"
+  },
+  {
+    "file": "textbook-swapped-to-all-390.png",
+    "width": 390,
+    "height": 844,
+    "sourceSHA": "44e6e0138ef26b78167406fb83d454a1c24bbf51",
+    "sha256": "e5cb7581a794805b57de5411e3eacd8642c46ec245279eac2e7102dc07f3ff5e"
+  },
+  {
+    "file": "native-combination-390.png",
+    "width": 390,
+    "height": 844,
+    "sourceSHA": "44e6e0138ef26b78167406fb83d454a1c24bbf51",
+    "sha256": "c18636fb17153b0ac70252b7973d10643ab78dd399536d79e1a114ba66c3f63b"
+  },
+  {
+    "file": "combination-swapped-to-unaffected-390.png",
+    "width": 390,
+    "height": 844,
+    "sourceSHA": "44e6e0138ef26b78167406fb83d454a1c24bbf51",
+    "sha256": "fe282b51aab3bbf3af3a9b328f0139be545e442ae15bf6d849ac5dd46592392d"
+  },
+  {
+    "file": "xd-undefined-symbols-390.png",
+    "width": 390,
+    "height": 844,
+    "sourceSHA": "44e6e0138ef26b78167406fb83d454a1c24bbf51",
+    "sha256": "8ca3bc9ab0b889e896b70e80850fc394e2e9882a2f3c24b35609dc53329d6573"
+  }
+]

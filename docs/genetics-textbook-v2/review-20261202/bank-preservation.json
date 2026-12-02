@@ -1,0 +1,104 @@
+{
+  "reviewedSHA": "9e975a7761bf96a59b5502f795b0155b6f5018bc",
+  "oldCount": 621,
+  "newCount": 631,
+  "oldEntriesAndOrderPreserved": true,
+  "added": [
+    {
+      "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求可能的子代基因型。",
+      "expect": "local",
+      "kind": "extra",
+      "templateId": "geneticsCombined",
+      "level": "senior",
+      "answer": {
+        "p1": 4,
+        "p2": 2
+      },
+      "note": "genetics review: distinct asked genotype set; step4 checked in semantics browser"
+    },
+    {
+      "q": "常染色体与伴X配子练习，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，母方Aa XᴮXᵇ，父方Aa XᴮY，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求双亲基因型及两病均不患子代基因型。",
+      "expect": "local",
+      "kind": "extra",
+      "templateId": "geneticsCombined",
+      "level": "senior",
+      "answer": {
+        "p1": 4,
+        "p2": 2
+      },
+      "note": "genetics review: distinct asked genotype set; step4 checked in semantics browser"
+    },
+    {
+      "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expect": "local",
+      "kind": "extra",
+      "templateId": "geneticsXD",
+      "level": "senior",
+      "answer": {
+        "p1": 2,
+        "p2": 0,
+        "readout": "全部子代：1/2"
+      },
+      "note": "genetics review: explicit D/d notation"
+    },
+    {
+      "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方X^dX^d，父方X^DY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expect": "local",
+      "kind": "extra",
+      "templateId": "geneticsXD",
+      "level": "senior",
+      "answer": {
+        "p1": 2,
+        "p2": 0,
+        "readout": "全部子代：1/2"
+      },
+      "note": "genetics review: explicit D/d notation"
+    },
+    {
+      "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XdXd，父方XDY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expect": "local",
+      "kind": "extra",
+      "templateId": "geneticsXD",
+      "level": "senior",
+      "answer": {
+        "p1": 2,
+        "p2": 0,
+        "readout": "全部子代：1/2"
+      },
+      "note": "genetics review: explicit D/d notation"
+    },
+    {
+      "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵇXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expect": "ai",
+      "note": "genetics review: local refusal, zero automatic AI; ai means no local experiment in this bank schema"
+    },
+    {
+      "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᴰXᵇ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expect": "ai",
+      "note": "genetics review: local refusal, zero automatic AI; ai means no local experiment in this bank schema"
+    },
+    {
+      "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expect": "ai",
+      "note": "genetics review: local refusal, zero automatic AI; ai means no local experiment in this bank schema"
+    },
+    {
+      "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方X^bX^b，父方X^BY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expect": "ai",
+      "note": "genetics review: local refusal, zero automatic AI; ai means no local experiment in this bank schema"
+    },
+    {
+      "q": "伴X隐性配子练习，红绿色盲b为X连锁隐性，母方XᴮXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expect": "local",
+      "kind": "extra",
+      "templateId": "geneticsXR",
+      "level": "senior",
+      "answer": {
+        "p1": 1,
+        "p2": 0,
+        "readout": "全部子代：1/4"
+      },
+      "note": "genetics review: legal B/b control"
+    }
+  ]
+}

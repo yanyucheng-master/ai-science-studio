@@ -1,0 +1,689 @@
+{
+  "failures": [
+    "native textbook: preserves requested type",
+    "native textbook: independent share restores request and exact step4 genotype set",
+    "textbook swapped to all: actual step4 answers exact 12 genotypes",
+    "textbook swapped to all: task wording unchanged",
+    "textbook swapped to all: favorite preserves exact requested question",
+    "textbook swapped to all: independent share restores request and exact step4 genotype set",
+    "combination swapped to unaffected: actual step4 answers exact 6 genotypes",
+    "combination swapped to unaffected: preserves requested type",
+    "combination swapped to unaffected: task wording unchanged",
+    "combination swapped to unaffected: favorite preserves exact requested question",
+    "combination swapped to unaffected: independent share restores request and exact step4 genotype set",
+    "undefined B/b: rejects and preserves graph/step/parents",
+    "undefined B/b: tutor has new question without old answer",
+    "mixed D/B mother: rejects and preserves graph/step/parents",
+    "mixed D/B mother: tutor has new question without old answer",
+    "mixed D/B father: rejects and preserves graph/step/parents",
+    "mixed D/B father: tutor has new question without old answer",
+    "caret undefined B/b: rejects and preserves graph/step/parents",
+    "caret undefined B/b: tutor has new question without old answer",
+    "C carrier: prediction explains inheritance, not probability",
+    "C carrier: step2 infers parents before probability",
+    "C carrier: step4 derives conditional denominator",
+    "C affected: prediction explains inheritance, not probability",
+    "C affected: step2 infers parents before probability",
+    "p35 gamete step names parents and b path",
+    "p35 board itself names the parent pair despite far selection",
+    "XR preset does not call a male homozygous"
+  ],
+  "observations": [
+    {
+      "label": "native textbook",
+      "input": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求双亲基因型及两病均不患子代基因型。",
+      "expected": {
+        "ask": "双亲基因型及两病均不患子代基因型",
+        "key": "unaffectedGenotypes",
+        "genotypes": [
+          "AA XBXB",
+          "AA XBXb",
+          "AA XBY",
+          "Aa XBXB",
+          "Aa XBXb",
+          "Aa XBY"
+        ]
+      },
+      "actual": {
+        "ask": "双亲基因型及两病均不患子代基因型",
+        "fixed": {
+          "version": 1,
+          "case": "textbook",
+          "mode": "mixed",
+          "ask": "genotypes",
+          "notation": "letters"
+        },
+        "step4": "回答所问母方Aa XᴮXᵇ，父方Aa XᴮY；两病均不患的可能子代基因型：AA XᴮXᴮ、AA XᴮY、Aa XᴮXᴮ、Aa XᴮY、AA XᴮXᵇ、Aa XᴮXᵇ。",
+        "genotypes": [
+          "AA XBXB",
+          "AA XBXb",
+          "AA XBY",
+          "Aa XBXB",
+          "Aa XBXb",
+          "Aa XBY"
+        ]
+      },
+      "requests": 0
+    },
+    {
+      "label": "textbook swapped to all",
+      "input": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求可能的子代基因型。",
+      "expected": {
+        "ask": "可能的子代基因型",
+        "key": "genotypes",
+        "genotypes": [
+          "AA XBXB",
+          "AA XBXb",
+          "AA XBY",
+          "AA XbY",
+          "Aa XBXB",
+          "Aa XBXb",
+          "Aa XBY",
+          "Aa XbY",
+          "aa XBXB",
+          "aa XBXb",
+          "aa XBY",
+          "aa XbY"
+        ]
+      },
+      "actual": {
+        "ask": "双亲基因型及两病均不患子代基因型",
+        "fixed": {
+          "version": 1,
+          "case": "textbook",
+          "mode": "mixed",
+          "ask": "genotypes",
+          "notation": "letters"
+        },
+        "step4": "回答所问母方Aa XᴮXᵇ，父方Aa XᴮY；两病均不患的可能子代基因型：AA XᴮXᴮ、AA XᴮY、Aa XᴮXᴮ、Aa XᴮY、AA XᴮXᵇ、Aa XᴮXᵇ。",
+        "genotypes": [
+          "AA XBXB",
+          "AA XBXb",
+          "AA XBY",
+          "Aa XBXB",
+          "Aa XBXb",
+          "Aa XBY"
+        ]
+      },
+      "requests": 0
+    },
+    {
+      "label": "native combination",
+      "input": "常染色体与伴X配子练习，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，母方Aa XᴮXᵇ，父方Aa XᴮY，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求可能的子代基因型。",
+      "expected": {
+        "ask": "可能的子代基因型",
+        "key": "genotypes",
+        "genotypes": [
+          "AA XBXB",
+          "AA XBXb",
+          "AA XBY",
+          "AA XbY",
+          "Aa XBXB",
+          "Aa XBXb",
+          "Aa XBY",
+          "Aa XbY",
+          "aa XBXB",
+          "aa XBXb",
+          "aa XBY",
+          "aa XbY"
+        ]
+      },
+      "actual": {
+        "ask": "可能的子代基因型",
+        "fixed": {
+          "version": 1,
+          "case": "cross",
+          "mode": "mixed",
+          "ask": "genotypes",
+          "notation": "letters"
+        },
+        "step4": "回答所问AA XᴮXᴮ 1/16；AA XᴮY 1/16；Aa XᴮXᴮ 1/8；Aa XᴮY 1/8；AA XᴮXᵇ 1/16；AA XᵇY 1/16；Aa XᴮXᵇ 1/8；Aa XᵇY 1/8；aa XᴮXᴮ 1/16；aa XᴮY 1/16；aa XᴮXᵇ 1/16；aa XᵇY 1/16（分母为全部子代）。",
+        "genotypes": [
+          "AA XBXB",
+          "AA XBXb",
+          "AA XBY",
+          "AA XbY",
+          "Aa XBXB",
+          "Aa XBXb",
+          "Aa XBY",
+          "Aa XbY",
+          "aa XBXB",
+          "aa XBXb",
+          "aa XBY",
+          "aa XbY"
+        ]
+      },
+      "requests": 0
+    },
+    {
+      "label": "combination swapped to unaffected",
+      "input": "常染色体与伴X配子练习，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，母方Aa XᴮXᵇ，父方Aa XᴮY，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求双亲基因型及两病均不患子代基因型。",
+      "expected": {
+        "ask": "双亲基因型及两病均不患子代基因型",
+        "key": "unaffectedGenotypes",
+        "genotypes": [
+          "AA XBXB",
+          "AA XBXb",
+          "AA XBY",
+          "Aa XBXB",
+          "Aa XBXb",
+          "Aa XBY"
+        ]
+      },
+      "actual": {
+        "ask": "可能的子代基因型",
+        "fixed": {
+          "version": 1,
+          "case": "cross",
+          "mode": "mixed",
+          "ask": "genotypes",
+          "notation": "letters"
+        },
+        "step4": "回答所问AA XᴮXᴮ 1/16；AA XᴮY 1/16；Aa XᴮXᴮ 1/8；Aa XᴮY 1/8；AA XᴮXᵇ 1/16；AA XᵇY 1/16；Aa XᴮXᵇ 1/8；Aa XᵇY 1/8；aa XᴮXᴮ 1/16；aa XᴮY 1/16；aa XᴮXᵇ 1/16；aa XᵇY 1/16（分母为全部子代）。",
+        "genotypes": [
+          "AA XBXB",
+          "AA XBXb",
+          "AA XBY",
+          "AA XbY",
+          "Aa XBXB",
+          "Aa XBXb",
+          "Aa XBY",
+          "Aa XbY",
+          "aa XBXB",
+          "aa XBXb",
+          "aa XBY",
+          "aa XbY"
+        ]
+      },
+      "requests": 0
+    },
+    {
+      "label": "unsupported extra ask",
+      "input": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求可能的子代基因型，并求孩子身高。",
+      "expected": "local refusal; preserve existing experiment/step/params; 0 automatic AI",
+      "actual": {
+        "id": "geneticsCombined",
+        "q": "常染色体与伴X配子练习，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，母方Aa XᴮXᵇ，父方Aa XᴮY，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求双亲基因型及两病均不患子代基因型。",
+        "time": 5.25,
+        "params": [
+          4,
+          2
+        ],
+        "feedback": "识别提示无法确认条件或附加子问：并求孩子身高。 如需讲解，请主动打开 AI 导师提问。",
+        "context": {
+          "mode": "question",
+          "subject": "生物",
+          "originalQuestion": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求可能的子代基因型，并求孩子身高。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。"
+          },
+          "formula": "",
+          "currentStep": "本地核对未通过：无法确认条件或附加子问：并求孩子身高。"
+        }
+      }
+    },
+    {
+      "label": "two separately requested answers",
+      "input": "常染色体与伴X配子练习，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，母方Aa XᴮXᵇ，父方Aa XᴮY，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求可能的子代基因型，求双亲基因型及两病均不患子代基因型。",
+      "expected": "local refusal; preserve existing experiment/step/params; 0 automatic AI",
+      "actual": {
+        "id": "geneticsCombined",
+        "q": "常染色体与伴X配子练习，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，母方Aa XᴮXᵇ，父方Aa XᴮY，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求双亲基因型及两病均不患子代基因型。",
+        "time": 5.25,
+        "params": [
+          4,
+          2
+        ],
+        "feedback": "识别提示条件“ask”重复或矛盾。 如需讲解，请主动打开 AI 导师提问。",
+        "context": {
+          "mode": "question",
+          "subject": "生物",
+          "originalQuestion": "常染色体与伴X配子练习，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，母方Aa XᴮXᵇ，父方Aa XᴮY，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求可能的子代基因型，求双亲基因型及两病均不患子代基因型。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。"
+          },
+          "formula": "",
+          "currentStep": "本地核对未通过：条件“ask”重复或矛盾。"
+        }
+      }
+    },
+    {
+      "label": "XD superscript",
+      "input": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expected": "1/2",
+      "actual": "回答所问患病子代概率：1/2；分母：全部子代。"
+    },
+    {
+      "label": "XD caret",
+      "input": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方X^dX^d，父方X^DY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expected": "1/2",
+      "actual": "回答所问患病子代概率：1/2；分母：全部子代。"
+    },
+    {
+      "label": "XD plain",
+      "input": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XdXd，父方XDY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expected": "1/2",
+      "actual": "回答所问患病子代概率：1/2；分母：全部子代。"
+    },
+    {
+      "label": "legal XR B/b control",
+      "input": "伴X隐性配子练习，红绿色盲b为X连锁隐性，母方XᴮXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expected": "1/4",
+      "actual": "回答所问患病子代概率：1/4；分母：全部子代。"
+    },
+    {
+      "label": "undefined B/b",
+      "input": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵇXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expected": "local refusal; preserve existing experiment/step/params; 0 automatic AI",
+      "actual": {
+        "id": "geneticsXD",
+        "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵇXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+        "time": 0,
+        "params": [
+          2,
+          0
+        ],
+        "feedback": "识别结果已识别典型题型模板",
+        "context": {
+          "mode": "question",
+          "subject": "生物",
+          "title": "伴X显性对照",
+          "originalQuestion": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵇXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "患病子代概率：1/2；分母：全部子代。",
+            "metrics": "伴X显性对照；当前比较亲本：母方XᵈXᵈ；父方XᴰY；伴X显性；完全外显、无新突变、配子等概率随机受精；男女机会各半；当前所问：患病子代概率。原题与当前比较值应区分。｜所问：患病子代概率｜当前条件：母方XᵈXᵈ；父方XᴰY｜理论结果：患病子代概率：1/2；分母：全部子代。",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。"
+          },
+          "formula": "P(所问事件) = 符合条件的配子组合概率之和",
+          "currentStep": "第1步：读图找关系。母方XᵈXᵈ；父方XᴰY。D是显性致病基因，杂合女性患病，不能称正常携带者。"
+        }
+      }
+    },
+    {
+      "label": "mixed D/B mother",
+      "input": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᴰXᵇ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expected": "local refusal; preserve existing experiment/step/params; 0 automatic AI",
+      "actual": {
+        "id": "geneticsXD",
+        "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᴰXᵇ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+        "time": 0,
+        "params": [
+          1,
+          0
+        ],
+        "feedback": "识别结果已识别典型题型模板",
+        "context": {
+          "mode": "question",
+          "subject": "生物",
+          "title": "伴X显性对照",
+          "originalQuestion": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᴰXᵇ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "患病子代概率：3/4；分母：全部子代。",
+            "metrics": "伴X显性对照；当前比较亲本：母方XᴰXᵈ；父方XᴰY；伴X显性；完全外显、无新突变、配子等概率随机受精；男女机会各半；当前所问：患病子代概率。原题与当前比较值应区分。｜所问：患病子代概率｜当前条件：母方XᴰXᵈ；父方XᴰY｜理论结果：患病子代概率：3/4；分母：全部子代。",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。"
+          },
+          "formula": "P(所问事件) = 符合条件的配子组合概率之和",
+          "currentStep": "第1步：读图找关系。母方XᴰXᵈ；父方XᴰY。D是显性致病基因，杂合女性患病，不能称正常携带者。"
+        }
+      }
+    },
+    {
+      "label": "mixed D/B father",
+      "input": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expected": "local refusal; preserve existing experiment/step/params; 0 automatic AI",
+      "actual": {
+        "id": "geneticsXD",
+        "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+        "time": 0,
+        "params": [
+          2,
+          0
+        ],
+        "feedback": "识别结果已识别典型题型模板",
+        "context": {
+          "mode": "question",
+          "subject": "生物",
+          "title": "伴X显性对照",
+          "originalQuestion": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "患病子代概率：1/2；分母：全部子代。",
+            "metrics": "伴X显性对照；当前比较亲本：母方XᵈXᵈ；父方XᴰY；伴X显性；完全外显、无新突变、配子等概率随机受精；男女机会各半；当前所问：患病子代概率。原题与当前比较值应区分。｜所问：患病子代概率｜当前条件：母方XᵈXᵈ；父方XᴰY｜理论结果：患病子代概率：1/2；分母：全部子代。",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。"
+          },
+          "formula": "P(所问事件) = 符合条件的配子组合概率之和",
+          "currentStep": "第1步：读图找关系。母方XᵈXᵈ；父方XᴰY。D是显性致病基因，杂合女性患病，不能称正常携带者。"
+        }
+      }
+    },
+    {
+      "label": "caret undefined B/b",
+      "input": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方X^bX^b，父方X^BY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+      "expected": "local refusal; preserve existing experiment/step/params; 0 automatic AI",
+      "actual": {
+        "id": "geneticsXD",
+        "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方X^bX^b，父方X^BY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+        "time": 0,
+        "params": [
+          2,
+          0
+        ],
+        "feedback": "识别结果已识别典型题型模板",
+        "context": {
+          "mode": "question",
+          "subject": "生物",
+          "title": "伴X显性对照",
+          "originalQuestion": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方X^bX^b，父方X^BY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "患病子代概率：1/2；分母：全部子代。",
+            "metrics": "伴X显性对照；当前比较亲本：母方XᵈXᵈ；父方XᴰY；伴X显性；完全外显、无新突变、配子等概率随机受精；男女机会各半；当前所问：患病子代概率。原题与当前比较值应区分。｜所问：患病子代概率｜当前条件：母方XᵈXᵈ；父方XᴰY｜理论结果：患病子代概率：1/2；分母：全部子代。",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。"
+          },
+          "formula": "P(所问事件) = 符合条件的配子组合概率之和",
+          "currentStep": "第1步：读图找关系。母方XᵈXᵈ；父方XᴰY。D是显性致病基因，杂合女性患病，不能称正常携带者。"
+        }
+      }
+    },
+    {
+      "label": "C carrier",
+      "feedback": "预测一致。已知未患病时为杂合携带者的概率：2/3；分母：未患病子代。",
+      "step2": "推基因型已知未患病时为杂合携带者的概率：2/3；分母：未患病子代。正常双亲排除两种显性；正常父亲与患病女儿排除伴X隐性。",
+      "step3": "列配子母方：A（1/2）、a（1/2）；父方：A（1/2）、a（1/2）。",
+      "step4": "回答所问已知未患病时为杂合携带者的概率：2/3；分母：未患病子代。"
+    },
+    {
+      "label": "C affected",
+      "feedback": "预测一致。患病子代概率：1/4；分母：全部子代。",
+      "step2": "推基因型患病子代概率：1/4；分母：全部子代。正常双亲排除两种显性；正常父亲与患病女儿排除伴X隐性。",
+      "step3": "列配子母方：A（1/2）、a（1/2）；父方：A（1/2）、a（1/2）。",
+      "step4": "回答所问患病子代概率：1/4；分母：全部子代。"
+    },
+    {
+      "label": "C candidates",
+      "feedback": "预测一致。可行方式：常染色体隐性。正常双亲生患病女儿，四模型中只符合常染色体隐性；双亲均Aa。",
+      "step2": "推基因型可行方式：常染色体隐性。正常双亲生患病女儿，四模型中只符合常染色体隐性；双亲均Aa。正常双亲排除两种显性；正常父亲与患病女儿排除伴X隐性。",
+      "step3": "列配子母方：A（1/2）、a（1/2）；父方：A（1/2）、a（1/2）。",
+      "step4": "回答所问可行方式：常染色体隐性。正常双亲生患病女儿，四模型中只符合常染色体隐性；双亲均Aa。"
+    }
+  ],
+  "sourceSHA": "9e975a7761bf96a59b5502f795b0155b6f5018bc",
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "passed": true,
+      "label": "native textbook: actual step4 answers exact 6 genotypes"
+    },
+    {
+      "passed": false,
+      "label": "native textbook: preserves requested type"
+    },
+    {
+      "passed": true,
+      "label": "native textbook: task wording unchanged"
+    },
+    {
+      "passed": true,
+      "label": "native textbook: 0 AI"
+    },
+    {
+      "passed": true,
+      "label": "native textbook: favorite preserves exact requested question"
+    },
+    {
+      "passed": false,
+      "label": "native textbook: independent share restores request and exact step4 genotype set"
+    },
+    {
+      "passed": false,
+      "label": "textbook swapped to all: actual step4 answers exact 12 genotypes"
+    },
+    {
+      "passed": true,
+      "label": "textbook swapped to all: preserves requested type"
+    },
+    {
+      "passed": false,
+      "label": "textbook swapped to all: task wording unchanged"
+    },
+    {
+      "passed": true,
+      "label": "textbook swapped to all: 0 AI"
+    },
+    {
+      "passed": false,
+      "label": "textbook swapped to all: favorite preserves exact requested question"
+    },
+    {
+      "passed": false,
+      "label": "textbook swapped to all: independent share restores request and exact step4 genotype set"
+    },
+    {
+      "passed": true,
+      "label": "native combination: actual step4 answers exact 12 genotypes"
+    },
+    {
+      "passed": true,
+      "label": "native combination: preserves requested type"
+    },
+    {
+      "passed": true,
+      "label": "native combination: task wording unchanged"
+    },
+    {
+      "passed": true,
+      "label": "native combination: 0 AI"
+    },
+    {
+      "passed": true,
+      "label": "native combination: favorite preserves exact requested question"
+    },
+    {
+      "passed": true,
+      "label": "native combination: independent share restores request and exact step4 genotype set"
+    },
+    {
+      "passed": false,
+      "label": "combination swapped to unaffected: actual step4 answers exact 6 genotypes"
+    },
+    {
+      "passed": false,
+      "label": "combination swapped to unaffected: preserves requested type"
+    },
+    {
+      "passed": false,
+      "label": "combination swapped to unaffected: task wording unchanged"
+    },
+    {
+      "passed": true,
+      "label": "combination swapped to unaffected: 0 AI"
+    },
+    {
+      "passed": false,
+      "label": "combination swapped to unaffected: favorite preserves exact requested question"
+    },
+    {
+      "passed": false,
+      "label": "combination swapped to unaffected: independent share restores request and exact step4 genotype set"
+    },
+    {
+      "passed": true,
+      "label": "unsupported extra ask: rejects and preserves graph/step/parents"
+    },
+    {
+      "passed": true,
+      "label": "unsupported extra ask: 0 automatic AI"
+    },
+    {
+      "passed": true,
+      "label": "unsupported extra ask: tutor has new question without old answer"
+    },
+    {
+      "passed": true,
+      "label": "two separately requested answers: rejects and preserves graph/step/parents"
+    },
+    {
+      "passed": true,
+      "label": "two separately requested answers: 0 automatic AI"
+    },
+    {
+      "passed": true,
+      "label": "two separately requested answers: tutor has new question without old answer"
+    },
+    {
+      "passed": true,
+      "label": "XD superscript: step4 numerical control 1/2"
+    },
+    {
+      "passed": true,
+      "label": "XD caret: step4 numerical control 1/2"
+    },
+    {
+      "passed": true,
+      "label": "XD plain: step4 numerical control 1/2"
+    },
+    {
+      "passed": true,
+      "label": "legal XR B/b control: step4 numerical control 1/4"
+    },
+    {
+      "passed": false,
+      "label": "undefined B/b: rejects and preserves graph/step/parents"
+    },
+    {
+      "passed": true,
+      "label": "undefined B/b: 0 automatic AI"
+    },
+    {
+      "passed": false,
+      "label": "undefined B/b: tutor has new question without old answer"
+    },
+    {
+      "passed": false,
+      "label": "mixed D/B mother: rejects and preserves graph/step/parents"
+    },
+    {
+      "passed": true,
+      "label": "mixed D/B mother: 0 automatic AI"
+    },
+    {
+      "passed": false,
+      "label": "mixed D/B mother: tutor has new question without old answer"
+    },
+    {
+      "passed": false,
+      "label": "mixed D/B father: rejects and preserves graph/step/parents"
+    },
+    {
+      "passed": true,
+      "label": "mixed D/B father: 0 automatic AI"
+    },
+    {
+      "passed": false,
+      "label": "mixed D/B father: tutor has new question without old answer"
+    },
+    {
+      "passed": false,
+      "label": "caret undefined B/b: rejects and preserves graph/step/parents"
+    },
+    {
+      "passed": true,
+      "label": "caret undefined B/b: 0 automatic AI"
+    },
+    {
+      "passed": false,
+      "label": "caret undefined B/b: tutor has new question without old answer"
+    },
+    {
+      "passed": false,
+      "label": "C carrier: prediction explains inheritance, not probability"
+    },
+    {
+      "passed": false,
+      "label": "C carrier: step2 infers parents before probability"
+    },
+    {
+      "passed": true,
+      "label": "C carrier: step3 lists gametes"
+    },
+    {
+      "passed": false,
+      "label": "C carrier: step4 derives conditional denominator"
+    },
+    {
+      "passed": false,
+      "label": "C affected: prediction explains inheritance, not probability"
+    },
+    {
+      "passed": false,
+      "label": "C affected: step2 infers parents before probability"
+    },
+    {
+      "passed": true,
+      "label": "C affected: step3 lists gametes"
+    },
+    {
+      "passed": true,
+      "label": "C affected: step4 derives affected probability"
+    },
+    {
+      "passed": true,
+      "label": "C candidates: prediction explains inheritance, not probability"
+    },
+    {
+      "passed": true,
+      "label": "C candidates: step2 infers parents before probability"
+    },
+    {
+      "passed": true,
+      "label": "C candidates: step3 lists gametes"
+    },
+    {
+      "passed": false,
+      "label": "p35 gamete step names parents and b path"
+    },
+    {
+      "passed": false,
+      "label": "p35 board itself names the parent pair despite far selection"
+    },
+    {
+      "passed": false,
+      "label": "XR preset does not call a male homozygous"
+    },
+    {
+      "passed": true,
+      "label": "no browser exceptions"
+    },
+    {
+      "passed": true,
+      "label": "review fixed-flow cases make 0 automatic AI requests"
+    }
+  ],
+  "errors": [],
+  "api": [],
+  "screenshots": [
+    "native-textbook-390.png",
+    "textbook-swapped-to-all-390.png",
+    "native-combination-390.png",
+    "combination-swapped-to-unaffected-390.png",
+    "xd-undefined-symbols-390.png"
+  ],
+  "layouts": [],
+  "complete": true
+}
