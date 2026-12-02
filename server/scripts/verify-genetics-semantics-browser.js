@@ -48,6 +48,7 @@ async function refuse(page,q,label){
  const actual=await page.evaluate(()=>({id:activeGenericId(),q:state.generatedQuestion,time:state.time,params:[state.p1,state.p2],feedback:document.querySelector('#parseFeedback').textContent,context:buildMasterLabAIContext()}));
  report.observations.push({label,input:q,expected:'local refusal; preserve existing experiment/step/params; 0 automatic AI',actual});
  check(actual.q===before.q&&actual.id===before.id&&actual.time===before.time&&JSON.stringify(actual.params)===JSON.stringify(before.params),label+': rejects and preserves graph/step/parents');check(report.api.length===calls,label+': 0 automatic AI');check(actual.context.originalQuestion===q&&!actual.context.deterministicResult.resultText,label+': tutor has new question without old answer');
+ if(label==='undefined B/b'){await page.locator('#parseFeedback').scrollIntoViewIfNeeded();await page.waitForFunction(()=>!document.querySelector('.toast.show'),null,{timeout:6000});const path=resolve(out,'xd-undefined-symbols-390.png');await page.screenshot({path,animations:'disabled'});report.screenshots.push(path);}
 }
 try{
  const c=await context(390,844),page=await c.newPage();await page.goto(base);await page.waitForFunction(()=>!!window.MasterLabGeneticsTemplates);
@@ -57,6 +58,7 @@ try{
   const q=stem+'求'+ask+'。',calls=report.api.length;await generate(page,q);await seek(page,3);const text=await mathText(page.locator('[data-gg-explanation]')),actual=genotypeSet(text),fixed=await page.evaluate(()=>state.extraFixed.geneticsCombined);
   report.observations.push({label,input:q,expected:{ask,key,genotypes:expected},actual:{ask:await page.locator('[data-gg-task]').textContent(),fixed,step4:text,genotypes:actual},requests:report.api.length-calls});
   check(JSON.stringify(actual)===JSON.stringify([...expected].sort()),label+': actual step4 answers exact '+expected.length+' genotypes');check(fixed.ask===key&&await page.locator('[data-genetics-ask]').inputValue()===key,label+': preserves requested type');check((await page.locator('[data-gg-task]').textContent())===ask,label+': task wording unchanged');check(report.api.length===calls,label+': 0 AI');
+  await page.waitForFunction(()=>!document.querySelector('.toast.show'),null,{timeout:6000});const screenshot=resolve(out,label.replace(/\W+/g,'-')+'-390.png');await page.screenshot({path:screenshot,animations:'disabled'});report.screenshots.push(screenshot);
   await page.locator('#favoriteButton').click();check(await page.evaluate(q=>JSON.parse(localStorage.getItem('master-lab-favorites-v1')||'[]').some(r=>r.question===q),q),label+': favorite preserves exact requested question');
   const link=await copyLink(page),ic=await context(390,844),ip=await ic.newPage();await ip.goto(link);await ip.waitForFunction(()=>state.hasGenerated);await seek(ip,3);const restored=genotypeSet(await mathText(ip.locator('[data-gg-explanation]')));
   check(JSON.stringify(restored)===JSON.stringify([...expected].sort())&&await ip.evaluate(key=>state.extraFixed.geneticsCombined.ask===key,key),label+': independent share restores request and exact step4 genotype set');await ic.close();
