@@ -1,0 +1,103 @@
+{
+  "runtimeSource": "026c3594ce65be118f88050b6cede37511f58362",
+  "scope": "New touch regression against unchanged reviewed preview runtime; test harness extended.",
+  "result": "fail",
+  "completedGroups": [
+    {
+      "label": "p35 complete family",
+      "result": "pass",
+      "detail": "20 members; III-10 and III-11 female; four male affected members"
+    },
+    {
+      "label": "selection and keyboard",
+      "result": "pass",
+      "detail": "Click and Enter change only selection outline/info; glyph geometry, fill and stroke remain unchanged"
+    },
+    {
+      "label": "p35 steps and reset",
+      "result": "pass",
+      "detail": "All four actual step buttons, separate conditional/joint questions, reset clears selection and extension"
+    },
+    {
+      "label": "p38 original vs extensions",
+      "result": "pass",
+      "detail": "Three people only, pattern+dot dual mark, six normal genotypes, five separately selected probability extensions"
+    },
+    {
+      "label": "question roles and student wording",
+      "result": "pass",
+      "detail": "p38 dominant/recessive givens and two asks visible; AA/Aa/aa explicit; p35 default does not disclose allele path; event denominators explicit"
+    },
+    {
+      "label": "responsive geometry",
+      "result": "pass",
+      "detail": "360/390/820/1366 and 844×390: no document horizontal overflow; every member hit target ≥44 CSS px; p35 uses internal pan"
+    }
+  ],
+  "farEndContinuity": [
+    {
+      "width": 360,
+      "phase": "matrix",
+      "initialScroll": 211,
+      "nativeTouchSwipes": 2,
+      "before": {
+        "scrollLeft": 506,
+        "viewport": {
+          "left": 43,
+          "top": 126.046875,
+          "right": 337,
+          "bottom": 367.90625
+        },
+        "person": {
+          "left": 257.92877197265625,
+          "top": 288.83685302734375,
+          "right": 285.83563232421875,
+          "bottom": 316.7436828613281
+        },
+        "idLabel": {
+          "left": 254.6556396484375,
+          "top": 325.92962646484375,
+          "right": 289.1087646484375,
+          "bottom": 344.92962646484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子",
+        "step": "1 / 4",
+        "height": 844,
+        "width": 360
+      },
+      "after": {
+        "scrollLeft": 211,
+        "viewport": {
+          "left": 43,
+          "top": 150.1875,
+          "right": 337,
+          "bottom": 392.046875
+        },
+        "person": {
+          "left": 552.9287719726562,
+          "top": 312.97747802734375,
+          "right": 580.8356323242188,
+          "bottom": 340.8843078613281
+        },
+        "idLabel": {
+          "left": 549.6556396484375,
+          "top": 350.07025146484375,
+          "right": 584.1087646484375,
+          "bottom": 369.07025146484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子 · XᵇY",
+        "step": "2 / 4",
+        "height": 844,
+        "width": 360
+      }
+    }
+  ],
+  "failure": "Normal Next overwrote the manual horizontal position; selected III-12 remained in state but moved outside the scroller.",
+  "notReached": [
+    "390 touch matrix and far-end path",
+    "recordings",
+    "final network summary"
+  ]
+}

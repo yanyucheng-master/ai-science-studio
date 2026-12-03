@@ -11,6 +11,11 @@ import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
 const web=fileURLToPath(new URL('../../web/',import.meta.url)),out=process.env.POPULATION_BACKGROUND_OUTPUT||fileURLToPath(new URL('../../artifacts/population-20261101/background/',import.meta.url));await mkdir(out,{recursive:true});
 const report={checks:[],errors:[],api:[]};
+async function setVisibleParameter(page,index,value) {
+ const parameter=page.locator('.parameters .parameter').nth(index),number=parameter.locator('.parameter-number');
+ if(await number.isVisible()){await number.fill(value);await number.press('Tab');}
+ else await parameter.locator('input[type=range]').fill(value);
+}
 const server=createServer(async(req,res)=>{
  const path=new URL(req.url,'http://local').pathname;
  if(path.startsWith('/api/')){report.api.push(path);res.writeHead(503);res.end();return;}
@@ -38,7 +43,7 @@ try{
   await page.bringToFront();await page.waitForFunction(()=>!document.hidden,null,{polling:20});
   const q=await page.evaluate(mode=>{const t=MASTER_LAB_TEMPLATES.population,p=t.presetFor('senior',mode);return t.question(p.p1,p.p2,p.fixed);},mode);
   await page.locator('#questionInput').fill(q);await page.locator('#generateButton').click();await page.waitForFunction(q=>state.hasGenerated&&state.generatedQuestion===q&&!document.querySelector('#generationOverlay.show'),q,{polling:20});await page.evaluate(()=>{clearDemoTimers();clearReasoningTimers();});
-  await page.locator('.parameters input[type=range]').nth(0).fill('0.75');await page.locator('.parameters input[type=range]').nth(1).fill(mode==='logistic'?'3.25':'8');await page.evaluate(()=>document.activeElement.blur());await page.keyboard.press('Space');await page.waitForTimeout(250);
+  await setVisibleParameter(page,0,'0.75');await setVisibleParameter(page,1,mode==='logistic'?'3.25':'8');await page.evaluate(()=>document.activeElement.blur());await page.keyboard.press('Space');await page.waitForTimeout(250);
   assert.equal(await page.evaluate(()=>state.playing),false);assert.equal(await page.evaluate(()=>populationMotionAudit.pending.size),0);
   const snapshot=()=>page.evaluate(()=>({state:JSON.stringify({p1:state.p1,p2:state.p2,fixed:state.extraFixed.population,time:state.time,quantity:buildGenericContent().model.quantity}),pending:populationMotionAudit.pending.size,frames:populationMotionAudit.frames,hidden:document.hidden}));
   const before=await snapshot();await background.bringToFront();await page.waitForFunction(()=>document.hidden,null,{polling:20});await page.waitForTimeout(300);const hidden=await snapshot();

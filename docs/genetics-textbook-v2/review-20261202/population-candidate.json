@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "mode": "discrete",
+      "before": {
+        "state": "{\"p1\":0.75,\"p2\":8,\"fixed\":{\"version\":1,\"mode\":\"discrete\",\"level\":\"senior\",\"levelLocked\":false,\"initial\":100,\"fixedMultiplier\":true,\"equalPeriods\":true,\"asks\":\"quantity,trend\"},\"time\":0,\"quantity\":10.01129150390625}",
+        "pending": 0,
+        "frames": 0,
+        "hidden": false
+      },
+      "hidden": {
+        "state": "{\"p1\":0.75,\"p2\":8,\"fixed\":{\"version\":1,\"mode\":\"discrete\",\"level\":\"senior\",\"levelLocked\":false,\"initial\":100,\"fixedMultiplier\":true,\"equalPeriods\":true,\"asks\":\"quantity,trend\"},\"time\":0,\"quantity\":10.01129150390625}",
+        "pending": 0,
+        "frames": 0,
+        "hidden": true
+      },
+      "after": {
+        "state": "{\"p1\":0.75,\"p2\":8,\"fixed\":{\"version\":1,\"mode\":\"discrete\",\"level\":\"senior\",\"levelLocked\":false,\"initial\":100,\"fixedMultiplier\":true,\"equalPeriods\":true,\"asks\":\"quantity,trend\"},\"time\":0,\"quantity\":10.01129150390625}",
+        "pending": 0,
+        "frames": 0,
+        "hidden": false
+      },
+      "realTabSwitch": true
+    },
+    {
+      "mode": "logistic",
+      "before": {
+        "state": "{\"p1\":0.75,\"p2\":3.25,\"fixed\":{\"version\":1,\"mode\":\"logistic\",\"level\":\"senior\",\"levelLocked\":false,\"initial\":100,\"fixedMultiplier\":true,\"equalPeriods\":true,\"asks\":\"peak,quantity,rate\",\"constantCapacity\":true,\"constantRate\":true,\"capacity\":1000,\"timeUnit\":\"day\"},\"time\":0,\"quantity\":559.7815217363694}",
+        "pending": 0,
+        "frames": 0,
+        "hidden": false
+      },
+      "hidden": {
+        "state": "{\"p1\":0.75,\"p2\":3.25,\"fixed\":{\"version\":1,\"mode\":\"logistic\",\"level\":\"senior\",\"levelLocked\":false,\"initial\":100,\"fixedMultiplier\":true,\"equalPeriods\":true,\"asks\":\"peak,quantity,rate\",\"constantCapacity\":true,\"constantRate\":true,\"capacity\":1000,\"timeUnit\":\"day\"},\"time\":0,\"quantity\":559.7815217363694}",
+        "pending": 0,
+        "frames": 0,
+        "hidden": true
+      },
+      "after": {
+        "state": "{\"p1\":0.75,\"p2\":3.25,\"fixed\":{\"version\":1,\"mode\":\"logistic\",\"level\":\"senior\",\"levelLocked\":false,\"initial\":100,\"fixedMultiplier\":true,\"equalPeriods\":true,\"asks\":\"peak,quantity,rate\",\"constantCapacity\":true,\"constantRate\":true,\"capacity\":1000,\"timeUnit\":\"day\"},\"time\":0,\"quantity\":559.7815217363694}",
+        "pending": 0,
+        "frames": 0,
+        "hidden": false
+      },
+      "realTabSwitch": true
+    }
+  ],
+  "errors": [],
+  "api": [],
+  "browser": "158.0.4370.45"
+}

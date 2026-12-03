@@ -5618,5 +5618,320 @@
   "expect": "ai",
   "target": "photosynthesis",
   "note": "光合作用：缺失、矛盾条件或范围外子问不暗补"
- }
+ },
+{
+ "q": "教材红绿色盲家系，采用人教必修2第35页三代关系，求Ⅱ–3的携带原因和Ⅲ–6的b来源。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsFamily",
+ "level": "senior",
+ "answer": {
+  "p1": 0,
+  "p2": 0
+ },
+ "note": "遗传教材六模块正式入口"
+},
+{
+ "q": "教材红绿色盲家系，采用人教必修2第35页三代关系，求Ⅱ–3的携带原因和Ⅲ–6的b来源。求实际发病人数。",
+ "expect": "ai",
+ "note": "遗传本地拒绝：额外不支持子问，不自动发送AI"
+},
+{
+ "q": "伴X隐性配子练习，红绿色盲b为X连锁隐性，母方XᴮXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求配子及子代基因型与表型概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsXR",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 0
+ },
+ "note": "遗传教材六模块正式入口"
+},
+{
+ "q": "伴X隐性配子练习，红绿色盲b为X连锁隐性，母方XᴮXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求配子及子代基因型与表型概率。求实际发病人数。",
+ "expect": "ai",
+ "note": "遗传本地拒绝：额外不支持子问，不自动发送AI"
+},
+{
+ "q": "常染色体家系对照，图为人教必修2第38页C图，单基因，完全外显，无新突变，求可行遗传方式和亲子依据。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsAuto",
+ "level": "senior",
+ "answer": {
+  "p1": 0,
+  "p2": 0
+ },
+ "note": "遗传教材六模块正式入口"
+},
+{
+ "q": "常染色体家系对照，图为人教必修2第38页C图，单基因，完全外显，无新突变，求可行遗传方式和亲子依据。求实际发病人数。",
+ "expect": "ai",
+ "note": "遗传本地拒绝：额外不支持子问，不自动发送AI"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求配子及子代基因型与表型概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsXD",
+ "level": "senior",
+ "answer": {
+  "p1": 2,
+  "p2": 0
+ },
+ "note": "遗传教材六模块正式入口"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求配子及子代基因型与表型概率。求实际发病人数。",
+ "expect": "ai",
+ "note": "遗传本地拒绝：额外不支持子问，不自动发送AI"
+},
+{
+ "q": "两对独立基因配子练习，黄色Y对绿色y显性圆粒R对皱粒r显性，母方YyRr，父方YyRr，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，求四类豌豆表型的比例。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsPeas",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 4
+ },
+ "note": "遗传教材六模块正式入口"
+},
+{
+ "q": "两对独立基因配子练习，黄色Y对绿色y显性圆粒R对皱粒r显性，母方YyRr，父方YyRr，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，求四类豌豆表型的比例。求实际发病人数。",
+ "expect": "ai",
+ "note": "遗传本地拒绝：额外不支持子问，不自动发送AI"
+},
+{
+ "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求双亲基因型及两病均不患子代基因型。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsCombined",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 2
+ },
+ "note": "遗传教材六模块正式入口"
+},
+{
+ "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求双亲基因型及两病均不患子代基因型。求实际发病人数。",
+ "expect": "ai",
+ "note": "遗传本地拒绝：额外不支持子问，不自动发送AI"
+},
+{
+ "q": "伴X隐性配子练习，红绿色盲b为X连锁隐性，母方XᴮXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求已知是男孩时患红绿色盲的概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsXR",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 0,
+  "readout": "男孩：1/2"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "伴X隐性配子练习，红绿色盲b为X连锁隐性，母方XᴮXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求生一个红绿色盲男孩的概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsXR",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 0,
+  "readout": "全部子代：1/4"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求两病均不患的概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsCombined",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 2,
+  "readout": "全部子代：9/16"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求只患白化病的概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsCombined",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 2,
+  "readout": "全部子代：3/16"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求只患红绿色盲的概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsCombined",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 2,
+  "readout": "全部子代：3/16"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求两病均患的概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsCombined",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 2,
+  "readout": "全部子代：1/16"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求已知是男孩时两病均患的概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsCombined",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 2,
+  "readout": "男孩：1/8"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "常染色体家系对照，图为人教必修2第38页C图，单基因，完全外显，无新突变，求已知未患病时为杂合携带者的概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsAuto",
+ "level": "senior",
+ "answer": {
+  "p1": 0,
+  "p2": 0,
+  "readout": "未患病子代：2/3"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "常染色体家系对照，图为人教必修2第38页C图，单基因，完全外显，无新突变，求患病子代概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsAuto",
+ "level": "senior",
+ "answer": {
+  "p1": 0,
+  "p2": 0,
+  "readout": "全部子代：1/4"
+ },
+ "note": "独立手算的条件与联合概率"
+},
+{
+ "q": "白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求可能的子代基因型。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsCombined",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 2
+ },
+ "note": "genetics review: distinct asked genotype set; step4 checked in semantics browser"
+},
+{
+ "q": "常染色体与伴X配子练习，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，母方Aa XᴮXᵇ，父方Aa XᴮY，两个位点独立遗传，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求双亲基因型及两病均不患子代基因型。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsCombined",
+ "level": "senior",
+ "answer": {
+  "p1": 4,
+  "p2": 2
+ },
+ "note": "genetics review: distinct asked genotype set; step4 checked in semantics browser"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsXD",
+ "level": "senior",
+ "answer": {
+  "p1": 2,
+  "p2": 0,
+  "readout": "全部子代：1/2"
+ },
+ "note": "genetics review: explicit D/d notation"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方X^dX^d，父方X^DY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsXD",
+ "level": "senior",
+ "answer": {
+  "p1": 2,
+  "p2": 0,
+  "readout": "全部子代：1/2"
+ },
+ "note": "genetics review: explicit D/d notation"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XdXd，父方XDY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsXD",
+ "level": "senior",
+ "answer": {
+  "p1": 2,
+  "p2": 0,
+  "readout": "全部子代：1/2"
+ },
+ "note": "genetics review: explicit D/d notation"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵇXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+ "expect": "ai",
+ "note": "genetics review: local refusal, zero automatic AI; ai means no local experiment in this bank schema"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᴰXᵇ，父方XᴰY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+ "expect": "ai",
+ "note": "genetics review: local refusal, zero automatic AI; ai means no local experiment in this bank schema"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方XᵈXᵈ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+ "expect": "ai",
+ "note": "genetics review: local refusal, zero automatic AI; ai means no local experiment in this bank schema"
+},
+{
+ "q": "伴X显性配子练习，抗维生素D佝偻病D为X连锁显性，母方X^bX^b，父方X^BY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+ "expect": "ai",
+ "note": "genetics review: local refusal, zero automatic AI; ai means no local experiment in this bank schema"
+},
+{
+ "q": "伴X隐性配子练习，红绿色盲b为X连锁隐性，母方XᴮXᵇ，父方XᴮY，完全外显，无新突变，配子等概率，随机受精，男女机会各半，求患病子代概率。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "geneticsXR",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 0,
+  "readout": "全部子代：1/4"
+ },
+ "note": "genetics review: legal B/b control"
+}
 ]

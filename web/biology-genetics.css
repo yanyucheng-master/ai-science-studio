@@ -1,0 +1,84 @@
+.scene.subject-generic-physics:has(.genetics-lab) { height:auto; min-height:0; background:var(--surface); box-shadow:none; }
+.scene.subject-generic-physics:has(.genetics-lab)::before { content:none; }
+.experiment-card:is(:fullscreen,.immersive-mode) .scene.subject-generic-physics:has(.genetics-lab) { flex:0 0 auto; }
+.generic-physics-stage:has(.genetics-lab) { position:relative; inset:auto; }
+.generic-physics-lab:has(.genetics-lab) { position:relative; inset:auto; display:block; margin:16px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
+.generic-physics-visual:has(.genetics-lab) { height:auto; overflow:visible; border:0; border-radius:0; background:none; box-shadow:none; }
+.genetics-lab { min-width:0; color:var(--ink); font-size:14px; line-height:1.65; overflow-wrap:anywhere; }
+.genetics-lab * { box-sizing:border-box; }
+.genetics-lab :is(h3,h4,p) { margin:0 0 10px; }
+.genetics-lab h3 { font-size:17px; }
+.genetics-lab h4 { font-size:15px; }
+.genetics-lab .gg-source { font-size:12px; color:var(--muted); }
+.genetics-lab :is(button,select) { min-height:44px; padding:8px 11px; border:1px solid var(--line,#d7e0ec); border-radius:9px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; }
+.genetics-lab button[aria-pressed=true],.genetics-lab .gg-steps button[aria-current=step] { background:#edf3ff; color:var(--blue); border-color:#8baee3; }
+.genetics-lab :is(button,select,input,.gg-viewport):focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.genetics-lab button:disabled { cursor:default; opacity:.45; }
+.genetics-lab .gg-modules { display:flex; gap:6px; overflow:auto; margin-bottom:12px; padding:3px; }
+.gg-modules button { flex:0 0 auto; font-size:13px; }
+.genetics-lab .gg-presets { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+.gg-presets button { font-size:12px; }
+.genetics-lab .gg-options { display:flex; flex-wrap:wrap; align-items:end; gap:10px; margin:0 0 14px; }
+.gg-options label { display:grid; gap:4px; max-width:100%; font-size:12px; color:var(--muted); }
+.gg-options select { max-width:100%; font-size:13px; }
+.genetics-lab .gg-workspace { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; }
+.genetics-lab :is(.gg-family,.gg-explanation) { min-width:0; border:1px solid var(--line,#d7e0ec); border-radius:12px; padding:14px; background:var(--surface); }
+.genetics-lab .gg-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.gg-heading h3 { margin:0; }
+.genetics-lab .gg-task { color:var(--blue); font-weight:600; margin:10px 0 4px; }
+.genetics-lab .gg-legend,.genetics-lab .gg-pan { font-size:12px; color:var(--muted); margin:5px 0; }
+.genetics-lab .gg-graph-shell { display:grid; grid-template-columns:22px minmax(0,1fr); align-items:start; }
+.genetics-lab .gg-generations { position:relative; color:var(--muted); font-size:12px; }
+.gg-generations span { position:absolute; left:0; transform:translateY(-50%); }
+.genetics-lab .gg-viewport { min-width:0; overflow-x:auto; overscroll-behavior-x:contain; touch-action:pan-x pan-y; scrollbar-width:thin; }
+.genetics-lab [data-gg-svg] { display:block; width:100%; max-width:320px; height:auto; margin:auto; fill:none; stroke:none; overflow:visible; }
+.genetics-lab [data-gg-svg].gg-wide { width:860px; min-width:860px; max-width:none; }
+.genetics-lab .gg-link { fill:none; stroke:#6c7d94; stroke-width:1.6; }
+.genetics-lab .gg-allele-path { fill:none; stroke:#bc7543; stroke-width:2; stroke-dasharray:5 3; pointer-events:none; }
+.genetics-lab .gg-person { cursor:pointer; outline:none; }
+.genetics-lab .gg-hit { fill:transparent; stroke:none; }
+.genetics-lab .gg-halo { fill:none; stroke:transparent; stroke-width:1.8; }
+.genetics-lab .gg-person[aria-pressed=true] .gg-halo,.genetics-lab .gg-person:focus-visible .gg-halo { stroke:var(--blue); }
+.genetics-lab .gg-glyph { stroke:#244267; stroke-width:1.6; }
+.genetics-lab .gg-id { text-anchor:middle; font-size:13px; fill:#263e5d; stroke:none; }
+.genetics-lab [data-gg-svg]:not(.gg-wide) .gg-id { font-size:16px; }
+.genetics-lab [data-gg-svg]:not(.gg-wide) .gg-carrier { font-size:13px; }
+.genetics-lab .gg-carrier { font-size:11px; fill:#875026; stroke:none; }
+.genetics-lab .gg-member { min-height:46px; margin:6px 0; font-size:13px; }
+.genetics-lab .gg-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.genetics-lab .gg-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-bottom:14px; }
+.gg-steps button { padding:6px 2px; font-size:12px; }
+.gg-steps span { display:block; font-weight:700; }
+.genetics-lab [data-gg-explanation] { line-height:1.8; }
+.genetics-lab .gg-note { color:var(--muted); font-size:13px; }
+.genetics-lab :is(.gg-practice,.gg-genotypes,[data-gg-results],.gg-model) { margin-top:18px; }
+.gg-practice fieldset { margin:0 0 8px; padding:10px 0; border:0; display:flex; flex-wrap:wrap; gap:6px 14px; }
+.gg-practice legend { font-size:13px; }
+.gg-practice label { display:flex; align-items:center; min-height:44px; gap:7px; }
+.gg-practice input { width:18px; height:18px; accent-color:var(--blue); }
+.genetics-lab [data-gg-feedback] { margin-top:8px; font-size:13px; }
+.gg-genotypes>div,.gg-candidates,.gg-normal-types { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.gg-normal-types>span { padding:6px 10px; background:#f2f6fb; border-radius:6px; }
+.genetics-lab .gg-gene { white-space:nowrap; font-family:Georgia,'Times New Roman',serif; font-size:1.1em; }
+.gg-gene sup { font-size:.75em; line-height:0; }
+.genetics-lab .gg-table-scroll { overflow-x:auto; margin:10px 0; overscroll-behavior-x:contain; }
+.genetics-lab table { width:100%; border-collapse:collapse; font-size:13px; }
+.genetics-lab caption { text-align:left; padding:8px 0; color:var(--muted); }
+.genetics-lab :is(td,th) { padding:9px 10px; border:1px solid var(--line,#d7e0ec); text-align:center; white-space:nowrap; }
+.genetics-lab th { font-weight:600; background:#f2f6fb; }
+.genetics-lab td small,.genetics-lab th small { display:block; font:12px/1.5 system-ui; color:var(--muted); }
+.genetics-lab .gg-model { color:var(--muted); font-size:12px; }
+.gg-model summary { cursor:pointer; min-height:44px; padding:10px 0; }
+.generic-physics-lab:has(.genetics-lab) .generic-physics-readout { min-width:0; margin-top:16px; padding:12px 0 0; border:0; border-top:1px solid var(--line); border-radius:0; background:none; box-shadow:none; }
+.generic-physics-lab:has(.genetics-lab) .stage-facts { grid-template-columns:minmax(0,1fr); }
+.generic-physics-lab:has(.genetics-lab:not([data-lesson-step="3"])) .generic-physics-readout { display:none; }
+body:has(.genetics-lab) .reasoning-card .reason-step:not(.active):not(.done) p { display:none; }
+@media(max-width:1000px) { .genetics-lab .gg-workspace { grid-template-columns:minmax(0,1fr); gap:10px; } }
+@media(max-width:600px) {
+  .generic-physics-lab:has(.genetics-lab) { margin:8px; }
+  .genetics-lab :is(.gg-family,.gg-explanation) { padding:10px; }
+  .genetics-lab .gg-options { gap:6px; }
+  .genetics-lab .gg-member { min-height:40px; margin:4px 0; line-height:1.5; }
+  .genetics-lab .gg-steps { margin-bottom:8px; }
+  .genetics-lab :is(td,th) { padding:8px; }
+}

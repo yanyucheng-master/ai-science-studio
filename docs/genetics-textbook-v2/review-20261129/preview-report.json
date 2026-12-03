@@ -1,0 +1,745 @@
+{
+  "scope": "Two review-only textbook previews; no product entry/favorites/share/full regression claims",
+  "checks": [
+    {
+      "label": "p35 complete family",
+      "result": "pass",
+      "detail": "20 members; III-10 and III-11 female; four male affected members"
+    },
+    {
+      "label": "selection and keyboard",
+      "result": "pass",
+      "detail": "Click and Enter change only selection outline/info; glyph geometry, fill and stroke remain unchanged"
+    },
+    {
+      "label": "p35 steps and reset",
+      "result": "pass",
+      "detail": "All four actual step buttons, separate conditional/joint questions, reset clears selection and extension"
+    },
+    {
+      "label": "p38 original vs extensions",
+      "result": "pass",
+      "detail": "Three people only, pattern+dot dual mark, six normal genotypes, five separately selected probability extensions"
+    },
+    {
+      "label": "question roles and student wording",
+      "result": "pass",
+      "detail": "p38 dominant/recessive givens and two asks visible; AA/Aa/aa explicit; p35 default does not disclose allele path; event denominators explicit"
+    },
+    {
+      "label": "responsive geometry",
+      "result": "pass",
+      "detail": "360/390/820/1366 and 844×390: no document horizontal overflow; every member hit target ≥44 CSS px; p35 uses internal pan"
+    },
+    {
+      "label": "mobile continuity",
+      "result": "pass",
+      "detail": "360/390 actual taps: selected member -> normal Next -> second step; full current graph, generations, question, heading and first explanation simultaneously visible; selected glyphs unchanged"
+    },
+    {
+      "label": "network and runtime",
+      "result": "pass",
+      "detail": "0 outbound requests, 0 page errors; the preview contains no AI/API/storage integration"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "p35-desktop-1366.png",
+      "sha256": "24bc6d02c61322841b09de0d676966e3802e5d17b8e2555b584c71e5afff8c73"
+    },
+    {
+      "name": "p38-desktop-1366.png",
+      "sha256": "1cd68a7a2db41be38584dea837c6a0a55aa9941416fa9c70d7ad0b18bc697a89"
+    },
+    {
+      "name": "p35-mobile-390.png",
+      "sha256": "81774a8fd8a65be630277c5ec65cbf361b514ddc7fe577c3813474e7c1d8005c"
+    },
+    {
+      "name": "p38-mobile-390.png",
+      "sha256": "2e4edbc0471a00a845e30777d8690837450c0fe0a1b3daf3a481959a6e22da59"
+    },
+    {
+      "name": "p35-step2-360.png",
+      "sha256": "a98ea1b4a6236ad202e7448149e22dc2116c646ea2fc37d83352cbfee1cfdd89"
+    },
+    {
+      "name": "p38-step2-360.png",
+      "sha256": "30f39dd403fd585da40696d93cd7e26630d7d4959e1393bf7bd113cb165c0319"
+    },
+    {
+      "name": "p35-step2-390.png",
+      "sha256": "5e4a930e0eba0b5c3c8eb373af009c6d5a2d489154f8772e0a2ec76ef050bf02"
+    },
+    {
+      "name": "p38-step2-390.png",
+      "sha256": "1ec86b6855027adcf34878cb8e21a64210205f8ab48e9f696a966c5f6b7b8a9c"
+    }
+  ],
+  "mobileContinuity": [
+    {
+      "width": 360,
+      "case": "color",
+      "phase": "matrix",
+      "height": 844,
+      "bodyWidth": 360,
+      "graph": {
+        "left": 23,
+        "top": 150.1875,
+        "right": 337,
+        "bottom": 392.046875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 329,
+        "bottom": 88.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 615.328125,
+        "right": 329,
+        "bottom": 640.921875
+      },
+      "explanation": {
+        "left": 31,
+        "top": 650.921875,
+        "right": 329,
+        "bottom": 718.296875
+      },
+      "result": {
+        "left": 31,
+        "top": 730.296875,
+        "right": 329,
+        "bottom": 783.984375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 171.8125,
+          "right": 36,
+          "bottom": 191.8125
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 244.359375,
+          "right": 36,
+          "bottom": 264.359375
+        },
+        {
+          "text": "Ⅲ",
+          "left": 23,
+          "top": 316.921875,
+          "right": 36,
+          "bottom": 336.921875
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 157.58172607421875,
+          "top": 167.86184692382812,
+          "right": 185.48858642578125,
+          "bottom": 195.76869201660156
+        },
+        {
+          "id": "II-3",
+          "left": 132.465576171875,
+          "top": 240.41964721679688,
+          "right": 160.37240600585938,
+          "bottom": 268.3265075683594
+        },
+        {
+          "id": "III-6",
+          "left": 184.558349609375,
+          "top": 312.97747802734375,
+          "right": 212.4652099609375,
+          "bottom": 340.8843078613281
+        }
+      ],
+      "selection": "II-3"
+    },
+    {
+      "width": 360,
+      "case": "combined",
+      "phase": "matrix",
+      "height": 844,
+      "bodyWidth": 360,
+      "graph": {
+        "left": 23,
+        "top": 168.1875,
+        "right": 337,
+        "bottom": 383.171875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 329,
+        "bottom": 106.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 586.3125,
+        "right": 329,
+        "bottom": 611.90625
+      },
+      "explanation": {
+        "left": 31,
+        "top": 621.90625,
+        "right": 329,
+        "bottom": 677.03125
+      },
+      "result": {
+        "left": 31,
+        "top": 764.40625,
+        "right": 329,
+        "bottom": 818.09375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 194.921875,
+          "right": 36,
+          "bottom": 214.921875
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 307.015625,
+          "right": 36,
+          "bottom": 327.015625
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 121.0947494506836,
+          "top": 191.15591430664062,
+          "right": 148.6568603515625,
+          "bottom": 218.718017578125
+        },
+        {
+          "id": "I-2",
+          "left": 246.04293823242188,
+          "top": 191.15591430664062,
+          "right": 273.60504150390625,
+          "bottom": 218.718017578125
+        },
+        {
+          "id": "II-1",
+          "left": 183.56884765625,
+          "top": 303.2417907714844,
+          "right": 211.1309356689453,
+          "bottom": 330.80389404296875
+        }
+      ],
+      "selection": "I-2"
+    },
+    {
+      "width": 390,
+      "case": "color",
+      "phase": "matrix",
+      "height": 844,
+      "bodyWidth": 390,
+      "graph": {
+        "left": 23,
+        "top": 150.390625,
+        "right": 367,
+        "bottom": 392.25
+      },
+      "question": {
+        "left": 31,
+        "top": 71.109375,
+        "right": 359,
+        "bottom": 89.109375
+      },
+      "heading": {
+        "left": 31,
+        "top": 615.53125,
+        "right": 359,
+        "bottom": 641.125
+      },
+      "explanation": {
+        "left": 31,
+        "top": 651.125,
+        "right": 359,
+        "bottom": 718.5
+      },
+      "result": {
+        "left": 31,
+        "top": 730.5,
+        "right": 359,
+        "bottom": 784.1875
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 172.015625,
+          "right": 36,
+          "bottom": 192.015625
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 244.5625,
+          "right": 36,
+          "bottom": 264.5625
+        },
+        {
+          "text": "Ⅲ",
+          "left": 23,
+          "top": 317.125,
+          "right": 36,
+          "bottom": 337.125
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 172.58172607421875,
+          "top": 168.06497192382812,
+          "right": 200.48858642578125,
+          "bottom": 195.97181701660156
+        },
+        {
+          "id": "II-3",
+          "left": 147.465576171875,
+          "top": 240.62277221679688,
+          "right": 175.37240600585938,
+          "bottom": 268.5296325683594
+        },
+        {
+          "id": "III-6",
+          "left": 199.558349609375,
+          "top": 313.18060302734375,
+          "right": 227.4652099609375,
+          "bottom": 341.0874328613281
+        }
+      ],
+      "selection": "II-3"
+    },
+    {
+      "width": 390,
+      "case": "combined",
+      "phase": "matrix",
+      "height": 844,
+      "bodyWidth": 390,
+      "graph": {
+        "left": 23,
+        "top": 168.1875,
+        "right": 367,
+        "bottom": 402.1875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 359,
+        "bottom": 106.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 605.328125,
+        "right": 359,
+        "bottom": 630.921875
+      },
+      "explanation": {
+        "left": 31,
+        "top": 640.921875,
+        "right": 359,
+        "bottom": 696.046875
+      },
+      "result": {
+        "left": 31,
+        "top": 783.421875,
+        "right": 359,
+        "bottom": 837.109375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 198.1875,
+          "right": 36,
+          "bottom": 218.1875
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 320.171875,
+          "right": 36,
+          "bottom": 340.171875
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 130,
+          "top": 193.1875,
+          "right": 160,
+          "bottom": 223.1875
+        },
+        {
+          "id": "I-2",
+          "left": 266,
+          "top": 193.1875,
+          "right": 296,
+          "bottom": 223.1875
+        },
+        {
+          "id": "II-1",
+          "left": 198,
+          "top": 315.1875,
+          "right": 228,
+          "bottom": 345.1875
+        }
+      ],
+      "selection": "I-2"
+    },
+    {
+      "width": 360,
+      "case": "color",
+      "phase": "recording",
+      "height": 844,
+      "bodyWidth": 360,
+      "graph": {
+        "left": 23,
+        "top": 150.1875,
+        "right": 337,
+        "bottom": 392.046875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 329,
+        "bottom": 88.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 615.328125,
+        "right": 329,
+        "bottom": 640.921875
+      },
+      "explanation": {
+        "left": 31,
+        "top": 650.921875,
+        "right": 329,
+        "bottom": 718.296875
+      },
+      "result": {
+        "left": 31,
+        "top": 730.296875,
+        "right": 329,
+        "bottom": 783.984375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 171.8125,
+          "right": 36,
+          "bottom": 191.8125
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 244.359375,
+          "right": 36,
+          "bottom": 264.359375
+        },
+        {
+          "text": "Ⅲ",
+          "left": 23,
+          "top": 316.921875,
+          "right": 36,
+          "bottom": 336.921875
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 157.58172607421875,
+          "top": 167.86184692382812,
+          "right": 185.48858642578125,
+          "bottom": 195.76869201660156
+        },
+        {
+          "id": "II-3",
+          "left": 132.465576171875,
+          "top": 240.41964721679688,
+          "right": 160.37240600585938,
+          "bottom": 268.3265075683594
+        },
+        {
+          "id": "III-6",
+          "left": 184.558349609375,
+          "top": 312.97747802734375,
+          "right": 212.4652099609375,
+          "bottom": 340.8843078613281
+        }
+      ],
+      "selection": "II-3"
+    },
+    {
+      "width": 360,
+      "case": "combined",
+      "phase": "recording",
+      "height": 844,
+      "bodyWidth": 360,
+      "graph": {
+        "left": 23,
+        "top": 168.1875,
+        "right": 337,
+        "bottom": 383.171875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 329,
+        "bottom": 106.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 586.3125,
+        "right": 329,
+        "bottom": 611.90625
+      },
+      "explanation": {
+        "left": 31,
+        "top": 621.90625,
+        "right": 329,
+        "bottom": 677.03125
+      },
+      "result": {
+        "left": 31,
+        "top": 764.40625,
+        "right": 329,
+        "bottom": 818.09375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 194.921875,
+          "right": 36,
+          "bottom": 214.921875
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 307.015625,
+          "right": 36,
+          "bottom": 327.015625
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 121.0947494506836,
+          "top": 191.15591430664062,
+          "right": 148.6568603515625,
+          "bottom": 218.718017578125
+        },
+        {
+          "id": "I-2",
+          "left": 246.04293823242188,
+          "top": 191.15591430664062,
+          "right": 273.60504150390625,
+          "bottom": 218.718017578125
+        },
+        {
+          "id": "II-1",
+          "left": 183.56884765625,
+          "top": 303.2417907714844,
+          "right": 211.1309356689453,
+          "bottom": 330.80389404296875
+        }
+      ],
+      "selection": "I-2"
+    },
+    {
+      "width": 390,
+      "case": "color",
+      "phase": "recording",
+      "height": 844,
+      "bodyWidth": 390,
+      "graph": {
+        "left": 23,
+        "top": 150.390625,
+        "right": 367,
+        "bottom": 392.25
+      },
+      "question": {
+        "left": 31,
+        "top": 71.109375,
+        "right": 359,
+        "bottom": 89.109375
+      },
+      "heading": {
+        "left": 31,
+        "top": 615.53125,
+        "right": 359,
+        "bottom": 641.125
+      },
+      "explanation": {
+        "left": 31,
+        "top": 651.125,
+        "right": 359,
+        "bottom": 718.5
+      },
+      "result": {
+        "left": 31,
+        "top": 730.5,
+        "right": 359,
+        "bottom": 784.1875
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 172.015625,
+          "right": 36,
+          "bottom": 192.015625
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 244.5625,
+          "right": 36,
+          "bottom": 264.5625
+        },
+        {
+          "text": "Ⅲ",
+          "left": 23,
+          "top": 317.125,
+          "right": 36,
+          "bottom": 337.125
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 172.58172607421875,
+          "top": 168.06497192382812,
+          "right": 200.48858642578125,
+          "bottom": 195.97181701660156
+        },
+        {
+          "id": "II-3",
+          "left": 147.465576171875,
+          "top": 240.62277221679688,
+          "right": 175.37240600585938,
+          "bottom": 268.5296325683594
+        },
+        {
+          "id": "III-6",
+          "left": 199.558349609375,
+          "top": 313.18060302734375,
+          "right": 227.4652099609375,
+          "bottom": 341.0874328613281
+        }
+      ],
+      "selection": "II-3"
+    },
+    {
+      "width": 390,
+      "case": "combined",
+      "phase": "recording",
+      "height": 844,
+      "bodyWidth": 390,
+      "graph": {
+        "left": 23,
+        "top": 168.1875,
+        "right": 367,
+        "bottom": 402.1875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 359,
+        "bottom": 106.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 605.328125,
+        "right": 359,
+        "bottom": 630.921875
+      },
+      "explanation": {
+        "left": 31,
+        "top": 640.921875,
+        "right": 359,
+        "bottom": 696.046875
+      },
+      "result": {
+        "left": 31,
+        "top": 783.421875,
+        "right": 359,
+        "bottom": 837.109375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 198.1875,
+          "right": 36,
+          "bottom": 218.1875
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 320.171875,
+          "right": 36,
+          "bottom": 340.171875
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 130,
+          "top": 193.1875,
+          "right": 160,
+          "bottom": 223.1875
+        },
+        {
+          "id": "I-2",
+          "left": 266,
+          "top": 193.1875,
+          "right": 296,
+          "bottom": 223.1875
+        },
+        {
+          "id": "II-1",
+          "left": 198,
+          "top": 315.1875,
+          "right": 228,
+          "bottom": 345.1875
+        }
+      ],
+      "selection": "I-2"
+    }
+  ],
+  "recordings": [
+    {
+      "name": "member-to-step2-360.webm",
+      "sha256": "181d8d23d0c8791ec8d8275c9366f085b71e3b0e37bbae9b1e8e7be8ecb5b19d"
+    },
+    {
+      "name": "member-to-step2-390.webm",
+      "sha256": "f4713916e689dbb66c1b1a91793832322a2f468e873997b3500d1444f60aaf96"
+    }
+  ],
+  "outbound": [],
+  "posts": [],
+  "errors": [],
+  "browser": {
+    "version": "158.0.4370.45",
+    "channel": "msedge",
+    "platform": "win32",
+    "node": "v24.22.1"
+  },
+  "result": "pass"
+}

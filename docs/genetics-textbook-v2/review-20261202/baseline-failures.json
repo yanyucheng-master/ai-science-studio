@@ -1,0 +1,1574 @@
+[
+  {
+    "name": "learning",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 0,
+    "baselineChecksReached": 0,
+    "candidateFailure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(result.time-(step-1)/6)<1e-8)\n\n    at file:///<workspace>/ai-science-studio/server/scripts/verify-photosynthesis-learning-browser.js:95:16",
+    "baselineFailure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(result.time-(step-1)/6)<1e-8)\n\n    at file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-photosynthesis-learning-browser.js:95:16",
+    "localBrowserTimeout": false,
+    "notReached": "首个六步时间位置断言中止，后续学习流程/其余步骤与宽度未到达。"
+  },
+  {
+    "name": "ui-interactions",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 112,
+    "baselineChecksReached": 112,
+    "candidateFailure": [
+      "desktop UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}",
+      "desktop UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}",
+      "desktop UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}",
+      "desktop UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}",
+      "desktop UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}",
+      "mobile UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}",
+      "mobile UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}",
+      "mobile UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}",
+      "mobile UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}",
+      "mobile UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}",
+      "desktop-reduced UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}",
+      "desktop-reduced UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}",
+      "desktop-reduced UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}",
+      "desktop-reduced UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}",
+      "desktop-reduced UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}",
+      "mobile-reduced UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}",
+      "mobile-reduced UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}",
+      "mobile-reduced UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}",
+      "mobile-reduced UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}",
+      "mobile-reduced UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}",
+      "desktop 时间轴在 0% 时按下命中滑块（第 1 步刻度让开指针） :: {\"geo\":{\"x\":202,\"y\":384.078125,\"value\":0},\"hit\":{\"timeline\":true,\"target\":\"timeline um-p-0 um-pf-0\",\"covered\":[]}}",
+      "aborted: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:77)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at timelineThumb (<workspace>\\ai-science-studio\\server\\scripts\\verify-ui-interactions-browser.js:256:26)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-ui-interactions-browser.js:437:3"
+    ],
+    "baselineFailure": [
+      "desktop UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}",
+      "desktop UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}",
+      "desktop UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}",
+      "desktop UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}",
+      "desktop UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}",
+      "mobile UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}",
+      "mobile UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}",
+      "mobile UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}",
+      "mobile UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}",
+      "mobile UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}",
+      "desktop-reduced UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}",
+      "desktop-reduced UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}",
+      "desktop-reduced UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}",
+      "desktop-reduced UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}",
+      "desktop-reduced UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}",
+      "mobile-reduced UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}",
+      "mobile-reduced UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}",
+      "mobile-reduced UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}",
+      "mobile-reduced UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}",
+      "mobile-reduced UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}",
+      "desktop 时间轴在 0% 时按下命中滑块（第 1 步刻度让开指针） :: {\"geo\":{\"x\":202,\"y\":384.078125,\"value\":0},\"hit\":{\"timeline\":true,\"target\":\"timeline um-p-0 um-pf-0\",\"covered\":[]}}",
+      "aborted: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:77)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at timelineThumb (<workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-ui-interactions-browser.js:256:26)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-ui-interactions-browser.js:437:3"
+    ],
+    "localBrowserTimeout": false,
+    "notReached": "脚本积累22条失败后在 timelineThumb 空节点处中止；其后的交互断言未到达。112是已执行检查数，不是112项通过。"
+  },
+  {
+    "name": "photosynthesis-integration",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 3,
+    "baselineChecksReached": 3,
+    "candidateFailure": "AssertionError [ERR_ASSERTION]: 1366: unique shared controls photosynthesis\n    at check (file:///<workspace>/ai-science-studio/server/scripts/verify-photosynthesis-integration-browser.js:27:28)\n    at file:///<workspace>/ai-science-studio/server/scripts/verify-photosynthesis-integration-browser.js:44:4",
+    "baselineFailure": "AssertionError [ERR_ASSERTION]: 1366: unique shared controls photosynthesis\n    at check (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-photosynthesis-integration-browser.js:27:28)\n    at file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-photosynthesis-integration-browser.js:44:4",
+    "localBrowserTimeout": false,
+    "notReached": "首个1366共享控件断言中止，后续尺寸及联用闭环未到达。"
+  },
+  {
+    "name": "protocol-review",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 342,
+    "baselineChecksReached": 342,
+    "candidateFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#playButton')\n    - locator resolved to <button title=\"播放（空格）\" id=\"playButton\" aria-label=\"播放实验\" class=\"play-button\" aria-pressed=\"false\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at tap (<workspace>\\ai-science-studio\\server\\scripts\\verify-photosynthesis-review-browser.js:44:71)\n    at <workspace>\\ai-science-studio\\server\\scripts\\verify-photosynthesis-review-browser.js:88:10",
+    "baselineFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#playButton')\n    - locator resolved to <button title=\"播放（空格）\" id=\"playButton\" aria-label=\"播放实验\" class=\"play-button\" aria-pressed=\"false\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at tap (<workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-photosynthesis-review-browser.js:44:71)\n    at <workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-photosynthesis-review-browser.js:88:10",
+    "localBrowserTimeout": true,
+    "notReached": "显式导师故障后播放按钮不可见导致局部超时，后续播放/末步流程未到达。"
+  },
+  {
+    "name": "photosynthesis-model",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 0,
+    "baselineChecksReached": 0,
+    "candidateFailure": [
+      "✖ visual is local markup and does not echo untrusted input or add a player (1.0629ms)",
+      "✖ failing tests:",
+      "✖ visual is local markup and does not echo untrusted input or add a player (1.0629ms)"
+    ],
+    "baselineFailure": [
+      "✖ visual is local markup and does not echo untrusted input or add a player (1.2456ms)",
+      "✖ failing tests:",
+      "✖ visual is local markup and does not echo untrusted input or add a player (1.2456ms)"
+    ],
+    "localBrowserTimeout": false,
+    "notReached": "同Node中的初中光合作用文案断言失败；该函数后续断言未执行，其余测试仍执行。"
+  },
+  {
+    "name": "photosynthesis-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 11,
+    "baselineChecksReached": 11,
+    "candidateFailure": "AssertionError [ERR_ASSERTION]: photo-step4-1366: readable captions and touch targets\n    at check (file:///<workspace>/ai-science-studio/server/scripts/verify-photosynthesis-browser.js:27:28)\n    at layout (file:///<workspace>/ai-science-studio/server/scripts/verify-photosynthesis-browser.js:39:287)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-photosynthesis-browser.js:49:28",
+    "baselineFailure": "AssertionError [ERR_ASSERTION]: photo-step4-1366: readable captions and touch targets\n    at check (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-photosynthesis-browser.js:27:28)\n    at layout (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-photosynthesis-browser.js:39:287)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-photosynthesis-browser.js:49:28",
+    "localBrowserTimeout": false,
+    "notReached": "1366第4步布局断言中止，后续步骤、窄屏和恢复断言未到达。"
+  },
+  {
+    "name": "leaf-disks-model",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 0,
+    "baselineChecksReached": 0,
+    "candidateFailure": [
+      "✖ scene and tutor retain no measured data and distinguish mechanism from group results (1.873ms)",
+      "✖ failing tests:",
+      "✖ scene and tutor retain no measured data and distinguish mechanism from group results (1.873ms)"
+    ],
+    "baselineFailure": [
+      "✖ scene and tutor retain no measured data and distinguish mechanism from group results (0.9395ms)",
+      "✖ failing tests:",
+      "✖ scene and tutor retain no measured data and distinguish mechanism from group results (0.9395ms)"
+    ],
+    "localBrowserTimeout": false,
+    "notReached": "同Node中的高中叶圆片文案断言失败；该函数后续断言未执行，其余测试仍执行。"
+  },
+  {
+    "name": "leaf-disks-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 8,
+    "baselineChecksReached": 8,
+    "candidateFailure": "AssertionError [ERR_ASSERTION]: leaf-step2-1366: readable captions and touch targets\n    at check (file:///<workspace>/ai-science-studio/server/scripts/verify-leaf-disks-browser.js:27:28)\n    at layout (file:///<workspace>/ai-science-studio/server/scripts/verify-leaf-disks-browser.js:39:287)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-leaf-disks-browser.js:50:28",
+    "baselineFailure": "AssertionError [ERR_ASSERTION]: leaf-step2-1366: readable captions and touch targets\n    at check (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-leaf-disks-browser.js:27:28)\n    at layout (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-leaf-disks-browser.js:39:287)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-leaf-disks-browser.js:50:28",
+    "localBrowserTimeout": false,
+    "notReached": "1366第2步布局断言中止，后续步骤、窄屏和恢复断言未到达。"
+  },
+  {
+    "name": "node",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 0,
+    "baselineChecksReached": 0,
+    "candidateFailure": [
+      "✖ scene and tutor retain no measured data and distinguish mechanism from group results (1.1601ms)",
+      "✖ visual is local markup and does not echo untrusted input or add a player (1.1945ms)",
+      "✖ failing tests:",
+      "✖ scene and tutor retain no measured data and distinguish mechanism from group results (1.1601ms)",
+      "✖ visual is local markup and does not echo untrusted input or add a player (1.1945ms)"
+    ],
+    "baselineFailure": [
+      "✖ scene and tutor retain no measured data and distinguish mechanism from group results (1.3564ms)",
+      "✖ visual is local markup and does not echo untrusted input or add a player (1.2369ms)",
+      "✖ failing tests:",
+      "✖ scene and tutor retain no measured data and distinguish mechanism from group results (1.3564ms)",
+      "✖ visual is local markup and does not echo untrusted input or add a player (1.2369ms)"
+    ],
+    "localBrowserTimeout": false,
+    "notReached": "Node继续执行完全部测试；仅两个失败测试函数在各自失败点之后的断言未执行。"
+  },
+  {
+    "name": "week2",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 0,
+    "baselineChecksReached": 0,
+    "candidateFailure": "Week 2: 33 checks, 1 failures.\n摩擦双学段：locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#accelRange')\n    - locator resolved to <input min=\"1\" max=\"3\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-0 um-pf-0\"/>\n    - fill(\"3\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <workspace>\\ai-science-studio\\server\\scripts\\verify-week2-browser.js:249:39\n",
+    "baselineFailure": "Week 2: 33 checks, 1 failures.\n摩擦双学段：locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#accelRange')\n    - locator resolved to <input min=\"1\" max=\"3\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-0 um-pf-0\"/>\n    - fill(\"3\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-week2-browser.js:249:39\n",
+    "localBrowserTimeout": true,
+    "notReached": "隐藏控件导致局部超时；其后菜单/学段/收藏检查未到达。"
+  },
+  {
+    "name": "week1",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 0,
+    "baselineChecksReached": 0,
+    "candidateFailure": "Week 1: 50 layout checks; 2 favorite flows; 3 motion checks.\n\n768-planeMirror: explanations should be in reasoning, not diagram footnotes\n768-planeMirror-1-1: explanations should be in reasoning, not diagram footnotes\n768-planeMirror-30-30: explanations should be in reasoning, not diagram footnotes\n768-planeMirror-6-3: explanations should be in reasoning, not diagram footnotes\n1366-planeMirror: explanations should be in reasoning, not diagram footnotes\n1366-planeMirror-1-1: explanations should be in reasoning, not diagram footnotes\n1366-planeMirror-30-30: explanations should be in reasoning, not diagram footnotes\n1366-planeMirror-6-3: explanations should be in reasoning, not diagram footnotes\n1920-planeMirror: explanations should be in reasoning, not diagram footnotes\n1920-planeMirror-1-1: explanations should be in reasoning, not diagram footnotes\n1920-planeMirror-30-30: explanations should be in reasoning, not diagram footnotes\n1920-planeMirror-6-3: explanations should be in reasoning, not diagram footnotes\nlarge-mirror: explanations should be in reasoning, not diagram footnotes\nprecise-mirror: labels overlap [[\"u = 12.1234 cm\",\"v = 12.1234 cm\"]]\nprecise-mirror: explanations should be in reasoning, not diagram footnotes",
+    "baselineFailure": "Week 1: 50 layout checks; 2 favorite flows; 3 motion checks.\n\n768-planeMirror: explanations should be in reasoning, not diagram footnotes\n768-planeMirror-1-1: explanations should be in reasoning, not diagram footnotes\n768-planeMirror-30-30: explanations should be in reasoning, not diagram footnotes\n768-planeMirror-6-3: explanations should be in reasoning, not diagram footnotes\n1366-planeMirror: explanations should be in reasoning, not diagram footnotes\n1366-planeMirror-1-1: explanations should be in reasoning, not diagram footnotes\n1366-planeMirror-30-30: explanations should be in reasoning, not diagram footnotes\n1366-planeMirror-6-3: explanations should be in reasoning, not diagram footnotes\n1920-planeMirror: explanations should be in reasoning, not diagram footnotes\n1920-planeMirror-1-1: explanations should be in reasoning, not diagram footnotes\n1920-planeMirror-30-30: explanations should be in reasoning, not diagram footnotes\n1920-planeMirror-6-3: explanations should be in reasoning, not diagram footnotes\nlarge-mirror: explanations should be in reasoning, not diagram footnotes\nprecise-mirror: labels overlap [[\"u = 12.1234 cm\",\"v = 12.1234 cm\"]]\nprecise-mirror: explanations should be in reasoning, not diagram footnotes",
+    "localBrowserTimeout": false,
+    "notReached": "收集多条平面镜图注/标签失败后退出1；不要把已执行的其他场景当成本组通过。"
+  },
+  {
+    "name": "animation",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 0,
+    "baselineChecksReached": 0,
+    "candidateFailure": "AssertionError [ERR_ASSERTION]: [\n {\n  \"callback\": \"retypesetSceneFormulas\",\n  \"stack\": \"Error\\n    at window.requestAnimationFrame (<anonymous>:9:509)\\n    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261117-manual-steps-1:393:49)\",\n  \"pending\": [\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261202-genetics-review-1:6091:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   },\n   {\n    \"callback\": \"retypesetSceneFormulas\",\n    \"stack\": \"    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261117-manual-steps-1:393:49)\"\n   }\n  ]\n },\n {\n  \"callback\": \"frame\",\n  \"stack\": \"Error\\n    at window.requestAnimationFrame (<anonymous>:9:509)\\n    at request (http://127.0.0.1:<port>/app.js?v=20261202-genetics-review-1:6091:24)\\n    at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43)\\n    at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\\n    at <anonymous>:9:182\",\n  \"pending\": [\n   {\n    \"callback\": \"retypesetSceneFormulas\",\n    \"stack\": \"    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261117-manual-steps-1:393:49)\"\n   },\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261202-genetics-review-1:6091:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   }\n  ]\n }\n]\n\n2 !== 1\n\n    at file:///<workspace>/ai-science-studio/server/scripts/verify-animation-browser.js:252:44",
+    "baselineFailure": "AssertionError [ERR_ASSERTION]: [\n {\n  \"callback\": \"retypesetSceneFormulas\",\n  \"stack\": \"Error\\n    at window.requestAnimationFrame (<anonymous>:9:509)\\n    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261117-manual-steps-1:393:49)\",\n  \"pending\": [\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261128-render-share-1:6076:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   },\n   {\n    \"callback\": \"retypesetSceneFormulas\",\n    \"stack\": \"    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261117-manual-steps-1:393:49)\"\n   }\n  ]\n },\n {\n  \"callback\": \"frame\",\n  \"stack\": \"Error\\n    at window.requestAnimationFrame (<anonymous>:9:509)\\n    at request (http://127.0.0.1:<port>/app.js?v=20261128-render-share-1:6076:24)\\n    at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43)\\n    at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\\n    at <anonymous>:9:182\",\n  \"pending\": [\n   {\n    \"callback\": \"retypesetSceneFormulas\",\n    \"stack\": \"    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261117-manual-steps-1:393:49)\"\n   },\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261128-render-share-1:6076:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   }\n  ]\n }\n]\n\n2 !== 1\n\n    at file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-animation-browser.js:252:44",
+    "localBrowserTimeout": false,
+    "notReached": "动画套件在记录的断言中止；其后变体/后台断言未到达，不能用种群专项代替。"
+  },
+  {
+    "name": "math-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 5,
+    "baselineChecksReached": 5,
+    "candidateFailure": {
+      "message": "pythagoras-1366: controls usable; public UI playback/scene/parameters order",
+      "stack": "AssertionError [ERR_ASSERTION]: pythagoras-1366: controls usable; public UI playback/scene/parameters order\n    at check (file:///<workspace>/ai-science-studio/server/scripts/verify-math-experiments-browser.js:23:28)\n    at layout (file:///<workspace>/ai-science-studio/server/scripts/verify-math-experiments-browser.js:42:284)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-math-experiments-browser.js:86:183"
+    },
+    "baselineFailure": {
+      "message": "pythagoras-1366: controls usable; public UI playback/scene/parameters order",
+      "stack": "AssertionError [ERR_ASSERTION]: pythagoras-1366: controls usable; public UI playback/scene/parameters order\n    at check (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-math-experiments-browser.js:23:28)\n    at layout (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-math-experiments-browser.js:42:284)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-math-experiments-browser.js:86:183"
+    },
+    "localBrowserTimeout": false,
+    "notReached": "首个勾股1366共享播放/场景/参数顺序断言中止；后续数学布局和恢复未到达。"
+  },
+  {
+    "name": "chemistry-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 49,
+    "baselineChecksReached": 49,
+    "candidateFailure": {
+      "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"20\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n",
+      "stack": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"20\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <workspace>\\ai-science-studio\\server\\scripts\\verify-chemistry-browser.js:104:36"
+    },
+    "baselineFailure": {
+      "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"20\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n",
+      "stack": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"20\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-chemistry-browser.js:104:36"
+    },
+    "localBrowserTimeout": true,
+    "notReached": "1366 NaCl结果后对隐藏时间轴fill局部超时；其后步骤/恢复未到达。"
+  },
+  {
+    "name": "unit-circle-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 10,
+    "baselineChecksReached": 10,
+    "candidateFailure": {
+      "message": "unit-circle-1366: existing shared playback/scene/parameter order and controls",
+      "stack": "AssertionError [ERR_ASSERTION]: unit-circle-1366: existing shared playback/scene/parameter order and controls\n    at check (file:///<workspace>/ai-science-studio/server/scripts/verify-unit-circle-browser.js:24:38)\n    at layout (file:///<workspace>/ai-science-studio/server/scripts/verify-unit-circle-browser.js:59:318)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-unit-circle-browser.js:70:59"
+    },
+    "baselineFailure": {
+      "message": "unit-circle-1366: existing shared playback/scene/parameter order and controls",
+      "stack": "AssertionError [ERR_ASSERTION]: unit-circle-1366: existing shared playback/scene/parameter order and controls\n    at check (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-unit-circle-browser.js:24:38)\n    at layout (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-unit-circle-browser.js:59:318)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-unit-circle-browser.js:70:59"
+    },
+    "localBrowserTimeout": false,
+    "notReached": "首个1366共享控件顺序断言中止；后续特殊角、恢复与第二浏览器断言未到达。"
+  },
+  {
+    "name": "equilibria-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 11,
+    "baselineChecksReached": 11,
+    "candidateFailure": {
+      "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"100\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n",
+      "stack": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"100\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <workspace>\\ai-science-studio\\server\\scripts\\verify-chemistry-equilibria-browser.js:57:36"
+    },
+    "baselineFailure": {
+      "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"100\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n",
+      "stack": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"100\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-chemistry-equilibria-browser.js:57:36"
+    },
+    "localBrowserTimeout": true,
+    "notReached": "1366独立数值后对隐藏时间轴fill局部超时；其后步骤/恢复未到达。"
+  },
+  {
+    "name": "mendel-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 1,
+    "baselineChecksReached": 1,
+    "candidateFailure": "AssertionError [ERR_ASSERTION]: 1366: scene encloses content before parameters\n    at check (file:///<workspace>/ai-science-studio/server/scripts/verify-mendel-browser.js:27:28)\n    at file:///<workspace>/ai-science-studio/server/scripts/verify-mendel-browser.js:60:3",
+    "baselineFailure": "AssertionError [ERR_ASSERTION]: 1366: scene encloses content before parameters\n    at check (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-mendel-browser.js:27:28)\n    at file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-mendel-browser.js:60:3",
+    "localBrowserTimeout": false,
+    "notReached": "1366场景与参数位置断言中止；其后布局/完整恢复未到达。另用遗传上下文专项的正常入口核对了原孟德尔生成。"
+  },
+  {
+    "name": "acceptance-fixes",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 33,
+    "baselineChecksReached": 33,
+    "candidateFailure": [
+      "异常：page.goto: url: expected string, got undefined"
+    ],
+    "baselineFailure": [
+      "异常：page.goto: url: expected string, got undefined"
+    ],
+    "localBrowserTimeout": false,
+    "notReached": "收集的失败及最终中止点见摘录；375无页面错误之后的流程未到达。"
+  },
+  {
+    "name": "experiment-layout",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 0,
+    "baselineChecksReached": 0,
+    "candidateFailure": [
+      {
+        "name": "brake-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: brake-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "projectile-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: projectile-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "boardSlider-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: boardSlider-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "feCuSO4-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: feCuSO4-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "caco3Hcl-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: caco3Hcl-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "naclSolution-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: naclSolution-1366x768: preserve playback visibility\n\nfalse !== true\n\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:63:10)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "brake-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: brake-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "projectile-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: projectile-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "boardSlider-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: boardSlider-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "feCuSO4-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: feCuSO4-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "caco3Hcl-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: caco3Hcl-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "naclSolution-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: naclSolution-820x900: preserve playback visibility\n\nfalse !== true\n\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:63:10)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "brake-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: brake-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "projectile-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: projectile-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "boardSlider-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: boardSlider-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "feCuSO4-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: feCuSO4-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "caco3Hcl-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: caco3Hcl-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "naclSolution-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: naclSolution-390x844: preserve playback visibility\n\nfalse !== true\n\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:63:10)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "brake-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: brake-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "projectile-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: projectile-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "boardSlider-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: boardSlider-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "feCuSO4-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: feCuSO4-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "caco3Hcl-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: caco3Hcl-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "naclSolution-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: naclSolution-1265x638: preserve playback visibility\n\nfalse !== true\n\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:63:10)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "static-solenoid",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-solenoid: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-circuit",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-circuit: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-lever",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-lever: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-lens",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-lens: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-buoyancy",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-buoyancy: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-friction",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-friction: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-lampPower",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-lampPower: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-parallelCircuit",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-parallelCircuit: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-planeMirror",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-planeMirror: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-seriesCircuit",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-seriesCircuit: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-heatBalance",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-heatBalance: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-liquidPressure",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-liquidPressure: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-efficiency",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-efficiency: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-sound",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-sound: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-quadratic",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-quadratic: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-linearSystem",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-linearSystem: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-tangent",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-tangent: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-cellPlant",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "layout": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "pageWidth": 390,
+          "header": {
+            "x": 27,
+            "y": 34.53125,
+            "right": 363,
+            "bottom": 187,
+            "width": 336,
+            "height": 152.46875
+          },
+          "bar": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "scene": {
+            "x": 27,
+            "y": 197,
+            "right": 363,
+            "bottom": 958.640625,
+            "width": 336,
+            "height": 761.640625
+          },
+          "params": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "barVisible": false,
+          "paramsVisible": false,
+          "buttonsInside": true,
+          "timecodesReadable": true,
+          "unique": true,
+          "immersive": false,
+          "chemistryClipped": false,
+          "initialValues": [
+            -30,
+            7
+          ],
+          "template": "lever",
+          "subject": "生物"
+        },
+        "pass": true
+      },
+      {
+        "name": "static-cellAnimal",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "layout": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "pageWidth": 390,
+          "header": {
+            "x": 27,
+            "y": 34.53125,
+            "right": 363,
+            "bottom": 163.90625,
+            "width": 336,
+            "height": 129.375
+          },
+          "bar": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "scene": {
+            "x": 27,
+            "y": 173.90625,
+            "right": 363,
+            "bottom": 893.546875,
+            "width": 336,
+            "height": 719.640625
+          },
+          "params": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "barVisible": false,
+          "paramsVisible": false,
+          "buttonsInside": true,
+          "timecodesReadable": true,
+          "unique": true,
+          "immersive": false,
+          "chemistryClipped": false,
+          "initialValues": [
+            -30,
+            4
+          ],
+          "template": "lever",
+          "subject": "生物"
+        },
+        "pass": true
+      },
+      {
+        "name": "demo-1366",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: demo-1366: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:141:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:136:5"
+      },
+      {
+        "name": "demo-1265",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: demo-1265: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:141:20)\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:136:5"
+      },
+      {
+        "name": "transitions-favorites-and-share",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: transition-to-math: parameters remain after the original scene\n    at geometry (file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:150:5\n    at async Object.run (file:///<workspace>/ai-science-studio/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/ai-science-studio/server/scripts/verify-experiment-layout-browser.js:145:52"
+      }
+    ],
+    "baselineFailure": [
+      {
+        "name": "brake-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: brake-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "projectile-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: projectile-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "boardSlider-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: boardSlider-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "feCuSO4-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: feCuSO4-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "caco3Hcl-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: caco3Hcl-1366x768: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "naclSolution-1366x768",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: naclSolution-1366x768: preserve playback visibility\n\nfalse !== true\n\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:63:10)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "brake-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: brake-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "projectile-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: projectile-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "boardSlider-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: boardSlider-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "feCuSO4-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: feCuSO4-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "caco3Hcl-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: caco3Hcl-820x900: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "naclSolution-820x900",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: naclSolution-820x900: preserve playback visibility\n\nfalse !== true\n\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:63:10)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "brake-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: brake-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "projectile-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: projectile-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "boardSlider-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: boardSlider-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "feCuSO4-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: feCuSO4-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "caco3Hcl-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: caco3Hcl-390x844: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "naclSolution-390x844",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: naclSolution-390x844: preserve playback visibility\n\nfalse !== true\n\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:63:10)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "brake-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: brake-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "projectile-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: projectile-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "boardSlider-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: boardSlider-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "feCuSO4-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: feCuSO4-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "caco3Hcl-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: caco3Hcl-1265x638: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "naclSolution-1265x638",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: naclSolution-1265x638: preserve playback visibility\n\nfalse !== true\n\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:63:10)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:105:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:101:5"
+      },
+      {
+        "name": "static-solenoid",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-solenoid: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-circuit",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-circuit: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-lever",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-lever: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-lens",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-lens: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-buoyancy",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-buoyancy: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-friction",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-friction: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-lampPower",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-lampPower: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-parallelCircuit",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-parallelCircuit: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-planeMirror",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-planeMirror: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-seriesCircuit",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-seriesCircuit: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-heatBalance",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-heatBalance: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-liquidPressure",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-liquidPressure: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-efficiency",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-efficiency: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-sound",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-sound: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-quadratic",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-quadratic: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-linearSystem",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-linearSystem: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-tangent",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: static-tangent: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:122:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:119:5"
+      },
+      {
+        "name": "static-cellPlant",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "layout": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "pageWidth": 390,
+          "header": {
+            "x": 27,
+            "y": 34.53125,
+            "right": 363,
+            "bottom": 187,
+            "width": 336,
+            "height": 152.46875
+          },
+          "bar": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "scene": {
+            "x": 27,
+            "y": 197,
+            "right": 363,
+            "bottom": 958.640625,
+            "width": 336,
+            "height": 761.640625
+          },
+          "params": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "barVisible": false,
+          "paramsVisible": false,
+          "buttonsInside": true,
+          "timecodesReadable": true,
+          "unique": true,
+          "immersive": false,
+          "chemistryClipped": false,
+          "initialValues": [
+            -30,
+            7
+          ],
+          "template": "lever",
+          "subject": "生物"
+        },
+        "pass": true
+      },
+      {
+        "name": "static-cellAnimal",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "layout": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "pageWidth": 390,
+          "header": {
+            "x": 27,
+            "y": 34.53125,
+            "right": 363,
+            "bottom": 163.90625,
+            "width": 336,
+            "height": 129.375
+          },
+          "bar": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "scene": {
+            "x": 27,
+            "y": 173.90625,
+            "right": 363,
+            "bottom": 893.546875,
+            "width": 336,
+            "height": 719.640625
+          },
+          "params": {
+            "x": 0,
+            "y": 0,
+            "right": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0
+          },
+          "barVisible": false,
+          "paramsVisible": false,
+          "buttonsInside": true,
+          "timecodesReadable": true,
+          "unique": true,
+          "immersive": false,
+          "chemistryClipped": false,
+          "initialValues": [
+            -30,
+            4
+          ],
+          "template": "lever",
+          "subject": "生物"
+        },
+        "pass": true
+      },
+      {
+        "name": "demo-1366",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: demo-1366: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:141:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:136:5"
+      },
+      {
+        "name": "demo-1265",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: demo-1265: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async harness.run.width (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:141:20)\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:136:5"
+      },
+      {
+        "name": "transitions-favorites-and-share",
+        "mapping": 0,
+        "scenes": 0,
+        "tutor": 0,
+        "order": [],
+        "errors": [],
+        "unexpected": [],
+        "pass": false,
+        "failure": "AssertionError [ERR_ASSERTION]: transition-to-math: parameters remain after the original scene\n    at geometry (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:65:36)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:150:5\n    at async Object.run (file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/helpers/drawing-browser.js:83:7)\n    at async file:///<workspace>/.handoff/genetics-stage2/baseline/server/scripts/verify-experiment-layout-browser.js:145:52"
+      }
+    ],
+    "localBrowserTimeout": false,
+    "notReached": "逐案例记录布局顺序失败；失败案例在首个断言之后未覆盖，不把案例循环结束算通过。"
+  },
+  {
+    "name": "microscope-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 4,
+    "baselineChecksReached": 4,
+    "candidateFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').first()\n    - locator resolved to <input min=\"1\" max=\"100\" value=\"20\" step=\"0.01\" type=\"range\" id=\"speedRange\" class=\"um-p-39 um-pf-4 um-has-orig um-o-39 um-of-4\"/>\n    - fill(\"20\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at change (<workspace>\\ai-science-studio\\server\\scripts\\verify-microscope-browser.js:30:92)\n    at <workspace>\\ai-science-studio\\server\\scripts\\verify-microscope-browser.js:69:11",
+    "baselineFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').first()\n    - locator resolved to <input min=\"1\" max=\"100\" value=\"20\" step=\"0.01\" type=\"range\" id=\"speedRange\" class=\"um-p-39 um-pf-4 um-has-orig um-o-39 um-of-4\"/>\n    - fill(\"20\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at change (<workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-microscope-browser.js:30:92)\n    at <workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-microscope-browser.js:69:11",
+    "localBrowserTimeout": true,
+    "notReached": "1366局部控件fill超时，后续尺寸与恢复未到达。"
+  },
+  {
+    "name": "population-browser",
+    "candidateExit": 1,
+    "baselineExit": 1,
+    "sameStatus": true,
+    "candidateChecksReached": 5,
+    "baselineChecksReached": 5,
+    "candidateFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"20\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0 um-has-orig um-o-20 um-of-0\"/>\n    - fill(\"0\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at change (<workspace>\\ai-science-studio\\server\\scripts\\verify-population-browser.js:30:92)\n    at <workspace>\\ai-science-studio\\server\\scripts\\verify-population-browser.js:68:9",
+    "baselineFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"20\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0 um-has-orig um-o-20 um-of-0\"/>\n    - fill(\"0\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at change (<workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-population-browser.js:30:92)\n    at <workspace>\\.handoff\\genetics-stage2\\baseline\\server\\scripts\\verify-population-browser.js:68:9",
+    "localBrowserTimeout": true,
+    "notReached": "1366局部控件fill超时，后续数值/尺寸/恢复未到达；后台专项另列。"
+  }
+]

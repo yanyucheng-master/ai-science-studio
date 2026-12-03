@@ -1,0 +1,971 @@
+{
+  "reviewedSHA": "9e975a7761bf96a59b5502f795b0155b6f5018bc",
+  "fullSourceSHA": "865ead4feb1bf15b0b8331b30ce5ef1ad07bbb30",
+  "captureSourceSHA": "44e6e0138ef26b78167406fb83d454a1c24bbf51",
+  "baselineSHA": "ef7af5d8df18e66b2631a4c117abf959c221a0f9",
+  "environment": {
+    "node": "v24.22.1",
+    "os": "Windows_NT 10.0.26200 x64"
+  },
+  "full": [
+    {
+      "name": "genetics-context",
+      "command": "node scripts/verify-genetics-context-browser.js",
+      "started": "2026-12-02T14:23:33.240Z",
+      "finished": "2026-12-02T14:23:44.928Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-guard",
+      "command": "node scripts/verify-incline-diagram-browser.js --guard-only",
+      "started": "2026-12-02T14:23:44.929Z",
+      "finished": "2026-12-02T14:23:51.518Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "population-background",
+      "command": "node scripts/verify-population-background-browser.js",
+      "started": "2026-12-02T14:23:51.519Z",
+      "finished": "2026-12-02T14:24:00.802Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "learning",
+      "command": "node scripts/verify-photosynthesis-learning-browser.js",
+      "started": "2026-12-02T14:24:00.803Z",
+      "finished": "2026-12-02T14:24:03.875Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "genetics-semantics",
+      "command": "node scripts/verify-genetics-semantics-browser.js",
+      "started": "2026-12-02T14:23:33.234Z",
+      "finished": "2026-12-02T14:24:08.819Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "ui-interactions",
+      "command": "node scripts/verify-ui-interactions-browser.js",
+      "started": "2026-12-02T14:24:03.876Z",
+      "finished": "2026-12-02T14:24:42.717Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "genetics",
+      "command": "node scripts/verify-genetics-browser.js",
+      "started": "2026-12-02T14:23:33.246Z",
+      "finished": "2026-12-02T14:25:42.407Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "protocol-routing",
+      "command": "node scripts/verify-photosynthesis-routing-browser.js",
+      "started": "2026-12-02T14:24:08.820Z",
+      "finished": "2026-12-02T14:26:59.136Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "protocol-intent",
+      "command": "node scripts/verify-photosynthesis-routing-browser.js --intent",
+      "started": "2026-12-02T14:24:42.719Z",
+      "finished": "2026-12-02T14:28:19.720Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "photosynthesis-integration",
+      "command": "node scripts/verify-photosynthesis-integration-browser.js",
+      "started": "2026-12-02T14:28:19.721Z",
+      "finished": "2026-12-02T14:28:22.609Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "protocol-review",
+      "command": "node scripts/verify-photosynthesis-review-browser.js",
+      "started": "2026-12-02T14:26:59.137Z",
+      "finished": "2026-12-02T14:28:23.740Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "photosynthesis-model",
+      "command": "node --test test/biology-photosynthesis.test.js",
+      "started": "2026-12-02T14:28:23.741Z",
+      "finished": "2026-12-02T14:28:23.944Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "photosynthesis-browser",
+      "command": "node scripts/verify-photosynthesis-browser.js",
+      "started": "2026-12-02T14:28:22.609Z",
+      "finished": "2026-12-02T14:28:25.773Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "leaf-disks-model",
+      "command": "node --test test/biology-leaf-disks.test.js",
+      "started": "2026-12-02T14:28:25.774Z",
+      "finished": "2026-12-02T14:28:25.986Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "leaf-disks-browser",
+      "command": "node scripts/verify-leaf-disks-browser.js",
+      "started": "2026-12-02T14:28:23.945Z",
+      "finished": "2026-12-02T14:28:27.239Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "node",
+      "command": "node --test",
+      "started": "2026-12-02T14:28:25.987Z",
+      "finished": "2026-12-02T14:28:27.964Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed",
+      "counts": {
+        "tests": 1323,
+        "pass": 1321,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "protocol-separators",
+      "command": "node scripts/verify-photosynthesis-separators-browser.js",
+      "started": "2026-12-02T14:25:42.408Z",
+      "finished": "2026-12-02T14:29:08.071Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "week2",
+      "command": "node scripts/verify-week2-browser.js",
+      "started": "2026-12-02T14:29:08.072Z",
+      "finished": "2026-12-02T14:29:43.471Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "week1",
+      "command": "node scripts/verify-week1-browser.js",
+      "started": "2026-12-02T14:28:27.966Z",
+      "finished": "2026-12-02T14:29:52.360Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "tutor",
+      "command": "node scripts/verify-tutor-browser.js",
+      "started": "2026-12-02T14:29:43.472Z",
+      "finished": "2026-12-02T14:29:55.088Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "announcements",
+      "command": "node scripts/verify-announcements-browser.js",
+      "started": "2026-12-02T14:29:55.089Z",
+      "finished": "2026-12-02T14:30:01.419Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "animation",
+      "command": "node scripts/verify-animation-browser.js",
+      "started": "2026-12-02T14:29:52.360Z",
+      "finished": "2026-12-02T14:30:20.950Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "ai-quality",
+      "command": "node scripts/verify-ai-quality-browser.js",
+      "started": "2026-12-02T14:30:20.951Z",
+      "finished": "2026-12-02T14:30:50.240Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "share",
+      "command": "node scripts/verify-share-browser.js",
+      "started": "2026-12-02T14:30:50.241Z",
+      "finished": "2026-12-02T14:31:48.094Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "instant",
+      "command": "node scripts/verify-instant-browser.js",
+      "started": "2026-12-02T14:31:48.095Z",
+      "finished": "2026-12-02T14:32:06.198Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "instant-routing",
+      "command": "node scripts/verify-instant-routing-browser.js",
+      "started": "2026-12-02T14:32:06.199Z",
+      "finished": "2026-12-02T14:32:15.347Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "tutor-diagram",
+      "command": "node scripts/verify-tutor-diagram-browser.js",
+      "started": "2026-12-02T14:32:15.348Z",
+      "finished": "2026-12-02T14:32:28.570Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "tutor-presentation",
+      "command": "node scripts/verify-tutor-presentation-browser.js",
+      "started": "2026-12-02T14:32:28.571Z",
+      "finished": "2026-12-02T14:32:51.421Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-core",
+      "command": "node scripts/verify-incline-diagram-browser.js",
+      "started": "2026-12-02T14:32:51.422Z",
+      "finished": "2026-12-02T14:32:59.429Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-render",
+      "command": "node scripts/verify-incline-diagram-browser.js --render",
+      "started": "2026-12-02T14:32:59.430Z",
+      "finished": "2026-12-02T14:33:09.960Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-competition",
+      "command": "node scripts/verify-incline-diagram-browser.js --competition",
+      "started": "2026-12-02T14:33:09.960Z",
+      "finished": "2026-12-02T14:33:26.165Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-data",
+      "command": "node scripts/verify-incline-diagram-browser.js --data",
+      "started": "2026-12-02T14:33:26.166Z",
+      "finished": "2026-12-02T14:33:48.822Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "chemistry-model",
+      "command": "node --test test/chemistry-experiments.test.js",
+      "started": "2026-12-02T14:33:48.824Z",
+      "finished": "2026-12-02T14:33:49.061Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "formula",
+      "command": "node scripts/verify-formula-browser.js",
+      "started": "2026-12-02T14:30:01.420Z",
+      "finished": "2026-12-02T14:34:32.530Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "math-model",
+      "command": "node --test test/math-experiments.test.js",
+      "started": "2026-12-02T14:34:32.531Z",
+      "finished": "2026-12-02T14:34:32.716Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "math-browser",
+      "command": "node scripts/verify-math-experiments-browser.js",
+      "started": "2026-12-02T14:34:32.717Z",
+      "finished": "2026-12-02T14:34:35.533Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "chemistry-browser",
+      "command": "node scripts/verify-chemistry-browser.js",
+      "started": "2026-12-02T14:33:49.061Z",
+      "finished": "2026-12-02T14:34:54.082Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "unit-circle-model",
+      "command": "node --test test/unit-circle.test.js",
+      "started": "2026-12-02T14:34:54.083Z",
+      "finished": "2026-12-02T14:34:54.277Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "unit-circle-browser",
+      "command": "node scripts/verify-unit-circle-browser.js",
+      "started": "2026-12-02T14:34:54.279Z",
+      "finished": "2026-12-02T14:34:57.386Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "equilibria-model",
+      "command": "node --test test/chemistry-equilibria.test.js test/chemistry-equilibria-templates.test.js",
+      "started": "2026-12-02T14:34:57.387Z",
+      "finished": "2026-12-02T14:34:57.789Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "equilibria-browser",
+      "command": "node scripts/verify-chemistry-equilibria-browser.js",
+      "started": "2026-12-02T14:34:57.790Z",
+      "finished": "2026-12-02T14:35:34.311Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "mendel-model",
+      "command": "node --test test/biology-mendel.test.js",
+      "started": "2026-12-02T14:35:34.312Z",
+      "finished": "2026-12-02T14:35:34.488Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "mendel-browser",
+      "command": "node scripts/verify-mendel-browser.js",
+      "started": "2026-12-02T14:35:34.489Z",
+      "finished": "2026-12-02T14:35:37.637Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "acceptance-fixes",
+      "command": "node scripts/verify-acceptance-fixes-browser.js",
+      "started": "2026-12-02T14:35:37.638Z",
+      "finished": "2026-12-02T14:35:52.812Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "microscope-model",
+      "command": "node --test test/biology-microscope.test.js test/biology-microscope-questions.test.js test/biology-microscope-templates.test.js",
+      "started": "2026-12-02T14:35:52.814Z",
+      "finished": "2026-12-02T14:35:53.018Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "experiment-layout",
+      "command": "node scripts/verify-experiment-layout-browser.js",
+      "started": "2026-12-02T14:34:35.534Z",
+      "finished": "2026-12-02T14:36:01.036Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "population-model",
+      "command": "node --test test/biology-population.test.js test/biology-population-logistic.test.js",
+      "started": "2026-12-02T14:36:01.037Z",
+      "finished": "2026-12-02T14:36:01.223Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "question-bank",
+      "command": "node scripts/verify-question-bank-browser.js",
+      "started": "2026-12-02T14:28:27.241Z",
+      "finished": "2026-12-02T14:36:09.553Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "microscope-browser",
+      "command": "node scripts/verify-microscope-browser.js",
+      "started": "2026-12-02T14:35:53.019Z",
+      "finished": "2026-12-02T14:36:26.099Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "population-browser",
+      "command": "node scripts/verify-population-browser.js",
+      "started": "2026-12-02T14:36:01.224Z",
+      "finished": "2026-12-02T14:36:34.123Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    }
+  ],
+  "baseline": [
+    {
+      "name": "incline-guard",
+      "command": "node scripts/verify-incline-diagram-browser.js --guard-only",
+      "started": "2026-12-02T14:23:34.071Z",
+      "finished": "2026-12-02T14:23:41.705Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "learning",
+      "command": "node scripts/verify-photosynthesis-learning-browser.js",
+      "started": "2026-12-02T14:23:41.735Z",
+      "finished": "2026-12-02T14:23:45.078Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "population-background",
+      "command": "node scripts/verify-population-background-browser.js",
+      "started": "2026-12-02T14:23:34.084Z",
+      "finished": "2026-12-02T14:24:09.682Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "ui-interactions",
+      "command": "node scripts/verify-ui-interactions-browser.js",
+      "started": "2026-12-02T14:23:45.079Z",
+      "finished": "2026-12-02T14:24:24.682Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "protocol-routing",
+      "command": "node scripts/verify-photosynthesis-routing-browser.js",
+      "started": "2026-12-02T14:24:09.684Z",
+      "finished": "2026-12-02T14:26:59.740Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "protocol-intent",
+      "command": "node scripts/verify-photosynthesis-routing-browser.js --intent",
+      "started": "2026-12-02T14:24:24.684Z",
+      "finished": "2026-12-02T14:28:02.575Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "protocol-review",
+      "command": "node scripts/verify-photosynthesis-review-browser.js",
+      "started": "2026-12-02T14:28:02.576Z",
+      "finished": "2026-12-02T14:29:27.840Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "photosynthesis-integration",
+      "command": "node scripts/verify-photosynthesis-integration-browser.js",
+      "started": "2026-12-02T14:29:27.841Z",
+      "finished": "2026-12-02T14:29:31.389Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "photosynthesis-browser",
+      "command": "node scripts/verify-photosynthesis-browser.js",
+      "started": "2026-12-02T14:29:31.391Z",
+      "finished": "2026-12-02T14:29:35.034Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "photosynthesis-model",
+      "command": "node --test test/biology-photosynthesis.test.js",
+      "started": "2026-12-02T14:29:35.035Z",
+      "finished": "2026-12-02T14:29:35.280Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "leaf-disks-browser",
+      "command": "node scripts/verify-leaf-disks-browser.js",
+      "started": "2026-12-02T14:29:35.281Z",
+      "finished": "2026-12-02T14:29:38.876Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "leaf-disks-model",
+      "command": "node --test test/biology-leaf-disks.test.js",
+      "started": "2026-12-02T14:29:38.877Z",
+      "finished": "2026-12-02T14:29:39.119Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "node",
+      "command": "node --test",
+      "started": "2026-12-02T14:29:39.120Z",
+      "finished": "2026-12-02T14:29:41.239Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed",
+      "counts": {
+        "tests": 1307,
+        "pass": 1305,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "protocol-separators",
+      "command": "node scripts/verify-photosynthesis-separators-browser.js",
+      "started": "2026-12-02T14:26:59.741Z",
+      "finished": "2026-12-02T14:30:28.060Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "week1",
+      "command": "node scripts/verify-week1-browser.js",
+      "started": "2026-12-02T14:30:28.061Z",
+      "finished": "2026-12-02T14:31:55.466Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "week2",
+      "command": "node scripts/verify-week2-browser.js",
+      "started": "2026-12-02T14:31:55.467Z",
+      "finished": "2026-12-02T14:32:30.821Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "tutor",
+      "command": "node scripts/verify-tutor-browser.js",
+      "started": "2026-12-02T14:32:30.822Z",
+      "finished": "2026-12-02T14:32:42.428Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "animation",
+      "command": "node scripts/verify-animation-browser.js",
+      "started": "2026-12-02T14:32:42.429Z",
+      "finished": "2026-12-02T14:33:11.768Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "announcements",
+      "command": "node scripts/verify-announcements-browser.js",
+      "started": "2026-12-02T14:33:11.769Z",
+      "finished": "2026-12-02T14:33:18.340Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "question-bank",
+      "command": "node scripts/verify-question-bank-browser.js",
+      "started": "2026-12-02T14:29:41.241Z",
+      "finished": "2026-12-02T14:36:45.851Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "ai-quality",
+      "command": "node scripts/verify-ai-quality-browser.js",
+      "started": "2026-12-02T14:36:45.852Z",
+      "finished": "2026-12-02T14:37:11.589Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "formula",
+      "command": "node scripts/verify-formula-browser.js",
+      "started": "2026-12-02T14:33:18.341Z",
+      "finished": "2026-12-02T14:37:42.123Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "share",
+      "command": "node scripts/verify-share-browser.js",
+      "started": "2026-12-02T14:37:11.590Z",
+      "finished": "2026-12-02T14:37:51.414Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "instant",
+      "command": "node scripts/verify-instant-browser.js",
+      "started": "2026-12-02T14:37:42.124Z",
+      "finished": "2026-12-02T14:37:57.962Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "instant-routing",
+      "command": "node scripts/verify-instant-routing-browser.js",
+      "started": "2026-12-02T14:37:51.415Z",
+      "finished": "2026-12-02T14:38:00.128Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "tutor-diagram",
+      "command": "node scripts/verify-tutor-diagram-browser.js",
+      "started": "2026-12-02T14:37:57.963Z",
+      "finished": "2026-12-02T14:38:10.633Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-core",
+      "command": "node scripts/verify-incline-diagram-browser.js",
+      "started": "2026-12-02T14:38:10.634Z",
+      "finished": "2026-12-02T14:38:17.102Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "tutor-presentation",
+      "command": "node scripts/verify-tutor-presentation-browser.js",
+      "started": "2026-12-02T14:38:00.129Z",
+      "finished": "2026-12-02T14:38:18.934Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-render",
+      "command": "node scripts/verify-incline-diagram-browser.js --render",
+      "started": "2026-12-02T14:38:17.103Z",
+      "finished": "2026-12-02T14:38:26.000Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-competition",
+      "command": "node scripts/verify-incline-diagram-browser.js --competition",
+      "started": "2026-12-02T14:38:18.935Z",
+      "finished": "2026-12-02T14:38:33.300Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "chemistry-model",
+      "command": "node --test test/chemistry-experiments.test.js",
+      "started": "2026-12-02T14:38:33.301Z",
+      "finished": "2026-12-02T14:38:33.520Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "incline-data",
+      "command": "node scripts/verify-incline-diagram-browser.js --data",
+      "started": "2026-12-02T14:38:26.001Z",
+      "finished": "2026-12-02T14:38:46.874Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "math-model",
+      "command": "node --test test/math-experiments.test.js",
+      "started": "2026-12-02T14:38:46.875Z",
+      "finished": "2026-12-02T14:38:47.040Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "math-browser",
+      "command": "node scripts/verify-math-experiments-browser.js",
+      "started": "2026-12-02T14:38:47.041Z",
+      "finished": "2026-12-02T14:38:49.943Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "chemistry-browser",
+      "command": "node scripts/verify-chemistry-browser.js",
+      "started": "2026-12-02T14:38:33.521Z",
+      "finished": "2026-12-02T14:39:38.299Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "unit-circle-model",
+      "command": "node --test test/unit-circle.test.js",
+      "started": "2026-12-02T14:39:38.299Z",
+      "finished": "2026-12-02T14:39:38.483Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "unit-circle-browser",
+      "command": "node scripts/verify-unit-circle-browser.js",
+      "started": "2026-12-02T14:39:38.483Z",
+      "finished": "2026-12-02T14:39:41.329Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "equilibria-model",
+      "command": "node --test test/chemistry-equilibria.test.js test/chemistry-equilibria-templates.test.js",
+      "started": "2026-12-02T14:39:41.329Z",
+      "finished": "2026-12-02T14:39:41.703Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "experiment-layout",
+      "command": "node scripts/verify-experiment-layout-browser.js",
+      "started": "2026-12-02T14:38:49.943Z",
+      "finished": "2026-12-02T14:40:11.019Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "mendel-model",
+      "command": "node --test test/biology-mendel.test.js",
+      "started": "2026-12-02T14:40:11.019Z",
+      "finished": "2026-12-02T14:40:11.189Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "mendel-browser",
+      "command": "node scripts/verify-mendel-browser.js",
+      "started": "2026-12-02T14:40:11.190Z",
+      "finished": "2026-12-02T14:40:13.800Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "equilibria-browser",
+      "command": "node scripts/verify-chemistry-equilibria-browser.js",
+      "started": "2026-12-02T14:39:41.703Z",
+      "finished": "2026-12-02T14:40:17.725Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "microscope-model",
+      "command": "node --test test/biology-microscope.test.js test/biology-microscope-questions.test.js test/biology-microscope-templates.test.js",
+      "started": "2026-12-02T14:40:17.726Z",
+      "finished": "2026-12-02T14:40:17.883Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "acceptance-fixes",
+      "command": "node scripts/verify-acceptance-fixes-browser.js",
+      "started": "2026-12-02T14:40:13.801Z",
+      "finished": "2026-12-02T14:40:28.125Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "population-model",
+      "command": "node --test test/biology-population.test.js test/biology-population-logistic.test.js",
+      "started": "2026-12-02T14:40:28.126Z",
+      "finished": "2026-12-02T14:40:28.292Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "microscope-browser",
+      "command": "node scripts/verify-microscope-browser.js",
+      "started": "2026-12-02T14:40:17.884Z",
+      "finished": "2026-12-02T14:40:50.567Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    },
+    {
+      "name": "population-browser",
+      "command": "node scripts/verify-population-browser.js",
+      "started": "2026-12-02T14:40:28.292Z",
+      "finished": "2026-12-02T14:41:00.912Z",
+      "code": 1,
+      "timeout": false,
+      "status": "failed"
+    }
+  ],
+  "captureEdge": [
+    {
+      "name": "genetics-semantics",
+      "command": "node scripts/verify-genetics-semantics-browser.js",
+      "started": "2026-12-02T14:42:21.689Z",
+      "finished": "2026-12-02T14:42:54.099Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "announcements",
+      "command": "node scripts/verify-announcements-browser.js",
+      "started": "2026-12-02T14:42:54.100Z",
+      "finished": "2026-12-02T14:42:58.610Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    }
+  ],
+  "captureChromium": [
+    {
+      "name": "genetics-semantics",
+      "command": "node scripts/verify-genetics-semantics-browser.js",
+      "started": "2026-12-02T14:42:34.324Z",
+      "finished": "2026-12-02T14:43:06.790Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    }
+  ],
+  "chromiumMainAndContext": [
+    {
+      "name": "genetics-semantics",
+      "command": "node scripts/verify-genetics-semantics-browser.js",
+      "started": "2026-12-02T14:23:35.135Z",
+      "finished": "2026-12-02T14:24:12.926Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "genetics-context",
+      "command": "node scripts/verify-genetics-context-browser.js",
+      "started": "2026-12-02T14:24:12.928Z",
+      "finished": "2026-12-02T14:24:23.595Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    },
+    {
+      "name": "genetics",
+      "command": "node scripts/verify-genetics-browser.js",
+      "started": "2026-12-02T14:24:23.596Z",
+      "finished": "2026-12-02T14:26:30.577Z",
+      "code": 0,
+      "timeout": false,
+      "status": "passed"
+    }
+  ],
+  "focusedNode": {
+    "sourceSHA": "44e6e0138ef26b78167406fb83d454a1c24bbf51",
+    "command": "node --test server/test/biology-genetics-core.test.js server/test/biology-genetics.test.js",
+    "exitCode": 0,
+    "tests": 16,
+    "pass": 16,
+    "fail": 0
+  }
+}

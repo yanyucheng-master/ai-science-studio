@@ -1,0 +1,153 @@
+{
+  "functionalFixCommit": "f66e7d44935d9d33dbddfd2507a471283c6c15ba",
+  "fullSourceSHA": "865ead4feb1bf15b0b8331b30ce5ef1ad07bbb30",
+  "fullTree": "2a07057f302adeb28d1734e6c224496176ef5a18",
+  "captureSourceSHA": "44e6e0138ef26b78167406fb83d454a1c24bbf51",
+  "captureTree": "95afd5d059b07484815bdc8104bb293cb691868d",
+  "files": [
+    {
+      "path": "web/app.js",
+      "fullRunGitBlobSHA256": "4c49c4e3d8f6f5e0317093efeffd84efd620b839f684e55207639e97067cad54",
+      "captureRunGitBlobSHA256": "4c49c4e3d8f6f5e0317093efeffd84efd620b839f684e55207639e97067cad54",
+      "captureWorkingFileSHA256": "be715c704a277888c7fcf3eea6675e47115783aa5a6cf6d0615ce86562f6a575",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "fe91ab13989737f97d93782a555c20267d2c312f",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "web/index.html",
+      "fullRunGitBlobSHA256": "be09bf16e92c71517f90917ce8e5a3ad936a4fb37ce7e5e3feb47aefee711a3e",
+      "captureRunGitBlobSHA256": "be09bf16e92c71517f90917ce8e5a3ad936a4fb37ce7e5e3feb47aefee711a3e",
+      "captureWorkingFileSHA256": "962d45b17d6c848d03602ed9683b29864445b8fe239581e157c872193685c9ad",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "a079eaf21f12f2392c363c944c2b32816b531640",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "web/ui-motion.js",
+      "fullRunGitBlobSHA256": "80f68be15e702e4d94694d16ce7171aed8e5f142853c6d2b54c3156d10a48b25",
+      "captureRunGitBlobSHA256": "80f68be15e702e4d94694d16ce7171aed8e5f142853c6d2b54c3156d10a48b25",
+      "captureWorkingFileSHA256": "97ae61248e619287d9f06f7d06dfd8c7b3655f70250d18139a87d2d955e290ed",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "074be5439cb065bf2dfba72687fd16dbb4f8bff1",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "web/biology-genetics-core.js",
+      "fullRunGitBlobSHA256": "7227fb9af9f957527ea0edb54446dd73fd6ad00cbccefa28dad411c517c0ab8b",
+      "captureRunGitBlobSHA256": "7227fb9af9f957527ea0edb54446dd73fd6ad00cbccefa28dad411c517c0ab8b",
+      "captureWorkingFileSHA256": "7227fb9af9f957527ea0edb54446dd73fd6ad00cbccefa28dad411c517c0ab8b",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "af6869dc8811097d307f87515598379df5531bc0",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "web/biology-genetics-data.js",
+      "fullRunGitBlobSHA256": "ce7cf613e5181fcc4c219cfa35b069c0e0e957f02ada50cdbfbd86b8c12586d0",
+      "captureRunGitBlobSHA256": "ce7cf613e5181fcc4c219cfa35b069c0e0e957f02ada50cdbfbd86b8c12586d0",
+      "captureWorkingFileSHA256": "ce7cf613e5181fcc4c219cfa35b069c0e0e957f02ada50cdbfbd86b8c12586d0",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "1048227c4f3457e24e487e60f700397172ff60c2",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "web/biology-genetics-questions.js",
+      "fullRunGitBlobSHA256": "8562d3b3fa9dfd23546133bd4536800a3cafe9c058086d700e3502bd88314f86",
+      "captureRunGitBlobSHA256": "8562d3b3fa9dfd23546133bd4536800a3cafe9c058086d700e3502bd88314f86",
+      "captureWorkingFileSHA256": "8562d3b3fa9dfd23546133bd4536800a3cafe9c058086d700e3502bd88314f86",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "da09d21bf19fa0e12fc8fecb8b00fca19a2b21d6",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "web/biology-genetics-ui.js",
+      "fullRunGitBlobSHA256": "9323952e2115beb36af3a30d3ed3c4dcafc5dcf2a5e48618ac30b44ea9dfe464",
+      "captureRunGitBlobSHA256": "9323952e2115beb36af3a30d3ed3c4dcafc5dcf2a5e48618ac30b44ea9dfe464",
+      "captureWorkingFileSHA256": "d2788525ef950f6934578ce8c49b5495eacf9bc55c2224b67cfca3296ae57af1",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "951fa30672540b0f040a6bd54b5a25c7439dd1cf",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "web/biology-genetics.js",
+      "fullRunGitBlobSHA256": "39c9d151434ea73b527e385e15f948633537b5425aef5f419f1c2d7dd3c82049",
+      "captureRunGitBlobSHA256": "39c9d151434ea73b527e385e15f948633537b5425aef5f419f1c2d7dd3c82049",
+      "captureWorkingFileSHA256": "92b102bdcfec6c41681c80ab8e592c0bd732886ed517a17c6cdeb04648e8de28",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "d6984b28dfba61a494a91937c84985a9858b0490",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "web/biology-genetics.css",
+      "fullRunGitBlobSHA256": "700f2e5529674b1a63b3b2b6e66c1be168f3a64fbb814cf309ff4597a82b0bcb",
+      "captureRunGitBlobSHA256": "700f2e5529674b1a63b3b2b6e66c1be168f3a64fbb814cf309ff4597a82b0bcb",
+      "captureWorkingFileSHA256": "700f2e5529674b1a63b3b2b6e66c1be168f3a64fbb814cf309ff4597a82b0bcb",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "913c31bea5ecf11cfab9d26e13d7765becfe3f9d",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "server/eval/local-template-bank.json",
+      "fullRunGitBlobSHA256": "81e4701791d91c92bc14711c10fbfb12198baed0025f4a28957939c6b6a1fad7",
+      "captureRunGitBlobSHA256": "81e4701791d91c92bc14711c10fbfb12198baed0025f4a28957939c6b6a1fad7",
+      "captureWorkingFileSHA256": "fd8ddf2c0ab261598e1d5f7b655058c542be25ea98fce38bb6bf5a17ac17317d",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "01a6b2584112bba98f8cd10a9b0688aa83100dd5",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "server/test/biology-genetics-core.test.js",
+      "fullRunGitBlobSHA256": "a6cf03e94b22d0d79f9609b7aeb17a7c19b8c776e50d5cb1ff99603299961b86",
+      "captureRunGitBlobSHA256": "a6cf03e94b22d0d79f9609b7aeb17a7c19b8c776e50d5cb1ff99603299961b86",
+      "captureWorkingFileSHA256": "a6cf03e94b22d0d79f9609b7aeb17a7c19b8c776e50d5cb1ff99603299961b86",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "8bb4db9a54ef7dc4b82d7290f503648a37d520e7",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "server/test/biology-genetics.test.js",
+      "fullRunGitBlobSHA256": "657ca8b0b987d52793251520750023ad6c91c9ae640f504bd7fbe5d5bc1ef990",
+      "captureRunGitBlobSHA256": "657ca8b0b987d52793251520750023ad6c91c9ae640f504bd7fbe5d5bc1ef990",
+      "captureWorkingFileSHA256": "657ca8b0b987d52793251520750023ad6c91c9ae640f504bd7fbe5d5bc1ef990",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "a9946a9dcdb42b1b572747bab529ce343ca5d99c",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "server/scripts/verify-genetics-browser.js",
+      "fullRunGitBlobSHA256": "a9ce3e6948f08253ccf5cedfabbd3d45a31807cbd49229ab9b2ae37e9620a867",
+      "captureRunGitBlobSHA256": "a9ce3e6948f08253ccf5cedfabbd3d45a31807cbd49229ab9b2ae37e9620a867",
+      "captureWorkingFileSHA256": "2fe376f688d21aedb51ed52dc97db938a1f3950c947c97fe2d9e43885874d81b",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "d0335ebe226677ba4421430af39375e66958c7e9",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "server/scripts/verify-genetics-context-browser.js",
+      "fullRunGitBlobSHA256": "07bae444e96f1a5295d5fd7f9c968e4337e57a58d53b5e45750a0a51dcc4820d",
+      "captureRunGitBlobSHA256": "07bae444e96f1a5295d5fd7f9c968e4337e57a58d53b5e45750a0a51dcc4820d",
+      "captureWorkingFileSHA256": "313446999aac8b08bd6fb2e88bb74b36911e78ff134d2a69c4ce27f7a292b9a7",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "dfa61af01ac59d0dcf217936e916c70ca6161488",
+      "unchangedBetweenRuns": true
+    },
+    {
+      "path": "server/scripts/verify-genetics-semantics-browser.js",
+      "fullRunGitBlobSHA256": "5c838c1c7ed4def5167c83e0d57d25707acb38e6247896ec2e9f090112fdd9a2",
+      "captureRunGitBlobSHA256": "01648a00486afd225282f6e37d06d92a5c9dd64cdcc55e80f6748e9d61a681d8",
+      "captureWorkingFileSHA256": "f2f5177b871df5328dd7c9ae53d6551f9a39955da449730129c0d7cc37fa8cea",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "08a51eb97ff7ab269fbb394a52827acc51f435bb",
+      "unchangedBetweenRuns": false
+    },
+    {
+      "path": "server/scripts/verify-population-background-browser.js",
+      "fullRunGitBlobSHA256": "d02991666e7755b6719d0e7bc0180c26b10069b674decc5e678a4ed7288efff6",
+      "captureRunGitBlobSHA256": "d02991666e7755b6719d0e7bc0180c26b10069b674decc5e678a4ed7288efff6",
+      "captureWorkingFileSHA256": "a1dd4d64180bbdcb362021b9fa71d4217b5f5cbd4dcbf1c6ab6166ac773adb0e",
+      "workingMatchesBlobAfterCRLFNormalization": true,
+      "captureGitBlob": "ab40f6497d5de3a114d050ce32fec343d7098e86",
+      "unchangedBetweenRuns": true
+    }
+  ]
+}

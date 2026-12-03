@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-03",
+  "source": "https://www.bilibili.com/video/BV1PA28YjEu9/?p=35",
+  "uploader": "汉水丑生侯伟",
+  "episode": "必修2第二章第3节：伴性遗传（10-7）伴性遗传习题讲评（一）",
+  "durationSeconds": 1014,
+  "kind": "visual frames and visible player timestamps; no audio transcription",
+  "interval": {
+    "start": 96.074091,
+    "end": 114.266063,
+    "normalPlaybackBetweenEndpoints": true,
+    "seeksInsideInterval": 0
+  },
+  "observations": [
+    {
+      "duration": 1014,
+      "paused": true,
+      "time": 46.86519,
+      "title": "必修2第二章第3节：伴性遗传（10-7）伴性遗传习题讲评（一）_哔哩哔哩_bilibili",
+      "url": "https://www.bilibili.com/zh-Hans/video/BV1PA28YjEu9/?spm_id_from=333.788.videopod.episodes&p=35",
+      "file": "combined-00m47.jpg",
+      "visibleControlTime": "00:47 / 16:54",
+      "observed": "两个所问和白化病与色觉的符号起始行可见；当时滚动位置不含整段题干，尚未列亲本与子代。"
+    },
+    {
+      "duration": 1014,
+      "paused": true,
+      "time": 96.074091,
+      "title": "必修2第二章第3节：伴性遗传（10-7）伴性遗传习题讲评（一）_哔哩哔哩_bilibili",
+      "url": "https://www.bilibili.com/zh-Hans/video/BV1PA28YjEu9/?spm_id_from=333.788.videopod.episodes&p=35",
+      "file": "combined-01m36.jpg",
+      "visibleControlTime": null,
+      "observed": "父母由正常表型先记A_；由两病均患男孩aa XᵇY反推父母均Aa，母亲XᴮXᵇ、父亲XᴮY；新增等位基因以红色标记。"
+    },
+    {
+      "duration": 1014,
+      "paused": true,
+      "time": 114.266063,
+      "title": "必修2第二章第3节：伴性遗传（10-7）伴性遗传习题讲评（一）_哔哩哔哩_bilibili",
+      "url": "https://www.bilibili.com/zh-Hans/video/BV1PA28YjEu9/?spm_id_from=333.788.videopod.episodes&p=35",
+      "file": "combined-01m54.jpg",
+      "visibleControlTime": "01:55 / 16:54",
+      "observed": "联合题父母-男孩关系图保留完整；父母各补a、母亲补Xᵇ的红色标注与Aa XᴮY、Aa XᴮXᵇ结果可见。"
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+{
+  "scope": "Two review-only textbook previews; no product entry/favorites/share/full regression claims",
+  "checks": [
+    {
+      "label": "p35 complete family",
+      "result": "pass",
+      "detail": "20 members; III-10 and III-11 female; four male affected members"
+    },
+    {
+      "label": "selection and keyboard",
+      "result": "pass",
+      "detail": "Click and Enter change only selection outline/info; glyph geometry, fill and stroke remain unchanged"
+    },
+    {
+      "label": "p35 steps and reset",
+      "result": "pass",
+      "detail": "All four actual step buttons, separate conditional/joint questions, reset clears selection and extension"
+    },
+    {
+      "label": "p38 original vs extensions",
+      "result": "pass",
+      "detail": "Three people only, pattern+dot dual mark, six normal genotypes, five separately selected probability extensions"
+    },
+    {
+      "label": "question roles and student wording",
+      "result": "pass",
+      "detail": "p38 dominant/recessive givens and two asks visible; AA/Aa/aa explicit; p35 default does not disclose allele path; event denominators explicit"
+    },
+    {
+      "label": "responsive geometry",
+      "result": "pass",
+      "detail": "360/390/820/1366 and 844×390: no document horizontal overflow; every member hit target ≥44 CSS px; p35 uses internal pan"
+    },
+    {
+      "label": "mobile continuity",
+      "result": "pass",
+      "detail": "360/390 actual taps: selected member -> normal Next -> second step; full current graph, generations, question, heading and first explanation simultaneously visible; selected glyphs unchanged"
+    },
+    {
+      "label": "far-end browsing",
+      "result": "pass",
+      "detail": "360/390 native touch swipes to III-12; normal Next/back/numbered step preserve scroll and selected member; reset/reopening center the textbook example"
+    },
+    {
+      "label": "network and runtime",
+      "result": "pass",
+      "detail": "0 outbound requests, 0 page errors; the preview contains no AI/API/storage integration"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "p35-far-step2-360.png",
+      "sha256": "eb4f27beb1fc33313486050f3ac67fd476bbd690e36a28113130b869b20725c1"
+    },
+    {
+      "name": "p35-step2-390.png",
+      "sha256": "5e4a930e0eba0b5c3c8eb373af009c6d5a2d489154f8772e0a2ec76ef050bf02"
+    },
+    {
+      "name": "p38-step2-390.png",
+      "sha256": "1ec86b6855027adcf34878cb8e21a64210205f8ab48e9f696a966c5f6b7b8a9c"
+    },
+    {
+      "name": "p35-far-step2-390.png",
+      "sha256": "d848f3f4f4600666a25311608cd7f04f39125c97f6cda6142780fe9bc845309b"
+    }
+  ],
+  "mobileContinuity": [
+    {
+      "width": 360,
+      "case": "color",
+      "phase": "matrix",
+      "height": 844,
+      "bodyWidth": 360,
+      "graph": {
+        "left": 23,
+        "top": 150.1875,
+        "right": 337,
+        "bottom": 392.046875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 329,
+        "bottom": 88.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 615.328125,
+        "right": 329,
+        "bottom": 640.921875
+      },
+      "explanation": {
+        "left": 31,
+        "top": 650.921875,
+        "right": 329,
+        "bottom": 718.296875
+      },
+      "result": {
+        "left": 31,
+        "top": 730.296875,
+        "right": 329,
+        "bottom": 783.984375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 171.8125,
+          "right": 36,
+          "bottom": 191.8125
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 244.359375,
+          "right": 36,
+          "bottom": 264.359375
+        },
+        {
+          "text": "Ⅲ",
+          "left": 23,
+          "top": 316.921875,
+          "right": 36,
+          "bottom": 336.921875
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 157.58172607421875,
+          "top": 167.86184692382812,
+          "right": 185.48858642578125,
+          "bottom": 195.76869201660156
+        },
+        {
+          "id": "II-3",
+          "left": 132.465576171875,
+          "top": 240.41964721679688,
+          "right": 160.37240600585938,
+          "bottom": 268.3265075683594
+        },
+        {
+          "id": "III-6",
+          "left": 184.558349609375,
+          "top": 312.97747802734375,
+          "right": 212.4652099609375,
+          "bottom": 340.8843078613281
+        }
+      ],
+      "selection": "II-3"
+    },
+    {
+      "width": 360,
+      "case": "combined",
+      "phase": "matrix",
+      "height": 844,
+      "bodyWidth": 360,
+      "graph": {
+        "left": 23,
+        "top": 168.1875,
+        "right": 337,
+        "bottom": 383.171875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 329,
+        "bottom": 106.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 586.3125,
+        "right": 329,
+        "bottom": 611.90625
+      },
+      "explanation": {
+        "left": 31,
+        "top": 621.90625,
+        "right": 329,
+        "bottom": 677.03125
+      },
+      "result": {
+        "left": 31,
+        "top": 764.40625,
+        "right": 329,
+        "bottom": 818.09375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 194.921875,
+          "right": 36,
+          "bottom": 214.921875
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 307.015625,
+          "right": 36,
+          "bottom": 327.015625
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 121.0947494506836,
+          "top": 191.15591430664062,
+          "right": 148.6568603515625,
+          "bottom": 218.718017578125
+        },
+        {
+          "id": "I-2",
+          "left": 246.04293823242188,
+          "top": 191.15591430664062,
+          "right": 273.60504150390625,
+          "bottom": 218.718017578125
+        },
+        {
+          "id": "II-1",
+          "left": 183.56884765625,
+          "top": 303.2417907714844,
+          "right": 211.1309356689453,
+          "bottom": 330.80389404296875
+        }
+      ],
+      "selection": "I-2"
+    },
+    {
+      "width": 390,
+      "case": "color",
+      "phase": "matrix",
+      "height": 844,
+      "bodyWidth": 390,
+      "graph": {
+        "left": 23,
+        "top": 150.390625,
+        "right": 367,
+        "bottom": 392.25
+      },
+      "question": {
+        "left": 31,
+        "top": 71.109375,
+        "right": 359,
+        "bottom": 89.109375
+      },
+      "heading": {
+        "left": 31,
+        "top": 615.53125,
+        "right": 359,
+        "bottom": 641.125
+      },
+      "explanation": {
+        "left": 31,
+        "top": 651.125,
+        "right": 359,
+        "bottom": 718.5
+      },
+      "result": {
+        "left": 31,
+        "top": 730.5,
+        "right": 359,
+        "bottom": 784.1875
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 172.015625,
+          "right": 36,
+          "bottom": 192.015625
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 244.5625,
+          "right": 36,
+          "bottom": 264.5625
+        },
+        {
+          "text": "Ⅲ",
+          "left": 23,
+          "top": 317.125,
+          "right": 36,
+          "bottom": 337.125
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 172.58172607421875,
+          "top": 168.06497192382812,
+          "right": 200.48858642578125,
+          "bottom": 195.97181701660156
+        },
+        {
+          "id": "II-3",
+          "left": 147.465576171875,
+          "top": 240.62277221679688,
+          "right": 175.37240600585938,
+          "bottom": 268.5296325683594
+        },
+        {
+          "id": "III-6",
+          "left": 199.558349609375,
+          "top": 313.18060302734375,
+          "right": 227.4652099609375,
+          "bottom": 341.0874328613281
+        }
+      ],
+      "selection": "II-3"
+    },
+    {
+      "width": 390,
+      "case": "combined",
+      "phase": "matrix",
+      "height": 844,
+      "bodyWidth": 390,
+      "graph": {
+        "left": 23,
+        "top": 168.1875,
+        "right": 367,
+        "bottom": 402.1875
+      },
+      "question": {
+        "left": 31,
+        "top": 70.90625,
+        "right": 359,
+        "bottom": 106.90625
+      },
+      "heading": {
+        "left": 31,
+        "top": 605.328125,
+        "right": 359,
+        "bottom": 630.921875
+      },
+      "explanation": {
+        "left": 31,
+        "top": 640.921875,
+        "right": 359,
+        "bottom": 696.046875
+      },
+      "result": {
+        "left": 31,
+        "top": 783.421875,
+        "right": 359,
+        "bottom": 837.109375
+      },
+      "generations": [
+        {
+          "text": "Ⅰ",
+          "left": 23,
+          "top": 198.1875,
+          "right": 36,
+          "bottom": 218.1875
+        },
+        {
+          "text": "Ⅱ",
+          "left": 23,
+          "top": 320.171875,
+          "right": 36,
+          "bottom": 340.171875
+        }
+      ],
+      "members": [
+        {
+          "id": "I-1",
+          "left": 130,
+          "top": 193.1875,
+          "right": 160,
+          "bottom": 223.1875
+        },
+        {
+          "id": "I-2",
+          "left": 266,
+          "top": 193.1875,
+          "right": 296,
+          "bottom": 223.1875
+        },
+        {
+          "id": "II-1",
+          "left": 198,
+          "top": 315.1875,
+          "right": 228,
+          "bottom": 345.1875
+        }
+      ],
+      "selection": "I-2"
+    }
+  ],
+  "farEndContinuity": [
+    {
+      "width": 360,
+      "phase": "matrix",
+      "initialScroll": 211,
+      "nativeTouchSwipes": 2,
+      "before": {
+        "scrollLeft": 506,
+        "viewport": {
+          "left": 43,
+          "top": 126.046875,
+          "right": 337,
+          "bottom": 367.90625
+        },
+        "person": {
+          "left": 257.92877197265625,
+          "top": 288.83685302734375,
+          "right": 285.83563232421875,
+          "bottom": 316.7436828613281
+        },
+        "idLabel": {
+          "left": 254.6556396484375,
+          "top": 325.92962646484375,
+          "right": 289.1087646484375,
+          "bottom": 344.92962646484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子",
+        "step": "1 / 4",
+        "height": 844,
+        "width": 360
+      },
+      "after": {
+        "scrollLeft": 506,
+        "viewport": {
+          "left": 43,
+          "top": 150.1875,
+          "right": 337,
+          "bottom": 392.046875
+        },
+        "person": {
+          "left": 257.92877197265625,
+          "top": 312.97747802734375,
+          "right": 285.83563232421875,
+          "bottom": 340.8843078613281
+        },
+        "idLabel": {
+          "left": 254.6556396484375,
+          "top": 350.07025146484375,
+          "right": 289.1087646484375,
+          "bottom": 369.07025146484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子 · XᵇY",
+        "step": "2 / 4",
+        "height": 844,
+        "width": 360
+      }
+    },
+    {
+      "width": 390,
+      "phase": "matrix",
+      "initialScroll": 196,
+      "nativeTouchSwipes": 2,
+      "before": {
+        "scrollLeft": 476,
+        "viewport": {
+          "left": 43,
+          "top": 126.25,
+          "right": 367,
+          "bottom": 368.109375
+        },
+        "person": {
+          "left": 287.92877197265625,
+          "top": 289.03997802734375,
+          "right": 315.83563232421875,
+          "bottom": 316.9468078613281
+        },
+        "idLabel": {
+          "left": 284.6556396484375,
+          "top": 326.13275146484375,
+          "right": 319.1087646484375,
+          "bottom": 345.13275146484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子",
+        "step": "1 / 4",
+        "height": 844,
+        "width": 390
+      },
+      "after": {
+        "scrollLeft": 476,
+        "viewport": {
+          "left": 43,
+          "top": 150.390625,
+          "right": 367,
+          "bottom": 392.25
+        },
+        "person": {
+          "left": 287.92877197265625,
+          "top": 313.18060302734375,
+          "right": 315.83563232421875,
+          "bottom": 341.0874328613281
+        },
+        "idLabel": {
+          "left": 284.6556396484375,
+          "top": 350.27337646484375,
+          "right": 319.1087646484375,
+          "bottom": 369.27337646484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子 · XᵇY",
+        "step": "2 / 4",
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "width": 360,
+      "phase": "recording",
+      "initialScroll": 211,
+      "nativeTouchSwipes": 2,
+      "before": {
+        "scrollLeft": 506,
+        "viewport": {
+          "left": 43,
+          "top": 126.046875,
+          "right": 337,
+          "bottom": 367.90625
+        },
+        "person": {
+          "left": 257.92877197265625,
+          "top": 288.83685302734375,
+          "right": 285.83563232421875,
+          "bottom": 316.7436828613281
+        },
+        "idLabel": {
+          "left": 254.6556396484375,
+          "top": 325.92962646484375,
+          "right": 289.1087646484375,
+          "bottom": 344.92962646484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子",
+        "step": "1 / 4",
+        "height": 844,
+        "width": 360
+      },
+      "after": {
+        "scrollLeft": 506,
+        "viewport": {
+          "left": 43,
+          "top": 150.1875,
+          "right": 337,
+          "bottom": 392.046875
+        },
+        "person": {
+          "left": 257.92877197265625,
+          "top": 312.97747802734375,
+          "right": 285.83563232421875,
+          "bottom": 340.8843078613281
+        },
+        "idLabel": {
+          "left": 254.6556396484375,
+          "top": 350.07025146484375,
+          "right": 289.1087646484375,
+          "bottom": 369.07025146484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子 · XᵇY",
+        "step": "2 / 4",
+        "height": 844,
+        "width": 360
+      }
+    },
+    {
+      "width": 390,
+      "phase": "recording",
+      "initialScroll": 196,
+      "nativeTouchSwipes": 2,
+      "before": {
+        "scrollLeft": 476,
+        "viewport": {
+          "left": 43,
+          "top": 126.25,
+          "right": 367,
+          "bottom": 368.109375
+        },
+        "person": {
+          "left": 287.92877197265625,
+          "top": 289.03997802734375,
+          "right": 315.83563232421875,
+          "bottom": 316.9468078613281
+        },
+        "idLabel": {
+          "left": 284.6556396484375,
+          "top": 326.13275146484375,
+          "right": 319.1087646484375,
+          "bottom": 345.13275146484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子",
+        "step": "1 / 4",
+        "height": 844,
+        "width": 390
+      },
+      "after": {
+        "scrollLeft": 476,
+        "viewport": {
+          "left": 43,
+          "top": 150.390625,
+          "right": 367,
+          "bottom": 392.25
+        },
+        "person": {
+          "left": 287.92877197265625,
+          "top": 313.18060302734375,
+          "right": 315.83563232421875,
+          "bottom": 341.0874328613281
+        },
+        "idLabel": {
+          "left": 284.6556396484375,
+          "top": 350.27337646484375,
+          "right": 319.1087646484375,
+          "bottom": 369.27337646484375
+        },
+        "selected": "III-12",
+        "info": "Ⅲ–12 · Ⅱ–5 与 Ⅱ–6 的儿子 · XᵇY",
+        "step": "2 / 4",
+        "height": 844,
+        "width": 390
+      }
+    }
+  ],
+  "recordings": [
+    {
+      "name": "far-member-to-step2-360.webm",
+      "sha256": "53346d6bf6320a64a97075172db147dc87a02b60f2f1fb8504af8621f01a451e"
+    },
+    {
+      "name": "far-member-to-step2-390.webm",
+      "sha256": "f93ec0662c034014989ecb9978f99aa5c99ada691b43c8ab4311e7a92146faea"
+    }
+  ],
+  "outbound": [],
+  "posts": [],
+  "errors": [],
+  "browser": {
+    "version": "158.0.4370.45",
+    "channel": "msedge",
+    "platform": "win32",
+    "node": "v24.22.1"
+  },
+  "result": "pass",
+  "capturePolicy": "Four selected PNGs are published. Other raw screenshots remain local; all original check groups and numeric touch traces are retained."
+}

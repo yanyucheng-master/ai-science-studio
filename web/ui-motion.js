@@ -971,7 +971,7 @@
 
   /* ==================== C3 手机手势（仅触屏） ==================== */
   // 自带拖动交互的区域不接管手势（排除清单见记录文档）
-  const GESTURE_EXCLUDE = "#plantCellViewport, .cell-explorer, #solenoidLab, .math-unit-circle, .biology-microscope-scene, .biology-population-scene, .diagram-zoomed .diagram-pan-viewport, input, button, select, textarea, a, summary, details";
+  const GESTURE_EXCLUDE = "#plantCellViewport, .cell-explorer, #solenoidLab, .math-unit-circle, .biology-microscope-scene, .biology-population-scene, .genetics-lab, .diagram-zoomed .diagram-pan-viewport, input, button, select, textarea, a, summary, details";
   const zoomBadge = doc.createElement("span");
   zoomBadge.className = "um-zoom-badge";
   zoomBadge.setAttribute("aria-hidden", "true");

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "family-360.png",
+    "width": 304,
+    "height": 1279,
+    "sha256": "3c5e6ea1509d6a2df9062ec3b27612234e8ce432db819dd5af06eda62a8a5426"
+  },
+  {
+    "file": "family-390.png",
+    "width": 334,
+    "height": 1279,
+    "sha256": "5b57e20aaeabfc82ac04e935800039c9cee5b4b15011b334faf4a1b590582fe5"
+  },
+  {
+    "file": "combined-360.png",
+    "width": 304,
+    "height": 1179,
+    "sha256": "c681be959a6ba5bf3eed43190f52b1bd5dac575a32a2c2d1bf1c0033213d871f"
+  },
+  {
+    "file": "combined-390.png",
+    "width": 334,
+    "height": 1181,
+    "sha256": "39fde364d926103a970488b21d7381b93ba9d2bb215907de99f047e9a8fee977"
+  },
+  {
+    "file": "combined-820.png",
+    "width": 724,
+    "height": 2567,
+    "sha256": "d8d4d518cf1d35e7ae154a3c70cc68e96fec2f58c0572813551f2df96c8f521a"
+  },
+  {
+    "file": "combined-1366.png",
+    "width": 858,
+    "height": 2371,
+    "sha256": "214d5599c72b3d86363536ddfac4d64636456ae7a7f608b99ab6d058ff8f35f5"
+  }
+]
