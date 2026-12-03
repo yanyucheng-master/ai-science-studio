@@ -1,0 +1,26 @@
+[
+  {
+    "file": "combined-00m47.jpg",
+    "width": 1265,
+    "height": 712,
+    "capturedVideoSeconds": 46.86519,
+    "sha256": "5ca189c9e312f4192c313524fb87e09839336b4f603e575923be02317ec4a5a7",
+    "source": "https://www.bilibili.com/video/BV1PA28YjEu9/?p=35"
+  },
+  {
+    "file": "combined-01m36.jpg",
+    "width": 1265,
+    "height": 712,
+    "capturedVideoSeconds": 96.074091,
+    "sha256": "d81f6e73c636a7972243e2450d6596571fa7048bf708628612800d68794c4518",
+    "source": "https://www.bilibili.com/video/BV1PA28YjEu9/?p=35"
+  },
+  {
+    "file": "combined-01m54.jpg",
+    "width": 1265,
+    "height": 712,
+    "capturedVideoSeconds": 114.266063,
+    "sha256": "b444ff220d59aca4a63c442e33333bae940350b94e8792440293ca10bf61b6d5",
+    "source": "https://www.bilibili.com/video/BV1PA28YjEu9/?p=35"
+  }
+]
