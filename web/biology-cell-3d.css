@@ -38,6 +38,8 @@
 .cell-3d-labels, .cell-3d-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .cell-3d-leaders line { stroke: #90a9b8; stroke-width: .8; }
 .cell-3d-leaders circle { fill: #6b90a5; }
+.cell-3d-leaders line.active { stroke: #2f6fd6; stroke-width: 1.6; }
+.cell-3d-leaders circle.active { fill: #2f6fd6; stroke: #fff; stroke-width: 1.4; }
 .cell-3d-label {
   position: absolute;
   width: 74px;
@@ -55,7 +57,8 @@
   cursor: pointer;
   pointer-events: auto;
 }
-.cell-3d-label.active, .cell-3d-label.hover { color: #195b8a; background: transparent; font-weight: 700; }
+.cell-3d-label.hover { color: #195bb0; background: #eef5fd; font-weight: 700; }
+.cell-3d-label.active { color: #fff; background: #2f6fd6; font-weight: 700; box-shadow: 0 2px 8px #2f6fd640; }
 .cell-3d-label[hidden] { display: none; }
 .cell-render-status { margin: 4px 0; color: #526b7d; font-size: 11px; line-height: 1.6; }
 .cell-render-status[hidden] { display: none; }

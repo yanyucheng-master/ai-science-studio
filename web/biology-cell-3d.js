@@ -6,6 +6,10 @@
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const wrap = value => ((value + 180) % 360 + 360) % 360 - 180;
   const BOUNDARY_IDS = new Set(["cellWall", "cellMembrane", "cytoplasm", "vacuole"]);
+  // Same blue as the 2D diagram's selection glow (#cellActiveGlow).
+  const HIGHLIGHT = 0x2f6fd6;
+  // Render layers for the selection outline mask (layer 0 is the normal view).
+  const LAYER = Object.freeze({ depth: 1, boundaryDepth: 2, selected: 3, hovered: 4 });
 
   /*
    * Textbook-style cutaway models (人教版七年级上册 / 必修1《分子与细胞》).
@@ -57,6 +61,7 @@
       const Surface = physical ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
       const surface = new Surface({ color, roughness: 0.62, metalness: 0, side: THREE.DoubleSide, ...rest });
       surface.userData.organelle = id;
+      surface.userData.base = surface.color.clone();
       materials.add(surface);
       return surface;
     }
@@ -798,10 +803,13 @@
         nearestRibosome(scatterRibosomes("floor", insideCell, 110), V3(1.35, 0, -0.8));
       }
     } else if (plant) {
-      const W = 4.9, D = 3.5, H = 2.6, RC = 0.34, RXY = 0.4;
+      // H was 2.6; the thin slab keeps W and D, so the vertical cut is a low band.
+      const W = 4.9, D = 3.5, H = 1.6, RC = 0.34, RXY = 0.32;
       const T = 0.15, M = 0.032;
       const inner = { left: -W / 2 + T + M, right: W / 2 - T - M };
       const cyto = { left: 0.95, right: 0.42, far: 0.4 };
+      // Centre line of the cytoplasm band along the top of the vertical cut.
+      const bandY = H / 2 - T - M - cyto.far / 2;
       const vac = { left: inner.left + cyto.left, right: inner.right - cyto.right };
       const shrink = z => { const e = Math.abs(z) - (D / 2 - RC); return e > 0 ? RC - Math.sqrt(Math.max(0, RC * RC - e * e)) : 0; };
       const section = (z, lower) => {
@@ -856,39 +864,38 @@
 
       anchor("cellWall", groups.get("cellWall"), [-W / 2 + 0.06, 0.004, 1.15]);
       anchor("cellMembrane", groups.get("cellMembrane"), [W / 2 - T - M / 2, 0.004, 0.62]);
-      anchor("cytoplasm", groups.get("cytoplasm"), [2.02, 0.9, 0.004]);
+      anchor("cytoplasm", groups.get("cytoplasm"), [2.02, bandY + 0.12, 0.004]);
       anchor("vacuole", groups.get("vacuole"), [0.35, 0.004, 0.55]);
 
       // Nucleus pressed into the thick cytoplasm beside the wall, bulging toward the vacuole.
-      nucleus("floor", -1.79, 0.36, 0.43, 0.2, -0.3);
+      nucleus("floor", -1.79, 0.36, 0.43, 0.13, -0.3);
       if (has("chloroplast")) {
         const cuts = senior ? [true, false] : [false, false];
         let k = 0;
         for (const [face, a, b, angle] of [
           ["floor", 2.07, 0.34, Math.PI / 2], ["floor", 2.07, 1.0, Math.PI / 2],
           ["floor", -1.0, 1.37, 0.05], ["floor", 0.25, 1.38, -0.04], ["floor", 1.45, 1.37, 0.06],
-          ["wall", -0.95, 0.92, 0.04], ["wall", 0.3, 0.93, -0.05], ["wall", 1.5, 0.92, 0.03],
-          ["wall", 2.07, 0.36, Math.PI / 2]
+          ["wall", -0.98, bandY, 0.04], ["wall", 0.26, bandY + 0.01, -0.05], ["wall", 1.44, bandY, 0.03]
         ]) chloroplast(face, a, b, angle, cuts[k++ % 2]);
         anchor("chloroplast", groups.get("chloroplast").children[2], [0, 0.03, 0]);
       }
       if (has("mitochondrion")) {
-        const list = [["floor", -0.38, 1.38, 0.1], ["floor", 0.85, 1.37, -0.08], ["wall", -0.33, 0.93, 0.08], ["wall", 0.9, 0.93, -0.06]];
+        const list = [["floor", -0.38, 1.38, 0.1], ["floor", 0.85, 1.37, -0.08], ["wall", -0.36, bandY + 0.01, 0.08], ["wall", 0.85, bandY + 0.01, -0.06]];
         list.forEach(([face, a, b, angle], i) => mitochondrion(face, a, b, angle, senior && i !== 3));
         anchor("mitochondrion", groups.get("mitochondrion").children[1], [0, 0.02, 0]);
       }
       if (senior) {
-        roughER("floor", [-1.79, 0.36], [0.49, 0.6], Math.PI * 0.46, Math.PI * 0.7);
-        roughER("wall", [-1.79, 0.2], [0.5, 0.61, 0.72], Math.PI * 0.34, Math.PI * 0.69, 1.3);
-        anchor("endoplasmicReticulum", groups.get("endoplasmicReticulum"), [-1.79 + 0.67 * Math.cos(Math.PI * 0.5), 0.2 + 0.67 * Math.sin(Math.PI * 0.5), 0.2]);
+        // The low vertical cut leaves no room above the nucleus, so the rough ER lies on the floor cut.
+        const er = roughER("floor", [-1.79, 0.36], [0.49, 0.6], Math.PI * 0.42, Math.PI * 0.72);
+        anchor("endoplasmicReticulum", groups.get("endoplasmicReticulum"), erPoint(er, 1, 0.45));
         golgi("floor", -1.74, 1.36, -0.1, 0.62);
-        occupied.floor.push({ a: -1.79, b: 0.95, r: 0.32 }, { a: -2.0, b: 0.8, r: 0.25 });
-        occupied.wall.push({ a: -1.79, b: 0.85, r: 0.3 }, { a: -2.05, b: 0.7, r: 0.25 }, { a: -1.4, b: 0.75, r: 0.2 });
-        const free = [...scatterRibosomes("floor", insideCytoplasm(D / 2), 44), ...scatterRibosomes("wall", insideCytoplasm(H / 2), 30)];
+        occupied.floor.push({ a: -1.79, b: 0.95, r: 0.32 }, { a: -2.0, b: 0.8, r: 0.25 }, { a: -1.5, b: 0.85, r: 0.22 });
+        const free = [...scatterRibosomes("floor", insideCytoplasm(D / 2), 44), ...scatterRibosomes("wall", insideCytoplasm(H / 2), 22)];
         nearestRibosome(free, V3(1.98, 0, 1.45));
       }
     } else {
-      const A = 2.3, B = 1.32, Cz = 1.72;
+      // B was 1.32; the cell is a flatter ovoid in the 1/4 cut.
+      const A = 2.3, B = 1.0, Cz = 1.72;
       // Gentle irregularity that fades out toward the poles, so the outline stays continuous.
       const wobble = (x, y, z) => {
         const a = Math.atan2(z, x), h = Math.hypot(x, z);
@@ -923,16 +930,19 @@
       anchor("cellMembrane", groups.get("cellMembrane"), [membraneAt[0] * 0.991, 0.004, membraneAt[1] * 0.991]);
       anchor("cytoplasm", groups.get("cytoplasm"), [0.64, 0.004, 1.5]);
 
-      nucleus("floor", -0.25, 0.27, 0.64, 0.25, -0.26);
+      const nucleusLift = 0.1;
+      nucleus("floor", -0.25, 0.27, 0.58, nucleusLift, -0.26);
       if (has("mitochondrion")) {
         const list = [["floor", -1.2, 1.12, 0.45], ["floor", 1.72, 0.36, 1.3], ["floor", 1.1, 1.15, -0.42],
-          ["wall", 1.25, 0.66, 0.05], ["wall", -1.82, 0.36, 1.25]];
+          ["wall", 1.25, 0.5, 0.05], ["wall", -1.7, 0.3, 1.25]];
         list.forEach(([face, a, b, angle], i) => mitochondrion(face, a, b, angle, senior && i !== 4));
         anchor("mitochondrion", groups.get("mitochondrion").children[0], [0, 0.02, 0]);
       }
       if (senior) {
-        roughER("floor", [-0.25, 0.27], [0.71, 0.83, 0.95, 1.07], Math.PI * 0.57, Math.PI * 1.07, 0.4);
-        roughER("wall", [-0.25, 0.25], [0.71, 0.83, 0.95], Math.PI * 0.4, Math.PI * 0.95, 2.1);
+        roughER("floor", [-0.25, 0.27], [0.66, 0.78, 0.9, 1.02], Math.PI * 0.57, Math.PI * 1.07, 0.4);
+        // On the vertical cut two cisternae arch over the nucleus, clear of the flatter top.
+        const wallER = { centre: [-0.25, nucleusLift], radii: [0.66, 0.74], mid: 0.7 };
+        roughER("wall", wallER.centre, wallER.radii, Math.PI * 0.4, Math.PI * 0.95, 2.1);
         smoothER([
           [[-2.0, 0.36], [-1.85, 0.5], [-1.62, 0.52], [-1.45, 0.66], [-1.31, 0.62]],
           [[-1.85, 0.5], [-1.92, 0.7], [-1.76, 0.87], [-1.56, 0.93]],
@@ -942,21 +952,21 @@
         occupied.floor.push({ a: -1.65, b: 0.72, r: 0.35 });
         for (let i = 0; i < 18; i++) {
           const angle = Math.PI * (0.57 + 0.5 * i / 17);
-          occupied.floor.push({ a: -0.25 + 0.92 * Math.cos(angle), b: 0.27 + 0.92 * Math.sin(angle), r: 0.2 });
+          occupied.floor.push({ a: -0.25 + 0.87 * Math.cos(angle), b: 0.27 + 0.87 * Math.sin(angle), r: 0.2 });
           const wallAngle = Math.PI * (0.4 + 0.55 * i / 17);
-          occupied.wall.push({ a: -0.25 + 0.92 * Math.cos(wallAngle), b: 0.25 + 0.92 * Math.sin(wallAngle), r: 0.2 });
+          occupied.wall.push({ a: wallER.centre[0] + wallER.mid * Math.cos(wallAngle), b: wallER.centre[1] + wallER.mid * Math.sin(wallAngle), r: 0.16 });
         }
-        anchor("endoplasmicReticulum", groups.get("endoplasmicReticulum"), [-0.25 + 0.92 * Math.cos(Math.PI * 0.62), 0.25 + 0.92 * Math.sin(Math.PI * 0.62), 0.24]);
+        anchor("endoplasmicReticulum", groups.get("endoplasmicReticulum"), [wallER.centre[0] + wallER.mid * Math.cos(Math.PI * 0.62), wallER.centre[1] + wallER.mid * Math.sin(Math.PI * 0.62), 0.24]);
         golgi("floor", 0.95, 0.62, 0.35, 0.95);
         if (has("lysosome")) {
           lysosome("floor", -0.45, 1.5, 0.1);
           lysosome("floor", 1.75, 0.98, 0.09);
-          lysosome("wall", 0.55, 1.02, 0.1);
-          lysosome("wall", 1.98, 0.3, 0.085);
+          lysosome("wall", 0.62, 0.74, 0.1);
+          lysosome("wall", 1.98, 0.25, 0.085);
           anchor("lysosome", groups.get("lysosome").children[0], [0, 0.1, 0]);
         }
         if (has("centrosome")) centrosome("floor", 0.28, 1.28, 0.35);
-        const free = [...scatterRibosomes("floor", insideCell(Cz), 70), ...scatterRibosomes("wall", insideCell(B), 46)];
+        const free = [...scatterRibosomes("floor", insideCell(Cz), 70), ...scatterRibosomes("wall", insideCell(B), 34)];
         nearestRibosome(free, V3(1.4, 0, 0.78));
       }
     }
@@ -997,15 +1007,50 @@
       }
     }
     const fitPoints = [...extrema].map(i => samples[i]);
+    // Outline mask layers: opaque meshes occlude the selection; transparent skins never hide it.
+    // Boundary structures are outlined against the other boundaries only, so the organelles
+    // lying on a selected cytoplasm do not each get a ring.
+    const meshes = [];
+    root.traverse(object => {
+      if (!object.isMesh) return;
+      meshes.push(object);
+      if (object.material.transparent) return;
+      object.layers.enable(LAYER.depth);
+      if (BOUNDARY_IDS.has(object.userData.organelle)) object.layers.enable(LAYER.boundaryDepth);
+    });
+    // Model-space extent of each structure, so the outline passes only touch its screen area.
+    const boxes = new Map();
+    for (const [id, group] of groups) {
+      const box = new THREE.Box3().setFromObject(group);
+      if (!box.isEmpty()) boxes.set(id, box);
+    }
+    const tint = new THREE.Color(HIGHLIGHT);
+    let marked = null;
+    // Smallest vertical frame (world units). Plant cells keep the scale of the original
+    // 1/4 block, so thinning the slab shows as thinner instead of zooming the model up.
+    const minSpan = plant ? 6.1 : 5.2;
     return {
-      root, anchors, boundaries, bounds, fitPoints,
+      root, anchors, boundaries, bounds, fitPoints, boxes, minSpan,
       highlight(selected, hovered) {
+        const hover = hovered === selected ? "" : hovered;
         for (const surface of materials) {
           const id = surface.userData.organelle;
-          // Same blue as the 2D diagram's selection glow; large boundary surfaces glow less
-          // so the default selection does not recolour the whole cell.
-          surface.emissive.setHex(id === selected || id === hovered ? 0x2f6fd6 : 0);
-          surface.emissiveIntensity = (id === selected ? 0.3 : 0.14) * (BOUNDARY_IDS.has(id) ? 0.35 : 1);
+          const boundary = BOUNDARY_IDS.has(id);
+          // The selected structure brightens in its own colour with a light blue cast, so it
+          // stands out without turning, say, an orange mitochondrion pink. Large boundary
+          // surfaces glow less; the outline carries their selection.
+          if (id === selected) surface.emissive.copy(surface.userData.base).lerp(tint, 0.35);
+          else if (id === hover) surface.emissive.copy(tint);
+          else surface.emissive.setHex(0);
+          surface.emissiveIntensity = id === selected ? (boundary ? 0.16 : 0.42) : (boundary ? 0.06 : 0.16);
+        }
+        const key = `${selected}|${hover}`;
+        if (key === marked) return;
+        marked = key;
+        for (const object of meshes) {
+          const id = object.userData.organelle;
+          if (id === selected) object.layers.enable(LAYER.selected); else object.layers.disable(LAYER.selected);
+          if (id === hover && hover) object.layers.enable(LAYER.hovered); else object.layers.disable(LAYER.hovered);
         }
       },
       dispose() {
@@ -1062,6 +1107,59 @@
     const camera = new THREE.OrthographicCamera(-3, 3, 2, -2, 0.1, 40);
     camera.position.set(0, 4.6, 6.4);
     camera.lookAt(0, -0.05, 0);
+
+    // Selection outline: the visible part of the selected (red) and hovered (green) structure is
+    // drawn into a mask, then a screen-space ring and soft halo are composited over the frame,
+    // like the 2D diagram's glow.
+    const mask = new THREE.WebGLRenderTarget(1, 1, { samples: 4 });
+    const maskDepth = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });
+    const maskFill = color => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, depthFunc: THREE.LessEqualDepth, depthWrite: false });
+    const maskSelected = maskFill(0xff0000), maskHovered = maskFill(0x00ff00);
+    const outlineSurface = new THREE.ShaderMaterial({
+      uniforms: {
+        mask: { value: mask.texture },
+        texel: { value: new THREE.Vector2(1, 1) },
+        bounds: { value: new THREE.Vector4(0, 0, 1, 1) },
+        width: { value: 3 },
+        strength: { value: 1 },
+        color: { value: new THREE.Vector3(0x2f / 255, 0x6f / 255, 0xd6 / 255) }
+      },
+      vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+      fragmentShader: `
+        uniform sampler2D mask; uniform vec2 texel; uniform vec4 bounds; uniform float width; uniform float strength; uniform vec3 color;
+        varying vec2 vUv;
+        // Only the area redrawn this frame is valid: the multisample resolve is scissored too.
+        vec2 sampleMask(vec2 uv) {
+          return all(greaterThanEqual(uv, bounds.xy)) && all(lessThanEqual(uv, bounds.zw)) ? texture2D(mask, uv).rg : vec2(0.0);
+        }
+        void main() {
+          vec2 inside = sampleMask(vUv);
+          vec2 ring = vec2(0.0), halo = vec2(0.0);
+          for (int i = 0; i < 16; i++) {
+            float angle = float(i) * 0.39269908;
+            vec2 d = vec2(cos(angle), sin(angle)) * texel * width;
+            ring = max(ring, max(sampleMask(vUv + d * 0.5), sampleMask(vUv + d)));
+            ring = max(ring, sampleMask(vUv + d * 1.3) * 0.45);
+            halo += sampleMask(vUv + d * 1.9) + sampleMask(vUv + d * (2.2 + 0.9 * strength));
+          }
+          vec2 edge = clamp(ring - inside, 0.0, 1.0);
+          vec2 glow = clamp(halo / 32.0 - inside, 0.0, 1.0);
+          float selected = max(edge.r * 0.95, glow.r * 0.5 * strength);
+          float hovered = max(edge.g * 0.55, glow.g * 0.22);
+          gl_FragColor = vec4(color, clamp(max(selected, hovered), 0.0, 1.0));
+        }`,
+      transparent: true, depthTest: false, depthWrite: false
+    });
+    const outlineGeometry = new THREE.PlaneGeometry(2, 2);
+    const outlineQuad = new THREE.Mesh(outlineGeometry, outlineSurface);
+    outlineQuad.frustumCulled = false;
+    const outlineScene = new THREE.Scene();
+    outlineScene.add(outlineQuad);
+    const outlineCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const bufferSize = new THREE.Vector2();
+    const corner = new THREE.Vector3();
+    const PULSE_MS = 650;
+    let pulse = null, quietSelection = false;
     const canvas = renderer.domElement;
     canvas.className = "cell-3d-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -1109,6 +1207,9 @@
         label.button.classList.toggle("active", id === selected);
         label.button.classList.toggle("hover", id === hovered);
         label.button.setAttribute("aria-pressed", String(id === selected));
+        label.line.classList.toggle("active", id === selected);
+        label.dot.classList.toggle("active", id === selected);
+        label.dot.setAttribute("r", id === selected ? "3.6" : "2.2");
       }
       projectedLabels.sort((a, b) => a.x - b.x);
       projectedLabels.forEach((label, i) => {
@@ -1154,7 +1255,7 @@
       }
       const labelReserve = width < 420 ? 69 : 106;
       const usableWidth = Math.max(0.45, 1 - labelReserve * 2 / width);
-      const verticalSpan = Math.max(5.2, halfHeight * 2 / 0.84, halfWidth * 2 / usableWidth * height / width);
+      const verticalSpan = Math.max(model.minSpan, halfHeight * 2 / 0.84, halfWidth * 2 / usableWidth * height / width);
       const horizontalSpan = verticalSpan * width / height;
       camera.left = -horizontalSpan / 2;
       camera.right = horizontalSpan / 2;
@@ -1165,8 +1266,81 @@
       camera.zoom = view.zoom;
       camera.updateProjectionMatrix();
       renderer.render(scene, camera);
+      drawOutline();
       layoutLabels();
       dirty = false;
+    }
+
+    // Screen rectangle (drawing-buffer pixels, origin bottom left) around the given structures.
+    function screenRect(ids, pad) {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const id of ids) {
+        const box = id && model.boxes.get(id);
+        if (!box) continue;
+        for (let i = 0; i < 8; i++) {
+          corner.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z)
+            .applyMatrix4(model.root.matrixWorld).project(camera);
+          x0 = Math.min(x0, corner.x); x1 = Math.max(x1, corner.x);
+          y0 = Math.min(y0, corner.y); y1 = Math.max(y1, corner.y);
+        }
+      }
+      if (x0 === Infinity) return null;
+      const left = clamp(Math.floor((x0 + 1) / 2 * bufferSize.x - pad), 0, bufferSize.x);
+      const right = clamp(Math.ceil((x1 + 1) / 2 * bufferSize.x + pad), 0, bufferSize.x);
+      const bottom = clamp(Math.floor((y0 + 1) / 2 * bufferSize.y - pad), 0, bufferSize.y);
+      const top = clamp(Math.ceil((y1 + 1) / 2 * bufferSize.y + pad), 0, bufferSize.y);
+      return right > left && top > bottom ? { x: left, y: bottom, w: right - left, h: top - bottom } : null;
+    }
+
+    function drawOutline(now = performance.now()) {
+      const hover = hovered === selected ? "" : hovered;
+      if (!selected && !hover) return;
+      renderer.getDrawingBufferSize(bufferSize);
+      const ratio = renderer.getPixelRatio();
+      const ring = (width < 420 ? 2.4 : 2.8) * ratio;
+      const progress = pulse ? clamp((now - pulse) / PULSE_MS, 0, 1) : 1;
+      const strength = 1 + 1.4 * (1 - progress) ** 2;
+      const inner = screenRect([selected, hover], 5);
+      if (!inner) return;
+      // The shader samples up to (2.2 + 0.9 · strength) ring widths away from a pixel.
+      const outer = screenRect([selected, hover], Math.ceil(ring * (2.4 + 0.9 * strength)) + 2);
+      if (mask.width !== bufferSize.x || mask.height !== bufferSize.y) mask.setSize(bufferSize.x, bufferSize.y);
+      const autoClear = renderer.autoClear, shadows = renderer.shadowMap.autoUpdate;
+      renderer.shadowMap.autoUpdate = false;
+      mask.scissorTest = false;
+      renderer.setRenderTarget(mask);
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear();
+      mask.scissor.set(inner.x, inner.y, inner.w, inner.h);
+      mask.scissorTest = true;
+      renderer.setRenderTarget(mask);
+      renderer.autoClear = false;
+      camera.layers.set(BOUNDARY_IDS.has(selected) ? LAYER.boundaryDepth : LAYER.depth);
+      scene.overrideMaterial = maskDepth;
+      renderer.render(scene, camera);
+      camera.layers.set(LAYER.selected);
+      scene.overrideMaterial = maskSelected;
+      renderer.render(scene, camera);
+      camera.layers.set(LAYER.hovered);
+      scene.overrideMaterial = maskHovered;
+      renderer.render(scene, camera);
+      scene.overrideMaterial = null;
+      camera.layers.set(0);
+      mask.scissorTest = false;
+      renderer.setRenderTarget(null);
+      renderer.setClearColor(0xffffff, 0);
+      outlineSurface.uniforms.texel.value.set(1 / bufferSize.x, 1 / bufferSize.y);
+      // Two texels inside the redrawn area, so linear filtering never reaches a stale texel.
+      outlineSurface.uniforms.bounds.value.set((inner.x + 2) / bufferSize.x, (inner.y + 2) / bufferSize.y,
+        (inner.x + inner.w - 2) / bufferSize.x, (inner.y + inner.h - 2) / bufferSize.y);
+      outlineSurface.uniforms.width.value = ring;
+      outlineSurface.uniforms.strength.value = strength;
+      renderer.setScissor(outer.x / ratio, outer.y / ratio, outer.w / ratio, outer.h / ratio);
+      renderer.setScissorTest(true);
+      renderer.render(outlineScene, outlineCamera);
+      renderer.setScissorTest(false);
+      renderer.autoClear = autoClear;
+      renderer.shadowMap.autoUpdate = shadows;
     }
 
     function invalidate() {
@@ -1204,6 +1378,7 @@
       const pending = transition;
       inertia = null;
       transition = null;
+      if (pulse) { pulse = null; dirty = true; }
       if (!disposed && motion.matches && pending) applyView(pending.target, pending.source);
     }
 
@@ -1354,6 +1529,8 @@
       setModel(type, structures, { cutaway = "quarter" } = {}) {
         cancelPointers();
         if (model) { scene.remove(model.root); model.dispose(); }
+        // A new model keeps its selection quietly; only a fresh choice pulses.
+        quietSelection = true;
         model = buildModel(THREE, type, structures, cutaway);
         scene.add(model.root);
         labels.clear();
@@ -1382,12 +1559,20 @@
         invalidate();
       },
       setView,
-      setSelected(id) { if (selected !== id) { stopMotion(); selected = id; invalidate(); } },
+      setSelected(id) {
+        const quiet = quietSelection;
+        quietSelection = false;
+        if (selected === id) return;
+        stopMotion();
+        if (selected && id && !quiet && !motion.matches) pulse = performance.now();
+        selected = id;
+        invalidate();
+      },
       setHover,
       stopMotion,
       cancelInteraction: cancelPointers,
       setLabelsVisible(visible) { if (labelsVisible !== visible) { labelsVisible = visible; invalidate(); } },
-      busy: () => !disposed && (dirty || Boolean(inertia) || Boolean(transition)),
+      busy: () => !disposed && (dirty || Boolean(inertia) || Boolean(transition) || Boolean(pulse)),
       step(dt, auto = false, timestamp = performance.now()) {
         if (disposed) return;
         if (!options.isActive()) { cancelPointers(); return; }
@@ -1415,6 +1600,10 @@
           if (Math.hypot(inertia.yaw, inertia.pitch) < 2) inertia = null;
           applyView({ yaw, pitch }, "inertia");
         }
+        if (pulse) {
+          if (timestamp - pulse >= PULSE_MS) pulse = null;
+          dirty = true;
+        }
         if (dirty) render();
       },
       dispose() {
@@ -1427,6 +1616,12 @@
         shadowTexture.dispose();
         shadowSurface.dispose();
         shadowGeometry.dispose();
+        mask.dispose();
+        maskDepth.dispose();
+        maskSelected.dispose();
+        maskHovered.dispose();
+        outlineSurface.dispose();
+        outlineGeometry.dispose();
         renderer.dispose();
         host.replaceChildren();
       }
