@@ -77,6 +77,7 @@ try {
     Invoke-BuildTool $java @('-cp',(Join-Path $buildTools 'lib/d8.jar'),'com.android.tools.r8.D8',
         '--release','--min-api','23','--lib',$platform,'--output',$dex.FullName,$classesJar)
     # Preserve the resource entries produced by aapt2. In particular, resources.arsc must stay uncompressed.
+    Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zip = [IO.Compression.ZipFile]::Open($unsigned, [IO.Compression.ZipArchiveMode]::Update)
     try {

@@ -3838,9 +3838,9 @@ function parsePhysicsBrakeCore(text) {
   }
 
   let v0 = firstNumberByPatterns(normalized, [
-    /(?:初速度|初速|v\s*0|v₀)\s*(?:为|是|=|:|：)?\s*(-?\d+(?:\.\d+)?)\s*m\s*\/\s*s/i,
+    /(?:初速度|初速|v\s*0|v₀)\s*(?:为|是|=|:|：)?\s*(-?\d+(?:\.\d+)?)\s*m\s*\/\s*s(?!2|\s*\^\s*\d)/i,
     /以\s*(-?\d+(?:\.\d+)?)\s*m\s*\/\s*s\s*(?:的)?速度/i,
-    /(?:^|[，,。；;\s])速度(?:大小)?\s*(?:为|是|=|:|：)\s*(-?\d+(?:\.\d+)?)\s*m\s*\/\s*s/i
+    /(?:^|[，,。；;\s])速度(?:大小)?\s*(?:为|是|=|:|：)\s*(-?\d+(?:\.\d+)?)\s*m\s*\/\s*s(?!2|\s*\^\s*\d)/i
   ]);
 
   if (v0 === null) {
@@ -4682,10 +4682,14 @@ function strictTemplateCheck(text, spec, used = []) {
   return { ok: true };
 }
 
-// 把 72km/h 这类速度换成 m/s 后再交给刹车解析
+// 把 72km/h、20 米每秒、5 米每二次方秒这类写法统一成 m/s、m/s² 后再交给刹车解析
 function convertSpeedUnits(text) {
-  return String(text || "").replace(/(\d+(?:\.\d+)?)\s*(?:km\s*\/\s*h|千米\s*\/\s*时|千米每小时|公里每小时|公里\s*\/\s*小时)/gi,
-    (_, value) => `${exactNumber(Number(value) / 3.6, 12)}m/s`);
+  const source = questionGuard()?.normalize(text) ?? String(text || "");
+  return source
+    .replace(/(\d+(?:\.\d+)?)\s*(?:km\s*\/\s*h|千米\s*\/\s*时|千米每小时|公里每小时|公里\s*\/\s*小时)/gi,
+      (_, value) => `${exactNumber(Number(value) / 3.6, 12)}m/s`)
+    .replace(/(\d+(?:\.\d+)?)\s*(?:米\s*\/\s*秒(?:\s*\^\s*2|2)(?!\d)|米\s*\/\s*二次方秒|米每二次方秒|米每平方秒|米每秒平方)/g, "$1m/s^2")
+    .replace(/(\d+(?:\.\d+)?)\s*(?:米\s*\/\s*秒|米每秒)/g, "$1m/s");
 }
 
 function brakeStrictCheck(text, result) {
@@ -6574,7 +6578,7 @@ function setReasonProgress(step, total = 4) {
 function updateGreeting() {
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "早上好" : hour < 18 ? "下午好" : "晚上好";
-  const greetingTitle = $(".topbar h1");
+  const greetingTitle = $(".topbar .greeting-text");
   if (greetingTitle) greetingTitle.textContent = `${greeting}，同学`;
 }
 
@@ -7778,6 +7782,11 @@ function hideGenerationOverlay() {
 
 function focusExperimentCard() {
   if (!elements.experimentCard) return;
+  if (phoneLabLayout()) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $(".phone-back")?.focus({ preventScroll: true });
+    return;
+  }
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   const top = elements.experimentCard.getBoundingClientRect().top + window.scrollY - 18;
   window.scrollTo({
@@ -8367,6 +8376,13 @@ $$(".subject-tab").forEach(button => {
   button.addEventListener("click", () => {
     hidePhysicsPresetDropdown();
     const targetSubject = button.dataset.subject;
+    if (phoneLabLayout() && !state.hasGenerated) {
+      // Browsing a different shelf must preserve a student's typed question.
+      const draft = $("#questionInput").value;
+      applyWaitingState(targetSubject, { presetQuestion: true });
+      $("#questionInput").value = draft;
+      return;
+    }
     saveCurrentSubjectSnapshot();
     if (state.generatedSubjects.has(targetSubject)) {
       applySubject(targetSubject, true, { restore: true });
@@ -8627,6 +8643,26 @@ async function handOffUnmatchedQuestion(parseResult, question, detected, allowAi
   }
 }
 
+function phoneLabLayout() {
+  return !document.body.matches(".demo-mode, .harmony-compat-mode") &&
+    matchMedia("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)").matches;
+}
+
+// Give the compositor an opportunity to present the flask before building the scene.
+// A backgrounded WebView can suspend animation frames, so the timer also releases the wait.
+function afterPhonePaint() {
+  return new Promise(resolve => {
+    let frame;
+    const timer = setTimeout(finish, 80);
+    function finish() {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      resolve();
+    }
+    frame = requestAnimationFrame(() => setTimeout(finish, 0));
+  });
+}
+
 let experimentConditionsPending = false;
 async function generateExperiment(options = {}) {
   const button = $("#generateButton");
@@ -8685,6 +8721,33 @@ async function generateExperiment(options = {}) {
     }
     return;
   }
+  const compact = !options.shared && phoneLabLayout();
+  const started = performance.now();
+  button.classList.add("loading");
+  $("span", button).textContent = "生成中";
+  try {
+    if (compact) {
+      const overlay = elements.generationOverlay;
+      overlay.classList.remove("is-leaving");
+      overlay.classList.add("phone-loading", "show");
+      overlay.setAttribute("aria-hidden", "false");
+      await afterPhonePaint();
+    }
+    return await buildLocalExperiment(plan, displayQuestion, options, compact, started);
+  } finally {
+    button.classList.remove("loading");
+    $("span", button).textContent = "生成实验";
+    if (compact) {
+      elements.generationOverlay.classList.remove("phone-loading", "show");
+      elements.generationOverlay.setAttribute("aria-hidden", "true");
+    } else {
+      hideGenerationOverlay();
+    }
+  }
+}
+
+async function buildLocalExperiment(plan, displayQuestion, options, compact, started) {
+  const detected = plan.subject;
   window.MasterLabPhotosynthesisLearning?.clear(elements.genericPhysicsVisual);
   // A prompt can switch subjects without clicking a subject tab. Save the
   // still-active experiment before assigning the new template and parameters.
@@ -8810,8 +8873,6 @@ async function generateExperiment(options = {}) {
   }
 
   clearDemoTimers();
-  button.classList.add("loading");
-  $("span", button).textContent = "生成中";
   const generationStages = solenoidParse
     ? SUBJECTS["物理"].generationStages
     : boardSliderParse
@@ -8831,8 +8892,9 @@ async function generateExperiment(options = {}) {
         : templateRecognition
           ? SUBJECTS["生物"].generationStages
       : null;
-  if (!options.shared) await showGenerationOverlay(generationStages, { question: displayQuestion, subject: detected });
+  if (!options.shared && !compact) await showGenerationOverlay(generationStages, { question: displayQuestion, subject: detected });
   applySubject(detected, false);
+  if (compact) await afterPhonePaint();
   if (genericParse) {
     syncGenericContent(genericParse.templateId, genericParse.p1, genericParse.p2);
     syncPhysicsControlsFromState();
@@ -8861,17 +8923,24 @@ async function generateExperiment(options = {}) {
   setDemoStep(3, "点击播放或请求 AI 导师提示");
   // 实验页先在等待层后面完成样式、布局和首次绘制，再开始退场。原来退场和这些主线程工作挤在同一帧里，
   // 退场动画被跳过大半，看起来是“卡一下后突然消失”。
-  if (!options.shared && generationTiming().exit > 0 && !document.body.classList.contains("harmony-compat-mode")) {
+  if (compact) {
+    if (!generationPrefersReducedMotion()) {
+      const remaining = 300 - (performance.now() - started);
+      if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+    }
+    await afterPhonePaint();
+  } else if (!options.shared && generationTiming().exit > 0 && !document.body.classList.contains("harmony-compat-mode")) {
     await waitForGenerationSettle();
   }
-  button.classList.remove("loading");
-  $("span", button).textContent = "生成实验";
-  hideGenerationOverlay();
   if (!options.shared) {
-    setTimeout(focusExperimentCard, 80);
+    if (compact) {
+      window.dispatchEvent(new Event("masterlab:phone-experiment-open"));
+      focusExperimentCard();
+    }
+    else setTimeout(focusExperimentCard, 80);
     scheduleReasoningAutoAdvance();
   }
-  if (!options.shared) showToast(boardSliderParse ? "木板—滑块实验已生成，点击播放观察相对运动" : solenoidParse ? "通电螺线管实验已生成，可反转电流或插入铁芯观察" : projectileParse ? "平抛实验已生成，点击播放观察轨迹" : circuitParse ? "欧姆定律电路已生成，可调电压和电阻观察电流" : genericParse?.templateId === "leafDisks" ? "高中光合作用教材流程已生成，可播放或回看六步操作": genericParse?.templateId === "photosynthesis" ? "教材光合作用实验已生成，可播放或回看六步操作" : genericParse ? `${GENERIC_TEMPLATES[genericParse.templateId].subject}典型题模板已生成，可拖动参数观察变化` : detected === "生物" ? "生物模型已生成，可拖动旋转或点击结构识别" : `${detected}实验已生成，点击播放开始观察`);
+  if (!options.shared && !compact) showToast(boardSliderParse ? "木板—滑块实验已生成，点击播放观察相对运动" : solenoidParse ? "通电螺线管实验已生成，可反转电流或插入铁芯观察" : projectileParse ? "平抛实验已生成，点击播放观察轨迹" : circuitParse ? "欧姆定律电路已生成，可调电压和电阻观察电流" : genericParse?.templateId === "leafDisks" ? "高中光合作用教材流程已生成，可播放或回看六步操作": genericParse?.templateId === "photosynthesis" ? "教材光合作用实验已生成，可播放或回看六步操作" : genericParse ? `${GENERIC_TEMPLATES[genericParse.templateId].subject}典型题模板已生成，可拖动参数观察变化` : detected === "生物" ? "生物模型已生成，可拖动旋转或点击结构识别" : `${detected}实验已生成，点击播放开始观察`);
   return true;
 }
 
@@ -9502,6 +9571,7 @@ syncFavoriteState();
 updateGreeting();
 syncGradeSwitches();
 applyWaitingState("物理", { presetQuestion: true });
+if (phoneLabLayout()) $("#questionInput").value = "";
 // 初中学段的默认题是杠杆：把它当作“尚未改动的示例题”，与高中的刹车示例同样对待
 $("#questionInput").defaultValue = $("#questionInput").value;
 updatePhysicsPresetOption();
@@ -9518,5 +9588,6 @@ window.addEventListener("pageshow", event => {
     window.MasterLabShare?.restoreRoute();
     return;
   }
+  if (phoneLabLayout()) return; // Preserve the browser-restored library draft, scroll and experiment history.
   applyWaitingState("物理", { presetQuestion: true });
 });

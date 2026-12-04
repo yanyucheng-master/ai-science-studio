@@ -30,6 +30,7 @@
     ["km/h", "speed", 1 / 3.6], ["km·h^-1", "speed", 1 / 3.6], ["千米/时", "speed", 1 / 3.6], ["千米每小时", "speed", 1 / 3.6],
     ["公里/小时", "speed", 1 / 3.6], ["公里每小时", "speed", 1 / 3.6], ["km/s", "speed", 1000], ["cm/s", "speed", 0.01],
     ["m/s^2", "accel", 1], ["m·s^-2", "accel", 1], ["m/s2", "accel", 1], ["米每二次方秒", "accel", 1],
+    ["米/秒^2", "accel", 1], ["米/秒2", "accel", 1], ["米/二次方秒", "accel", 1], ["米每平方秒", "accel", 1], ["米每秒平方", "accel", 1],
     ["m/s", "speed", 1], ["m·s^-1", "speed", 1], ["米/秒", "speed", 1], ["米每秒", "speed", 1],
     ["N/kg", "gfield", 1], ["kg/m^3", "density", 1], ["kg/m3", "density", 1], ["kg·m^-3", "density", 1],
     ["g/cm^3", "density", 1000], ["g/cm3", "density", 1000], ["g/mL", "density", 1000],
@@ -56,7 +57,12 @@
     ["匝", "turns", 1], ["段", "count", 1], ["股", "count", 1]
   ];
   const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-  const UNIT_SOURCE = UNIT_TABLE.map(([unit]) => unit).sort((a, b) => b.length - a.length).map(escapeRe).join("|");
+  const UNIT_SOURCE = UNIT_TABLE.map(([unit]) => unit).sort((a, b) => b.length - a.length).map(unit => {
+    const literal = escapeRe(unit);
+    if (!unit.startsWith("米/")) return literal;
+    const pattern = literal.replace("\\/", "\\s*/\\s*").replace("\\^", "\\s*\\^\\s*");
+    return unit.endsWith("2") ? pattern + "(?!\\d)" : pattern;
+  }).join("|");
   const UNIT_INFO = new Map(UNIT_TABLE.map(([unit, cls, factor]) => [unit, { cls, factor }]));
   const NUMBER_SOURCE = String.raw`(-?\d+(?:\.\d+)?)(?:\s*[×xX*✕]\s*10\s*\^\s*\(?\s*(-?\d+)\s*\)?)?`;
   // 数字后接单位；单位后不能紧跟字母（避免把 5mA 拆成 5m + A）
@@ -77,7 +83,7 @@
       const start = match.index;
       const before = source.slice(Math.max(0, start - 1), start);
       if (/[A-Za-z_]/.test(before) && !/^-/.test(match[1])) continue; // R1、F2、t1 这类下标不算数量
-      const unit = match[3];
+      const unit = match[3].replace(/\s/g, "");
       const info = UNIT_INFO.get(unit);
       let cls = info.cls;
       const raw = readNumber(match[1], match[2]);
