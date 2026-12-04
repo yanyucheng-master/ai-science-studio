@@ -112,7 +112,7 @@
   const generateButton = $("#generateButton");
   const generationStage = $("#generationOverlay .generation-stage");
   generateButton?.addEventListener("click", () => {
-    if (compat() || reduced() || generateButton.classList.contains("loading")) return;
+    if (compat() || reduced() || phoneLabLayout() || generateButton.classList.contains("loading")) return;
     generateButton.classList.remove("um-sweep");
     void generateButton.offsetWidth; // 点击时重启扫光（一次性）
     generateButton.classList.add("um-sweep");

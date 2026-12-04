@@ -65,26 +65,44 @@
   }
 
   /* ---------- 生成前：快速开始 ---------- */
-  const QUICK_LIMIT = 6;
+  const QUICK_LIMIT = 5;
   const promptPanel = $(".prompt-panel");
   const quick = document.createElement("section");
   quick.className = "mobile-quickstart card";
   quick.setAttribute("aria-labelledby", "mobileQuickTitle");
   quick.innerHTML = `
     <div class="mq-head">
-      <div>
-        <span class="mq-kicker">快速开始</span>
-        <h2 class="mq-title" id="mobileQuickTitle">选择一个实验</h2>
-      </div>
-      <button type="button" class="mq-library" aria-controls="physicsPresetDropdown">全部实验</button>
+      <h2 class="mq-title" id="mobileQuickTitle">实验库</h2>
+      <button type="button" class="mq-library" aria-controls="phoneExperiments" aria-expanded="false">查看全部</button>
     </div>
-    <div class="mq-grid" role="list"></div>
-    <p class="mq-note">点一下直接生成实验；也可以在上方输入或粘贴自己的题目。</p>`;
+    <div class="mq-filters"><select aria-label="实验库学段"><option value="junior">初中</option><option value="senior">高中</option></select></div>
+    <div class="mq-grid" id="phoneExperiments"></div>`;
   // 放在 AI 即时示意图之后、实验卡之前；示意图出现时由样式隐藏
   const contentGrid = $(".content-grid");
   if (contentGrid) contentGrid.before(quick); else promptPanel?.after(quick);
   const quickGrid = $(".mq-grid", quick);
   const quickLibrary = $(".mq-library", quick);
+  const filters = $(".mq-filters", quick);
+  const levelSelect = $("select", filters);
+  const subjectTabs = $(".subject-tabs");
+  const filterHome = subjectTabs.parentNode;
+  const tutorEntry = $("#aiTutorEntryButton");
+  const topActions = tutorEntry.parentElement;
+  const tutorLabel = document.createElement("span");
+  tutorLabel.className = "phone-only";
+  tutorLabel.textContent = "问 AI 导师";
+  tutorEntry.append(tutorLabel);
+  let showAll = false;
+  let homeView = null;
+  let selectingPreset = false;
+  const shelfIcons = { brake: "brake", projectile: "gravity", boardSlider: "brake", circuit: "circuit", solenoid: "solenoid", 物理: "physics", 化学: "flask", 数学: "math", 生物: "cell" };
+  function rememberHome() {
+    homeView = { subject: state.subject, draft: input.value, scroll: scrollY, focus: document.activeElement, showAll };
+  }
+  $("#generateButton").addEventListener("click", () => {
+    if (phoneLabLayout() && !selectingPreset && !state.hasGenerated) rememberHome();
+  }, true);
+  levelSelect.addEventListener("change", () => setGradeLevel(levelSelect.value));
   let quickKey = "";
 
   function quickOptions() {
@@ -99,28 +117,34 @@
     if (!appReady()) return;
     const key = `${state.subject}|${state.gradeLevel}`;
     if (!force && key === quickKey) return;
+    if (key !== quickKey) showAll = false;
     quickKey = key;
-    const levelLabel = state.gradeLevel === "junior" ? "初中" : "高中";
-    $(".mq-title", quick).textContent = `${levelLabel}${state.subject}实验`;
+    levelSelect.value = state.gradeLevel;
     const options = quickOptions();
-    const shown = options.slice(0, QUICK_LIMIT);
+    const shown = showAll ? options : options.slice(0, QUICK_LIMIT);
     quickGrid.replaceChildren(...shown.map(option => {
       if (typeof syncPresetOptionText === "function") syncPresetOptionText(option, state.gradeLevel);
       const item = document.createElement("button");
       item.type = "button";
       item.className = "mq-item";
-      item.setAttribute("role", "listitem");
       item.dataset.quickPreset = option.dataset.preset;
       const title = document.createElement("strong");
-      title.textContent = option.querySelector(":scope > span")?.textContent.trim() || option.dataset.preset;
+      const name = option.querySelector(":scope > span")?.textContent.trim() || option.dataset.preset;
+      const [shortName, description] = name.split(/\s*[:：·]\s*/, 2);
+      title.textContent = shortName;
       const meta = document.createElement("small");
-      meta.innerHTML = option.querySelector(":scope > small")?.innerHTML || "";
-      item.append(title, meta);
+      if (description) meta.textContent = description;
+      else meta.innerHTML = option.querySelector(":scope > small")?.innerHTML || "";
+      const icon = document.createElement("span");
+      icon.className = "history-visual " + (shelfIcons[option.dataset.preset] || shelfIcons[state.subject]);
+      icon.setAttribute("aria-hidden", "true");
+      item.append(icon, title, meta);
       return item;
     }));
-    quickLibrary.textContent = `全部 ${options.length} 个`;
-    quickLibrary.hidden = options.length <= shown.length; // 都列出来了就不再重复“实验库”入口
-    quick.hidden = options.length === 0;
+    quickLibrary.textContent = showAll ? "收起列表" : "查看全部";
+    quickLibrary.setAttribute("aria-expanded", String(showAll));
+    quickLibrary.hidden = options.length <= QUICK_LIMIT;
+    if (!options.length) quickGrid.textContent = "当前学段暂无该学科实验";
   }
 
   quickGrid.addEventListener("click", event => {
@@ -128,14 +152,18 @@
     if (!item || !appReady()) return;
     const option = PRESET_OPTIONS.find(node => node.dataset.preset === item.dataset.quickPreset && node.dataset.subject === state.subject);
     if (!option || typeof applyPhysicsPresetChoice !== "function") return;
-    applyPhysicsPresetChoice(option);
-    $("#generateButton")?.click();
+    if ($("#generateButton").classList.contains("loading")) return;
+    rememberHome();
+    selectingPreset = true;
+    try {
+      applyPhysicsPresetChoice(option);
+      $("#generateButton").click();
+    } finally { selectingPreset = false; }
   });
 
   quickLibrary.addEventListener("click", () => {
-    const dropdown = $("#physicsPresetDropdown");
-    if (!dropdown?.classList.contains("show")) $("#physicsPresetToggle")?.click();
-    keepDropdownInView();
+    showAll = !showAll;
+    renderQuickStart(true);
   });
 
   /* 实验库列表在手机上排在输入框下方，打开时可能伸出屏幕底部：立即滚到能完整看到列表的位置 */
@@ -172,13 +200,12 @@
     problemFrame = 0;
     if (!problem) return;
     const expanded = problem.classList.contains("is-expanded");
-    if (!isPhone()) {
+    if (!phoneLabLayout()) {
       problemToggle.hidden = true;
       return;
     }
-    const clipped = problem.scrollHeight > problem.clientHeight + 2;
-    problemToggle.hidden = !(clipped || expanded);
-    problemToggle.textContent = expanded ? "收起题干" : "展开全文";
+    problemToggle.hidden = false;
+    problemToggle.textContent = expanded ? "收起题目" : "查看题目";
     problemToggle.setAttribute("aria-expanded", String(expanded));
   }
 
@@ -217,6 +244,7 @@
     || ["announcements-open", "photo-camera-open", "ai-tutor-route"].some(name => document.body.classList.contains(name));
   $(".mobile-dock-edit", dock).addEventListener("click", () => {
     if (dockBlocked()) return;
+    if (phoneLabLayout() && state.hasGenerated) { $(".phone-back").click(); return; }
     window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   $(".mobile-dock-ai", dock).addEventListener("click", () => {
@@ -349,6 +377,7 @@
   if (typeof window.showToast === "function") {
     const showToastOriginal = window.showToast;
     window.showToast = function (message, ...rest) {
+      if (selectingPreset && phoneLabLayout()) return;
       const text = isPhone() && message === "已收藏到右侧实验列表" ? "已收藏，可在下方“已收藏的实验”中找到" : message;
       return showToastOriginal.call(this, text, ...rest);
     };
@@ -370,6 +399,164 @@
     });
   }
 
+  const back = $(".phone-back");
+  let inPhoneExperiment = false;
+  window.addEventListener("masterlab:phone-experiment-open", () => {
+    if (isExperimentShareRoute() || location.hash) return;
+    if (!history.state?.phoneExperiment) {
+      history.pushState({ ...history.state, phoneExperiment: state.subject }, "");
+    }
+    inPhoneExperiment = true;
+  });
+  function returnToLibrary() {
+    if (!state.hasGenerated) return;
+    inPhoneExperiment = false;
+    saveCurrentSubjectSnapshot();
+    const previous = homeView;
+    applyWaitingState(previous?.subject || state.subject);
+    input.value = previous?.draft || "";
+    closeDisclosures();
+    showAll = previous?.showAll || false;
+    quickKey = `${state.subject}|${state.gradeLevel}`;
+    renderQuickStart(true);
+    const origin = previous?.focus;
+    const target = origin?.dataset.quickPreset ? quickGrid.querySelector(`[data-quick-preset="${CSS.escape(origin.dataset.quickPreset)}"]`)
+      : origin?.isConnected && !origin.matches("body") ? origin : quickLibrary;
+    target?.focus({ preventScroll: true });
+    window.scrollTo({ top: previous?.scroll || 0, behavior: "instant" });
+  }
+  back.addEventListener("click", () => {
+    if ($("#generateButton").classList.contains("loading")) return;
+    if (inPhoneExperiment && history.state?.phoneExperiment) { history.back(); return; }
+    if (isExperimentShareRoute()) {
+      const url = new URL(location.href);
+      url.searchParams.delete("s");
+      url.searchParams.delete("share");
+      url.hash = "";
+      history.replaceState(history.state, "", url);
+    }
+    returnToLibrary();
+  });
+  window.addEventListener("popstate", event => {
+    if (location.hash || isExperimentShareRoute()) return;
+    const subject = event.state?.phoneExperiment;
+    if (subject && state.generatedSubjects.has(subject)) {
+      inPhoneExperiment = true;
+      if (!state.hasGenerated || state.subject !== subject) applySubject(subject, true, { restore: true });
+      focusExperimentCard();
+    } else if (inPhoneExperiment) returnToLibrary();
+  });
+
+  const photoPicker = $(".photo-picker");
+  photoPicker.prepend($("#photoCameraButton svg").cloneNode(true));
+  function closePhotoPicker() { photoPicker.setAttribute("aria-expanded", "false"); }
+  photoPicker.addEventListener("click", () => {
+    photoPicker.setAttribute("aria-expanded", String(photoPicker.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".photo-picker")) closePhotoPicker();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && photoPicker.getAttribute("aria-expanded") === "true") {
+      closePhotoPicker();
+      photoPicker.focus();
+    }
+  });
+
+  const params = $(".experiment-card > .parameters");
+  const scene = $("#scene");
+  const details = document.createElement("details");
+  details.className = "phone-only phone-readout";
+  details.innerHTML = "<summary>实验读数</summary>";
+  const readout = $(".projectile-readout");
+  const readoutHome = readout.parentElement;
+  const title = $("#experimentTitle");
+  const phoneTitle = document.createElement("h2");
+  phoneTitle.className = "phone-only phone-title";
+  title.after(phoneTitle);
+  function syncTitle() {
+    const fullName = title.textContent.trim();
+    phoneTitle.textContent = fullName.split(/\s*[:：·]\s*/, 1)[0];
+    phoneTitle.title = fullName;
+  }
+  new MutationObserver(syncTitle).observe(title, { childList: true, characterData: true, subtree: true });
+  syncTitle();
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "phone-only phone-params";
+  more.textContent = "更多参数";
+  params.children[1].id = "phoneSecondParameter";
+  more.setAttribute("aria-controls", "phoneSecondParameter");
+  more.setAttribute("aria-expanded", "false");
+  params.append(more);
+  more.addEventListener("click", () => {
+    const expanded = more.getAttribute("aria-expanded") !== "true";
+    more.setAttribute("aria-expanded", String(expanded));
+    more.textContent = expanded ? "收起参数" : "更多参数";
+  });
+
+  const steps = document.createElement("nav");
+  steps.className = "phone-only phone-steps";
+  steps.setAttribute("aria-label", "实验步骤");
+  steps.innerHTML = '<button type="button" data-delta="-1">上一步</button><output></output><button type="button" data-delta="1">下一步</button>';
+  function syncSteps(delta = 0) {
+    if (!phoneLabLayout() || !document.body.classList.contains("experiment-step-playback")) return;
+    const template = activeGenericTemplate();
+    const count = template?.protocolSteps || template?.manualSteps;
+    if (!count) return;
+    let index = Math.min(count - 1, Math.floor(state.time / duration() * count));
+    if (delta && seekExperimentStep(index + delta)) index += delta;
+    steps.firstElementChild.disabled = index === 0;
+    steps.lastElementChild.disabled = index === count - 1;
+    $("output", steps).textContent = `${index + 1} / ${count}`;
+  }
+  steps.addEventListener("click", event => syncSteps(Number(event.target.closest("button")?.dataset.delta) || 0));
+  document.addEventListener("click", event => {
+    if (event.target.closest("[data-experiment-step], [data-experiment-reset], .reason-step, #resetButton")) syncSteps();
+  });
+  window.addEventListener("masterlab:context-changed", () => syncSteps());
+
+  const insightButtons = [[$(".reasoning-card"), "实验解析"], [$(".mentor-card"), "AI 导师"]].map(([panel, title]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "phone-only phone-disclosure";
+    button.textContent = title;
+    panel.id ||= panel.classList[0];
+    button.setAttribute("aria-controls", panel.id);
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", () => button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true")));
+    panel.before(button);
+    return button;
+  });
+  function closeDisclosures() {
+    more.setAttribute("aria-expanded", "false");
+    more.textContent = "更多参数";
+    details.open = false;
+    insightButtons.forEach(button => button.setAttribute("aria-expanded", "false"));
+  }
+
+  function placePhoneControls() {
+    const phone = phoneLabLayout();
+    document.body.classList.toggle("phone-lab", phone);
+    if (phone && subjectTabs.parentNode !== filters) filters.append(subjectTabs);
+    if (!phone && subjectTabs.parentNode !== filterHome) filterHome.prepend(subjectTabs);
+    if (phone && tutorEntry.parentNode !== quick) quick.append(tutorEntry);
+    if (!phone && tutorEntry.parentNode !== topActions) topActions.insertBefore(tutorEntry, $("#announcementsButton"));
+    const regular = phone && !document.fullscreenElement && !scene.closest(".immersive-mode");
+    if (regular && transport.previousElementSibling !== scene) {
+      scene.after(transport, steps, params, details);
+      details.append(readout);
+    } else if (!regular && transport.previousElementSibling === scene) {
+      scene.before(params, transport);
+      steps.remove();
+      readoutHome.append(readout);
+      details.remove();
+    }
+    syncSteps();
+  }
+  document.addEventListener("fullscreenchange", placePhoneControls);
+  new MutationObserver(placePhoneControls).observe($(".experiment-card"), { attributes: true, attributeFilter: ["class"] });
+
   /* ---------- 状态同步 ---------- */
   new MutationObserver(() => {
     renderQuickStart();
@@ -383,6 +570,7 @@
   });
 
   const onLayoutChange = () => {
+    placePhoneControls();
     queueFit();
     queueProblemSync();
     if (document.body.classList.contains("fullscreen-in-header") !== buttonsInHeader()) placeFullscreenButtons();
@@ -394,6 +582,7 @@
   headerQuery.addEventListener?.("change", onLayoutChange);
   window.addEventListener("resize", onLayoutChange);
 
+  placePhoneControls();
   renderQuickStart(true);
   queueProblemSync();
   placeFullscreenButtons();

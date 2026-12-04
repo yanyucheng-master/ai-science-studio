@@ -820,3 +820,144 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   .experiment-card:is(:fullscreen, .immersive-mode) .scene { grid-area: scene; height: auto !important; min-height: 0; overflow: auto; }
   .experiment-card:is(:fullscreen, .immersive-mode) .parameters { grid-area: params; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 4px 2px 0; }
 }
+
+.phone-only, .phone-loader { display: none; }
+.photo-choices { display: contents; }
+.generation-overlay.phone-loading, .ml-splash.phone-splash {
+  background: #fff;
+  border: 0;
+  box-shadow: none;
+  transition: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.ml-splash.phone-splash { width: 100%; height: 100%; align-content: center; justify-items: center; gap: 12px; color: #192433; font: 700 18px/1.4 system-ui, sans-serif; }
+.generation-overlay.phone-loading > :not(.phone-loader) { display: none; }
+.generation-overlay.phone-loading .phone-loader { display: grid; justify-items: center; gap: 12px; color: #33465a; font-size: 15px; }
+@media (prefers-reduced-motion: no-preference) {
+  .phone-loader img, .phone-splash img { animation: phone-flask-in 260ms ease-out both; }
+  @keyframes phone-flask-in { from { opacity: .35; transform: translateY(5px) scale(.92); } to { opacity: 1; transform: none; } }
+}
+
+/* A1 phone home and workspace. The actual controls move with the responsive layout,
+   so reading order and keyboard order follow the visible order. */
+:root body.phone-lab { --phone-ink: #182638; --phone-muted: #586879; --phone-line: #e1e7ec; --phone-accent: #225d93; background: #fff; }
+:root body.phone-lab .phone-only { display: inline-flex; }
+:root body.phone-lab .ambient, :root body.phone-lab .greeting-text,
+:root body.phone-lab :is(.subheading, .wide-prompt-title, .prompt-favorite-button, .grade-switch-header, .prompt-foot, .topbar .eyebrow),
+:root body.phone-lab .prompt-input-wrap .preset-picker { display: none; }
+:root body.phone-lab .main { padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+:root body.phone-lab .topbar { align-items: center; margin: 0 0 24px; }
+:root body.phone-lab .greeting-row { gap: 8px; }
+:root body.phone-lab .topbar h1 { font-size: 18px; letter-spacing: 0; color: var(--phone-ink); }
+:root body.phone-lab .top-actions { gap: 4px; padding: 0; }
+:root body.phone-lab .top-actions button { min-width: 44px; min-height: 44px; background: none; border: 0; box-shadow: none; }
+:root body.phone-lab .ai-entry-button .ai-wordmark { width: 24px; fill: var(--phone-accent); }
+:root body.phone-lab .topbar-logo { background: none; box-shadow: none; border: 0; }
+:root body.phone-lab :is(.prompt-panel, .mobile-quickstart, .experiment-card, .insight-column > .card) { border: 0; border-radius: 0; background: #fff; box-shadow: none; }
+:root body.phone-lab .prompt-panel { display: block; margin: 0 0 28px; padding: 0; overflow: visible; z-index: 3; }
+:root body.phone-lab .prompt-panel::after { content: none; }
+:root body.phone-lab .prompt-main { display: block; }
+:root body.phone-lab .prompt-label { margin: 0 0 14px; }
+:root body.phone-lab .prompt-label strong { font-size: clamp(23px, 6vw, 28px); letter-spacing: -.02em; line-height: 1.35; color: var(--phone-ink); }
+:root body.phone-lab .prompt-input-wrap { display: grid; position: relative; grid-template-columns: 1fr auto; grid-template-areas: "text text" "tools generate"; gap: 5px 12px; margin: 0; padding: 11px 12px 8px; border: 1px solid #cbd6df; border-radius: 15px; background: #fff; box-shadow: none; }
+:root body.phone-lab .prompt-input-wrap:focus-within { border-color: #6994b8; }
+:root body.phone-lab #questionInput { color: var(--phone-ink); background: transparent; }
+:root body.phone-lab .photo-tools { position: relative; justify-self: start; align-items: center; }
+:root body.phone-lab :is(.photo-picker,.generate-button) { min-height: 44px; align-items: center; justify-content: center; }
+:root body.phone-lab .photo-picker { padding: 0 6px; font-weight: 600; gap: 6px; color: var(--phone-muted); background: transparent; border: 0; }
+:root body.phone-lab .photo-picker svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+:root body.phone-lab .photo-choices { display: none; }
+:root body.phone-lab .photo-picker[aria-expanded="true"] + .photo-choices { display: flex; position: absolute; top: 100%; left: 0; z-index: 5; min-width: 150px; padding: 5px; gap: 2px; background: #fff; border: 1px solid var(--phone-line); border-radius: 12px; box-shadow: 0 6px 20px #172a4017; }
+:root body.phone-lab .photo-choices .photo-tool { display: inline-flex; width: auto; min-height: 44px; padding: 0 10px; align-items: center; gap: 5px; color: var(--phone-ink); background: transparent; }
+:root body.phone-lab #photoCameraButton::after { content: "拍照"; white-space: nowrap; }
+:root body.phone-lab #photoFileButton::after { content: "相册"; white-space: nowrap; }
+:root body.phone-lab .prompt-input-wrap .generate-button { height: 44px; color: #204665; background: #e4f1fb; border: 0; border-radius: 11px; box-shadow: none; }
+:root body.phone-lab .generate-button :is(svg, span) { color: inherit; }
+:root body.phone-lab .prompt-main .parse-feedback:empty { display: none; }
+
+:root body.phone-lab.awaiting-generation:not(.ai-tutor-route) .mobile-quickstart { display: block; margin: 0 0 20px; padding: 0; }
+:root body.phone-lab:not(.awaiting-generation) .mobile-quickstart,
+:root body.phone-lab:has(#instantExperiment:not([hidden])) .mobile-quickstart { display: none; }
+:root body.phone-lab .mq-head { align-items: center; margin-bottom: 2px; }
+:root body.phone-lab .mq-title { font-size: 21px; color: var(--phone-ink); }
+:root body.phone-lab .mq-library { min-height: 44px; padding: 0 2px 0 10px; background: none; color: var(--phone-accent); border: 0; }
+:root body.phone-lab .mq-filters { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--phone-line); }
+:root body.phone-lab .mq-filters select { width: auto; min-height: 44px; font: inherit; font-weight: 600; color: var(--phone-ink); background: #fff; border: 0; }
+:root body.phone-lab .mq-filters .subject-tabs { display: flex; flex: 1; gap: 0; min-width: 0; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+:root body.phone-lab .mq-filters .subject-tab { flex: 1; min-width: 0; min-height: 44px; padding: 0; justify-content: center; font-size: 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--phone-muted); box-shadow: none; }
+:root body.phone-lab .mq-filters .subject-tab.active { color: var(--phone-accent); border-bottom-color: currentColor; }
+:root body.phone-lab .mq-filters :is(.subject-tab i,.um-tab-glider) { display: none; }
+:root body.phone-lab .mq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+:root body.phone-lab .mq-item { position: relative; display: block; min-height: 72px; background: none; border: 0; border-bottom: 1px solid var(--phone-line); border-radius: 0; box-shadow: none; padding: 12px 27px 12px 0; }
+:root body.phone-lab .mq-item::after { content: "›"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: #728292; font: 24px/1 sans-serif; }
+:root body.phone-lab .mq-item { padding-left: 48px; }
+:root body.phone-lab .mq-item .history-visual { position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: #f3f7fa; filter: saturate(.55); }
+:root body.phone-lab .mq-item strong { color: var(--phone-ink); font-size: 16px; }
+:root body.phone-lab .mq-item small { color: var(--phone-muted); font-size: 13px; line-height: 1.5; }
+:root body.phone-lab .mobile-quickstart .ai-entry-button { display: flex; align-items: center; width: auto; min-height: 44px; margin-top: 8px; padding: 0 4px; color: var(--phone-accent); background: transparent; border: 0; box-shadow: none; }
+:root body.phone-lab .mobile-quickstart .ai-entry-button svg { display: none; }
+
+:root body.phone-lab:not(.awaiting-generation):not(.ai-tutor-route) :is(.main > .topbar, .main > .prompt-panel) { display: none; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) { display: flex; flex-direction: column; gap: 0; padding: 0; }
+:root body.phone-lab .experiment-card .card-header { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "back tools" "title more" "text text"; gap: 4px 8px; align-items: center; margin: 0 0 12px; }
+:root body.phone-lab .experiment-card .grade-tag { display: none; }
+:root body.phone-lab .experiment-card .title-row h2 { font-size: clamp(20px,5.5vw,26px); color: var(--phone-ink); }
+:root body.phone-lab .experiment-card .card-header > .header-tools { grid-area: tools; margin: 0; gap: 0; }
+:root body.phone-lab .experiment-card .header-tools button { min-width: 44px; min-height: 44px; }
+:root body.phone-lab .phone-back, :root body.phone-lab .problem-toggle, :root body.phone-lab .phone-params { align-items: center; background: none; border: 0; border-radius: 0; min-height: 44px; padding: 0 3px; color: var(--phone-accent); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; }
+:root body.phone-lab .phone-back { grid-area: back; justify-self: start; font-size: 15px; }
+:root body.phone-lab .experiment-card .problem-toggle:not([hidden]) { grid-area: more; justify-self: end; min-height: 44px; margin: 0; }
+:root body.phone-lab .experiment-card #experimentTitle { display: none; }
+:root body.phone-lab .experiment-card .phone-title { grid-area: title; margin: 0; }
+:root body.phone-lab .experiment-card #problemText:not(.is-expanded) { display: none; }
+:root body.phone-lab .experiment-card #problemText.is-expanded { display: block; max-height: none; margin: 0; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .subject-projectile .projectile-world { height: clamp(220px, 48svh, 460px); aspect-ratio: auto; background: #edf6fc; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .subject-projectile .projectile-lab { display: block; }
+:root body.phone-lab .phone-readout { display: none; }
+:root body.phone-lab .experiment-card:has(.subject-projectile) .phone-readout { display: block; }
+:root body.phone-lab .phone-readout summary { padding: 12px 2px; min-height: 44px; color: var(--phone-muted); }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) .transport { margin: 6px 0; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .transport button { min-width: 44px; min-height: 44px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card > .parameters { position: relative; margin: 0; padding: 6px 0; border-block: 1px solid var(--phone-line); gap: 4px; }
+:root body.phone-lab .experiment-card .parameters .parameter-label small { display: none; }
+:root body.phone-lab .parameters:has(.phone-params[aria-expanded="false"]) > .parameter:nth-child(2) { display: none; }
+:root body.phone-lab .phone-params { justify-self: end; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) > .parameters { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; }
+:root body.phone-lab .parameters > .phone-params { grid-column: 2; grid-row: 1; }
+:root body.phone-lab .parameters > .parameter:nth-child(2) { grid-column: 1 / -1; }
+:root body.phone-lab .parameters:has(.phone-params[aria-expanded="false"]) > .parameter:first-child:not(.is-choice-control):not(.is-number-control):not(.is-locked) > input[type="range"] { display: none; }
+:root body.phone-lab .experiment-card .parameters .number-control button { min-width: 44px; min-height: 44px; }
+:root body.phone-lab.subject-math-active:not(.subject-generic-template-active) .phone-params { display: none; }
+:root body.phone-lab.subject-math-active:not(.subject-generic-template-active) .parameters > .parameter:first-child > input[type="range"],
+:root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .parameters > .parameter:first-child:not(.is-choice-control):not(.is-number-control):not(.is-locked) > input[type="range"] { display: block; }
+:root body.phone-lab .experiment-card .transport .play-button { color: #225575; background: #e1f0fa; box-shadow: none; }
+:root.um-on body.phone-lab:not(.harmony-compat-mode) .experiment-card :is(#timeline, .parameter > input[type="range"])::-webkit-slider-runnable-track { height: 4px; }
+:root.um-on body.phone-lab:not(.harmony-compat-mode) .experiment-card :is(#timeline, .parameter > input[type="range"])::-webkit-slider-thumb { margin-top: calc((4px - var(--um-thumb)) / 2); }
+:root body.phone-lab .phone-steps { display: none; }
+:root body.phone-lab.experiment-step-playback .phone-steps { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 8px 0; }
+:root body.phone-lab .phone-steps button { min-height: 44px; padding: 0 14px; border: none; border-radius: 8px; background: #edf5fb; color: var(--phone-accent); }
+:root body.phone-lab .phone-steps button:disabled { opacity: .5; }
+:root body.phone-lab .insight-column { gap: 0; }
+:root body.phone-lab .phone-disclosure { width: 100%; min-height: 48px; align-items: center; justify-content: space-between; padding: 8px 2px; border: 0; border-top: 1px solid var(--phone-line); background: none; color: var(--phone-ink); font-weight: 600; }
+:root body.phone-lab .phone-disclosure::after { content: "⌄"; }
+:root body.phone-lab .phone-disclosure[aria-expanded="true"]::after { content: "⌃"; }
+:root body.phone-lab .phone-disclosure[aria-expanded="false"] + .card,
+:root body.phone-lab.awaiting-generation .phone-disclosure,
+:root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) :is(.phone-back,.phone-params,.phone-readout) { display: none; }
+:root body.phone-lab:not(.subject-math-active) .experiment-card:is(:fullscreen,.immersive-mode) .parameters > .parameter:nth-child(2),
+:root body.phone-lab.subject-generic-template-active .experiment-card:is(:fullscreen,.immersive-mode) .parameters > .parameter:nth-child(2) { display: grid; }
+@media (orientation: landscape) and (max-height: 500px) {
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(188px,31%); grid-template-rows: auto auto minmax(0,1fr);
+    grid-template-areas: "scene header" "scene transport" "scene params"; gap: 4px 12px;
+  }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .card-header { display: flex; flex-direction: column-reverse; align-items: stretch; margin: 0; }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .card-header .header-tools { justify-content: flex-end; }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .phone-title { font-size: 17px; }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .transport { min-width: 0; margin: 0; gap: 2px; }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .parameters { grid-template-columns: 1fr; align-content: start; overflow-y: auto; align-self: stretch; }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .parameters .parameter { display: grid; grid-template-columns: 1fr auto; gap: 0 4px; }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) #scene { align-self: stretch; overflow-y: auto; }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .subject-projectile .projectile-world { height: calc(100dvh - 28px); }
+}
