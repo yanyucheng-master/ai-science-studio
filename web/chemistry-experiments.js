@@ -280,9 +280,19 @@
   function solutionVisual(m){
     const labels = [m.w === 0 ? '无需称盐' : '称盐', '称水', '加入', '混匀'];
     const steps = labels.map((label, index) => `<li><button type="button" data-experiment-step="${index}" aria-label="查看第${index + 1}步：${label}">${index + 1} ${label}</button></li>`).join('');
+    const options = labels.map((label, index) =>
+      `<option value="${index}">第 ${index + 1}/${labels.length} 步 · ${label}</option>`).join('');
     return `<section class="chemistry-lab-scene chemistry-solution" aria-label="称盐、称水、加入与混匀步骤示意">
       <div class="chemistry-scene-heading"><strong>${m.w===0?'纯水（0%）':'氯化钠溶液配制'}</strong><span data-solution-stage>准备配料</span></div>
-      <nav class="solution-steps" aria-label="溶液配制四步"><ol class="solution-step-list">${steps}</ol><button type="button" data-experiment-reset>恢复原题</button></nav>
+      <nav class="solution-steps" aria-label="溶液配制四步">
+        <ol class="solution-step-list">${steps}</ol>
+        <div class="solution-phone-steps" data-no-formula>
+          <button type="button" data-solution-prev data-experiment-step="0" disabled>上一步</button>
+          <select data-solution-jump aria-label="选择配制步骤">${options}</select>
+          <button type="button" data-solution-next data-experiment-step="1">下一步</button>
+        </div>
+        <button type="button" data-experiment-reset>恢复原题</button>
+      </nav>
       <div class="solution-stations">
         <div class="solution-station"><span>称盐 · 托盘当前剩余</span><svg class="solution-apparatus" viewBox="0 0 180 155" role="img" aria-label="电子秤托盘上的白色纯NaCl">
           <path class="chemistry-glass" d="M25 98H155L145 113H35Z"/><g data-solution-salt>${[0,1,2,3,4,5,6].map(i=>`<rect class="chemistry-solid" x="${55+i*9}" y="${87-i%3*6}" width="8" height="8" rx="1"/>`).join('')}</g>
@@ -309,6 +319,13 @@
     const f = { ...solutionFrame(m, completionProgress[step]), step, stage: stages[step] };
     const text=(sel,value)=>{scene.querySelector(sel).textContent=value;};
     scene.dataset.mixtureMass=String(f.mixtureMass);scene.dataset.step=String(f.step);
+    const previous = scene.querySelector('[data-solution-prev]');
+    const next = scene.querySelector('[data-solution-next]');
+    scene.querySelector('[data-solution-jump]').value = String(step);
+    previous.disabled = step === 0;
+    next.disabled = step === stages.length - 1;
+    previous.dataset.experimentStep = String(step - 1);
+    next.dataset.experimentStep = String(step + 1);
     text('[data-solution-stage]',f.stage);text('[data-solution-progress]',`第${step+1}步`);text('[data-solution-salt-readout]',m.w===0?'无需称盐':grams(f.saltOnScale));text('[data-solution-water-readout]',grams(f.waterInCup));text('[data-solution-mixture-readout]',grams(f.mixtureMass));text('[data-solution-weighed]',grams(f.saltWeighed+f.waterWeighed));
     scene.querySelector('[data-solution-salt]').style.opacity=f.saltOnScale>0?'1':'0';scene.querySelector('[data-solution-crystals]').style.opacity=m.w>0&&f.saltAdded>0?String(1-f.mixed):'0';
     const liquid=(selector,fraction,height,bottom)=>{const el=scene.querySelector(selector);el.setAttribute('height',String(height*fraction));el.setAttribute('y',String(bottom-height*fraction));};

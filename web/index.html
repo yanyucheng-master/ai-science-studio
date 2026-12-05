@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="instant-experiment.css?v=20261018-instant-1">
   <link rel="stylesheet" href="tutor-focus.css?v=20261019-tutor-followups-1">
   <link rel="stylesheet" href="photo-question.css?v=20261031-photo-1">
-  <link rel="stylesheet" href="mobile.css?v=20261128-mobile-a1">
+  <link rel="stylesheet" href="mobile.css?v=20261205-phone-ui">
   <link rel="stylesheet" href="ui-motion.css?v=20261117-manual-steps-1">
   <link rel="stylesheet" href="menu-select.css?v=20261107-menu-select-1">
   <link rel="stylesheet" href="biology-cell-3d.css?v=20261204-cell-highlight-1">
@@ -106,15 +106,12 @@
           <div class="prompt-input-wrap">
             <textarea id="questionInput" rows="1" placeholder="请输入或粘贴一道理科题目" autocomplete="off" enterkeyhint="go" spellcheck="false" aria-label="输入理科题目">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>
             <span class="photo-tools">
-              <button type="button" class="phone-only photo-picker" aria-expanded="false" aria-controls="phonePhotoChoices">拍照识题</button>
-              <span class="photo-choices" id="phonePhotoChoices">
               <button class="input-tool photo-tool" id="photoCameraButton" type="button" aria-label="拍照识题" title="拍照识题">
                 <svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
               </button>
-              <button class="input-tool photo-tool" id="photoFileButton" type="button" aria-label="上传题目照片" title="上传题目照片">
+              <button class="input-tool photo-tool" id="photoFileButton" type="button" aria-label="从相册或文件选择题目照片" title="上传题目照片">
                 <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3.5 3.5 2.5-2.5L20 17"/></svg>
               </button>
-              </span>
             </span>
             <button class="preset-picker" id="physicsPresetToggle" type="button" aria-label="展开物理预设实验" aria-expanded="false" aria-controls="physicsPresetDropdown">
               <span class="preset-picker-label" aria-hidden="true">实验库</span>
@@ -723,9 +720,13 @@
                       <button type="button" id="cellResetButton">重置视角</button>
                       <button type="button" id="cellAutoButton" aria-pressed="false">自动观察</button>
                     </div>
+                    <details class="phone-cell-tools">
+                      <summary>视图工具</summary>
+                      <div class="phone-cell-settings"></div>
+                    </details>
                   </div>
                   <p id="cellRenderStatus" class="cell-render-status" role="status" hidden></p>
-                    <div class="cell-structure-tags" role="group" aria-label="细胞结构选择">
+                    <div class="cell-structure-tags" id="cellStructureChoices" role="group" aria-label="细胞结构选择">
                       <button type="button" class="cell-structure-tag wall-tag" data-organelle="cellWall" data-label="细胞壁" aria-label="细胞壁">细胞壁</button>
                       <button type="button" class="cell-structure-tag membrane-tag" data-organelle="cellMembrane" data-label="细胞膜" aria-label="细胞膜">细胞膜</button>
                       <button type="button" class="cell-structure-tag cytoplasm-tag" data-organelle="cytoplasm" data-label="细胞质" aria-label="细胞质">细胞质</button>
@@ -757,6 +758,7 @@
                     <strong id="cellDetailName">细胞核</strong>
                     <span id="cellDetailType">遗传控制中心</span>
                   </div>
+                  <button class="phone-cell-toggle" type="button" aria-controls="cellStructureChoices" aria-expanded="false">选择结构</button>
                   <dl>
                     <div><dt>主要作用</dt><dd id="cellDetailFunction">储存遗传信息，控制细胞生命活动</dd></div>
                     <div><dt>记忆要点</dt><dd id="cellDetailMemory">细胞核中含有 DNA</dd></div>
@@ -1126,7 +1128,7 @@
   <script src="math-experiments.js?v=20261030-acceptance-1"></script>
   <script src="unit-circle.js?v=20261108-diagram-fixes-1"></script>
   <script src="chemistry-extra.js?v=20261016-week2-1"></script>
-  <script src="chemistry-experiments.js?v=20261117-manual-steps-1"></script>
+  <script src="chemistry-experiments.js?v=20261205-phone-ui"></script>
   <script src="chemistry-equilibria.js?v=20261030-acceptance-1"></script>
   <script src="chemistry-equilibria-questions.js?v=20261030-acceptance-1"></script>
   <script src="chemistry-equilibria-experiments.js?v=20261117-manual-steps-1"></script>
@@ -1148,18 +1150,18 @@
   <script src="biology-leaf-disks.js?v=20261117-manual-steps-1"></script>
   <script src="photosynthesis-learning.js?v=20261117-manual-steps-1"></script>
   <script src="biology-cell-3d.js?v=20261204-cell-highlight-1"></script>
-  <script src="app.js?v=20261204-mobile-cn-units-1"></script>
+  <script src="app.js?v=20261205-phone-ui"></script>
   <script src="short-share-config.js?v=20261128-render-share-1"></script>
   <script src="experiment-share.js?v=20261128-render-share-1"></script>
   <script src="vendor/katex/katex.min.js?v=0.19.0"></script>
   <script src="vendor/katex/mhchem.min.js?v=0.19.0"></script>
   <script src="tutor-checks.js?v=20261011-tutor-round-1"></script>
-  <script src="ai-tutor.js?v=20261205-public-ai-1"></script>
+  <script src="ai-tutor.js?v=20261205-phone-ui-public-models"></script>
   <script src="instant-scene-renderer.js?v=20261020-incline-data-1"></script>
   <script src="instant-experiment.js?v=20261107-ui-motion-guard-1"></script>
   <script src="announcements.js?v=20261008-announcements-2"></script>
   <script src="photo-question.js?v=20261127-android-camera-1"></script>
-  <script src="mobile-shell.js?v=20261128-mobile-a1"></script>
+  <script src="mobile-shell.js?v=20261205-phone-ui"></script>
   <script src="ui-motion.js?v=20261128-mobile-a1"></script>
   <script src="menu-select.js?v=20261107-menu-select-1"></script>
 </body>

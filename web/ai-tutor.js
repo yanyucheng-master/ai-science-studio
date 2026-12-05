@@ -365,6 +365,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
 
   function storageFeedback(failed) {
     state.storageFailed = failed;
+    elements.workspace.classList.toggle("has-tutor-history", state.sessions.some(session => session.id !== state.sessionId));
     elements.storageStatus.textContent = failed
       ? "本机保存失败，刷新可能丢失本次内容" : "会话与草稿已保存在此浏览器";
     elements.storageStatus.classList.toggle("is-error", failed);
@@ -1843,6 +1844,12 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     elements.workspace.classList.toggle("is-compact-height", bounds.bottom - bounds.top < 550);
   }
 
+  let phoneTutorReturn = null;
+  let phoneTutorClosing = false;
+  function phoneReturnPoint() {
+    return { home: document.body.classList.contains("awaiting-generation"), scroll: window.scrollY };
+  }
+
   function updateRoute() {
     const wasRoute = state.route;
     state.route = window.location.hash.startsWith("#/ai-tutor");
@@ -1850,9 +1857,25 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     document.body.classList.toggle("ai-tutor-route", state.route);
     syncWorkspaceView();
     if (state.route) {
+      if (!wasRoute) {
+        phoneTutorReturn = history.state?.phoneTutor || (typeof phoneLabLayout === "function" && phoneLabLayout() ? phoneReturnPoint() : null);
+        elements.back.textContent = phoneTutorReturn?.home ? "返回首页" : "返回实验";
+        elements.workspace.classList.toggle("has-tutor-history", state.sessions.some(session => session.id !== state.sessionId));
+      }
       openWorkspace(false);
       updateContext(state.context || currentHostContext());
       if (!wasRoute) elements.input.focus({ preventScroll: true });
+    } else if (wasRoute && phoneTutorReturn) {
+      const origin = phoneTutorReturn;
+      phoneTutorReturn = null;
+      phoneTutorClosing = false;
+      state.open = false;
+      elements.grid?.classList.remove("ai-tutor-open");
+      elements.workspace.setAttribute("aria-hidden", "true");
+      const fallback = origin.home ? elements.entry : document.querySelector(".phone-back");
+      const trigger = state.viewReturnFocus;
+      (trigger?.isConnected && trigger !== document.body && trigger.getClientRects().length ? trigger : fallback)?.focus({ preventScroll: true });
+      window.scrollTo({ top: origin.scroll, behavior: "instant" });
     }
   }
 
@@ -1868,6 +1891,19 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
 
   function returnToExperiment() {
     state.floating = false;
+    if (phoneTutorReturn) {
+      if (history.state?.phoneTutor) {
+        if (!phoneTutorClosing) {
+          phoneTutorClosing = true;
+          history.back();
+        }
+      } else {
+        // A direct tutor link has no previous in-app page.
+        history.replaceState(history.state, "", location.pathname + location.search);
+        updateRoute();
+      }
+      return;
+    }
     window.location.hash = "";
     updateRoute();
     (state.viewReturnFocus?.isConnected ? state.viewReturnFocus : elements.entry)?.focus({ preventScroll: true });
@@ -1889,6 +1925,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
   }
 
   function closeWorkspace() {
+    if (state.route && phoneTutorReturn) { returnToExperiment(); return; }
     if (state.route) window.location.hash = "";
     state.floating = false;
     updateRoute();
@@ -1903,7 +1940,9 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     adoptContext(context);
     state.floating = false;
     if (!window.location.hash.startsWith("#/ai-tutor")) {
+      const origin = typeof phoneLabLayout === "function" && phoneLabLayout() ? phoneReturnPoint() : null;
       window.location.hash = "#/ai-tutor";
+      if (origin) history.replaceState({ ...history.state, phoneTutor: origin }, "");
     }
     updateRoute();
     elements.input.focus({ preventScroll: true });

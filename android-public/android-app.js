@@ -14,12 +14,14 @@
         else close.click();
         return true;
       }
+      if (document.body.classList.contains("ai-tutor-route")) {
+        document.querySelector("#aiTutorBackButton").click();
+        return true;
+      }
       if (document.querySelector(".immersive-mode")) {
         document.querySelector("#fullscreenButton").click();
         return true;
       }
-      const picker = document.querySelector('.photo-picker[aria-expanded="true"]');
-      if (picker) { picker.click(); return true; }
       const experimentBack = document.querySelector(".phone-back");
       if (experimentBack && document.body.matches(".phone-lab:not(.awaiting-generation):not(.ai-tutor-route)")) {
         experimentBack.click();

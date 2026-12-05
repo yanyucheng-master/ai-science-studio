@@ -822,7 +822,6 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 }
 
 .phone-only, .phone-loader { display: none; }
-.photo-choices { display: contents; }
 .generation-overlay.phone-loading, .ml-splash.phone-splash {
   background: #fff;
   border: 0;
@@ -852,7 +851,15 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab .topbar h1 { font-size: 18px; letter-spacing: 0; color: var(--phone-ink); }
 :root body.phone-lab .top-actions { gap: 4px; padding: 0; }
 :root body.phone-lab .top-actions button { min-width: 44px; min-height: 44px; background: none; border: 0; box-shadow: none; }
-:root body.phone-lab .ai-entry-button .ai-wordmark { width: 24px; fill: var(--phone-accent); }
+:root body.phone-lab .top-actions .ai-entry-button { display: inline-flex; width: auto; padding: 0 10px; align-items: center; color: var(--phone-accent); font-size: 14px; font-weight: 600; }
+:root body.phone-lab .top-actions .ai-entry-button .ai-wordmark { display: none; }
+:root body.phone-lab .ai-tutor-workspace.is-fullscreen .ai-tutor-heading-copy { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; }
+:root body.phone-lab .ai-tutor-heading-copy > :is(.online, p) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root body.phone-lab .ai-tutor-workspace.is-fullscreen .ai-tutor-header-actions > .ai-tutor-back,
+:root body.phone-lab .ai-tutor-workspace.is-fullscreen .ai-tutor-send { min-height: 44px; }
+:root body.phone-lab .ai-tutor-workspace:has(#aiTutorEmpty:not([hidden])) :is(.ai-tutor-footer, .ai-session-toolbar:not(:has(.is-error))),
+:root body.phone-lab .ai-tutor-workspace:not(.has-tutor-history):has(#aiTutorEmpty:not([hidden])) .ai-tutor-more,
+:root body.phone-lab .ai-tutor-workspace:has(#aiTutorEmpty:not([hidden])) .ai-tutor-more-panel > button:not(#aiTutorHistoryButton) { display: none; }
 :root body.phone-lab .topbar-logo { background: none; box-shadow: none; border: 0; }
 :root body.phone-lab :is(.prompt-panel, .mobile-quickstart, .experiment-card, .insight-column > .card) { border: 0; border-radius: 0; background: #fff; box-shadow: none; }
 :root body.phone-lab .prompt-panel { display: block; margin: 0 0 28px; padding: 0; overflow: visible; z-index: 3; }
@@ -864,12 +871,9 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab .prompt-input-wrap:focus-within { border-color: #6994b8; }
 :root body.phone-lab #questionInput { color: var(--phone-ink); background: transparent; }
 :root body.phone-lab .photo-tools { position: relative; justify-self: start; align-items: center; }
-:root body.phone-lab :is(.photo-picker,.generate-button) { min-height: 44px; align-items: center; justify-content: center; }
-:root body.phone-lab .photo-picker { padding: 0 6px; font-weight: 600; gap: 6px; color: var(--phone-muted); background: transparent; border: 0; }
-:root body.phone-lab .photo-picker svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-:root body.phone-lab .photo-choices { display: none; }
-:root body.phone-lab .photo-picker[aria-expanded="true"] + .photo-choices { display: flex; position: absolute; top: 100%; left: 0; z-index: 5; min-width: 150px; padding: 5px; gap: 2px; background: #fff; border: 1px solid var(--phone-line); border-radius: 12px; box-shadow: 0 6px 20px #172a4017; }
-:root body.phone-lab .photo-choices .photo-tool { display: inline-flex; width: auto; min-height: 44px; padding: 0 10px; align-items: center; gap: 5px; color: var(--phone-ink); background: transparent; }
+:root body.phone-lab .generate-button { min-height: 44px; align-items: center; justify-content: center; }
+:root body.phone-lab .prompt-input-wrap .photo-tool { display: inline-flex; width: auto; min-width: 44px; min-height: 44px; padding: 0 4px; align-items: center; justify-content: center; gap: 4px; border: 0; color: var(--phone-muted); background: transparent; line-height: 1.3; font-family: inherit; font-size: 14px; font-weight: 600; }
+:root body.phone-lab .photo-tool svg { width: 17px; height: 17px; }
 :root body.phone-lab #photoCameraButton::after { content: "拍照"; white-space: nowrap; }
 :root body.phone-lab #photoFileButton::after { content: "相册"; white-space: nowrap; }
 :root body.phone-lab .prompt-input-wrap .generate-button { height: 44px; color: #204665; background: #e4f1fb; border: 0; border-radius: 11px; box-shadow: none; }
@@ -895,8 +899,6 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab .mq-item .history-visual { position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: #f3f7fa; filter: saturate(.55); }
 :root body.phone-lab .mq-item strong { color: var(--phone-ink); font-size: 16px; }
 :root body.phone-lab .mq-item small { color: var(--phone-muted); font-size: 13px; line-height: 1.5; }
-:root body.phone-lab .mobile-quickstart .ai-entry-button { display: flex; align-items: center; width: auto; min-height: 44px; margin-top: 8px; padding: 0 4px; color: var(--phone-accent); background: transparent; border: 0; box-shadow: none; }
-:root body.phone-lab .mobile-quickstart .ai-entry-button svg { display: none; }
 
 :root body.phone-lab:not(.awaiting-generation):not(.ai-tutor-route) :is(.main > .topbar, .main > .prompt-panel) { display: none; }
 :root body.phone-lab:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) { display: flex; flex-direction: column; gap: 0; padding: 0; }
@@ -911,9 +913,26 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab .experiment-card #experimentTitle { display: none; }
 :root body.phone-lab .experiment-card .phone-title { grid-area: title; margin: 0; }
 :root body.phone-lab .experiment-card #problemText:not(.is-expanded) { display: none; }
+#phoneOriginalQuestion, :root body.phone-lab.phone-own-question .experiment-card #problemText { display: none; }
+:root body.phone-lab.phone-own-question .experiment-card:not(.immersive-mode):not(:fullscreen) #phoneOriginalQuestion {
+  display: -webkit-box;
+  grid-area: text;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  color: var(--phone-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+:root body.phone-lab.phone-own-question .experiment-card:not(.immersive-mode):not(:fullscreen) #phoneOriginalQuestion.is-expanded { display: block; }
 :root body.phone-lab .experiment-card #problemText.is-expanded { display: block; max-height: none; margin: 0; }
 :root body.phone-lab:not(.awaiting-generation) .experiment-card .subject-projectile .projectile-world { height: clamp(220px, 48svh, 460px); aspect-ratio: auto; background: #edf6fc; }
 :root body.phone-lab:not(.awaiting-generation) .experiment-card .subject-projectile .projectile-lab { display: block; }
+:root body.phone-lab .projectile-lab > #projectileResultText { display: block; padding: 7px 12px; color: var(--phone-ink); background: #eff6fc; font-size: 15px; font-variant-numeric: tabular-nums; }
+:root body.phone-lab .projectile-lab > #projectileResultText::before { content: "时间与水平位移"; margin-right: 10px; color: var(--phone-muted); font-size: 12px; font-weight: 500; }
 :root body.phone-lab .phone-readout { display: none; }
 :root body.phone-lab .experiment-card:has(.subject-projectile) .phone-readout { display: block; }
 :root body.phone-lab .phone-readout summary { padding: 12px 2px; min-height: 44px; color: var(--phone-muted); }
@@ -938,6 +957,105 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab.experiment-step-playback .phone-steps { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 8px 0; }
 :root body.phone-lab .phone-steps button { min-height: 44px; padding: 0 14px; border: none; border-radius: 8px; background: #edf5fb; color: var(--phone-accent); }
 :root body.phone-lab .phone-steps button:disabled { opacity: .5; }
+.solution-phone-steps { display: none; }
+:root body.phone-lab .experiment-card:has(.chemistry-solution) > .phone-steps,
+:root body.phone-lab .chemistry-solution .solution-step-list { display: none; }
+:root body.phone-lab .chemistry-solution { display: flex; flex-direction: column; }
+:root body.phone-lab .chemistry-solution .solution-steps { display: contents; }
+:root body.phone-lab .chemistry-solution [data-experiment-reset] { order: 1; align-self: flex-start; min-height: 44px; }
+:root body.phone-lab .solution-phone-steps {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  margin: 8px 0;
+}
+:root body.phone-lab .solution-phone-steps :is(button, select) {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--phone-line);
+  border-radius: 8px;
+  background: white;
+  color: var(--phone-accent);
+  font: inherit;
+  font-size: 14px;
+}
+:root body.phone-lab .solution-phone-steps select { font-weight: 650; }
+:root body.phone-lab .solution-phone-steps button:disabled { opacity: .45; }
+:root body.phone-lab .chemistry-solution .solution-stations { display: block; margin: 0 0 12px; }
+:root body.phone-lab .chemistry-solution .solution-station {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) minmax(96px, 42%);
+  align-content: center;
+  min-height: 126px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #f0f6fc;
+}
+:root body.phone-lab .chemistry-solution[data-step="0"] .solution-station:nth-child(1),
+:root body.phone-lab .chemistry-solution[data-step="1"] .solution-station:nth-child(2),
+:root body.phone-lab .chemistry-solution:is([data-step="2"],[data-step="3"]) .solution-station:nth-child(3) { display: grid; }
+:root body.phone-lab .chemistry-solution .solution-station > span { align-self: end; font-size: 14px; }
+:root body.phone-lab .chemistry-solution .solution-station > strong { align-self: start; font-size: 21px; }
+:root body.phone-lab .chemistry-solution .solution-apparatus { grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: center; width: 100%; max-height: 116px; }
+:root body.phone-lab .solution-station .chemistry-liquid { stroke: #839cad; stroke-width: 1.8; }
+.phone-cell-tools, .phone-cell-toggle { display: none; }
+:root body.phone-lab .phone-plant .cell-viewer-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+:root body.phone-lab .phone-plant .cell-viewer-head > span,
+:root body.phone-lab .phone-plant .cell-selection-badge,
+:root body.phone-lab .phone-plant .cell-interaction-hint { display: none; }
+:root body.phone-lab .phone-plant .phone-cell-tools { display: block; margin-left: auto; }
+:root body.phone-lab .phone-plant :is(.cell-view-toggle, .cell-cut-toggle, .cell-level-toggle) button,
+:root body.phone-lab .phone-plant :is(.cell-viewer-actions button, .cell-structure-tag, .phone-cell-toggle, .phone-cell-tools summary) {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 14px;
+}
+:root body.phone-lab .phone-plant :is(.cell-view-toggle, .cell-cut-toggle) button { padding: 0 4px; }
+:root body.phone-lab .phone-plant :is(.phone-cell-tools summary, .phone-cell-toggle) {
+  align-content: center;
+  padding: 0 8px;
+  color: var(--phone-accent);
+  background: white;
+  border: 1px solid var(--phone-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+:root body.phone-lab .phone-plant .phone-cell-settings {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: 100%;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--phone-line);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 4px 14px #20385022;
+}
+:root body.phone-lab .phone-plant .phone-cell-settings > * { margin: 0; }
+:root body.phone-lab .phone-plant .cell-detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 4px;
+}
+:root body.phone-lab .phone-plant .cell-detail-title { gap: 2px 8px; }
+:root body.phone-lab .phone-plant .cell-detail-card dd { font-size: 14px; }
+:root body.phone-lab .phone-plant .phone-cell-toggle { display: block; grid-column: 2; grid-row: 1; }
+:root body.phone-lab .phone-plant .cell-detail-card :is(dl, .cell-structure-tags) { grid-column: 1 / -1; }
+:root body.phone-lab .phone-plant .cell-detail-card:has(.phone-cell-toggle[aria-expanded="false"]) .cell-structure-tags { display: none; }
 :root body.phone-lab .insight-column { gap: 0; }
 :root body.phone-lab .phone-disclosure { width: 100%; min-height: 48px; align-items: center; justify-content: space-between; padding: 8px 2px; border: 0; border-top: 1px solid var(--phone-line); background: none; color: var(--phone-ink); font-weight: 600; }
 :root body.phone-lab .phone-disclosure::after { content: "⌄"; }
@@ -960,4 +1078,41 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .parameters .parameter { display: grid; grid-template-columns: 1fr auto; gap: 0 4px; }
   :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) #scene { align-self: stretch; overflow-y: auto; }
   :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .subject-projectile .projectile-world { height: calc(100dvh - 28px); }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode):has(.scene.subject-biology .phone-plant) {
+    grid-template: "header" auto "scene" minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode):has(.scene.subject-biology .phone-plant) .card-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .subject-biology .biology-stage:has(.phone-plant) {
+    height: 100%;
+    padding: 0;
+  }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .phone-plant {
+    height: 100%;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .phone-plant .cell-viewer {
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 4px 8px;
+  }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .phone-plant .plant-cell-viewport {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .phone-plant .cell-detail-card {
+    align-content: start;
+    overflow-y: auto;
+  }
+  :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .phone-plant .cell-model-note {
+    grid-column: 2;
+  }
 }

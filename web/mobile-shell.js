@@ -87,20 +87,19 @@
   const subjectTabs = $(".subject-tabs");
   const filterHome = subjectTabs.parentNode;
   const tutorEntry = $("#aiTutorEntryButton");
-  const topActions = tutorEntry.parentElement;
   const tutorLabel = document.createElement("span");
   tutorLabel.className = "phone-only";
-  tutorLabel.textContent = "问 AI 导师";
+  tutorLabel.textContent = "问导师";
   tutorEntry.append(tutorLabel);
   let showAll = false;
   let homeView = null;
   let selectingPreset = false;
   const shelfIcons = { brake: "brake", projectile: "gravity", boardSlider: "brake", circuit: "circuit", solenoid: "solenoid", 物理: "physics", 化学: "flask", 数学: "math", 生物: "cell" };
-  function rememberHome() {
-    homeView = { subject: state.subject, draft: input.value, scroll: scrollY, focus: document.activeElement, showAll };
+  function rememberHome(source) {
+    homeView = { source, subject: state.subject, draft: input.value, scroll: scrollY, focus: document.activeElement, showAll };
   }
   $("#generateButton").addEventListener("click", () => {
-    if (phoneLabLayout() && !selectingPreset && !state.hasGenerated) rememberHome();
+    if (phoneLabLayout() && !selectingPreset && !state.hasGenerated) rememberHome("question");
   }, true);
   levelSelect.addEventListener("change", () => setGradeLevel(levelSelect.value));
   let quickKey = "";
@@ -153,7 +152,7 @@
     const option = PRESET_OPTIONS.find(node => node.dataset.preset === item.dataset.quickPreset && node.dataset.subject === state.subject);
     if (!option || typeof applyPhysicsPresetChoice !== "function") return;
     if ($("#generateButton").classList.contains("loading")) return;
-    rememberHome();
+    rememberHome("library");
     selectingPreset = true;
     try {
       applyPhysicsPresetChoice(option);
@@ -188,24 +187,30 @@
 
   /* ---------- 题干折叠 ---------- */
   const problem = $("#problemText");
+  const originalProblem = document.createElement("p");
+  originalProblem.id = "phoneOriginalQuestion";
+  problem.after(originalProblem);
   const problemToggle = document.createElement("button");
   problemToggle.type = "button";
   problemToggle.className = "problem-toggle";
   problemToggle.hidden = true;
   problemToggle.setAttribute("aria-controls", "problemText");
-  problem?.after(problemToggle);
+  originalProblem.after(problemToggle);
   let problemFrame = 0;
 
   function syncProblemToggle() {
     problemFrame = 0;
     if (!problem) return;
-    const expanded = problem.classList.contains("is-expanded");
+    const own = document.body.classList.contains("phone-own-question");
+    const visibleProblem = own ? originalProblem : problem;
+    const expanded = visibleProblem.classList.contains("is-expanded");
     if (!phoneLabLayout()) {
       problemToggle.hidden = true;
       return;
     }
     problemToggle.hidden = false;
-    problemToggle.textContent = expanded ? "收起题目" : "查看题目";
+    problemToggle.setAttribute("aria-controls", visibleProblem.id);
+    problemToggle.textContent = expanded ? "收起题目" : own ? "展开原题" : "查看题目";
     problemToggle.setAttribute("aria-expanded", String(expanded));
   }
 
@@ -215,7 +220,8 @@
   }
 
   problemToggle.addEventListener("click", () => {
-    problem.classList.toggle("is-expanded");
+    const visibleProblem = document.body.classList.contains("phone-own-question") ? originalProblem : problem;
+    visibleProblem.classList.toggle("is-expanded");
     syncProblemToggle();
   });
   if (problem) {
@@ -401,10 +407,22 @@
 
   const back = $(".phone-back");
   let inPhoneExperiment = false;
+  function setQuestionOrigin(own) {
+    document.body.classList.toggle("phone-own-question", own);
+    originalProblem.textContent = own ? homeView?.draft || state.generatedQuestion : "";
+    originalProblem.classList.remove("is-expanded");
+    back.textContent = own ? "‹ 返回改题" : "‹ 实验库";
+    back.setAttribute("aria-label", own ? "返回改题" : "返回实验库");
+    $(".mobile-dock-edit span", dock).textContent = own ? "改题" : "换题";
+    queueProblemSync();
+  }
   window.addEventListener("masterlab:phone-experiment-open", () => {
     if (isExperimentShareRoute() || location.hash) return;
+    const own = homeView?.source === "question";
+    if (own) homeView.draft = state.generatedQuestion;
+    setQuestionOrigin(own);
     if (!history.state?.phoneExperiment) {
-      history.pushState({ ...history.state, phoneExperiment: state.subject }, "");
+      history.pushState({ ...history.state, phoneExperiment: state.subject, phoneOwnQuestion: own }, "");
     }
     inPhoneExperiment = true;
   });
@@ -413,6 +431,8 @@
     inPhoneExperiment = false;
     saveCurrentSubjectSnapshot();
     const previous = homeView;
+    const editing = document.body.classList.contains("phone-own-question");
+    setQuestionOrigin(false);
     applyWaitingState(previous?.subject || state.subject);
     input.value = previous?.draft || "";
     closeDisclosures();
@@ -420,7 +440,7 @@
     quickKey = `${state.subject}|${state.gradeLevel}`;
     renderQuickStart(true);
     const origin = previous?.focus;
-    const target = origin?.dataset.quickPreset ? quickGrid.querySelector(`[data-quick-preset="${CSS.escape(origin.dataset.quickPreset)}"]`)
+    const target = editing ? input : origin?.dataset.quickPreset ? quickGrid.querySelector(`[data-quick-preset="${CSS.escape(origin.dataset.quickPreset)}"]`)
       : origin?.isConnected && !origin.matches("body") ? origin : quickLibrary;
     target?.focus({ preventScroll: true });
     window.scrollTo({ top: previous?.scroll || 0, behavior: "instant" });
@@ -438,29 +458,15 @@
     returnToLibrary();
   });
   window.addEventListener("popstate", event => {
-    if (location.hash || isExperimentShareRoute()) return;
+    if (location.hash || isExperimentShareRoute() || document.body.classList.contains("ai-tutor-route")) return;
     const subject = event.state?.phoneExperiment;
     if (subject && state.generatedSubjects.has(subject)) {
+      if (inPhoneExperiment && state.hasGenerated && state.subject === subject) return;
       inPhoneExperiment = true;
+      setQuestionOrigin(Boolean(event.state.phoneOwnQuestion));
       if (!state.hasGenerated || state.subject !== subject) applySubject(subject, true, { restore: true });
       focusExperimentCard();
     } else if (inPhoneExperiment) returnToLibrary();
-  });
-
-  const photoPicker = $(".photo-picker");
-  photoPicker.prepend($("#photoCameraButton svg").cloneNode(true));
-  function closePhotoPicker() { photoPicker.setAttribute("aria-expanded", "false"); }
-  photoPicker.addEventListener("click", () => {
-    photoPicker.setAttribute("aria-expanded", String(photoPicker.getAttribute("aria-expanded") !== "true"));
-  });
-  document.addEventListener("click", event => {
-    if (!event.target.closest(".photo-picker")) closePhotoPicker();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && photoPicker.getAttribute("aria-expanded") === "true") {
-      closePhotoPicker();
-      photoPicker.focus();
-    }
   });
 
   const params = $(".experiment-card > .parameters");
@@ -470,6 +476,7 @@
   details.innerHTML = "<summary>实验读数</summary>";
   const readout = $(".projectile-readout");
   const readoutHome = readout.parentElement;
+  const liveResult = $("#projectileResultText");
   const title = $("#experimentTitle");
   const phoneTitle = document.createElement("h2");
   phoneTitle.className = "phone-only phone-title";
@@ -533,23 +540,62 @@
     more.textContent = "更多参数";
     details.open = false;
     insightButtons.forEach(button => button.setAttribute("aria-expanded", "false"));
+    cellTools.open = false;
+    structuresToggle.setAttribute("aria-expanded", "false");
   }
+
+  const explorer = $(".cell-explorer");
+  const cellModel = $("#plantCellModel");
+  const cellViewport = $("#plantCellViewport");
+  const cellDetail = $("#cellDetailCard");
+  const cellChoices = $("#cellStructureChoices");
+  const structuresToggle = $(".phone-cell-toggle", cellDetail);
+  const cellTools = $(".phone-cell-tools", explorer);
+  const cellLevel = $(".cell-level-toggle", explorer);
+  const cellActions = $(".cell-viewer-actions", explorer);
+  function placeCellControls() {
+    const compact = phoneLabLayout() && cellModel.classList.contains("plant-cell-mode");
+    if (explorer.classList.contains("phone-plant") === compact) return;
+    explorer.classList.toggle("phone-plant", compact);
+    cellTools.open = false;
+    structuresToggle.setAttribute("aria-expanded", "false");
+    if (compact) {
+      $(".phone-cell-settings", cellTools).append(cellLevel, cellActions);
+      cellDetail.append(cellChoices);
+    } else {
+      cellTools.before(cellLevel, cellActions);
+      cellViewport.before(cellChoices);
+    }
+  }
+  new MutationObserver(placeCellControls).observe(cellModel, { attributes: true, attributeFilter: ["class"] });
+  structuresToggle.addEventListener("click", () => {
+    const open = structuresToggle.getAttribute("aria-expanded") === "true";
+    structuresToggle.setAttribute("aria-expanded", String(!open));
+  });
+  function finishStructureChoice() {
+    if (!explorer.classList.contains("phone-plant")) return;
+    structuresToggle.setAttribute("aria-expanded", "false");
+    structuresToggle.focus({ preventScroll: true });
+    if (cellViewport.getBoundingClientRect().top < 0) cellViewport.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  cellChoices.querySelectorAll(".cell-structure-tag").forEach(button => button.addEventListener("click", finishStructureChoice));
 
   function placePhoneControls() {
     const phone = phoneLabLayout();
     document.body.classList.toggle("phone-lab", phone);
+    placeCellControls();
     if (phone && subjectTabs.parentNode !== filters) filters.append(subjectTabs);
     if (!phone && subjectTabs.parentNode !== filterHome) filterHome.prepend(subjectTabs);
-    if (phone && tutorEntry.parentNode !== quick) quick.append(tutorEntry);
-    if (!phone && tutorEntry.parentNode !== topActions) topActions.insertBefore(tutorEntry, $("#announcementsButton"));
     const regular = phone && !document.fullscreenElement && !scene.closest(".immersive-mode");
     if (regular && transport.previousElementSibling !== scene) {
       scene.after(transport, steps, params, details);
       details.append(readout);
+      readoutHome.append(liveResult);
     } else if (!regular && transport.previousElementSibling === scene) {
       scene.before(params, transport);
       steps.remove();
       readoutHome.append(readout);
+      readout.firstElementChild.after(liveResult);
       details.remove();
     }
     syncSteps();

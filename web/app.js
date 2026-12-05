@@ -3674,6 +3674,10 @@ function seekExperimentStep(index) {
   return true;
 }
 
+elements.genericPhysicsVisual?.addEventListener("change", event => {
+  if (event.target.matches("[data-solution-jump]")) seekExperimentStep(Number(event.target.value));
+});
+
 elements.genericPhysicsVisual?.addEventListener("click", event => {
   const reset = event.target.closest?.("[data-experiment-reset]");
   if (state.hasGenerated && reset) {
