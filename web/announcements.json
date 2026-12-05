@@ -2,6 +2,17 @@
   "version": 1,
   "announcements": [
     {
+      "id": "20261205-public-ai-models",
+      "revision": 1,
+      "date": "2026-12-05",
+      "title": "手机 AI 导师新增公益模型选择",
+      "summary": "点 AI 烧瓶即可使用默认的 DeepSeek 问答，无需配置个人密钥。",
+      "details": [
+        "公益 Kimi 开放时，弹窗显示「限时免费」，可切换到 Kimi K3.1 Pro Highspeed。",
+        "公益 Kimi 暂不可用或达到用量上限时，本次问答会提示并改用公益 DeepSeek。"
+      ]
+    },
+    {
       "id": "20261204-cell-3d-highlight",
       "revision": 1,
       "date": "2026-12-04",
