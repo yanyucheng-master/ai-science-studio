@@ -1,0 +1,22 @@
+[
+  ["I-1", "male", "affected", ["XbY"]],
+  ["I-2", "female", "normal", ["XBXB", "XBXb"]],
+  ["II-1", "female", "normal", ["XBXB", "XBXb"]],
+  ["II-2", "male", "normal", ["XBY"]],
+  ["II-3", "female", "normal", ["XBXb"]],
+  ["II-4", "male", "normal", ["XBY"]],
+  ["II-5", "female", "normal", ["XBXb"]],
+  ["II-6", "male", "normal", ["XBY"]],
+  ["III-1", "female", "normal", ["XBXB", "XBXb"]],
+  ["III-2", "male", "normal", ["XBY"]],
+  ["III-3", "female", "normal", ["XBXB", "XBXb"]],
+  ["III-4", "female", "normal", ["XBXB", "XBXb"]],
+  ["III-5", "male", "normal", ["XBY"]],
+  ["III-6", "male", "affected", ["XbY"]],
+  ["III-7", "male", "affected", ["XbY"]],
+  ["III-8", "male", "normal", ["XBY"]],
+  ["III-9", "female", "normal", ["XBXB", "XBXb"]],
+  ["III-10", "female", "normal", ["XBXB", "XBXb"]],
+  ["III-11", "female", "normal", ["XBXB", "XBXb"]],
+  ["III-12", "male", "affected", ["XbY"]]
+]
