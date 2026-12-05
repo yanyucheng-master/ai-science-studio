@@ -2,6 +2,16 @@
   "version": 1,
   "announcements": [
     {
+      "id": "20261206-tutor-icons",
+      "revision": 1,
+      "date": "2026-12-06",
+      "title": "修复了已知问题",
+      "summary": "修正了「关键追问」和 AI 问答栏的烧瓶图标。",
+      "details": [
+        "移除烧瓶图标的重复边框，修正图案缩在按钮中央的问题。"
+      ]
+    },
+    {
       "id": "20261205-public-ai-models",
       "revision": 2,
       "date": "2026-12-05",

@@ -1862,22 +1862,14 @@ input[type="range"] {
   flex: 0 0 var(--mentor-mark-size);
   place-items: center;
   isolation: isolate;
+  padding: 0;
   outline: none;
-  border: 0;
+  border: 1px solid #dce6f7;
   border-radius: var(--mentor-mark-radius);
-  background: transparent;
+  background: #fff;
+  box-shadow: 0 10px 22px rgba(31, 91, 236, .14);
   transform: translateZ(0);
   transition: transform .34s cubic-bezier(.2, .8, .2, 1), box-shadow .34s ease;
-}
-
-.mentor-mark::after {
-  position: absolute;
-  inset: 5%;
-  z-index: -1;
-  border-radius: calc(var(--mentor-mark-radius) - 1px);
-  box-shadow: 0 12px 27px rgba(34, 81, 183, .3);
-  content: "";
-  pointer-events: none;
 }
 
 .mentor-mark-aura {
@@ -2014,10 +2006,6 @@ input[type="range"] {
 }
 
 /* 关键追问：轨道烧瓶标志（品牌目录 assets/brand/orbit-flask-2026-10-04） */
-.mentor-mark-orbit::after {
-  box-shadow: 0 10px 22px rgba(31, 91, 236, .14);
-}
-
 .mentor-mark-orbit .mentor-mark-aura {
   background:
     radial-gradient(circle at 35% 42%, rgba(116, 173, 251, .42), transparent 58%),
@@ -2143,7 +2131,7 @@ input[type="range"] {
   font-size: 13px;
 }
 
-.mentor-head > button {
+#mentorExpandButton {
   display: grid;
   width: 28px;
   height: 28px;
@@ -2154,7 +2142,7 @@ input[type="range"] {
   background: #fff;
 }
 
-.mentor-head > button svg {
+#mentorExpandButton svg {
   width: 12px;
 }
 
@@ -7663,16 +7651,11 @@ body.fullscreen-lock {
 }
 
 .demo-mode .mentor-head {
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: auto 1fr auto;
 }
 
-.demo-mode .mentor-head > button {
+.demo-mode #mentorExpandButton {
   display: none;
-}
-
-.demo-mode .mentor-mark-compact {
-  transform: scale(0.82);
-  transform-origin: left center;
 }
 
 .demo-mode .mentor-head h3 {
