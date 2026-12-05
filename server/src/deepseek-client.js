@@ -1,4 +1,4 @@
-import { config, DEEPSEEK_OFFICIAL_MODEL } from './config.js';
+import { config, DEEPSEEK_OFFICIAL_MODEL, KIMI_PUBLIC_MODEL } from './config.js';
 import { latestTutorQuestion, isTargetedTutorFollowUp as isTargetedFollowUp } from './protocol.js';
 import { parseModelJson } from './model-json.js';
 
@@ -176,12 +176,13 @@ function answerError(message, reason, retryable) {
   return error;
 }
 
-export class DeepSeekClient {
-  constructor(options = {}) {
-    this.apiKey = options.apiKey ?? config.deepSeekApiKey;
-    this.baseUrl = options.baseUrl ?? config.deepSeekBaseUrl;
-    this.model = DEEPSEEK_OFFICIAL_MODEL.id;
-    this.timeoutMs = options.timeoutMs ?? config.thinkingTimeoutMs;
+class ChatCompletionsClient {
+  constructor(provider, options) {
+    this.provider = provider;
+    this.apiKey = options.apiKey;
+    this.baseUrl = options.baseUrl;
+    this.model = provider.model.id;
+    this.timeoutMs = options.timeoutMs;
     this.fetchImpl = options.fetchImpl ?? globalThis.fetch;
     this.activeRequests = 0;
     this.maxConcurrentRequests = options.maxConcurrentRequests ?? config.maxConcurrentAiRequests;
@@ -216,7 +217,7 @@ export class DeepSeekClient {
     const history = input.history.map((item) => ({ role: item.role, content: item.content }));
     // The history budget can start at an answer; keep that answer, but let the
     // conversation open with the student's question as chat models expect.
-    if (history[0]?.role === 'assistant') {
+    if (!this.provider.historyAsContext && history[0]?.role === 'assistant') {
       history.unshift({ role: 'user', content: input.context?.originalQuestion || '（继续之前的讨论）' });
     }
     const guardrails = buildTutorGuardrails(input);
@@ -226,11 +227,14 @@ export class DeepSeekClient {
       responseLevel: input.responseLevel,
       subject: input.context.subject,
       context: input.context,
-      guardrails
+      guardrails,
+      // Kimi requires reasoning_content when replaying its assistant messages.
+      // Send the sanitized transcript as reference data, including after a model switch.
+      ...(this.provider.historyAsContext ? { conversationHistory: history } : {})
     };
     return this.#requestJson([
       { role: 'system', content: CHAT_SYSTEM_PROMPT },
-      ...history,
+      ...(this.provider.historyAsContext ? [] : history),
       {
         role: 'user',
         content: [
@@ -245,10 +249,10 @@ export class DeepSeekClient {
 
   async #requestJson(messages, options = {}) {
     if (!this.configured) {
-      throw new Error('DeepSeek API key is not configured');
+      throw new Error('AI API key is not configured');
     }
     if (this.activeRequests >= this.maxConcurrentRequests) {
-      const error = new Error('DeepSeek concurrency limit reached');
+      const error = new Error('AI concurrency limit reached');
       error.code = 'AI_BUSY';
       error.retryable = false;
       throw error;
@@ -256,12 +260,13 @@ export class DeepSeekClient {
     this.activeRequests += 1;
     try {
       const startedAt = Date.now();
-      let lastError = new Error('DeepSeek request failed');
-      for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+      let lastError = new Error('AI request failed');
+      const maxAttempts = this.provider.maxAttempts;
+      for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
         try {
           return await this.#singleRequest(messages, options);
         } catch (error) {
-          lastError = error instanceof Error ? error : new Error('Unknown DeepSeek error');
+          lastError = error instanceof Error ? error : new Error('Unknown AI error');
           lastError.attempts = attempt + 1;
           if (lastError.retryable === false) {
             break;
@@ -277,7 +282,7 @@ export class DeepSeekClient {
           if (options.signal?.aborted) {
             break;
           }
-          if (lastError.reason === 'UPSTREAM_OVERLOADED' && attempt + 1 < MAX_ATTEMPTS) {
+          if (lastError.reason === 'UPSTREAM_OVERLOADED' && attempt + 1 < maxAttempts) {
             await new Promise((resolve) => setTimeout(resolve, this.overloadRetryDelayMs * (attempt + 1)));
           }
           if (options.signal?.aborted) {
@@ -309,15 +314,13 @@ export class DeepSeekClient {
         body: JSON.stringify({
           model: this.model,
           messages,
-          thinking: { type: 'enabled' },
           response_format: { type: 'json_object' },
-          max_tokens: config.deepSeekMaxTokens,
-          reasoning_effort: DEEPSEEK_OFFICIAL_MODEL.reasoningEffort
+          ...this.provider.requestParameters
         }),
         signal: controller.signal
       });
       if (!response.ok) {
-        const error = new Error(`DeepSeek HTTP ${response.status}`);
+        const error = new Error(`AI upstream HTTP ${response.status}`);
         error.status = response.status;
         error.reason = `HTTP_${response.status}`;
         error.code = response.status === 401 || response.status === 403
@@ -336,7 +339,7 @@ export class DeepSeekClient {
         // A connection dropped while reading is a network failure; only a body
         // that arrived but is not JSON counts as an unusable answer.
         if (controller.signal.aborted || error?.name === 'AbortError') throw error;
-        if (error instanceof SyntaxError) throw answerError('DeepSeek returned invalid response JSON', 'BAD_PAYLOAD', true);
+        if (error instanceof SyntaxError) throw answerError('AI returned invalid response JSON', 'BAD_PAYLOAD', true);
         throw networkError(error);
       }
       const choice = payload?.choices?.[0];
@@ -345,12 +348,12 @@ export class DeepSeekClient {
         // Provider overload is transient; a cut-off or filtered answer would
         // only repeat at full cost, so it is reported instead of retried.
         throw finishReason === 'insufficient_system_resource'
-          ? answerError('DeepSeek lacked capacity for this answer', 'UPSTREAM_OVERLOADED', true)
-          : answerError('DeepSeek returned an incomplete answer',
+          ? answerError('AI lacked capacity for this answer', 'UPSTREAM_OVERLOADED', true)
+          : answerError('AI returned an incomplete answer',
             finishReason === 'length' ? 'TRUNCATED' : finishReason === 'content_filter' ? 'CONTENT_FILTERED' : 'INCOMPLETE', false);
       }
-      if (payload?.model !== this.model && payload?.model !== DEEPSEEK_OFFICIAL_MODEL.version) {
-        const error = new Error('DeepSeek returned an unexpected model');
+      if (payload?.model !== this.model && !(this.provider.model.version && payload?.model === this.provider.model.version)) {
+        const error = new Error('AI returned an unexpected model');
         error.code = 'AI_MODEL_MISMATCH';
         error.reason = 'MODEL_MISMATCH';
         error.retryable = false;
@@ -358,11 +361,11 @@ export class DeepSeekClient {
       }
       const content = choice.message?.content;
       if (typeof content !== 'string' || content.trim().length === 0) {
-        throw answerError('DeepSeek returned empty content', 'EMPTY_CONTENT', true);
+        throw answerError('AI returned empty content', 'EMPTY_CONTENT', true);
       }
       const parsed = parseModelJson(content);
       if (!parsed) {
-        throw answerError('DeepSeek returned invalid JSON', 'INVALID_JSON', true);
+        throw answerError('AI returned invalid JSON', 'INVALID_JSON', true);
       }
       return parsed;
     } catch (error) {
@@ -379,7 +382,7 @@ export class DeepSeekClient {
         throw goneError;
       }
       if (controller.signal.aborted || (error instanceof Error && error.name === 'AbortError')) {
-        const timeoutError = new Error(`DeepSeek request timed out after ${timeoutMs}ms`);
+        const timeoutError = new Error(`AI request timed out after ${timeoutMs}ms`);
         timeoutError.code = 'AI_TIMEOUT';
         timeoutError.reason = 'TIMEOUT';
         timeoutError.retryable = false;
@@ -390,5 +393,49 @@ export class DeepSeekClient {
       clearTimeout(timer);
       options.signal?.removeEventListener('abort', abandon);
     }
+  }
+}
+
+export class DeepSeekClient extends ChatCompletionsClient {
+  constructor(options = {}) {
+    super({
+      model: DEEPSEEK_OFFICIAL_MODEL,
+      maxAttempts: MAX_ATTEMPTS,
+      requestParameters: {
+        thinking: { type: 'enabled' },
+        max_tokens: config.deepSeekMaxTokens,
+        reasoning_effort: DEEPSEEK_OFFICIAL_MODEL.reasoningEffort
+      }
+    }, {
+      ...options,
+      apiKey: options.apiKey ?? config.deepSeekApiKey,
+      baseUrl: options.baseUrl ?? config.deepSeekBaseUrl,
+      timeoutMs: options.timeoutMs ?? config.thinkingTimeoutMs
+    });
+  }
+}
+
+export class KimiClient extends ChatCompletionsClient {
+  constructor(options = {}) {
+    super({
+      model: KIMI_PUBLIC_MODEL,
+      historyAsContext: true,
+      maxAttempts: 1,
+      requestParameters: {
+        max_tokens: 8192,
+        reasoning_effort: KIMI_PUBLIC_MODEL.reasoningEffort
+      }
+    }, {
+      ...options,
+      apiKey: options.apiKey ?? config.publicKimiApiKey,
+      baseUrl: 'https://api.moonshot.cn/v1',
+      timeoutMs: options.timeoutMs ?? 60000,
+      maxConcurrentRequests: 2
+    });
+    this.endsAt = options.endsAt ?? config.publicKimiEndsAt;
+  }
+
+  get configured() {
+    return super.configured && !this.apiKey.startsWith('sk-kimi-') && Date.now() < this.endsAt;
   }
 }

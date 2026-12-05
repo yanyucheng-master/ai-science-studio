@@ -90,6 +90,30 @@ verify `/health` reports `aiConfigured: true`, `model: deepseek-flash`,
 `modelVersion: DeepSeek-V4.1-Flash`, and `reasoningEffort: max`, then run the web and HarmonyOS
 integration tests against the same service URL.
 
+### Public Kimi tutor
+
+Set `PUBLIC_KIMI_API_KEY` on the public gateway using a Kimi Open Platform
+credential from the China region. The gateway calls `kimi-k3.1-pro-highspeed`
+at `https://api.moonshot.cn/v1`. Kimi Code subscription credentials cannot
+enable the public tutor. Remove the variable and redeploy to disable Kimi, or
+set `PUBLIC_KIMI_END_AT` to an ISO 8601 timestamp with a time zone for automatic
+expiration. An invalid expiration keeps Kimi unavailable.
+
+`GET /health` returns `publicKimiModel` when the configuration enables Kimi.
+This field reports configuration readiness. After deploying the gateway, send
+one valid tutor request with `publicModel: "kimi-k3.1-pro-highspeed"` and confirm
+`source: "kimi"` and the expected model before releasing the web client. Tutor
+requests that omit `publicModel` use DeepSeek. Experiment generation, legacy
+tutor suggestions, and photo recognition use their existing routes.
+
+`PUBLIC_KIMI_HOURLY_LIMIT` caps accepted Kimi requests per running process
+(60 per hour by default). Kimi has two concurrent slots, an 8192-token
+completion limit, and one upstream attempt per request. Apply the intended
+spending limit to the Open Platform project as well. The browser can fall back
+to DeepSeek after a Kimi failure and will indicate the switch.
+
+### DeepSeek tutor
+
 The configured model is DeepSeek V4.1 Flash. The official API ID is
 `deepseek-flash`; as of 2026-09-30 this routes to `DeepSeek-V4.1-Flash`.
 Do not override the model from the client, environment variables, or request

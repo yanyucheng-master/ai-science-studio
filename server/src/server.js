@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import { createServer as createHttpServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { config, DEEPSEEK_OFFICIAL_MODEL } from './config.js';
-import { DeepSeekClient } from './deepseek-client.js';
+import { config, DEEPSEEK_OFFICIAL_MODEL, KIMI_PUBLIC_MODEL } from './config.js';
+import { DeepSeekClient, KimiClient } from './deepseek-client.js';
 import { InstantSceneService } from './instant-scene-service.js';
 import { MAX_IMAGE_BYTES, MAX_RECOGNIZE_BODY_BYTES, QuestionRecognizer, sanitizeRecognizeRequest } from './question-recognizer.js';
 import { localGenerateFallback, localTutorChatFallback, localTutorFallback } from './local-fallback.js';
@@ -142,6 +142,8 @@ async function readJsonBody(request, maxBytes = MAX_BODY_BYTES) {
 
 export function createMasterLabServer(options = {}) {
   const deepSeek = options.deepSeekClient || new DeepSeekClient();
+  const kimi = options.kimiClient || new KimiClient();
+  const kimiLimiter = new RateLimiter(config.publicKimiHourlyLimit, 60 * 60 * 1000);
   const instantScenes = options.instantSceneService || new InstantSceneService();
   const allowedOrigins = options.allowedOrigins || config.allowedOrigins;
   const limiter = options.rateLimiter || new RateLimiter(config.rateLimitMax, config.rateLimitWindowMs);
@@ -191,6 +193,7 @@ export function createMasterLabServer(options = {}) {
           thinking: 'enabled',
           reasoningEffort: DEEPSEEK_OFFICIAL_MODEL.reasoningEffort,
           aiConfigured: deepSeek.configured,
+          publicKimiModel: kimi.configured ? KIMI_PUBLIC_MODEL.id : null,
           perAddressRateLimitEnabled: limiter.limit > 0,
           maxConcurrentAiRequests: config.maxConcurrentAiRequests,
           photoRecognition: {
@@ -338,7 +341,25 @@ export function createMasterLabServer(options = {}) {
           sendJson(response, status, { error: 'INVALID_TUTOR_CHAT_REQUEST' }, requestId);
           return;
         }
-        if (!deepSeek.configured) {
+        const requestedModel = body.publicModel ?? DEEPSEEK_OFFICIAL_MODEL.id;
+        if (requestedModel !== KIMI_PUBLIC_MODEL.id && requestedModel !== DEEPSEEK_OFFICIAL_MODEL.id) {
+          status = 400;
+          sendJson(response, status, { error: 'INVALID_PUBLIC_MODEL' }, requestId);
+          return;
+        }
+        const useKimi = requestedModel === KIMI_PUBLIC_MODEL.id;
+        if (useKimi && !kimi.configured) {
+          status = 503;
+          sendJson(response, status, { error: 'PUBLIC_KIMI_UNAVAILABLE' }, requestId);
+          return;
+        }
+        if (useKimi && !kimiLimiter.allow('public-kimi')) {
+          status = 429;
+          sendJson(response, status, { error: 'PUBLIC_KIMI_LIMIT' }, requestId);
+          return;
+        }
+        const client = useKimi ? kimi : deepSeek;
+        if (!client.configured) {
           const fallback = localTutorChatFallback(input);
           if (fallback) {
             status = 200;
@@ -350,7 +371,7 @@ export function createMasterLabServer(options = {}) {
           return;
         }
         try {
-          const raw = await deepSeek.chat(input, aiOptions);
+          const raw = await client.chat(input, aiOptions);
           const validated = validateTutorChatResponse(raw, input);
           if (!validated) {
             status = 502;
@@ -359,11 +380,16 @@ export function createMasterLabServer(options = {}) {
             return;
           }
           status = 200;
-          sendJson(response, status, { ...validated, source: 'deepseek', requestId }, requestId);
+          sendJson(response, status, {
+            ...validated,
+            source: useKimi ? 'kimi' : 'deepseek',
+            ...(useKimi ? { model: KIMI_PUBLIC_MODEL.id } : {}),
+            requestId
+          }, requestId);
           return;
         } catch (error) {
           aiFailure = aiFailureOf(error);
-          const fallback = localTutorChatFallback(input);
+          const fallback = useKimi ? null : localTutorChatFallback(input);
           if (fallback) {
             status = 200;
             sendJson(response, status, { ...fallback, source: 'local_fallback', requestId }, requestId);

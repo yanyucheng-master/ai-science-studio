@@ -24,6 +24,13 @@ export const DEEPSEEK_OFFICIAL_MODEL = Object.freeze({
   reasoningEffort: 'max'
 });
 
+export const KIMI_PUBLIC_MODEL = Object.freeze({
+  id: 'kimi-k3.1-pro-highspeed',
+  reasoningEffort: 'low'
+});
+
+const kimiEndsAt = (process.env.PUBLIC_KIMI_END_AT || '').trim();
+
 export const config = Object.freeze({
   port: integerFromEnv('PORT', 10000, 1, 65535),
   deepSeekApiKey: process.env.DEEPSEEK_API_KEY || '',
@@ -33,6 +40,9 @@ export const config = Object.freeze({
   thinkingTimeoutMs: integerFromEnv('THINKING_TIMEOUT_MS', 240000, 10000, 240000),
   deepSeekMaxTokens: integerFromEnv('DEEPSEEK_MAX_TOKENS', 32768, 4096, 131072),
   maxConcurrentAiRequests: integerFromEnv('MAX_CONCURRENT_AI_REQUESTS', 2, 1, 4),
+  publicKimiApiKey: (process.env.PUBLIC_KIMI_API_KEY || '').trim(),
+  publicKimiEndsAt: kimiEndsAt ? Date.parse(kimiEndsAt) : Infinity,
+  publicKimiHourlyLimit: integerFromEnv('PUBLIC_KIMI_HOURLY_LIMIT', 60, 1, 500),
   // 0 disables address-based quotas; upstream concurrency remains bounded.
   rateLimitMax: integerFromEnv('RATE_LIMIT_MAX', 0, 0, 500),
   rateLimitWindowMs: integerFromEnv('RATE_LIMIT_WINDOW_MS', 600000, 60000, 3600000),

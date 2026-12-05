@@ -2,6 +2,17 @@
   "version": 1,
   "announcements": [
     {
+      "id": "20261205-public-kimi-gateway",
+      "revision": 1,
+      "date": "2026-12-05",
+      "title": "内部维护：公益问答网关接入 Kimi Highspeed",
+      "summary": "公益 AI 导师可由服务端开放 Kimi K3.1 Pro Highspeed，问答默认使用 DeepSeek。",
+      "details": [
+        "Kimi 通过开放平台接入，密钥配置在网关，支持设置截止时间，并有单独的请求频率和并发限制。",
+        "网页可查询 Kimi 是否开放。已有实验生成、照片转写和旧版导师接口继续沿用各自的路由。"
+      ]
+    },
+    {
       "id": "20261102-photo-question-gateway",
       "revision": 1,
       "date": "2026-11-02",
