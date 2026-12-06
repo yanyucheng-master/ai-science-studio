@@ -515,7 +515,7 @@
     if (delta && seekExperimentStep(index + delta)) index += delta;
     steps.firstElementChild.disabled = index === 0;
     steps.lastElementChild.disabled = index === count - 1;
-    $("output", steps).textContent = `${index + 1} / ${count}`;
+    $("output", steps).textContent = `第 ${index + 1} 步 · 共 ${count} 步`;
   }
   steps.addEventListener("click", event => syncSteps(Number(event.target.closest("button")?.dataset.delta) || 0));
   document.addEventListener("click", event => {

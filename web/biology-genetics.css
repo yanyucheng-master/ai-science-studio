@@ -59,7 +59,7 @@
 .genetics-lab [data-gg-feedback] { margin-top:8px; font-size:13px; }
 .gg-genotypes>div,.gg-candidates,.gg-normal-types { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
 .gg-normal-types>span { padding:6px 10px; background:#f2f6fb; border-radius:6px; }
-.genetics-lab .gg-gene { white-space:nowrap; font-family:Georgia,'Times New Roman',serif; font-size:1.1em; }
+.genetics-lab .gg-gene { white-space:nowrap; font-family:inherit; font-size:1.04em; font-weight:600; }
 .gg-gene sup { font-size:.75em; line-height:0; }
 .genetics-lab .gg-table-scroll { overflow-x:auto; margin:10px 0; overscroll-behavior-x:contain; }
 .genetics-lab table { width:100%; border-collapse:collapse; font-size:13px; }
@@ -82,3 +82,7 @@ body:has(.genetics-lab) .reasoning-card .reason-step:not(.active):not(.done) p {
   .genetics-lab .gg-steps { margin-bottom:8px; }
   .genetics-lab :is(td,th) { padding:8px; }
 }
+
+/* 2026-12-06：标题下重复“当前所问”的蓝字已由上方选择框显示，不再重复；触屏不提示键盘操作 */
+.genetics-lab .gg-task { display:none; }
+@media (hover:none) and (pointer:coarse) { .genetics-lab .gg-key-hint { display:none; } }

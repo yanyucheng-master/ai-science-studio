@@ -47,10 +47,10 @@
     m.parentText=cross?`母方${g(cross.mother)}；父方${g(cross.father)}`:'由家系条件推导，不默认外来配偶非携带';
     m.metrics=[cross?g(cross.mother):'家系',cross?g(cross.father):f.case,m.answer?(m.answer.defined?C.text(m.answer.probability):'未定义'):m.feasible?String(m.feasible.length):'4步'];
     m.metricUnit='';m.facts=[fact('所问',Q.askLabel(id,f)),fact('当前条件',m.parentText),fact('理论结果',m.conclusion)];
-    m.formula=m.answer?(m.answer.denominatorLabel==='全部子代'?'P(所问事件) = 符合条件的配子组合概率之和':`P(所问事件 | ${m.answer.denominatorLabel}) = 相应事件概率 ÷ 分母事件概率`):'每个亲本在各位点提供一个等位基因；独立位点的配子概率相乘';
+    m.formula=m.answer?(m.answer.denominatorLabel==='全部子代'?'P(所问事件) = 符合条件的配子组合概率之和':`P(所问事件 | ${m.answer.denominatorLabel}) = \\frac{相应事件概率}{分母事件概率}`):'每个亲本在各位点提供一个等位基因；独立位点的配子概率相乘';
     m.formulaDetail=m.conclusion;m.readout=m.answer?`${m.answer.denominatorLabel}：${m.answer.defined?C.text(m.answer.probability):'未定义'}`:module.title;
     m.badge='人教高中 · 确定性遗传模型';
-    m.contextParameters=`${module.title}；${f.case==='cross'?'当前比较亲本':'题给/亲缘推导亲本'}：${m.parentText}；${D.modeText[f.mode]}；完全外显、无新突变、配子等概率随机受精；${['two','mixed'].includes(f.mode)?'位点独立；':''}${['xr','xd','mixed'].includes(f.mode)?'男女机会各半；':''}当前所问：${Q.askLabel(id,f)}。原题与当前比较值应区分。`;
+    m.contextParameters=`${module.title}；${f.case==='cross'?'当前比较亲本':'题给或亲缘推导亲本'}：${m.parentText}；${D.modeText[f.mode]}；完全外显、无新突变、配子等概率随机受精；${['two','mixed'].includes(f.mode)?'位点独立；':''}${['xr','xd','mixed'].includes(f.mode)?'男女机会各半；':''}当前所问：${Q.askLabel(id,f)}。原题与当前比较值应区分。`;
     m.steps=U.steps(m);return m;
   }
   const definitions={};
@@ -60,7 +60,7 @@
     const frame=progress=>({step:Math.min(3,Math.floor(Math.max(0,Math.min(1,progress))*4))});
     definitions[id]={id,subject:'生物',level:'senior',block:'遗传',stage:'遗传与进化',title:module.title,menuTitle:module.title,menuMeta:module.source,defaults:module.defaults,resetToQuestion:true,localOnly:true,manualSteps:4,protocolFrame:frame,params,formatMetric:String,keywords:new RegExp(module.title),
       strict:{originalText:true,sameConditions:true,caps:[[0,params[0].max],[0,params[1].max]],fixedDefaults:f,intent:{require:[/./]},values:text=>{const p=Q.parse(text);return p.ok&&p.templateId!==id?{ok:false,message:'题目属于另一个遗传模块。'}:p;},checkFixed:(f,a,b)=>Q.issue(id,f,a,b),used:()=>[],asks:{supported:/./,unsupported:/$a/}},
-      parameter:(param,index,f)=>Q.locked(id,f)?{...param,locked:true,lockText:'题给/推导条件固定',desc:'可切换“配子组合练习”比较其他亲本'}:{...param,control:'select',options:C.parents(f.mode)[index?'father':'mother'].map((key,value)=>({value,label:Q.label(key,f)})),valueText:value=>Q.label(C.parents(f.mode)[index?'father':'mother'][value],f)},
+      parameter:(param,index,f)=>Q.locked(id,f)?{...param,locked:true,lockText:'题给或推导条件，已固定',desc:'可切换“配子组合练习”比较其他亲本'}:{...param,control:'select',options:C.parents(f.mode)[index?'father':'mother'].map((key,value)=>({value,label:Q.label(key,f)})),valueText:value=>Q.label(C.parents(f.mode)[index?'father':'mother'][value],f)},
       question:(a=module.defaults[0],b=module.defaults[1],fixed)=>{
         const f=fixed||Q.defaults(id);
         if(!fixed&&['auto','mixed'].includes(module.key)&&(a!==module.defaults[0]||b!==module.defaults[1])){f.case='cross';f.ask=module.key==='mixed'?'genotypes':'distribution';}

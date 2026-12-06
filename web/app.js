@@ -18,6 +18,12 @@ function observeFormulaContainer(element) {
   return window.ScienceFormula.observe(element);
 }
 
+// 参数说明只保留条件、范围或含义；以“调整”开头的说明只是复述参数名，不再显示（2026-12-06）
+function parameterNote(param) {
+  const text = String(param?.desc ?? "").trim();
+  return /^调整/.test(text) ? "" : text;
+}
+
 const params = new URLSearchParams(window.location.search);
 const isDemoMode = params.get("demo") === "1" || params.get("mode") === "demo";
 if (isDemoMode) {
@@ -1793,8 +1799,8 @@ function buildPhysicsBoardSliderContent(params = state.boardSliderParams) {
     ar: "网页端展示滑块与木板分别运动、摩擦力方向和相对位移判定。",
     metrics: [["滑块速度", "m/s"], ["木板速度", "m/s"], ["相对位移 Δx", "m"]],
     params: [
-      { label: "滑块初速度 v₀", desc: "调整滑块相对地面的初速度", unit: "m/s", min: BOARD_SLIDER_LIMITS.speedMin, max: BOARD_SLIDER_LIMITS.speedMax, step: 0.5, value: model.initialSpeed },
-      { label: "木板长度 L", desc: "调整可供滑块相对运动的有效长度", unit: "m", min: BOARD_SLIDER_LIMITS.boardLengthMin, max: BOARD_SLIDER_LIMITS.boardLengthMax, step: 0.25, value: model.boardLength }
+      { label: "滑块初速度 v₀", desc: "速度以地面为参考系", unit: "m/s", min: BOARD_SLIDER_LIMITS.speedMin, max: BOARD_SLIDER_LIMITS.speedMax, step: 0.5, value: model.initialSpeed },
+      { label: "木板长度 L", desc: "可供滑块相对运动的有效长度", unit: "m", min: BOARD_SLIDER_LIMITS.boardLengthMin, max: BOARD_SLIDER_LIMITS.boardLengthMax, step: 0.25, value: model.boardLength }
     ],
     steps: [
       ["提取条件", `m = ${m}kg，M = ${M}kg，L = ${L}m，v₀ = ${v0}m/s，μ = ${mu}，g 取 ${g}m/s²`, "光滑水平地面：木板只受滑块对它的摩擦力。"],
@@ -2131,10 +2137,10 @@ const CHEMISTRY_EXCESS_PARAM = Object.freeze({ unit: "", min: 0, max: 1, step: 1
 function chemistryParams(form, feMass, cuso4Value) {
   const f = chemistryForm(form);
   const fe = f.excess === "fe"
-    ? { ...CHEMISTRY_EXCESS_PARAM, label: "铁粉 Fe", desc: "题目写明铁粉足量：不限量，滑块锁定" }
+    ? { ...CHEMISTRY_EXCESS_PARAM, label: "铁粉 Fe", desc: "题目给定足量，不参与计算" }
     : { label: "铁粉质量 m(Fe)", desc: "调整投入铁粉质量", unit: "g", min: CHEMISTRY_CONSTANTS.feMassMin, max: CHEMISTRY_CONSTANTS.feMassMax, step: 2.8, value: feMass };
   const cuso4 = f.excess === "cuso4"
-    ? { ...CHEMISTRY_EXCESS_PARAM, label: "硫酸铜 CuSO₄", desc: "题目写明硫酸铜足量：不限量，滑块锁定" }
+    ? { ...CHEMISTRY_EXCESS_PARAM, label: "硫酸铜 CuSO₄", desc: "题目给定足量，不参与计算" }
     : f.level === "junior"
       ? { label: "硫酸铜质量 m(CuSO₄)", desc: "调整硫酸铜的质量", unit: "g", min: CHEMISTRY_CONSTANTS.cuso4MolMin * 160, max: CHEMISTRY_CONSTANTS.cuso4MolMax * 160, step: 8, value: cuso4Value }
       : { label: "硫酸铜 n(CuSO₄)", desc: "调整硫酸铜物质的量", unit: "mol", min: CHEMISTRY_CONSTANTS.cuso4MolMin, max: CHEMISTRY_CONSTANTS.cuso4MolMax, step: 0.05, value: cuso4Value };
@@ -2158,17 +2164,18 @@ function buildChemistryQuestionText(p1 = state.p1, p2 = state.p2, form = state.c
   return `将 ${feText}g 铁粉加入含有 ${molText}mol 硫酸铜的溶液中，充分反应。请计算最多生成多少 mol 铜？生成铜的质量是多少？并判断哪种反应物过量。`;
 }
 
-// 反应过程中的数量读数：初中只写质量；足量的一方不写剩余量
+// 反应过程中的剩余量：初中只写质量；足量的一方不写剩余量。
+// 投入量与生成的铜已在上方读数卡里，这一行只补“还剩多少”（2026-12-06 去重）
 function chemistryAmountsLine(r, form = state.chemForm) {
   const f = chemistryForm(form);
   if (f.level === "junior") {
-    const fe = f.excess === "fe" ? "铁粉足量（有剩余）" : `剩余 Fe ${formatGram(r.feLeftMol * CHEMISTRY_CONSTANTS.feMolarMass)} g`;
-    const cuso4 = f.excess === "cuso4" ? "硫酸铜足量（有剩余）" : `剩余 CuSO₄ ${formatGram(r.cuso4Left * 160)} g`;
-    return `已生成 Cu ${formatGram(r.producedMass)} g · ${fe} · ${cuso4}`;
+    const fe = f.excess === "fe" ? "铁粉有剩余" : `剩余 Fe ${formatGram(r.feLeftMol * CHEMISTRY_CONSTANTS.feMolarMass)} g`;
+    const cuso4 = f.excess === "cuso4" ? "硫酸铜有剩余" : `剩余 CuSO₄ ${formatGram(r.cuso4Left * 160)} g`;
+    return `${fe} · ${cuso4}`;
   }
-  const fe = f.excess === "fe" ? "Fe 足量" : `Fe 剩余 ${formatMol(r.feLeftMol)} mol`;
-  const cuso4 = f.excess === "cuso4" ? "CuSO₄ 足量" : `CuSO₄ 剩余 ${formatMol(r.cuso4Left)} mol`;
-  return `已生成 Cu ${formatMol(r.producedMol)} mol / ${formatGram(r.producedMass)} g · ${fe} · ${cuso4}`;
+  const fe = f.excess === "fe" ? "Fe 有剩余" : `Fe 剩余 ${formatMol(r.feLeftMol)} mol`;
+  const cuso4 = f.excess === "cuso4" ? "CuSO₄ 有剩余" : `CuSO₄ 剩余 ${formatMol(r.cuso4Left)} mol`;
+  return `${fe} · ${cuso4}`;
 }
 
 // 初中讲法（九年级上册“利用化学方程式的简单计算”）：按质量比 56∶160∶64 列比例式，不出现物质的量
@@ -2872,7 +2879,7 @@ function syncBiologyAngleControl() {
   SUBJECTS["生物"].params[0] = param;
   state.p1 = param.value;
   elements.paramLabels[0].textContent = param.label;
-  elements.paramDescriptions[0].textContent = param.desc;
+  elements.paramDescriptions[0].textContent = parameterNote(param);
   elements.paramUnits[0].textContent = param.unit;
   setRange(elements.ranges[0], param);
   elements.paramValues[0].textContent = formatParam(param, param.value);
@@ -2971,9 +2978,11 @@ function syncCellViewSurface() {
     status.textContent = cell3d.failed ? "立体模型暂时无法显示，当前使用平面图。刷新页面后可重试。" : "正在载入立体模型…";
   }
   const hint = $(".cell-interaction-hint");
+  // 触屏只提示手势，桌面只提示鼠标与键盘（2026-12-06）
+  const touchFirst = window.matchMedia?.("(hover: none) and (pointer: coarse)").matches;
   if (hint) hint.textContent = live
-    ? "拖动翻转 · 双指或 Ctrl + 滚轮缩放 · 点击结构查看功能"
-    : "拖动调整视角 · 点击模型或名称查看功能";
+    ? (touchFirst ? "拖动翻转 · 双指缩放 · 点按结构查看功能" : "拖动翻转 · Ctrl + 滚轮缩放 · 点击结构查看功能")
+    : (touchFirst ? "拖动调整视角 · 点按模型或名称查看功能" : "拖动调整视角 · 点击模型或名称查看功能");
   if (!live) return;
   const key = `${state.cellType}:${normalizeCellLevel(state.cellLevel)}:${state.cellCutaway}`;
   try {
@@ -3280,7 +3289,7 @@ function buildPhysicsProjectileContent(speed = state.p1, height = state.p2, grav
     metrics: [["水平速度 v₀", "m/s"], ["落地时间 t", "s"], ["水平位移 x", "m"]],
     params: [
       { label: "水平速度 v₀", desc: "调整小球抛出时的水平速度", unit: "m/s", min: PROJECTILE_LIMITS.speedMin, max: PROJECTILE_LIMITS.speedMax, step: 1, value: model.speed },
-      { label: "释放高度 h", desc: "调整平台到地面的高度", unit: "m", min: PROJECTILE_LIMITS.heightMin, max: PROJECTILE_LIMITS.heightMax, step: 1, value: model.height }
+      { label: "释放高度 h", desc: "释放点到地面的竖直距离", unit: "m", min: PROJECTILE_LIMITS.heightMin, max: PROJECTILE_LIMITS.heightMax, step: 1, value: model.height }
     ],
     steps: [
       ["提取条件", `v₀ = ${vText}m/s，h = ${hText}m，g 取 ${gText}m/s²`, "识别水平初速度、释放高度和不计空气阻力。"],
@@ -3654,12 +3663,36 @@ function renderDiagramVisual(content) {
   }
   if (elements.genericPhysicsMeta) elements.genericPhysicsMeta.textContent = `${content.stage} · ${content.block}`;
   setFormulaHtml(elements.genericPhysicsResult, content.resultTitle);
-  setFormulaHtml(elements.genericPhysicsDescription, content.resultDescription);
+  // 结论长句已在“解题思维链 / 实验解析”里，场景只留模板专门给的短标语（2026-12-06）
+  setFormulaHtml(elements.genericPhysicsDescription, content.resultDescription || "");
+  if (elements.genericPhysicsDescription) elements.genericPhysicsDescription.hidden = !content.resultDescription;
   if (elements.genericPhysicsFacts) {
-    elements.genericPhysicsFacts.innerHTML = content.facts
+    const facts = readoutFactsWithoutRepeats(content.facts, content.resultTitle);
+    elements.genericPhysicsFacts.innerHTML = facts
       .map(item => `<div><dt>${item.label}</dt><dd>${verticalizeFormulaHtml(item.value)}</dd></div>`)
       .join("");
+    elements.genericPhysicsFacts.hidden = !facts.length;
   }
+}
+
+// 读数表不再重复结果标题里已经写出的数值或结论（如标题“F浮 = 2.94N”与表中“浮力 2.94 N”）
+function readoutFactsWithoutRepeats(facts = [], title = "") {
+  const plain = value => String(value ?? "").replace(/<[^>]*>/g, "").replace(/[\s，,。；;：:（）()]/g, "");
+  const heading = plain(title);
+  const segments = String(title ?? "").replace(/<[^>]*>/g, "").split(/[·；;]/).map(plain).filter(Boolean);
+  const appears = needle => {
+    for (let at = heading.indexOf(needle); at >= 0; at = heading.indexOf(needle, at + 1)) {
+      if (!/[\d.+−-]/.test(heading[at - 1] || "") && !/[\d.]/.test(heading[at + needle.length] || "")) return true;
+    }
+    return false;
+  };
+  return facts.filter(item => {
+    if (item?.keepInReadout) return true;
+    const value = plain(item?.value).replace(/^[≈≐=约~]+/, "");
+    if (!value || !heading) return true;
+    const repeats = segments.includes(value) || ((/\d/.test(value) || value.length >= 4) && appears(value));
+    return !repeats;
+  });
 }
 
 function seekExperimentStep(index) {
@@ -5663,7 +5696,7 @@ function formatTimelineTime(seconds) {
   const template = activeGenericTemplate();
   if (template?.protocolSteps) {
     const step = template.protocolFrame(clamp(Number(seconds) / duration(), 0, 1)).step + 1;
-    return `第 ${step} / ${template.protocolSteps} 步`;
+    return `第 ${step} 步`;
   }
   if (activeGenericTemplate()?.motion) return `${Math.round(Math.max(0, Number(seconds) || 0) / duration() * 100)}%`;
   if (
@@ -6807,7 +6840,7 @@ function syncPhysicsControlsFromState() {
   const current = config();
   current.params.forEach((param, index) => {
     elements.paramLabels[index].textContent = param.label;
-    elements.paramDescriptions[index].textContent = param.desc;
+    elements.paramDescriptions[index].textContent = parameterNote(param);
     elements.paramUnits[index].textContent = param.unit;
     setRange(elements.ranges[index], param);
     syncParameterValue(param, index, index === 0 ? state.p1 : state.p2);
@@ -7412,7 +7445,7 @@ function refreshGeneratedSubjectSurface(subject = state.subject, options = {}) {
   });
   current.params.forEach((param, index) => {
     elements.paramLabels[index].textContent = param.label;
-    elements.paramDescriptions[index].textContent = param.desc;
+    elements.paramDescriptions[index].textContent = parameterNote(param);
     elements.paramUnits[index].textContent = param.unit;
     setRange(elements.ranges[index], param);
     syncParameterValue(param, index, index === 0 ? state.p1 : state.p2);
@@ -7461,7 +7494,7 @@ function applySubject(subject, updateQuestion = true, options = {}) {
   });
   current.params.forEach((param, index) => {
     elements.paramLabels[index].textContent = param.label;
-    elements.paramDescriptions[index].textContent = param.desc;
+    elements.paramDescriptions[index].textContent = parameterNote(param);
     elements.paramUnits[index].textContent = param.unit;
     setRange(elements.ranges[index], param);
   });
