@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-06",
+  "scope": "Stage 1 textbook plan and standalone preview only",
+  "sourceSHA": "ee3413c0194c3093189414e763cf8613d94744f6",
+  "sourceTree": "878fb2155d69471eb81b691960914b2ad4cf4e82",
+  "baseSHA": "1f3444c06f3bf7da1bba6c885a46dcdf37054715",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "node": "v24.22.1",
+    "playwright": "isolated bundled Playwright, local server, clean launch environment"
+  },
+  "independent": {
+    "command": "python -X utf8 docs/plasmolysis-ellipse-v1/checks/verify-design.py",
+    "exitCode": 0,
+    "checks": 15,
+    "passed": 15
+  },
+  "runs": [
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "sourceSHA": "ee3413c0194c3093189414e763cf8613d94744f6",
+      "channel": "msedge",
+      "started": "2026-12-06T11:17:03.882Z",
+      "finished": "2026-12-06T11:17:09.462Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "158.0.4370.61",
+      "checks": 136,
+      "passed": 136,
+      "failures": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "sourceSHA": "ee3413c0194c3093189414e763cf8613d94744f6",
+      "channel": "chromium",
+      "started": "2026-12-06T11:17:05.836Z",
+      "finished": "2026-12-06T11:17:12.005Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "151.0.7922.34",
+      "checks": 136,
+      "passed": 136,
+      "failures": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/index.html",
+      "gitBlobSHA256": "5469e3bc55df8988442e759c43e967ce49df0c3592e5c5c0a79cd59a5cc34a88",
+      "executedWorkingFileSHA256": "5469e3bc55df8988442e759c43e967ce49df0c3592e5c5c0a79cd59a5cc34a88",
+      "lineEndingNote": "Git blob uses repository canonical bytes; working file may use CRLF. No semantic source changes."
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/preview.css",
+      "gitBlobSHA256": "427b31f7e871b6beb9910a2c3d80d05f921e1aec6b91d84b6540cf1fc4a95d92",
+      "executedWorkingFileSHA256": "427b31f7e871b6beb9910a2c3d80d05f921e1aec6b91d84b6540cf1fc4a95d92",
+      "lineEndingNote": "Git blob uses repository canonical bytes; working file may use CRLF. No semantic source changes."
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/biology-preview.js",
+      "gitBlobSHA256": "2e403140d87df859e793ceb462e63b6dfe5b392b0b088eeb5d8c63bcb826a1f5",
+      "executedWorkingFileSHA256": "2e403140d87df859e793ceb462e63b6dfe5b392b0b088eeb5d8c63bcb826a1f5",
+      "lineEndingNote": "Git blob uses repository canonical bytes; working file may use CRLF. No semantic source changes."
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/ellipse-preview.js",
+      "gitBlobSHA256": "cddec1d39070a1078752cc2d8a1983244819e004ffb22ce58eb6e7208be42e6e",
+      "executedWorkingFileSHA256": "a30c014343cb9adabdabd3568c6ba3440ef7f4183388a13a82e0096de73e8e5a",
+      "lineEndingNote": "Git blob uses repository canonical bytes; working file may use CRLF. No semantic source changes."
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/preview.js",
+      "gitBlobSHA256": "f581675afb0998b43361cdf36c790818ab38328cbc4725b69d65011e7a1621ec",
+      "executedWorkingFileSHA256": "f581675afb0998b43361cdf36c790818ab38328cbc4725b69d65011e7a1621ec",
+      "lineEndingNote": "Git blob uses repository canonical bytes; working file may use CRLF. No semantic source changes."
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-design.py",
+      "gitBlobSHA256": "1c0b6c0b0513a0023491e9f670934236e853819e1fbdb8ccdaf3657c3b30d3ec",
+      "executedWorkingFileSHA256": "a3ee297020f91a2af9c1563ad6c596bd620e3d1817e827f7eb90835fe889fe59",
+      "lineEndingNote": "Git blob uses repository canonical bytes; working file may use CRLF. No semantic source changes."
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "gitBlobSHA256": "3784a6ce39f94dd2d64e11aa4d8e7e1eccbf06da76bc44f3c6ed76b2768395a0",
+      "executedWorkingFileSHA256": "400da0896e50877d2b8f12159fbdd866bee48ee09a761cbc2db7074f688e4c80",
+      "lineEndingNote": "Git blob uses repository canonical bytes; working file may use CRLF. No semantic source changes."
+    },
+    {
+      "file": "web/styles.css",
+      "gitBlobSHA256": "80ca8775d96e46654521385dc470faaef8cd4a31778c549fd723aff74d4bb06e",
+      "executedWorkingFileSHA256": "44f166f45ded3050a2ba5edf60bc0b45d692335b897c4c871a50c0048ca692a3",
+      "lineEndingNote": "Git blob uses repository canonical bytes; working file may use CRLF. No semantic source changes."
+    }
+  ],
+  "files": [
+    {
+      "file": "biology-1366.png",
+      "bytes": 225387,
+      "sha256": "e4aa37d162710c75f66d514cd65f0c81a3704123698a3c7f06b0d2ea7946ca35",
+      "width": 1366,
+      "height": 1000
+    },
+    {
+      "file": "biology-390.png",
+      "bytes": 92054,
+      "sha256": "b6b259d8aa6ff925af0343aa0501de0814f32dec635e1af89a18db1a497c2a76",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "biology-820.png",
+      "bytes": 152769,
+      "sha256": "9f2d8c8a188f17a7c834ba18c237ef50105cd209e3f0168ca48571701f112acc",
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "file": "chromium-report.json",
+      "bytes": 14309,
+      "sha256": "e23b502262f73bac92db461cfb47e2e92c311ff4f86f0013fd127e8973147eef"
+    },
+    {
+      "file": "ellipse-1366.png",
+      "bytes": 180957,
+      "sha256": "d9de43fcc03929c4b69d36eba709e9474d8135c6caa62fb88229cee8f60eba6a",
+      "width": 1366,
+      "height": 1000
+    },
+    {
+      "file": "ellipse-390.png",
+      "bytes": 79062,
+      "sha256": "16c71f63693d2fc9caa21e5ecedd33c1ef49053116f182d9c38cd39937e6d50f",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "ellipse-820.png",
+      "bytes": 105354,
+      "sha256": "2569fe020c3360c3998d53a94a51173c836d7b776ab1e31899a1a2a64d9df0c2",
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "file": "independent-design.json",
+      "bytes": 929,
+      "sha256": "4a112f7787f22900aca586b2cf2647536e52510c90dc95109d199a78b310f70e"
+    },
+    {
+      "file": "msedge-report.json",
+      "bytes": 14309,
+      "sha256": "e5fddd3326538b07eb6389b9be643f47872acd860c88f1397b89a7d8e9299faf"
+    }
+  ],
+  "notExecuted": [
+    "production normal generate/strict parser",
+    "production menu/grade/favorites/share/tutor integration",
+    "production full Node/question-bank/browser regressions",
+    "fullscreen and actual BFCache",
+    "Firefox/Safari",
+    "physical devices",
+    "real AI/live",
+    "CI/security scans",
+    "deployment"
+  ]
+}

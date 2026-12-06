@@ -1,0 +1,567 @@
+{
+  "sourceSHA": "ee3413c0194c3093189414e763cf8613d94744f6",
+  "phase": "教材方案与交互预览，非正式入口验收",
+  "checks": [
+    {
+      "label": "1366x1000 biology has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 practice records initially blank",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 biology normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 biology normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 biology normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 biology normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 loss view separates layer from wall",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 biology normal next selects step 5",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 biology normal next selects step 6",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 recovery view restores layer",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 comparison explains student records separately",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 reset clears prediction and records",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 ellipse has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 keyboard moves point",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 ellipse normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 ellipse normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 ellipse normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 ellipse normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 independent 5-3-4 equation",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 axes share one scale",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 invalid c=a is rejected without changing graph",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 vertical foci exchange x-y roles",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 textbook radical remains exact and fixed",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 textbook example independent exact equation",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 reset retains textbook case and returns to beginning",
+      "passed": true
+    },
+    {
+      "label": "820x1180 biology has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "820x1180 practice records initially blank",
+      "passed": true
+    },
+    {
+      "label": "820x1180 biology normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "820x1180 biology normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "820x1180 biology normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "820x1180 biology normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "820x1180 loss view separates layer from wall",
+      "passed": true
+    },
+    {
+      "label": "820x1180 biology normal next selects step 5",
+      "passed": true
+    },
+    {
+      "label": "820x1180 biology normal next selects step 6",
+      "passed": true
+    },
+    {
+      "label": "820x1180 recovery view restores layer",
+      "passed": true
+    },
+    {
+      "label": "820x1180 comparison explains student records separately",
+      "passed": true
+    },
+    {
+      "label": "820x1180 biology figure and current explanation visible together",
+      "passed": true
+    },
+    {
+      "label": "820x1180 reset clears prediction and records",
+      "passed": true
+    },
+    {
+      "label": "820x1180 ellipse has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "820x1180 keyboard moves point",
+      "passed": true
+    },
+    {
+      "label": "820x1180 ellipse normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "820x1180 ellipse normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "820x1180 ellipse normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "820x1180 ellipse normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "820x1180 independent 5-3-4 equation",
+      "passed": true
+    },
+    {
+      "label": "820x1180 axes share one scale",
+      "passed": true
+    },
+    {
+      "label": "820x1180 invalid c=a is rejected without changing graph",
+      "passed": true
+    },
+    {
+      "label": "820x1180 vertical foci exchange x-y roles",
+      "passed": true
+    },
+    {
+      "label": "820x1180 textbook radical remains exact and fixed",
+      "passed": true
+    },
+    {
+      "label": "820x1180 textbook example independent exact equation",
+      "passed": true
+    },
+    {
+      "label": "820x1180 ellipse figure and answer visible together",
+      "passed": true
+    },
+    {
+      "label": "820x1180 reset retains textbook case and returns to beginning",
+      "passed": true
+    },
+    {
+      "label": "390x844 biology has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "390x844 practice records initially blank",
+      "passed": true
+    },
+    {
+      "label": "390x844 biology normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "390x844 biology normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "390x844 biology normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "390x844 biology normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "390x844 loss view separates layer from wall",
+      "passed": true
+    },
+    {
+      "label": "390x844 biology normal next selects step 5",
+      "passed": true
+    },
+    {
+      "label": "390x844 biology normal next selects step 6",
+      "passed": true
+    },
+    {
+      "label": "390x844 recovery view restores layer",
+      "passed": true
+    },
+    {
+      "label": "390x844 comparison explains student records separately",
+      "passed": true
+    },
+    {
+      "label": "390x844 biology figure and current explanation visible together",
+      "passed": true
+    },
+    {
+      "label": "390x844 reset clears prediction and records",
+      "passed": true
+    },
+    {
+      "label": "390x844 ellipse has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "390x844 keyboard moves point",
+      "passed": true
+    },
+    {
+      "label": "390x844 ellipse normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "390x844 ellipse normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "390x844 ellipse normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "390x844 ellipse normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "390x844 independent 5-3-4 equation",
+      "passed": true
+    },
+    {
+      "label": "390x844 axes share one scale",
+      "passed": true
+    },
+    {
+      "label": "390x844 invalid c=a is rejected without changing graph",
+      "passed": true
+    },
+    {
+      "label": "390x844 vertical foci exchange x-y roles",
+      "passed": true
+    },
+    {
+      "label": "390x844 textbook radical remains exact and fixed",
+      "passed": true
+    },
+    {
+      "label": "390x844 textbook example independent exact equation",
+      "passed": true
+    },
+    {
+      "label": "390x844 ellipse figure and answer visible together",
+      "passed": true
+    },
+    {
+      "label": "390x844 reset retains textbook case and returns to beginning",
+      "passed": true
+    },
+    {
+      "label": "360x844 biology has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "360x844 practice records initially blank",
+      "passed": true
+    },
+    {
+      "label": "360x844 biology normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "360x844 biology normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "360x844 biology normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "360x844 biology normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "360x844 loss view separates layer from wall",
+      "passed": true
+    },
+    {
+      "label": "360x844 biology normal next selects step 5",
+      "passed": true
+    },
+    {
+      "label": "360x844 biology normal next selects step 6",
+      "passed": true
+    },
+    {
+      "label": "360x844 recovery view restores layer",
+      "passed": true
+    },
+    {
+      "label": "360x844 comparison explains student records separately",
+      "passed": true
+    },
+    {
+      "label": "360x844 biology figure and current explanation visible together",
+      "passed": true
+    },
+    {
+      "label": "360x844 reset clears prediction and records",
+      "passed": true
+    },
+    {
+      "label": "360x844 ellipse has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "360x844 keyboard moves point",
+      "passed": true
+    },
+    {
+      "label": "360x844 ellipse normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "360x844 ellipse normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "360x844 ellipse normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "360x844 ellipse normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "360x844 independent 5-3-4 equation",
+      "passed": true
+    },
+    {
+      "label": "360x844 axes share one scale",
+      "passed": true
+    },
+    {
+      "label": "360x844 invalid c=a is rejected without changing graph",
+      "passed": true
+    },
+    {
+      "label": "360x844 vertical foci exchange x-y roles",
+      "passed": true
+    },
+    {
+      "label": "360x844 textbook radical remains exact and fixed",
+      "passed": true
+    },
+    {
+      "label": "360x844 textbook example independent exact equation",
+      "passed": true
+    },
+    {
+      "label": "360x844 ellipse figure and answer visible together",
+      "passed": true
+    },
+    {
+      "label": "360x844 reset retains textbook case and returns to beginning",
+      "passed": true
+    },
+    {
+      "label": "844x390 biology has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "844x390 practice records initially blank",
+      "passed": true
+    },
+    {
+      "label": "844x390 biology normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "844x390 biology normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "844x390 biology normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "844x390 biology normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "844x390 loss view separates layer from wall",
+      "passed": true
+    },
+    {
+      "label": "844x390 biology normal next selects step 5",
+      "passed": true
+    },
+    {
+      "label": "844x390 biology normal next selects step 6",
+      "passed": true
+    },
+    {
+      "label": "844x390 recovery view restores layer",
+      "passed": true
+    },
+    {
+      "label": "844x390 comparison explains student records separately",
+      "passed": true
+    },
+    {
+      "label": "844x390 reset clears prediction and records",
+      "passed": true
+    },
+    {
+      "label": "844x390 ellipse has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "844x390 keyboard moves point",
+      "passed": true
+    },
+    {
+      "label": "844x390 ellipse normal next selects step 1",
+      "passed": true
+    },
+    {
+      "label": "844x390 ellipse normal next selects step 2",
+      "passed": true
+    },
+    {
+      "label": "844x390 ellipse normal next selects step 3",
+      "passed": true
+    },
+    {
+      "label": "844x390 ellipse normal next selects step 4",
+      "passed": true
+    },
+    {
+      "label": "844x390 independent 5-3-4 equation",
+      "passed": true
+    },
+    {
+      "label": "844x390 axes share one scale",
+      "passed": true
+    },
+    {
+      "label": "844x390 invalid c=a is rejected without changing graph",
+      "passed": true
+    },
+    {
+      "label": "844x390 vertical foci exchange x-y roles",
+      "passed": true
+    },
+    {
+      "label": "844x390 textbook radical remains exact and fixed",
+      "passed": true
+    },
+    {
+      "label": "844x390 textbook example independent exact equation",
+      "passed": true
+    },
+    {
+      "label": "844x390 reset retains textbook case and returns to beginning",
+      "passed": true
+    },
+    {
+      "label": "real pointer drag keeps distance sum 10 and moves point",
+      "passed": true
+    },
+    {
+      "label": "390 actual touch drag moves point and keeps invariant",
+      "passed": true
+    },
+    {
+      "label": "API geometry sampling separately verifies focal-distance invariant at 404 points",
+      "passed": true
+    },
+    {
+      "label": "preview makes 0 API or non-GET requests",
+      "passed": true
+    },
+    {
+      "label": "no uncaught browser exceptions",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "requests": [],
+  "errors": [],
+  "screenshots": [
+    "biology-1366.png",
+    "ellipse-1366.png",
+    "biology-820.png",
+    "ellipse-820.png",
+    "biology-390.png",
+    "ellipse-390.png"
+  ],
+  "browser": "158.0.4370.61",
+  "geometrySampling": {
+    "count": 404,
+    "maxError": 7.105427357601002e-15
+  },
+  "complete": true
+}

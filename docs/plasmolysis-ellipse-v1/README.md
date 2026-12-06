@@ -8,7 +8,7 @@
 - [实施与完整验收计划](implementation-plan.md)：逐文件范围、参数/固定模式、语义、恢复和回归门槛。
 - [交互预览源码](preview/index.html)：生物六步、学生预测/分类记录/比较；数学四步、动点和焦点拖动、x/y轴切换、合法参数检查及教材例1的精确模式。
 
-预览在本地静态服务器运行，路径为`/docs/plasmolysis-ellipse-v1/preview/index.html`，不能直接把GitHub的HTML源码页当作线上预览。远程审查精选页面及执行记录在本目录的`evidence/`追加；不把本机路径作为唯一证据。
+预览在本地静态服务器运行，路径为`/docs/plasmolysis-ellipse-v1/preview/index.html`，不能直接把GitHub的HTML源码页当作线上预览。[远程审查精选页面及执行记录](evidence/README.md)已附六张页面、源码/图片指纹及实际结果；不把本机路径作为唯一证据。
 
 ## 本次完成与后续边界
 
