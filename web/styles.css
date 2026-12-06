@@ -1867,8 +1867,8 @@ input[type="range"] {
 }
 
 .mentor-mark {
-  --mentor-mark-size: 46px;
-  --mentor-mark-radius: 16px;
+  /* 与页首标志同比例：48px 底块、1px 边框、5px 内边距、圆角为边长的 1/3，任意尺寸按比例缩放 */
+  --mentor-mark-size: 48px;
   position: relative;
   display: grid;
   width: var(--mentor-mark-size);
@@ -1876,10 +1876,10 @@ input[type="range"] {
   flex: 0 0 var(--mentor-mark-size);
   place-items: center;
   isolation: isolate;
-  padding: 0;
+  padding: calc(var(--mentor-mark-size) / 8 - 1px);
   outline: none;
   border: 1px solid #dce6f7;
-  border-radius: var(--mentor-mark-radius);
+  border-radius: calc(var(--mentor-mark-size) / 3);
   background: #fff;
   box-shadow: 0 10px 22px rgba(31, 91, 236, .14);
   transform: translateZ(0);
@@ -1891,7 +1891,7 @@ input[type="range"] {
   inset: -5px;
   z-index: -2;
   opacity: 0;
-  border-radius: calc(var(--mentor-mark-radius) + 8px);
+  border-radius: calc(var(--mentor-mark-size) / 3 + 8px);
   background:
     radial-gradient(circle at 35% 42%, rgba(55, 214, 180, .3), transparent 58%),
     radial-gradient(circle at 68% 58%, rgba(57, 107, 235, .32), transparent 64%);
