@@ -609,7 +609,8 @@
             { a: e2.a, b: e2.b, c: e2.c, label: `② ${e2.text}`, cls: `math-line line-2${model.solutionKind === "infinite" ? " coincide" : ""}`, spots: [0.14, 0.3, 0.86, 0.7] }
           ],
           points,
-          note: model.solutionKind === "unique" ? `两直线交于 ${model.point}` : model.solutionKind === "none" ? "两直线平行：方程组无解" : "两直线重合：方程组有无数组解",
+          // 唯一解时交点已在图上和读数卡里标出，说明条不再重复；无解、无数组解时说明条仍提示原因
+          note: model.solutionKind === "unique" ? "" : model.solutionKind === "none" ? "两直线平行：方程组无解" : "两直线重合：方程组有无数组解",
           badge: { title: model.solutionKind === "unique" ? "交点" : "解的情况", value: model.solutionKind === "unique" ? model.point : model.solutionKind === "none" ? "无解" : "无数组解" },
           ariaLabel: `方程组 ① ${e1.text}、② ${e2.text} 对应的两条直线：${model.geometry}`
         };

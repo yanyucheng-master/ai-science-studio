@@ -131,7 +131,7 @@
     if(currentEl.dataset.value!==text){currentEl.dataset.value=text;if(window.ScienceFormula)window.ScienceFormula.setHtml(currentEl,text);else currentEl.textContent=text;}
     scene.querySelector('[data-uc-process]').textContent=`目标有向角保留为${number(m.theta)}°（${m.direction}，${m.turnsText}周）；终边对应${number(m.terminalDegree)}°。范围内同终边角${number(m.partner)}°，旋转量不同。${reducedMotion?'已启用减少动态效果；仍可手动拖动进度。':'播放从零示意旋转至目标，不改题目参数。'}`;
   }
-  const template={id:'unitCircle',subject:'数学',level:'senior',stage:'高中',block:'三角函数',menuTitle:'单位圆与正弦余弦',menuMeta:'角度/弧度 · 投影 · 同步曲线',title:'单位圆：坐标定义正弦与余弦',defaults:[30,1],keywords:/单位圆/,failMessage:failText,
+  const template={id:'unitCircle',subject:'数学',level:'senior',stage:'高中',block:'三角函数',menuTitle:'单位圆与正弦余弦',menuMeta:'角度与弧度 · 投影 · 同步曲线',title:'单位圆：坐标定义正弦与余弦',defaults:[30,1],keywords:/单位圆/,failMessage:failText,
     params:[{label:'角 θ',desc:'−360°至360°，最多两位小数',unit:'°',min:-360,max:360,step:.01,value:30},{label:'固定半径 r',desc:'单位长度；固定为1，不参与调节',unit:'',min:1,max:1,step:1,value:1}],
     parameter:(param,index,f)=>index===1?{...param,locked:true}:{...param,desc:f.unit==='rad'?'原题弧度制；滑块按度调节，等价弧度同步显示':'−360°至360°，最多两位小数'},
     strict:{sameConditions:true,intent:{require:[/单位圆/]},fixedDefaults:{unit:'deg',asks:'cos,periodic,point,position,sin'},caps:[[-360,360],[1,1]],values:parseCircle,checkFixed:fixedIssue,used:theta=>[{cls:'angle',value:theta}],asks:{supported:/sin|cos|正弦|余弦|坐标|象限|终边|周期/i,unsupported:/tan|cot|正切|余切|反三角|反求|导数|切线|面积|概率|振幅|相位|频率/i}},

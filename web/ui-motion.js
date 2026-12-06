@@ -187,7 +187,7 @@
     const min = Number(input.min) || 0, max = Number(input.max), value = Number(input.value);
     return max > min ? clamp((value - min) / (max - min), 0, 1) : 0;
   };
-  // 比例按 0.1% 量化成两个类名（见 ui-motion.css 的 um-p / um-o 类）；只在变化时替换，不写行内样式
+  // 比例按 0.1% 量化成两个类名（见 ui-motion.css 的 um-p 类）；只在变化时替换，不写行内样式
   const levelClasses = new WeakMap();
   function setLevel(input, key, value) {
     const tenths = Math.round(clamp(value, 0, 1) * 1000);
@@ -201,15 +201,9 @@
     store[key] = next;
     levelClasses.set(input, store);
   }
+  // 2026-12-06：滑块不再画“原题值”刻度，也不再在原题值附近吸附；双击数值仍可回到原题值
   function paintRange(input) {
     setLevel(input, "p", fraction(input));
-    if (input === timeline) return;
-    const orig = originalFor(input);
-    input.classList.toggle("um-has-orig", orig !== null);
-    if (orig !== null) {
-      const min = Number(input.min), max = Number(input.max);
-      setLevel(input, "o", max > min ? (orig - min) / (max - min) : 0);
-    }
   }
   const allRanges = () => [...paramRanges(), timeline].filter(Boolean);
   const paintAll = () => allRanges().forEach(paintRange);
@@ -289,23 +283,6 @@
   }, true);
   ["pointerup", "pointercancel"].forEach(type => doc.addEventListener(type, endDrag, true));
   window.addEventListener("blur", endDrag);
-
-  // 吸附：只在指针拖动中、接近原题值时（取“1 个步长”与“量程 2%”中较大者）；
-  // 在 input 事件的捕获阶段改值，现有监听器随同一事件拿到原题值并更新（与另派发一次等效，且不重复计算）
-  let snapTimer = 0;
-  function maybeSnap(input) {
-    if (!drag || drag.input !== input || compat()) return;
-    const orig = originalFor(input);
-    if (orig === null) return;
-    const value = Number(input.value);
-    const threshold = Math.max(Number(input.step) || 1, (Number(input.max) - Number(input.min)) * 0.02);
-    if (Math.abs(value - orig) < 1e-9 || Math.abs(value - orig) > threshold + 1e-9) return;
-    input.value = String(orig);
-    input.classList.add("um-snap");
-    clearTimeout(snapTimer);
-    snapTimer = setTimeout(() => input.classList.remove("um-snap"), 320);
-    vibrate(8);
-  }
 
   /* ==================== A6 读数滚入 / 结果胶囊扫光 ==================== */
   const READOUTS = [
@@ -542,10 +519,9 @@
     const input = event.target;
     if (!(input instanceof HTMLInputElement) || input.type !== "range" || input === timeline || rangeIndex(input) < 0) return;
     if (drag?.input === input) {
-      // 指针拖动中：读数快照已在按下时取好，这里只记下残影的“上一次”并处理吸附
+      // 指针拖动中：读数快照已在按下时取好，这里只记下残影的“上一次”
       if (ghost.armed && !compat()) { takeGhostSnapshot(); ghost.armed = false; }
     } else beforeParamChange();
-    maybeSnap(input);
   }, true);
   doc.addEventListener("input", event => {
     const input = event.target;
@@ -971,7 +947,7 @@
 
   /* ==================== C3 手机手势（仅触屏） ==================== */
   // 自带拖动交互的区域不接管手势（排除清单见记录文档）
-  const GESTURE_EXCLUDE = "#plantCellViewport, .cell-explorer, #solenoidLab, .math-unit-circle, .biology-microscope-scene, .biology-population-scene, .diagram-zoomed .diagram-pan-viewport, input, button, select, textarea, a, summary, details";
+  const GESTURE_EXCLUDE = "#plantCellViewport, .cell-explorer, #solenoidLab, .math-unit-circle, .biology-microscope-scene, .biology-population-scene, .genetics-lab, .diagram-zoomed .diagram-pan-viewport, input, button, select, textarea, a, summary, details";
   const zoomBadge = doc.createElement("span");
   zoomBadge.className = "um-zoom-badge";
   zoomBadge.setAttribute("aria-hidden", "true");

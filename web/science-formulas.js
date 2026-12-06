@@ -22,6 +22,8 @@
   const row = children => ({ type: "row", children });
   const isAtom = n => n && ["atom", "number", "group", "root", "frac", "unit", "tex", "function", "call"].includes(n.type);
   const raw = n => n.raw ?? (n.children || []).map(raw).join("");
+  // m and V also read as metre and volt. "m/V" is no unit, so in a formula it is the density quotient ρ = m/V.
+  const variableQuotient = (lhs, rhs) => lhs.length === 1 && rhs.length === 1 && lhs[0].value === "m" && rhs[0].value === "V" && !lhs[0].sub && !rhs[0].sub && !lhs[0].sup && !rhs[0].sup;
   const unwrap = n => n.type === "group" ? row(n.children) : n;
   const flatten = list => list.length === 1 ? list[0] : row(list);
   const treeDepth = n => 1 + Math.max(0, ...(n.children || [n.numerator, n.denominator, n.content, n.fn, n.argument].filter(Boolean)).map(treeDepth), ...(n.sub || []).map(treeDepth), ...(n.sup || []).map(treeDepth));
@@ -63,7 +65,11 @@
     const child = value => parse(value, options, depth + 1);
     while (i < source.length) {
       const start = i, rest = source.slice(i);
-      const protectedText = rest.match(/^(?:https?:\/\/[^\s<>，。；]+|www\.[^\s<>，。；]+|`[^`\n]*`|(?:[A-Za-z]:[\\/]|\.\.?\/)[^\s，。；]+)/);
+      // Inline-code marks around a formula or a letter (`v₀`, `F = ma`) are display noise here:
+      // drop the backticks and typeset the content like the surrounding text (2026-12-06).
+      const ticked = rest.match(/^`([^`\n]+)`/);
+      if (ticked) { tokens.push(...child(ticked[1])); i += ticked[0].length; continue; }
+      const protectedText = rest.match(/^(?:https?:\/\/[^\s<>，。；]+|www\.[^\s<>，。；]+|(?:[A-Za-z]:[\\/]|\.\.?\/)[^\s，。；]+)/);
       if (protectedText) { tokens.push(txt(protectedText[0])); i += protectedText[0].length; continue; }
       const allele = /基因|遗传|等位|这对/.test(source) && rest.match(/^([A-Z])\/([a-z])(?![A-Za-z])/);
       if (allele && allele[1].toLowerCase() === allele[2]) { tokens.push(txt(allele[0])); i += allele[0].length; continue; }
@@ -107,6 +113,12 @@
         else if (GREEK[name]) node = { type: "atom", value: GREEK[name] };
         else if (OPERATORS[name]) node = { type: "op", value: OPERATORS[name] };
         if (!node) node = { type: "tex", value: command[0] };
+      } else if (/^sqrt\s*\(/.test(rest)) {
+        // Code-style sqrt(…) from typed or model text is shown as a radical, never as the word "sqrt".
+        i += rest.match(/^sqrt\s*/)[0].length;
+        const content = groupAt(source, i);
+        if (content) { i = content.end; node = { type: "root", content: row(child(content.value)) }; }
+        else { i = start + 4; node = txt("sqrt"); }
       } else if (source[i] === "√") {
         i++;
         const content = groupAt(source, i);
@@ -130,6 +142,7 @@
         else if (unitAtom) { i += unitAtom[0].length; node = { type: "atom", value: unitAtom[0], unit: true }; }
         else if (word && word[0].length >= 3 && !/[A-Za-z]/.test(source[start - 1] || "") && (/^[A-Z]{3,}$/.test(word[0]) || !/^[A-Z][a-z]?(?:[A-Z][a-z]?)+$/.test(word[0]))) { i += word[0].length; node = txt(word[0]); }
         else if (/[A-Za-zΑ-Ωα-ω∞]/.test(source[i])) { node = { type: "atom", value: source[i++] }; }
+        else if (/^(?:->|<=|>=|!=)/.test(rest)) { node = { type: "op", value: { "->": "→", "<=": "≤", ">=": "≥", "!=": "≠" }[rest.slice(0, 2)] }; i += 2; }
         else if (/[=≈+−\-×*÷/·<>≤≥≠±→]/.test(source[i])) { node = { type: "op", value: source[i] === "-" ? "−" : source[i] === "*" ? "×" : source[i] }; i++; }
         else { tokens.push(txt(source[i++])); continue; }
       }
@@ -173,7 +186,9 @@
       while (tokens[next]?.type === "space") next++;
       const argument = tokens[next];
       if ((fn.type === "function" && isAtom(argument)) ||
-          (fn.type === "atom" && /^[fnVP]$/.test(fn.value) && next === k + 1 && argument?.type === "group" && argument.open === "(")) {
+          (fn.type === "atom" && next === k + 1 && argument?.type === "group" && argument.open === "(" &&
+            (/^[fnVP]$/.test(fn.value) || (/^[mMcwρ]$/.test(fn.value) && !fn.sub && !fn.sup && /^\([\u4e00-\u9fa5A-Z]/.test(raw(argument)))))) {
+          // Quantity-of-species notation (m(溶质), M(Fe), c(NaCl), w(NaCl), ρ(水)) is one operand, like n(Fe).
         const call = { type: "call", fn, argument, separator: tokens.slice(k + 1, next).map(raw).join(""), raw: tokens.slice(k, next + 1).map(raw).join("") };
         if (treeDepth(call) > 48) return [txt(source)];
         tokens.splice(k, next - k + 1, call);
@@ -192,7 +207,7 @@
       if (!["group", "root", "number"].includes(tokens[right].type)) while (isAtom(tokens[b + 1]) && !["group", "root"].includes(tokens[b + 1].type)) b++;
       if (tokens[k].value === "÷" && tokens[b + 1]?.type === "space" && (tokens[b + 2]?.unit || tokens[b + 2]?.type === "unit")) b += 2;
       const lhs = tokens.slice(a, left + 1), rhs = tokens.slice(right, b + 1);
-      if (tokens[k].value === "/" && (lhs.some(n => n.type === "unit") || rhs.some(n => n.type === "unit") || (lhs.at(-1)?.unit && rhs[0]?.type === "number") || (lhs.every(n => n.unit) && rhs.every(n => n.unit)))) continue;
+      if (tokens[k].value === "/" && (lhs.some(n => n.type === "unit") || rhs.some(n => n.type === "unit") || (lhs.at(-1)?.unit && rhs[0]?.type === "number") || (lhs.every(n => n.unit) && rhs.every(n => n.unit) && !variableQuotient(lhs, rhs)))) continue;
       const fraction = { type: "frac", numerator: unwrap(flatten(lhs)), denominator: unwrap(flatten(rhs)), raw: tokens.slice(a, b + 1).map(raw).join("") };
       if (treeDepth(fraction) > 48) return [txt(source)];
       tokens.splice(a, b - a + 1, fraction); k = a;

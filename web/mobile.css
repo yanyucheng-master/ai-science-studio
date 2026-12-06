@@ -373,8 +373,8 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
     gap: 8px;
     align-items: center;
   }
-  :root body .experiment-card .transport .play-button { order: 0; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 13px; }
-  :root body .experiment-card .transport .play-button svg { width: 18px; }
+  :root body .experiment-card .transport .play-button { order: 0; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 2px 8px rgba(78, 143, 251, .24); }
+  :root body .experiment-card .transport .play-button svg { width: 20px; }
   :root body .experiment-card .transport .timeline { order: 1; flex: 1 1 auto; width: auto; min-width: 0; height: 28px; margin: 0; }
   :root body .experiment-card .transport #resetButton { order: 2; }
   :root body .experiment-card .transport #playbackButton { order: 3; }
@@ -406,7 +406,7 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   :root body .scene .metric-panel small { font-size: 12px; }
   :root body .scene .scene-tip { font-size: 13px; line-height: 1.55; }
   :root body .scene .ruler span, :root body .scene .distance-flag span { font-size: 11px; }
-  :root body .brake-model-indicator span { font-size: 12px; }
+  :root body .brake-model-indicator > span { font-size: 12px; }
   :root body .generic-physics-lab {
     padding: 0;
     border: 0;
@@ -808,7 +808,7 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   .experiment-card:is(:fullscreen, .immersive-mode) .problem-toggle { display: none !important; }
   .experiment-card:is(:fullscreen, .immersive-mode) .title-row h2 { font-size: 15px; }
   .experiment-card:is(:fullscreen, .immersive-mode) .transport { position: relative; grid-area: transport; height: 58px; margin: 0; padding: 0 0 16px; gap: 6px; align-items: center; }
-  .experiment-card:is(:fullscreen, .immersive-mode) .transport .play-button { order: 0; flex: 0 0 40px; width: 40px; height: 40px; }
+  .experiment-card:is(:fullscreen, .immersive-mode) .transport .play-button { order: 0; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; }
   .experiment-card:is(:fullscreen, .immersive-mode) .transport .timeline { order: 1; flex: 1 1 auto; width: auto; min-width: 0; height: 26px; margin: 0; }
   .experiment-card:is(:fullscreen, .immersive-mode) .transport #resetButton { order: 2; }
   .experiment-card:is(:fullscreen, .immersive-mode) .transport #playbackButton { order: 3; }
@@ -950,7 +950,7 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab.subject-math-active:not(.subject-generic-template-active) .phone-params { display: none; }
 :root body.phone-lab.subject-math-active:not(.subject-generic-template-active) .parameters > .parameter:first-child > input[type="range"],
 :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .parameters > .parameter:first-child:not(.is-choice-control):not(.is-number-control):not(.is-locked) > input[type="range"] { display: block; }
-:root body.phone-lab .experiment-card .transport .play-button { color: #225575; background: #e1f0fa; box-shadow: none; }
+:root body.phone-lab .experiment-card .transport .play-button { color: #fff; background: linear-gradient(160deg, #7cb5ff 0%, #4e8ffb 100%); box-shadow: 0 2px 8px rgba(78, 143, 251, .24); }
 :root.um-on body.phone-lab:not(.harmony-compat-mode) .experiment-card :is(#timeline, .parameter > input[type="range"])::-webkit-slider-runnable-track { height: 4px; }
 :root.um-on body.phone-lab:not(.harmony-compat-mode) .experiment-card :is(#timeline, .parameter > input[type="range"])::-webkit-slider-thumb { margin-top: calc((4px - var(--um-thumb)) / 2); }
 :root body.phone-lab .phone-steps { display: none; }
@@ -1116,3 +1116,36 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
     grid-column: 2;
   }
 }
+
+/* ==========================================================================
+   A2 实验区字号统一（2026-12-06，手机竖屏）
+   层级：实验名 20 · 小节标题 16 · 结果 17 · 读数数值 18 · 正文 14 · 说明 12–13。
+   原先结果行 21–26px、孟德尔棋盘 22px、并联电路/平面镜示意图约 23px，明显大于其他实验。
+   ========================================================================== */
+:root body.phone-lab .experiment-card .title-row h2,
+:root body.phone-lab .experiment-card .phone-title { font-size: 20px; line-height: 1.35; }
+:root body.phone-lab .scene .metric-panel strong { font-size: 18px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card #scene h3 { font-size: 16px; line-height: 1.4; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card #scene h4 { font-size: 15px; line-height: 1.45; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .generic-physics-readout > strong { font-size: 17px; line-height: 1.4; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .generic-physics-readout > p { font-size: 13px; line-height: 1.55; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .generic-physics-readout .stage-facts dt { font-size: 12px; line-height: 1.5; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .generic-physics-readout .stage-facts dd { font-size: 14px; line-height: 1.5; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card :is(.circuit-readout, .projectile-readout) > strong { font-size: 16px; }
+:root body.phone-lab .experiment-card .mendel-punnett td { font-size: 16px; }
+:root body.phone-lab .experiment-card .population-answer strong { font-size: 18px; }
+:root body.phone-lab .experiment-card .microscope-results dd { font-size: 15px; }
+:root body.phone-lab .experiment-card .cell-detail-title strong { font-size: 17px; }
+:root body.phone-lab .experiment-card .chemistry-solution .solution-station > strong { font-size: 18px; }
+/* 并联电路、平面镜：手机精简示意图文字与其他教材图同级；参数与其他实验同一行排列 */
+:root body.phone-lab .week1-scene .edu-diagram.compact-diagram text { font-size: 14px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .parameters .parameter { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 4px 12px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .parameters .number-control { grid-column: 2; grid-row: 1; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .parameters .parameter > input[type="range"] { grid-column: 1 / -1; grid-row: 2; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .parameter-label strong { font-size: 14px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .number-control strong { font-size: 16px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .number-control small { font-size: 12px; }
+/* 遗传实验卡片内已有“上一步 / 第 n 步 / 下一步”，不再在卡片底部重复一条步骤栏 */
+:root body.phone-lab .experiment-card:has(.genetics-lab) > .phone-steps { display: none; }
+/* 全屏按钮的“已开启”状态与新播放键同一色系（原为深蓝实底） */
+:root body.fullscreen-in-header .experiment-card .header-tools :is(#fullscreenButton, #sceneFullscreenButton).fullscreen-active { color: #fff; border-color: transparent; background: linear-gradient(160deg, #7cb5ff 0%, #4e8ffb 100%); }

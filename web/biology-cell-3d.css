@@ -69,3 +69,8 @@
   .cell-viewer-head .cell-viewer-actions { flex-basis: 100%; justify-content: flex-end; }
   .cell-3d-label { width: 56px; font-size: 10.5px; }
 }
+
+/* 2026-12-06 剖切按钮的分数用上下结构（与公式排版一致），按钮高度不变 */
+.cell-cut-toggle .vfrac.cut-frac { min-width: .95em; margin: 0; font-size: .84em; line-height: 1; transform: none; vertical-align: middle; }
+.cell-cut-toggle .cut-frac > .vfrac-num { padding: 0 .14em .08em; border-bottom: 1px solid currentColor; line-height: 1; }
+.cell-cut-toggle .cut-frac > .vfrac-den { padding: .08em .14em 0; line-height: 1; }
