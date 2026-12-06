@@ -3818,6 +3818,7 @@ body.ai-tutor-route .ai-tutor-messages { min-height: 360px; max-height: calc(100
 }
 
 .public-ai-dialog {
+  position: fixed;
   inset: 0;
   width: min(420px, calc(100vw - 32px));
   margin: auto;
@@ -3843,8 +3844,15 @@ body.ai-tutor-route .ai-tutor-messages { min-height: 360px; max-height: calc(100
   display: none;
 }
 
-.public-ai-dialog .api-key-select {
+.public-ai-dialog .api-key-select,
+.public-ai-dialog .menu-select {
   margin-bottom: 8px;
+}
+
+/* 手机端不展示个人密钥配置，只保留公益 AI */
+@media (max-width: 640px) {
+  #publicAiPersonal { display: none; }
+  .public-ai-dialog .api-key-actions { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {

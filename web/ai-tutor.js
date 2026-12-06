@@ -18,8 +18,14 @@
     "kimi-k3.1-pro": Object.freeze({
       id: "kimi-k3.1-pro", label: "Kimi K3.1 Pro", provider: "Kimi",
       baseUrl: "https://api.moonshot.cn/v1", keyStorage: "masterLab.kimiApiKey", source: "kimi-browser"
+    }),
+    // 官方名称与 API 模型 ID：Kimi K3.1 Pro Highspeed / kimi-k3.1-pro-highspeed，与 K3.1 Pro 共用同一 Kimi 密钥
+    "kimi-k3.1-pro-highspeed": Object.freeze({
+      id: "kimi-k3.1-pro-highspeed", label: "Kimi K3.1 Pro Highspeed", provider: "Kimi",
+      baseUrl: "https://api.moonshot.cn/v1", keyStorage: "masterLab.kimiApiKey", source: "kimi-browser"
     })
   });
+  const isKimiModel = model => model?.provider === "Kimi";
   const CHAT_TIMEOUT_MS = 540000;
   const GENERATE_TIMEOUT_MS = 540000;
   const COLD_START_NOTICE_MS = 10000;
@@ -696,7 +702,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     if (elements.apiKeyStatus) {
       elements.apiKeyStatus.textContent = ready
         ? `当前：${active.label} · 个人密钥${active.id !== model.id ? "；保存后切换" : ""}`
-        : `当前问答：公益 AI · ${state.publicTutorModel === PUBLIC_KIMI_MODEL ? "Kimi Highspeed" : "DeepSeek"}`;
+        : `当前问答：公益 AI · ${state.publicTutorModel === PUBLIC_KIMI_MODEL ? "Kimi K3.1 Pro Highspeed" : "DeepSeek"}`;
       elements.apiKeyStatus.classList.toggle("is-ready", ready);
       elements.apiKeyStatus.classList.remove("is-error");
     }
@@ -715,7 +721,14 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     }
   }
 
+  // 手机端不提供个人密钥配置：所有入口（含长按烧瓶）都转到公益 AI 弹窗
+  const isPhoneLayout = () => Boolean(window.matchMedia?.("(max-width: 640px)")?.matches);
+
   function openApiKeyModal(enterTutor = false) {
+    if (isPhoneLayout() && elements.publicAiDialog) {
+      openPublicAiDialog(enterTutor);
+      return;
+    }
     if (!elements.apiKeyModal) return;
     state.apiKeyReturnFocus = document.activeElement;
     state.apiKeyEnterTutor = enterTutor;
@@ -805,7 +818,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     }
     if (elements.apiKeyModelSelect) elements.apiKeyModelSelect.value = DEEPSEEK_MODEL;
     syncApiKeyUi();
-    notify(`已清除个人密钥，后续问答使用公益 AI · ${state.publicTutorModel === PUBLIC_KIMI_MODEL ? "Kimi Highspeed" : "DeepSeek"}`);
+    notify(`已清除个人密钥，后续问答使用公益 AI · ${state.publicTutorModel === PUBLIC_KIMI_MODEL ? "Kimi K3.1 Pro Highspeed" : "DeepSeek"}`);
   }
 
   function extractJsonObject(rawText) {
@@ -1152,7 +1165,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     // Snapshot model + key together, including retries, if settings change mid-request.
     const { model, apiKey } = options.personalConfig || personalRequestConfig();
     if (!apiKey) throw new TutorRequestError("AI_NOT_CONFIGURED");
-    const isKimi = model.id === "kimi-k3.1-pro";
+    const isKimi = isKimiModel(model);
     if (state.controller) state.controller.abort();
     const controller = new AbortController();
     state.controller = controller;
@@ -1295,7 +1308,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
         timeoutMs: 45000,
         maxTokens: 2200
       });
-      fallback.warnings.push(options.personalConfig?.model.id === "kimi-k3.1-pro"
+      fallback.warnings.push(isKimiModel(options.personalConfig?.model)
         ? "深度回答未完成，已降低推理强度重新生成；请核对完整步骤与结论。"
         : "深度回答未完成，已改用快速模式重新生成；请核对完整步骤与结论。");
       return fallback;
@@ -1335,7 +1348,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     const history = (request.history || []).map((item) => ({ role: item.role, content: item.content }));
     // Saved history is rendered teaching text, not the provider's original assistant
     // messages. Give Kimi that transcript as context instead of fabricating reasoning.
-    const transcriptHistory = personalConfig.model.id === "kimi-k3.1-pro";
+    const transcriptHistory = isKimiModel(personalConfig.model);
     const messages = [
       { role: "system", content: CHAT_SYSTEM_PROMPT },
       ...(transcriptHistory ? [] : history),
@@ -3383,7 +3396,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
   });
   elements.openPage?.addEventListener("click", () => openStandalone());
   elements.entry?.addEventListener("click", () => {
-    if (elements.publicAiDialog && window.matchMedia?.("(max-width: 640px)")?.matches) {
+    if (elements.publicAiDialog && isPhoneLayout()) {
       openPublicAiDialog(true);
     } else openStandalone();
   });
@@ -3530,6 +3543,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
   });
   document.querySelector("#publicAiClose")?.addEventListener("click", () => elements.publicAiDialog.close());
   document.querySelector("#publicAiPersonal")?.addEventListener("click", () => {
+    if (isPhoneLayout()) return;
     elements.publicAiDialog.close();
     openApiKeyModal(state.publicAiEnterTutor);
   });

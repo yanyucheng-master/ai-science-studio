@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap"></noscript>
   <link rel="stylesheet" href="vendor/katex/katex.min.css?v=0.19.0">
-  <link rel="stylesheet" href="styles.css?v=20261206-polish-1">
+  <link rel="stylesheet" href="styles.css?v=20261206-ai-model-dialog-1">
   <link rel="stylesheet" href="math-experiments.css?v=20261108-diagram-fixes-1">
   <link rel="stylesheet" href="chemistry-equilibria.css?v=20261030-chemistry-v2-1">
   <link rel="stylesheet" href="biology-mendel.css?v=20261031-mendel-1">
@@ -1059,7 +1059,7 @@
       <h2 id="publicAiTitle">公益 AI <span id="publicAiOffer" hidden>限时免费</span></h2>
       <p class="api-key-hint">无需配置个人密钥，可直接问导师。</p>
       <label class="api-key-label" for="publicAiModel">问答模型</label>
-      <select id="publicAiModel" class="api-key-select" aria-describedby="publicAiStatus" autofocus>
+      <select id="publicAiModel" class="api-key-select" aria-describedby="publicAiStatus" data-menu-select>
         <option value="deepseek-flash">DeepSeek V4.1 Flash</option>
         <option value="kimi-k3.1-pro-highspeed" disabled>Kimi K3.1 Pro Highspeed</option>
       </select>
@@ -1082,6 +1082,7 @@
       <select id="apiKeyModelSelect" class="api-key-select" data-menu-select>
         <option value="deepseek-flash">DeepSeek V4.1 Flash</option>
         <option value="kimi-k3.1-pro">Kimi K3.1 Pro</option>
+        <option value="kimi-k3.1-pro-highspeed">Kimi K3.1 Pro Highspeed</option>
       </select>
       <label class="api-key-label" id="apiKeyInputLabel" for="apiKeyInput">DeepSeek API Key</label>
       <input id="apiKeyInput" class="api-key-input" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="粘贴 DeepSeek 密钥" maxlength="512" aria-describedby="apiKeyPrivacy apiKeyStatus">
@@ -1160,7 +1161,7 @@
   <script src="vendor/katex/katex.min.js?v=0.19.0"></script>
   <script src="vendor/katex/mhchem.min.js?v=0.19.0"></script>
   <script src="tutor-checks.js?v=20261011-tutor-round-1"></script>
-  <script src="ai-tutor.js?v=20261205-phone-ui-public-models"></script>
+  <script src="ai-tutor.js?v=20261206-ai-model-dialog-1"></script>
   <script src="instant-scene-renderer.js?v=20261020-incline-data-1"></script>
   <script src="instant-experiment.js?v=20261107-ui-motion-guard-1"></script>
   <script src="announcements.js?v=20261008-announcements-2"></script>
