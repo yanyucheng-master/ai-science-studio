@@ -392,7 +392,7 @@
 }
 /* 各处原有的滑块高度保持不变：演示模式时间轴 5px；手机参数与时间轴 28px；横屏全屏时间轴 26px */
 :root.um-on body.demo-mode:not(.harmony-compat-mode) .experiment-card #timeline { margin-block: -3.5px; }
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   :root.um-on body:not(.harmony-compat-mode) .experiment-card .parameter > input[type="range"],
   :root.um-on body:not(.harmony-compat-mode) .experiment-card #timeline { height: 28px; margin-block: 0; }
 }

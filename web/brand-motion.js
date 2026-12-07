@@ -275,18 +275,7 @@
   function runSplash() {
     if (!document.body || !splashWanted()) return;
     try { sessionStorage.setItem("masterLab.splashSeen.v1", "1"); } catch { /* 忽略 */ }
-    if (matchMedia("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)").matches &&
-        !document.body.matches(".demo-mode, .harmony-compat-mode")) {
-      const splash = document.createElement("button");
-      splash.type = "button";
-      splash.className = "ml-splash phone-splash";
-      splash.setAttribute("aria-label", "进入大师实验室");
-      splash.innerHTML = '<img src="assets/brand/orbit-flask-2026-10-04/icon-192.png" alt="" width="68" height="68"><strong>大师实验室</strong>';
-      document.body.append(splash);
-      const timer = setTimeout(() => splash.remove(), 300);
-      splash.addEventListener("click", () => { clearTimeout(timer); splash.remove(); }, { once: true });
-      return;
-    }
+    // 手机与电脑播放同一段开屏（2026-12-07 起手机不再用 0.3 秒的静态图标代替）
     const root = document.documentElement;
     const el = document.createElement("div");
     el.className = "ml-splash";

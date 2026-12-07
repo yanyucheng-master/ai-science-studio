@@ -723,7 +723,8 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
   }
 
   // 手机端不提供个人密钥配置：所有入口（含长按烧瓶）都转到公益 AI 弹窗
-  const isPhoneLayout = () => Boolean(window.matchMedia?.("(max-width: 640px)")?.matches);
+  // 与 app.js 的 phoneLabLayout() 同一条件：横屏手机也按手机处理
+  const isPhoneLayout = () => Boolean(window.matchMedia?.("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)")?.matches);
 
   function openApiKeyModal(enterTutor = false) {
     if (isPhoneLayout() && elements.publicAiDialog) {

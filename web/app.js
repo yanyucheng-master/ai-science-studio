@@ -1000,7 +1000,9 @@ function sanitizeFavoriteRecord(record) {
   const title = String(record?.title || SUBJECTS[subject].title || "已收藏实验").trim().slice(0, 80);
   const detail = String(record?.detail || `${subject} · 典型题型模板`).trim().slice(0, 80);
   const visual = FAVORITE_VISUALS.has(record?.visual) ? record.visual : subject === "化学" ? "flask" : subject === "数学" ? "math" : subject === "生物" ? "cell" : "physics";
-  return { id: favoriteRecordId(subject, question), subject, question, title, detail, visual };
+  // 实验键（预设或模板 id）只用于显示该实验的图标；旧记录没有时按标题匹配，仍匹配不到就用学科图标
+  const preset = typeof record?.preset === "string" && /^[A-Za-z][\w-]{0,47}$/.test(record.preset) ? record.preset : "";
+  return { id: favoriteRecordId(subject, question), subject, question, title, detail, visual, ...(preset ? { preset } : {}) };
 }
 
 function loadFavoriteRecords() {
@@ -1063,8 +1065,28 @@ function currentFavoriteRecord() {
     question,
     title,
     detail: `${subject} · ${engine}`,
-    visual: favoriteVisualForCurrentExperiment()
+    visual: favoriteVisualForCurrentExperiment(),
+    preset: currentPresetKey(subject)
   });
+}
+
+// 旧收藏没有记录实验键：按实验名对照通用模板与预设菜单（专用模板的实验名与菜单文字相同）
+function favoritePresetFromTitle(record) {
+  const title = String(record.title || "").trim();
+  if (!title) return "";
+  try {
+    const template = Object.values(GENERIC_TEMPLATES).find(item => item?.subject === record.subject && item.title === title);
+    if (template?.id) return template.id;
+    const option = PRESET_OPTIONS.find(node => node.dataset.subject === record.subject
+      && node.querySelector(":scope > span")?.textContent.trim() === title);
+    if (option) return option.dataset.preset;
+    // 化学、数学、生物的专用模板按学段改写实验名，与菜单文字不同
+    const dedicated = [["化学", /铁与硫酸铜/, "feCuSO4"], ["数学", /动点与切线/, "tangent"], ["生物", /^植物细胞/, "cellPlant"], ["生物", /^动物细胞/, "cellAnimal"]]
+      .find(([subject, pattern]) => subject === record.subject && pattern.test(title));
+    return dedicated?.[2] || "";
+  } catch {
+    return ""; // 页面初始化完成前（预设菜单尚未登记）不匹配
+  }
 }
 
 function createFavoriteChevron() {
@@ -1101,6 +1123,8 @@ function renderFavoriteList() {
     const visual = document.createElement("span");
     visual.className = `history-visual ${record.visual}`;
     visual.setAttribute("aria-hidden", "true");
+    const iconKey = record.preset || favoritePresetFromTitle(record);
+    if (iconKey && window.MasterLabExperimentIcons?.has(iconKey)) window.MasterLabExperimentIcons.apply(visual, iconKey, record.subject);
 
     const copy = document.createElement("div");
     const title = document.createElement("strong");
@@ -3641,13 +3665,22 @@ function renderDiagramVisual(content) {
   if (!content || !elements.genericPhysicsVisual) return;
   const html = content.visualHtml || "";
   const diagramId = html.includes('edu-diagram') ? activeGenericId() : "";
-  if (elements.genericPhysicsVisual.dataset.diagramId !== diagramId) {
+  const diagramChanged = elements.genericPhysicsVisual.dataset.diagramId !== diagramId;
+  if (diagramChanged) {
     elements.genericPhysicsVisual.classList.remove("diagram-zoomed");
     elements.genericPhysicsVisual.dataset.diagramId = diagramId;
   }
   if (elements.genericPhysicsVisual._visualHtml !== html) {
     const retained = extraPhysicsTemplate()?.updateVisual?.(elements.genericPhysicsVisual, html);
-    if (!retained) {
+    // 同一张教材图示只是参数变了：只换图，保留工具条和放大后的横向位置，拖参数时不再跳回最左（2026-12-06）
+    const pan = !retained && diagramId && !diagramChanged
+      ? elements.genericPhysicsVisual.querySelector(".diagram-pan-viewport")
+      : null;
+    if (pan) {
+      const scrollLeft = pan.scrollLeft;
+      pan.innerHTML = html;
+      pan.scrollLeft = scrollLeft;
+    } else if (!retained) {
       elements.genericPhysicsVisual.innerHTML = diagramId
         ? `<div class="diagram-mobile-toolbar"><span>放大后左右滑动看全图</span><button type="button" class="diagram-zoom-toggle" aria-pressed="false">放大图示</button></div>
            <div class="diagram-pan-viewport" role="region" aria-label="教材图示，放大后可左右滚动查看" tabindex="0">${html}</div>`
@@ -8432,10 +8465,10 @@ $$(".subject-tab").forEach(button => {
     hidePhysicsPresetDropdown();
     const targetSubject = button.dataset.subject;
     if (phoneLabLayout() && !state.hasGenerated) {
-      // Browsing a different shelf must preserve a student's typed question.
-      const draft = $("#questionInput").value;
+      // 手机首页与电脑一样：切换学科后放入该学科的例题。已生成过的实验从实验库或例题重新打开，
+      // 不在首页直接跳进实验页（手机实验页需要经过返回历史）。
       applyWaitingState(targetSubject, { presetQuestion: true });
-      $("#questionInput").value = draft;
+      showToast(`已切换到${targetSubject}例题，点击生成实验`);
       return;
     }
     saveCurrentSubjectSnapshot();
@@ -8698,24 +8731,11 @@ async function handOffUnmatchedQuestion(parseResult, question, detected, allowAi
   }
 }
 
+// 手机版布局：竖屏 ≤640px，或横屏矮屏的触屏手机；平板（短边 ≥ 500px）与电脑使用宽屏版。
+// mobile-shell.js、ai-tutor.js 使用同一条件。
 function phoneLabLayout() {
   return !document.body.matches(".demo-mode, .harmony-compat-mode") &&
     matchMedia("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)").matches;
-}
-
-// Give the compositor an opportunity to present the flask before building the scene.
-// A backgrounded WebView can suspend animation frames, so the timer also releases the wait.
-function afterPhonePaint() {
-  return new Promise(resolve => {
-    let frame;
-    const timer = setTimeout(finish, 80);
-    function finish() {
-      clearTimeout(timer);
-      cancelAnimationFrame(frame);
-      resolve();
-    }
-    frame = requestAnimationFrame(() => setTimeout(finish, 0));
-  });
 }
 
 let experimentConditionsPending = false;
@@ -8776,32 +8796,20 @@ async function generateExperiment(options = {}) {
     }
     return;
   }
-  const compact = !options.shared && phoneLabLayout();
-  const started = performance.now();
+  // 手机与电脑播放同一套生成动画；手机版另外把实验页作为一页打开（可返回首页或实验库）
+  const phonePage = !options.shared && phoneLabLayout();
   button.classList.add("loading");
   $("span", button).textContent = "生成中";
   try {
-    if (compact) {
-      const overlay = elements.generationOverlay;
-      overlay.classList.remove("is-leaving");
-      overlay.classList.add("phone-loading", "show");
-      overlay.setAttribute("aria-hidden", "false");
-      await afterPhonePaint();
-    }
-    return await buildLocalExperiment(plan, displayQuestion, options, compact, started);
+    return await buildLocalExperiment(plan, displayQuestion, options, phonePage);
   } finally {
     button.classList.remove("loading");
     $("span", button).textContent = "生成实验";
-    if (compact) {
-      elements.generationOverlay.classList.remove("phone-loading", "show");
-      elements.generationOverlay.setAttribute("aria-hidden", "true");
-    } else {
-      hideGenerationOverlay();
-    }
+    hideGenerationOverlay();
   }
 }
 
-async function buildLocalExperiment(plan, displayQuestion, options, compact, started) {
+async function buildLocalExperiment(plan, displayQuestion, options, phonePage) {
   const detected = plan.subject;
   window.MasterLabPhotosynthesisLearning?.clear(elements.genericPhysicsVisual);
   // A prompt can switch subjects without clicking a subject tab. Save the
@@ -8948,9 +8956,8 @@ async function buildLocalExperiment(plan, displayQuestion, options, compact, sta
         : templateRecognition
           ? SUBJECTS["生物"].generationStages
       : null;
-  if (!options.shared && !compact) await showGenerationOverlay(generationStages, { question: displayQuestion, subject: detected });
+  if (!options.shared) await showGenerationOverlay(generationStages, { question: displayQuestion, subject: detected });
   applySubject(detected, false);
-  if (compact) await afterPhonePaint();
   if (genericParse) {
     syncGenericContent(genericParse.templateId, genericParse.p1, genericParse.p2);
     syncPhysicsControlsFromState();
@@ -8979,24 +8986,19 @@ async function buildLocalExperiment(plan, displayQuestion, options, compact, sta
   setDemoStep(3, "点击播放或请求 AI 导师提示");
   // 实验页先在等待层后面完成样式、布局和首次绘制，再开始退场。原来退场和这些主线程工作挤在同一帧里，
   // 退场动画被跳过大半，看起来是“卡一下后突然消失”。
-  if (compact) {
-    if (!generationPrefersReducedMotion()) {
-      const remaining = 300 - (performance.now() - started);
-      if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
-    }
-    await afterPhonePaint();
-  } else if (!options.shared && generationTiming().exit > 0 && !document.body.classList.contains("harmony-compat-mode")) {
+  if (!options.shared && generationTiming().exit > 0 && !document.body.classList.contains("harmony-compat-mode")) {
     await waitForGenerationSettle();
   }
   if (!options.shared) {
-    if (compact) {
+    // 手机：实验页在生成动画后面翻到顶部，动画退场后直接看到实验页；电脑：滚到实验卡
+    if (phonePage) {
       window.dispatchEvent(new Event("masterlab:phone-experiment-open"));
       focusExperimentCard();
     }
     else setTimeout(focusExperimentCard, 80);
     scheduleReasoningAutoAdvance();
   }
-  if (!options.shared && !compact) showToast(boardSliderParse ? "木板—滑块实验已生成，点击播放观察相对运动" : solenoidParse ? "通电螺线管实验已生成，可反转电流或插入铁芯观察" : projectileParse ? "平抛实验已生成，点击播放观察轨迹" : circuitParse ? "欧姆定律电路已生成，可调电压和电阻观察电流" : genericParse?.templateId === "leafDisks" ? "高中光合作用教材流程已生成，可播放或回看六步操作": genericParse?.templateId === "photosynthesis" ? "教材光合作用实验已生成，可播放或回看六步操作" : genericParse ? `${GENERIC_TEMPLATES[genericParse.templateId].subject}典型题模板已生成，可拖动参数观察变化` : detected === "生物" ? "生物模型已生成，可拖动旋转或点击结构识别" : `${detected}实验已生成，点击播放开始观察`);
+  if (!options.shared && !phonePage) showToast(boardSliderParse ? "木板—滑块实验已生成，点击播放观察相对运动" : solenoidParse ? "通电螺线管实验已生成，可反转电流或插入铁芯观察" : projectileParse ? "平抛实验已生成，点击播放观察轨迹" : circuitParse ? "欧姆定律电路已生成，可调电压和电阻观察电流" : genericParse?.templateId === "leafDisks" ? "高中光合作用教材流程已生成，可播放或回看六步操作": genericParse?.templateId === "photosynthesis" ? "教材光合作用实验已生成，可播放或回看六步操作" : genericParse ? `${GENERIC_TEMPLATES[genericParse.templateId].subject}典型题模板已生成，可拖动参数观察变化` : detected === "生物" ? "生物模型已生成，可拖动旋转或点击结构识别" : `${detected}实验已生成，点击播放开始观察`);
   return true;
 }
 
@@ -9627,7 +9629,6 @@ syncFavoriteState();
 updateGreeting();
 syncGradeSwitches();
 applyWaitingState("物理", { presetQuestion: true });
-if (phoneLabLayout()) $("#questionInput").value = "";
 // 初中学段的默认题是杠杆：把它当作“尚未改动的示例题”，与高中的刹车示例同样对待
 $("#questionInput").defaultValue = $("#questionInput").value;
 updatePhysicsPresetOption();

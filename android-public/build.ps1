@@ -65,9 +65,12 @@ try {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android-app.js') -Destination $assets
 
     Invoke-BuildTool $aapt @('compile','--dir',$res,'-o',$compiled)
+    # Page assets are added below with "/" entry names. aapt2 on Windows writes files in sub-folders of -A
+    # as "assets/vendor\katex\..." which Android's AssetManager cannot open (APK 1.1.0-1.1.3 lost the brand
+    # images, KaTeX and three.js this way).
     Invoke-BuildTool $aapt @('link','-I',$platform,'--manifest',(Join-Path $PSScriptRoot 'AndroidManifest.xml'),
         '--min-sdk-version','23','--target-sdk-version','35','--version-code',"$VersionCode",
-        '--version-name',$VersionName,'-A',$assets,'--java',$generated.FullName,'-o',$unsigned,$compiled)
+        '--version-name',$VersionName,'--java',$generated.FullName,'-o',$unsigned,$compiled)
     $sources = @(Get-ChildItem -Path (Join-Path $PSScriptRoot 'src'),$generated.FullName -Filter '*.java' -Recurse |
         ForEach-Object { $_.FullName })
     $bootClasspath = $platform + [IO.Path]::PathSeparator + (Join-Path $buildTools 'core-lambda-stubs.jar')
@@ -82,6 +85,13 @@ try {
     $zip = [IO.Compression.ZipFile]::Open($unsigned, [IO.Compression.ZipArchiveMode]::Update)
     try {
         $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $dex 'classes.dex'), 'classes.dex')
+        $assetRoot = [IO.Path]::GetFullPath($assets).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+        foreach ($file in Get-ChildItem -LiteralPath $assets -File -Recurse) {
+            $entry = 'assets/' + $file.FullName.Substring($assetRoot.Length).Replace('\', '/')
+            # Already-compressed formats are stored; text is deflated. AssetManager.open() reads both.
+            $level = if ($file.Extension -match '^\.(png|jpe?g|webp|gif|ico|woff2?|ttf)$') { [IO.Compression.CompressionLevel]::NoCompression } else { [IO.Compression.CompressionLevel]::Optimal }
+            $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $entry, $level)
+        }
     } finally { $zip.Dispose() }
     Invoke-BuildTool (Join-Path $buildTools 'zipalign.exe') @('-f','4',$unsigned,$aligned)
 
@@ -97,6 +107,15 @@ try {
         throw 'APK certificate does not match the public Android release signer.'
     }
     Invoke-BuildTool (Join-Path $buildTools 'zipalign.exe') @('-c','4',$signed)
+    $archive = [IO.Compression.ZipFile]::OpenRead($signed)
+    try { $entries = @($archive.Entries | ForEach-Object { $_.FullName }) } finally { $archive.Dispose() }
+    $backslashed = @($entries | Where-Object { $_.Contains('\') })
+    if ($backslashed.Count) { throw "APK entry uses a backslash path: $($backslashed[0])" }
+    foreach ($required in @('assets/index.html', 'assets/android-app.js', 'assets/experiment-icons.js',
+        'assets/assets/brand/orbit-flask-2026-10-04/icon-192.png', 'assets/vendor/katex/katex.min.js',
+        'assets/vendor/katex/fonts/KaTeX_Main-Regular.woff2', 'assets/vendor/three-0.185.1/three.module.min.js')) {
+        if ($entries -notcontains $required) { throw "APK is missing $required" }
+    }
     $metadata = [ordered]@{
         packageName = 'cn.masterlab.publicdemo'
         versionCode = $VersionCode
