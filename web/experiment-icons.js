@@ -1,0 +1,97 @@
+/* 实验图标（2026-12-07）：手机实验库与收藏列表共用的单色线条图标。
+   - 24×24 网格，1.8 线宽，圆头圆角，与收藏卡片原有的学科图标同一画法。
+   - 以 CSS 遮罩使用：图标只决定形状，颜色由使用处的学科色决定（--fav-ink）。
+   - 键与 index.html 预设菜单的 data-preset、通用模板 id 一致；遗传实验共用一个图标；查不到时回退到学科图标。 */
+(() => {
+  "use strict";
+
+  const ICONS = Object.freeze({
+    // ---------- 物理 ----------
+    brake: "<path d='M3 16v-3l2.5-3.5h6l3 3.5h2.3a1.2 1.2 0 0 1 1.2 1.2V16'/><path d='M8.2 16h4.6'/><circle cx='6.5' cy='16.4' r='1.7'/><circle cx='14.5' cy='16.4' r='1.7'/><path d='M21 7v11'/>",
+    solenoid: "<path d='M3 17.2h4.2M16.8 17.2H21'/><ellipse cx='7.2' cy='12' rx='1.6' ry='5.2'/><ellipse cx='10.4' cy='12' rx='1.6' ry='5.2'/><ellipse cx='13.6' cy='12' rx='1.6' ry='5.2'/><ellipse cx='16.8' cy='12' rx='1.6' ry='5.2'/>",
+    boardSlider: "<path d='M2 20.5h20'/><rect x='3' y='15' width='18' height='3' rx='.8'/><rect x='5' y='9.6' width='5.4' height='5.4' rx='.8'/><path d='M12.6 12.3h7m-2.5-2.5 2.5 2.5-2.5 2.5'/>",
+    projectile: "<path d='M2 8.2h6.5V21M2 21h20'/><circle cx='9' cy='6.3' r='1.6'/><path d='M10.4 8.2c4.1.6 7.4 4.4 9.4 11.3' stroke-dasharray='2.2 2.1'/>",
+    circuit: "<path d='M4 19V6h3.6M16.4 6H20v3.4M20 14.6V19h-6.5M10.5 19H4'/><rect x='7.6' y='4.4' width='8.8' height='3.2' rx='.6'/><circle cx='20' cy='12' r='2.6'/><path d='m19 13.1 2-2.1'/><path d='M10.5 16.6v4.8M13.5 17.6v2.8'/>",
+    lever: "<path d='M2.5 9.5h19'/><path d='m12 9.5-3.2 6.5h6.4z'/><path d='M7.5 19h9'/><path d='M5 9.5v2.3'/><rect x='3.4' y='11.8' width='3.2' height='3.2' rx='.5'/><path d='M18.5 9.5v1.6'/><rect x='16.3' y='11.1' width='4.4' height='4.4' rx='.5'/>",
+    lens: "<path d='M12 3.2c2.3 2.7 2.3 14.9 0 17.6-2.3-2.7-2.3-14.9 0-17.6z'/><path d='M2.5 7.5H12l7.5 4.5M2.5 16.5H12l7.5-4.5'/><circle cx='20' cy='12' r='1.1' fill='black'/>",
+    buoyancy: "<path d='M4 9v10.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V9'/><path d='M4 13c1.3-.8 2.7-.8 4 0s2.7.8 4 0 2.7-.8 4 0 2.7.8 4 0'/><path d='M12 2.5v7.3'/><rect x='9' y='9.8' width='6' height='6.6' rx='.8'/>",
+    friction: "<path d='M2 17h20'/><path d='m4.5 17-2 2.6m6-2.6-2 2.6m6-2.6-2 2.6m6-2.6-2 2.6m6-2.6-2 2.6'/><rect x='4.5' y='10.4' width='7.6' height='6.6' rx='.8'/><path d='M12.1 13.7h8.6m-2.5-2.5 2.5 2.5-2.5 2.5'/>",
+    lampPower: "<path d='M12 2.8a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2v1.4h5v-1.4c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 2.8z'/><path d='M9.5 20.4h5'/><path d='m10 10.4 1 1.4 1-1.4 1 1.4 1-1.4'/>",
+    parallelCircuit: "<path d='M5 5v13M19 5v13M5 5h4.5M14.5 5H19M5 11.2h4.5M14.5 11.2H19M5 18h5.5M13.5 18H19'/><rect x='9.5' y='3.5' width='5' height='3' rx='.6'/><rect x='9.5' y='9.7' width='5' height='3' rx='.6'/><path d='M10.5 15.6v4.8M13.5 16.6v2.8'/>",
+    planeMirror: "<path d='M12 2.5v19'/><path d='m12 7.5 2-2m-2 6.5 2-2m-2 6.5 2-2'/><path d='M6 19.5V8.5m-2.3 2.3L6 8.5l2.3 2.3'/><path d='M18 19.5V8.5' stroke-dasharray='2 1.9'/><path d='m15.7 10.8 2.3-2.3 2.3 2.3'/>",
+    seriesCircuit: "<path d='M4 19V6h1.2M9.8 6h4.4M18.8 6H20v13h-6.5M10.5 19H4'/><rect x='5.2' y='4.4' width='4.6' height='3.2' rx='.6'/><rect x='14.2' y='4.4' width='4.6' height='3.2' rx='.6'/><path d='M10.5 16.6v4.8M13.5 17.6v2.8'/>",
+    heatBalance: "<path d='M9.6 14V5.2a2.4 2.4 0 0 1 4.8 0V14a4.2 4.2 0 1 1-4.8 0z'/><path d='M12 9v7.6'/><circle cx='12' cy='17.4' r='1.6' fill='black'/><path d='M17 6h2.5M17 9h2.5M17 12h2.5'/>",
+    liquidPressure: "<path d='M4 3.5V19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3.5'/><path d='M4 7.5h12'/><path d='M16 10.5h2.4M16 14h3.8M16 17.5h5.4'/>",
+    efficiency: "<path d='M6 2.8h12M12 2.8v2.7'/><circle cx='12' cy='8.5' r='3'/><path d='M9 8.5v6M15 8.5v11'/><rect x='6.9' y='14.5' width='4.2' height='4.6' rx='.6'/><path d='m13.3 17.6 1.7 2 1.7-2'/>",
+    sound: "<path d='M3.5 9.5v5H7l4.5 4v-13L7 9.5H3.5z'/><path d='M15 9a4 4 0 0 1 0 6M17.8 6.3a7.6 7.6 0 0 1 0 11.4'/>",
+    // ---------- 化学 ----------
+    feCuSO4: "<path d='M5 4h14M6 4v14a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V4'/><path d='M6 11h12'/><path d='M12 2v14.5M10.3 2h3.4'/><circle cx='10.4' cy='14.6' r='.75' fill='black'/><circle cx='13.6' cy='13' r='.75' fill='black'/>",
+    caco3Hcl: "<path d='M9.5 3h5M10.5 3v6.2L5.2 18.6A1.6 1.6 0 0 0 6.6 21h10.8a1.6 1.6 0 0 0 1.4-2.4L13.5 9.2V3'/><rect x='8' y='17.7' width='2.4' height='1.6' rx='.3' fill='black'/><rect x='13.4' y='17.9' width='2.6' height='1.4' rx='.3' fill='black'/><circle cx='11.2' cy='15' r='.85'/><circle cx='13' cy='12.6' r='.7'/><circle cx='12' cy='10.4' r='.5'/>",
+    naclSolution: "<path d='M5 7h12M6 7v11a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V7'/><path d='M6 13h10'/><path d='M10 17.5 18.5 2.5'/><rect x='3.2' y='2.2' width='2.6' height='2.6' rx='.4'/><rect x='7.4' y='3.2' width='1.9' height='1.9' rx='.3'/>",
+    hclNaohNeutralization: "<path d='M10.6 2v8.6l1.4 1.9 1.4-1.9V2'/><path d='M9 7h6'/><circle cx='12' cy='14.6' r='.95' fill='black'/><path d='M6.5 16.8v2.7A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.5v-2.7'/>",
+    kno3Cooling: "<path d='M3.5 5.5h11M4.5 5.5V18a3 3 0 0 0 3 3h3a3 3 0 0 0 3-3V5.5'/><path d='M4.5 11h9'/><path d='m7 17.3 1.1-1.3 1.1 1.3-1.1 1.3zm3.6.4.9-1.1.9 1.1-.9 1.1z'/><path d='M19 3.5v13m-2.6-2.6L19 16.5l2.6-2.6'/>",
+    // ---------- 数学 ----------
+    quadratic: "<path d='M4 3v18M2.5 15h19'/><path d='M7.5 4c2 10.5 4 14 6.5 14s4.5-3.5 6.5-14'/><circle cx='14' cy='18' r='1.1' fill='black'/>",
+    linearSystem: "<path d='M4 3v17h17'/><path d='M6 17 20 5M6 7l14 9'/><circle cx='12.7' cy='11.3' r='1.3' fill='black'/>",
+    pythagoras: "<path d='M9 13h6L9 8.5z'/><path d='M9 13v6h6v-6M9 8.5H4.5V13H9'/><path d='m9 8.5 4.5-6 6 4.5L15 13'/>",
+    unitCircle: "<path d='M2 12h20M12 2v20'/><circle cx='12' cy='12' r='7.5'/><path d='m12 12 5.75-4.82'/><circle cx='17.75' cy='7.18' r='1.2' fill='black'/><path d='M15 12a3 3 0 0 0-.7-1.93'/>",
+    tangent: "<path d='M4 6Q12 28 20 6'/><path d='M12.5 19.1 20.5 8.1'/><circle cx='16' cy='14.25' r='1.15' fill='black'/>",
+    // ---------- 生物 ----------
+    photosynthesis: "<path d='M3 21c0-7 4.3-11.3 11.5-11.5 0 7-4.3 11.5-11.5 11.5z'/><path d='m3 21 6.5-6.5'/><circle cx='18.2' cy='5.8' r='2.3'/><path d='M18.2 1.6v.6M22.4 5.8h-.6M21.2 2.8l-.45.45M15.2 2.8l.45.45M21.2 8.8l-.45-.45'/>",
+    mendel: "<rect x='4.5' y='4.5' width='15' height='15' rx='1.2'/><path d='M12 4.5v15M4.5 12h15'/><circle cx='8.25' cy='8.25' r='1.6' fill='black'/><circle cx='15.75' cy='8.25' r='1.6' fill='black'/><circle cx='8.25' cy='15.75' r='1.6' fill='black'/><circle cx='15.75' cy='15.75' r='1.6'/>",
+    microscope: "<path d='M4 21h15M16 21v-5a5 5 0 0 0-5-5'/><path d='M6 16h8'/><path d='M8.2 3.2h3.6l-.6 7.6H8.8z'/><path d='M10 10.8v2.6'/>",
+    population: "<path d='M4 3v17h17'/><path d='M4 6.5h16' stroke-dasharray='2 2'/><path d='M5 18.5c4 0 5-1 7-5.5s3.5-6.2 8-6.5'/>",
+    leafDisks: "<path d='M5 7v11.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V7'/><path d='M5 10h14'/><ellipse cx='9' cy='11.7' rx='1.8' ry='.8'/><ellipse cx='15' cy='13.8' rx='1.8' ry='.8'/><ellipse cx='11.5' cy='17.6' rx='1.8' ry='.8'/><path d='M8 2.5l1 2.4M12 2v2.6M16 2.5l-1 2.4'/>",
+    cellPlant: "<rect x='3' y='4' width='18' height='16' rx='2.2'/><circle cx='8.5' cy='9.5' r='2.3'/><rect x='12' y='9.5' width='6' height='7.5' rx='2.6'/><ellipse cx='7.6' cy='16' rx='1.7' ry='.9'/><ellipse cx='15.4' cy='6.8' rx='1.7' ry='.9'/>",
+    cellAnimal: "<path d='M12 3.5c4.5 0 8.5 3.2 8.5 8 0 5-3.6 9-8.8 9-4.6 0-8.2-3.4-8.2-8.3C3.5 7.1 7.1 3.5 12 3.5z'/><circle cx='10.6' cy='11.6' r='3'/><circle cx='10.6' cy='11.6' r='.95' fill='black'/><ellipse cx='16.3' cy='15.6' rx='1.9' ry='1' transform='rotate(-30 16.3 15.6)'/><circle cx='16.6' cy='8.4' r='.8' fill='black'/>",
+    genetics: "<path d='M8 2.5c0 4.6 8 4.9 8 9.5s-8 4.9-8 9.5M16 2.5c0 4.6-8 4.9-8 9.5s8 4.9 8 9.5'/><path d='M9 5.2h6M10.2 8.3h3.6M10.2 15.7h3.6M9 18.8h6'/>"
+  });
+
+  // 与收藏卡片原有的学科图标相同（物理=原子、化学=锥形瓶、生物=叶片、数学=坐标系与曲线）
+  const SUBJECT_ICONS = Object.freeze({
+    物理: "<ellipse cx='12' cy='12' rx='9.5' ry='3.8'/><ellipse cx='12' cy='12' rx='9.5' ry='3.8' transform='rotate(60 12 12)'/><ellipse cx='12' cy='12' rx='9.5' ry='3.8' transform='rotate(120 12 12)'/><circle cx='12' cy='12' r='1.6' fill='black'/>",
+    化学: "<path d='M9.5 3h5M10.5 3v6L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L13.5 9V3'/><path d='M7.6 15h8.8'/>",
+    生物: "<path d='M5 19C5 10 10 5 20 4c0 10-5 15-13 15'/><path d='M5 19 13 11'/>",
+    数学: "<path d='M4 3v17h17'/><path d='M6.5 17c3-9 5.5-11 7.5-6s4 3 6-4'/>"
+  });
+
+  const SUBJECT_INK = Object.freeze({ 物理: "#2f6fea", 化学: "#1fae8a", 生物: "#2fa866", 数学: "#6a55e0" });
+  const masks = new Map();
+
+  function resolve(key, subject) {
+    if (key && ICONS[key]) return key;
+    if (key && window.MasterLabGeneticsData?.byId?.[key]) return "genetics";
+    return null;
+  }
+
+  function svg(inner) {
+    return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>${inner}</svg>`;
+  }
+
+  // 返回可直接写入 CSS 自定义属性的 url(...)；同一图标只编码一次
+  function maskUrl(key, subject) {
+    const id = resolve(key, subject) || `subject:${subject}`;
+    if (!masks.has(id)) {
+      const inner = ICONS[id] || SUBJECT_ICONS[subject] || SUBJECT_ICONS.物理;
+      masks.set(id, `url("data:image/svg+xml,${encodeURIComponent(svg(inner))}")`);
+    }
+    return masks.get(id);
+  }
+
+  // 给图标容器写入形状与学科色；容器本身的尺寸、底色和遮罩规则由样式表决定
+  function apply(node, key, subject) {
+    if (!node) return node;
+    node.style.setProperty("--fav-icon", maskUrl(key, subject));
+    node.style.setProperty("--fav-ink", SUBJECT_INK[subject] || SUBJECT_INK.物理);
+    node.dataset.icon = resolve(key, subject) || "subject";
+    return node;
+  }
+
+  window.MasterLabExperimentIcons = Object.freeze({
+    keys: Object.freeze(Object.keys(ICONS)),
+    has: key => Boolean(resolve(key)),
+    maskUrl,
+    apply,
+    ink: subject => SUBJECT_INK[subject] || SUBJECT_INK.物理
+  });
+})();

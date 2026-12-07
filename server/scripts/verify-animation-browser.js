@@ -71,7 +71,7 @@ async function assertLayersLoaded(page){
   const layers=await page.evaluate(()=>{
     const sheet=name=>[...document.styleSheets].some(s=>(s.href||'').includes(name)&&s.cssRules.length>0);
     return {uiMotion:document.documentElement.classList.contains('um-on')&&getComputedStyle(document.documentElement).getPropertyValue('--fx-dur-press').trim()!=='',
-      uiMotionCss:sheet('ui-motion.css'),mobileCss:sheet('mobile.css'),mobileShell:Boolean(document.querySelector('.mobile-quickstart')),
+      uiMotionCss:sheet('ui-motion.css'),mobileCss:sheet('mobile.css'),mobileShell:Boolean(document.querySelector('#phoneLibrary')),
       menuSelect:Boolean(document.querySelector('.menu-select-trigger')),menuSelectCss:sheet('menu-select.css')};
   });
   for(const [name,ok] of Object.entries(layers))assert.ok(ok,`interface layer not loaded: ${name}`);
@@ -284,6 +284,8 @@ try{
  await performanceContext.close();
  const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});await prepare(mobile);
  const mobilePage=await mobile.newPage();await mobilePage.goto(base);await choose(mobilePage,'生物');
+ // 手机上植物细胞的结构列表收在「选择结构」里（mobile-shell.js），先展开再点选
+ const structureToggle=mobilePage.locator('.phone-cell-toggle');if(await structureToggle.isVisible())await structureToggle.tap();
  await mobilePage.locator('.cell-structure-tag[data-organelle="vacuole"]').tap();
  assert.equal(await mobilePage.locator('#cellDetailName').textContent(),'液泡');
  // A boxed card keeps 10px inner space; mobile.css (2026-10-30) flattens it to a top rule with 2px side padding,

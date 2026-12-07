@@ -1,20 +1,35 @@
 /* 手机端外壳（2026-10-25）：题目输入框自动增高、生成前的快速开始、题干折叠、全屏按钮位置、平抛示意图取景、底部快捷条、取消小窗。
+   2026-12-07：实验库从首页移到顶栏按钮打开的独立页面；横屏手机同样使用手机版，实验页改为左画面、右操作。
    只读写 app.js 已有的全局状态与函数，不改动实验计算；宽屏下除 Enter 生成外不改变原有行为。 */
 (() => {
   "use strict";
 
-  const phoneQuery = window.matchMedia("(max-width: 640px)");
+  // 手机（竖屏 ≤640px，或横屏矮屏触屏）用手机版；平板与电脑用宽屏版。与 app.js 的 phoneLabLayout() 同一条件。
+  const phoneQuery = window.matchMedia("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)");
+  // 横屏手机：宽高比限制避免竖屏小手机弹出键盘、视口变矮时误判为横屏
+  const landscapeQuery = window.matchMedia("(orientation: landscape) and (max-height: 500px) and (min-aspect-ratio: 4/3) and (pointer: coarse)");
   const isPhone = () => phoneQuery.matches;
+  // 页面按“同一时刻只有一个待执行的动画帧”验收：手机外壳的测量与同步共用一帧，
+  // 横竖屏切换时多项同步一起排队，也只挂一个帧。
+  const frameTasks = new Set();
+  let shellFrame = 0;
+  function runFrameTasks() {
+    shellFrame = 0;
+    const tasks = [...frameTasks];
+    frameTasks.clear();
+    tasks.forEach(task => task());
+  }
+  function scheduleFrame(task) {
+    frameTasks.add(task);
+    if (!shellFrame) shellFrame = requestAnimationFrame(runFrameTasks);
+  }
   const $ = (selector, root = document) => root.querySelector(selector);
   // app.js 是普通脚本，state、PRESET_OPTIONS 等顶层声明可直接按名称访问
   const appReady = () => typeof state !== "undefined" && typeof PRESET_OPTIONS !== "undefined";
 
   /* ---------- 题目输入框 ---------- */
   const input = $("#questionInput");
-  let fitFrame = 0;
-
   function fitQuestion() {
-    fitFrame = 0;
     if (!input || input.tagName !== "TEXTAREA") return;
     if (!isPhone()) {
       // 宽屏保持原来的单行输入框外观：不折行，长题横向滚动
@@ -36,7 +51,7 @@
   // 宽屏上这些同步都是一次性的轻量操作，直接执行，不占用动画帧（实验动画按“同一时刻只有一个待执行的动画帧”验收）
   function queueFit() {
     if (!isPhone()) { fitQuestion(); return; }
-    if (!fitFrame) fitFrame = requestAnimationFrame(fitQuestion);
+    scheduleFrame(fitQuestion);
   }
 
   if (input && input.tagName === "TEXTAREA") {
@@ -64,105 +79,232 @@
     document.fonts?.ready?.then(queueFit).catch(() => {});
   }
 
-  /* ---------- 生成前：快速开始 ---------- */
-  const QUICK_LIMIT = 5;
+  /* ---------- 实验库：顶栏按钮打开的独立页面 ---------- */
+  // 首页保留与电脑相同的题目框（预填题、例题下拉、生成按钮）和“等待生成实验”区域；完整实验列表放在单独页面，
+  // 可按学段、学科筛选，点一项直接生成。页面进入浏览历史：系统返回键、页内返回按钮都回到首页。
   const promptPanel = $(".prompt-panel");
-  const quick = document.createElement("section");
-  quick.className = "mobile-quickstart card";
-  quick.setAttribute("aria-labelledby", "mobileQuickTitle");
-  quick.innerHTML = `
-    <div class="mq-head">
-      <h2 class="mq-title" id="mobileQuickTitle">实验库</h2>
-      <button type="button" class="mq-library" aria-controls="phoneExperiments" aria-expanded="false">查看全部</button>
-    </div>
-    <div class="mq-filters"><select aria-label="实验库学段"><option value="junior">初中</option><option value="senior">高中</option></select></div>
-    <div class="mq-grid" id="phoneExperiments"></div>`;
-  // 放在 AI 即时示意图之后、实验卡之前；示意图出现时由样式隐藏
-  const contentGrid = $(".content-grid");
-  if (contentGrid) contentGrid.before(quick); else promptPanel?.after(quick);
-  const quickGrid = $(".mq-grid", quick);
-  const quickLibrary = $(".mq-library", quick);
-  const filters = $(".mq-filters", quick);
-  const levelSelect = $("select", filters);
-  const subjectTabs = $(".subject-tabs");
-  const filterHome = subjectTabs.parentNode;
-  const tutorEntry = $("#aiTutorEntryButton");
-  const tutorLabel = document.createElement("span");
-  tutorLabel.className = "phone-only";
-  tutorLabel.textContent = "问导师";
-  tutorEntry.append(tutorLabel);
-  let showAll = false;
+  const appShell = $(".app-shell");
+  const LIBRARY_SUBJECTS = ["物理", "化学", "数学", "生物"];
+  const libraryButton = document.createElement("button");
+  libraryButton.type = "button";
+  libraryButton.className = "phone-only phone-library-button";
+  libraryButton.setAttribute("aria-haspopup", "dialog");
+  libraryButton.setAttribute("aria-label", "实验库");
+  libraryButton.setAttribute("aria-controls", "phoneLibrary");
+  libraryButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h4v15h-4zM9.5 4.5h4v15h-4zM15.3 5.9l3.4-.9 3.3 12.6-3.4.9z"/><path d="M3.5 8h4M9.5 8h4M3.5 16h4M9.5 16h4"/></svg><span>实验库</span>';
+  $(".top-actions")?.prepend(libraryButton);
+
+  const library = document.createElement("section");
+  library.className = "phone-library";
+  library.id = "phoneLibrary";
+  library.hidden = true;
+  library.setAttribute("role", "dialog");
+  library.setAttribute("aria-modal", "true");
+  library.setAttribute("aria-labelledby", "phoneLibraryTitle");
+  library.innerHTML = `
+    <div class="pl-sheet">
+      <div class="pl-bar">
+        <header class="pl-head">
+          <button type="button" class="pl-back" aria-label="返回首页">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 18-6-6 6-6"/></svg><span>返回</span>
+          </button>
+          <h2 id="phoneLibraryTitle">实验库</h2>
+          <div class="pl-grade" role="group" aria-label="学段">
+            <button type="button" data-library-grade="junior" aria-pressed="false">初中</button>
+            <button type="button" data-library-grade="senior" aria-pressed="false">高中</button>
+          </div>
+        </header>
+        <div class="pl-subjects" role="tablist" aria-label="学科">
+          ${LIBRARY_SUBJECTS.map(subject => `<button type="button" role="tab" data-library-subject="${subject}" aria-selected="false" aria-controls="phoneLibraryList">${subject}</button>`).join("")}
+        </div>
+      </div>
+      <p class="pl-count" aria-live="polite"></p>
+      <div class="pl-list" id="phoneLibraryList" role="tabpanel" aria-labelledby="phoneLibraryTitle"></div>
+      <p class="pl-note">点一项直接生成实验；也可以回到首页输入自己的题目。</p>
+    </div>`;
+  document.body.append(library);
+  const libraryList = $(".pl-list", library);
+  const libraryBack = $(".pl-back", library);
+  const libraryCount = $(".pl-count", library);
+  let librarySubject = "";
+  let libraryKey = "";
+  let libraryReturnFocus = null;
   let homeView = null;
   let selectingPreset = false;
-  const shelfIcons = { brake: "brake", projectile: "gravity", boardSlider: "brake", circuit: "circuit", solenoid: "solenoid", 物理: "physics", 化学: "flask", 数学: "math", 生物: "cell" };
+  const libraryOpen = () => !library.hidden;
+
   function rememberHome(source) {
-    homeView = { source, subject: state.subject, draft: input.value, scroll: scrollY, focus: document.activeElement, showAll };
+    homeView = { source, subject: state.subject, draft: input.value, scroll: scrollY, focus: document.activeElement,
+      librarySubject, libraryScroll: library.scrollTop };
   }
   $("#generateButton").addEventListener("click", () => {
     if (phoneLabLayout() && !selectingPreset && !state.hasGenerated) rememberHome("question");
   }, true);
-  levelSelect.addEventListener("change", () => setGradeLevel(levelSelect.value));
-  let quickKey = "";
 
-  function quickOptions() {
-    const subject = state.subject;
-    const level = state.gradeLevel;
+  function libraryOptions(subject, level) {
     return PRESET_OPTIONS.filter(option => option.dataset.subject === subject
       && (typeof presetOptionAvailable !== "function" || presetOptionAvailable(option))
       && (typeof presetOptionLevels !== "function" || presetOptionLevels(option).includes(level)));
   }
 
-  function renderQuickStart(force = false) {
-    if (!appReady()) return;
-    const key = `${state.subject}|${state.gradeLevel}`;
-    if (!force && key === quickKey) return;
-    if (key !== quickKey) showAll = false;
-    quickKey = key;
-    levelSelect.value = state.gradeLevel;
-    const options = quickOptions();
-    const shown = showAll ? options : options.slice(0, QUICK_LIMIT);
-    quickGrid.replaceChildren(...shown.map(option => {
-      if (typeof syncPresetOptionText === "function") syncPresetOptionText(option, state.gradeLevel);
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "mq-item";
-      item.dataset.quickPreset = option.dataset.preset;
-      const title = document.createElement("strong");
-      const name = option.querySelector(":scope > span")?.textContent.trim() || option.dataset.preset;
-      const [shortName, description] = name.split(/\s*[:：·]\s*/, 2);
-      title.textContent = shortName;
-      const meta = document.createElement("small");
-      if (description) meta.textContent = description;
-      else meta.innerHTML = option.querySelector(":scope > small")?.innerHTML || "";
-      const icon = document.createElement("span");
-      icon.className = "history-visual " + (shelfIcons[option.dataset.preset] || shelfIcons[state.subject]);
-      icon.setAttribute("aria-hidden", "true");
-      item.append(icon, title, meta);
-      return item;
-    }));
-    quickLibrary.textContent = showAll ? "收起列表" : "查看全部";
-    quickLibrary.setAttribute("aria-expanded", String(showAll));
-    quickLibrary.hidden = options.length <= QUICK_LIMIT;
-    if (!options.length) quickGrid.textContent = "当前学段暂无该学科实验";
+  function libraryItem(option, subject) {
+    if (typeof syncPresetOptionText === "function") syncPresetOptionText(option, state.gradeLevel);
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "pl-item";
+    item.dataset.libraryPreset = option.dataset.preset;
+    item.dataset.subject = subject;
+    const icon = document.createElement("span");
+    icon.className = "pl-icon";
+    icon.setAttribute("aria-hidden", "true");
+    window.MasterLabExperimentIcons?.apply(icon, option.dataset.preset, subject);
+    const text = document.createElement("span");
+    text.className = "pl-text";
+    const title = document.createElement("strong");
+    const name = option.querySelector(":scope > span")?.textContent.trim() || option.dataset.preset;
+    const [shortName, description] = name.split(/\s*[:：·]\s*/, 2);
+    title.textContent = shortName;
+    const meta = document.createElement("small");
+    if (description) meta.textContent = description;
+    else meta.innerHTML = option.querySelector(":scope > small")?.innerHTML || "";
+    text.append(title, meta);
+    const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    chevron.setAttribute("viewBox", "0 0 24 24");
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.classList.add("pl-chevron");
+    chevron.innerHTML = '<path d="m9 18 6-6-6-6"/>';
+    item.append(icon, text, chevron);
+    return item;
   }
 
-  quickGrid.addEventListener("click", event => {
-    const item = event.target.closest("[data-quick-preset]");
+  function renderLibrary(force = false) {
+    if (!appReady()) return;
+    const subject = librarySubject || state.subject;
+    const level = state.gradeLevel;
+    library.dataset.subject = subject;
+    library.querySelectorAll("[data-library-grade]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.libraryGrade === level));
+    });
+    library.querySelectorAll("[data-library-subject]").forEach(button => {
+      const active = button.dataset.librarySubject === subject;
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+    const key = `${subject}|${level}`;
+    if (!force && key === libraryKey) return;
+    libraryKey = key;
+    const options = libraryOptions(subject, level);
+    const blocks = new Map();
+    options.forEach(option => {
+      const block = option.dataset.block || "其他";
+      if (!blocks.has(block)) blocks.set(block, []);
+      blocks.get(block).push(option);
+    });
+    const rank = block => (typeof presetBlockRank === "function" ? presetBlockRank(block) : 0);
+    const groups = [...blocks.entries()].sort((left, right) => rank(left[0]) - rank(right[0])).map(([block, items]) => {
+      const group = document.createElement("div");
+      group.className = "pl-group";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", block);
+      const heading = document.createElement("p");
+      heading.className = "pl-group-title";
+      heading.setAttribute("aria-hidden", "true");
+      heading.textContent = block;
+      group.append(heading, ...items.map(option => libraryItem(option, subject)));
+      return group;
+    });
+    libraryList.replaceChildren(...groups);
+    libraryCount.textContent = options.length ? `${level === "junior" ? "初中" : "高中"}${subject} · ${options.length} 个实验` : "";
+    if (!options.length) {
+      const empty = document.createElement("p");
+      empty.className = "pl-empty";
+      empty.textContent = `${level === "junior" ? "初中" : "高中"}暂无${subject}实验，可切换学段查看。`;
+      libraryList.append(empty);
+    }
+  }
+
+  function showLibrary({ focusItem = "", scroll = 0 } = {}) {
+    if (!appReady()) return;
+    if (!libraryOpen()) libraryReturnFocus = document.activeElement;
+    library.hidden = false;
+    document.body.classList.add("library-open");
+    if (appShell) appShell.inert = true;
+    renderLibrary(true);
+    library.scrollTop = scroll;
+    const target = focusItem ? libraryList.querySelector(`[data-library-preset="${CSS.escape(focusItem)}"]`) : null;
+    (target || libraryBack).focus({ preventScroll: true });
+  }
+
+  function hideLibrary({ restoreFocus = true } = {}) {
+    if (!libraryOpen()) return;
+    library.hidden = true;
+    document.body.classList.remove("library-open");
+    if (appShell && !document.body.classList.contains("ai-tutor-route")) appShell.inert = false;
+    // 返回到的元素不可见（例如从实验页回来时记下的是实验页的返回按钮）就交给顶栏的实验库按钮
+    const visible = node => node?.isConnected && node.getClientRects().length > 0 && !node.closest("[inert]");
+    if (restoreFocus) (visible(libraryReturnFocus) ? libraryReturnFocus : libraryButton).focus({ preventScroll: true });
+    libraryReturnFocus = null;
+  }
+
+  function openLibrary() {
+    if (!phoneLabLayout() || state.hasGenerated || libraryOpen()) return;
+    if ($("#generateButton").classList.contains("loading")) return;
+    librarySubject = state.subject;
+    showLibrary();
+    // 进入浏览历史：系统返回键回到首页
+    const { phoneExperiment, phoneOwnQuestion, ...rest } = history.state || {};
+    history.pushState({ ...rest, phoneLibrary: true }, "");
+  }
+
+  function closeLibrary() {
+    if (!libraryOpen()) return;
+    if (history.state?.phoneLibrary) history.back();
+    else hideLibrary();
+  }
+
+  libraryButton.addEventListener("click", openLibrary);
+  libraryBack.addEventListener("click", closeLibrary);
+  library.addEventListener("keydown", event => {
+    if (event.key === "Escape") { event.preventDefault(); closeLibrary(); }
+  });
+  library.querySelector(".pl-grade").addEventListener("click", event => {
+    const button = event.target.closest("[data-library-grade]");
+    if (button && button.dataset.libraryGrade !== state.gradeLevel) setGradeLevel(button.dataset.libraryGrade);
+  });
+  const subjectButtons = [...library.querySelectorAll("[data-library-subject]")];
+  library.querySelector(".pl-subjects").addEventListener("click", event => {
+    const button = event.target.closest("[data-library-subject]");
+    if (!button || button.dataset.librarySubject === librarySubject) return;
+    librarySubject = button.dataset.librarySubject;
+    library.scrollTop = 0;
+    renderLibrary();
+  });
+  library.querySelector(".pl-subjects").addEventListener("keydown", event => {
+    const index = subjectButtons.indexOf(document.activeElement);
+    if (index < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0 : event.key === "End" ? subjectButtons.length - 1
+      : (index + (event.key === "ArrowRight" ? 1 : -1) + subjectButtons.length) % subjectButtons.length;
+    subjectButtons[next].click();
+    subjectButtons[next].focus();
+  });
+
+  libraryList.addEventListener("click", event => {
+    const item = event.target.closest("[data-library-preset]");
     if (!item || !appReady()) return;
-    const option = PRESET_OPTIONS.find(node => node.dataset.preset === item.dataset.quickPreset && node.dataset.subject === state.subject);
+    const subject = item.dataset.subject;
+    const option = PRESET_OPTIONS.find(node => node.dataset.preset === item.dataset.libraryPreset && node.dataset.subject === subject);
     if (!option || typeof applyPhysicsPresetChoice !== "function") return;
     if ($("#generateButton").classList.contains("loading")) return;
     rememberHome("library");
+    homeView.libraryItem = option.dataset.preset;
+    // 保留实验库这一条浏览历史：从实验页返回时回到这里
+    hideLibrary({ restoreFocus: false });
     selectingPreset = true;
     try {
       applyPhysicsPresetChoice(option);
       $("#generateButton").click();
     } finally { selectingPreset = false; }
-  });
-
-  quickLibrary.addEventListener("click", () => {
-    showAll = !showAll;
-    renderQuickStart(true);
   });
 
   /* 实验库列表在手机上排在输入框下方，打开时可能伸出屏幕底部：立即滚到能完整看到列表的位置 */
@@ -196,10 +338,8 @@
   problemToggle.hidden = true;
   problemToggle.setAttribute("aria-controls", "problemText");
   originalProblem.after(problemToggle);
-  let problemFrame = 0;
 
   function syncProblemToggle() {
-    problemFrame = 0;
     if (!problem) return;
     const own = document.body.classList.contains("phone-own-question");
     const visibleProblem = own ? originalProblem : problem;
@@ -216,7 +356,7 @@
 
   function queueProblemSync() {
     if (!isPhone()) { syncProblemToggle(); return; }
-    if (!problemFrame) problemFrame = requestAnimationFrame(syncProblemToggle);
+    scheduleFrame(syncProblemToggle);
   }
 
   problemToggle.addEventListener("click", () => {
@@ -281,10 +421,8 @@
     const el = $(selector);
     return el ? { el, parent: el.parentNode, next: el.nextSibling } : null;
   }).filter(Boolean);
-  let transportFrame = 0;
 
   function syncTransportFlag() {
-    transportFrame = 0;
     // 手动分步实验的全屏入口位于标题栏，其余实验跟随播放栏显隐。
     const visible = document.body.classList.contains("experiment-step-playback")
       || Boolean(transport) && getComputedStyle(transport).display !== "none";
@@ -292,7 +430,7 @@
   }
   function queueTransportFlag() {
     if (!document.body.classList.contains("fullscreen-in-header")) return; // 只有按钮移到标题区时才用得到
-    if (!transportFrame) transportFrame = requestAnimationFrame(syncTransportFlag);
+    scheduleFrame(syncTransportFlag);
   }
 
   // 竖屏手机（≤640px）和横屏手机（矮屏、触屏）都放在标题区；横屏全屏时标题区在右侧，退出按钮也在那里
@@ -320,11 +458,9 @@
   const projectileSvg = $("#projectileStage .projectile-diagram");
   const projectileWorld = $("#projectileStage .projectile-world");
   const projectileViewBox = projectileSvg?.getAttribute("viewBox") || "0 0 640 290";
-  let projectileFrame = 0;
   let projectileKey = "";
 
   function fitProjectile() {
-    projectileFrame = 0;
     if (!projectileSvg || !projectileWorld) return;
     if (!isPhone()) {
       if (projectileKey) {
@@ -361,7 +497,7 @@
   }
   function queueProjectileFit() {
     if (!isPhone()) { if (projectileKey) fitProjectile(); return; }
-    if (!projectileFrame) projectileFrame = requestAnimationFrame(fitProjectile);
+    scheduleFrame(fitProjectile);
   }
   if (projectileSvg) {
     const watch = ["#projectilePrediction", "#projectileVx"].map(selector => projectileSvg.querySelector(selector)).filter(Boolean);
@@ -411,22 +547,25 @@
     document.body.classList.toggle("phone-own-question", own);
     originalProblem.textContent = own ? homeView?.draft || state.generatedQuestion : "";
     originalProblem.classList.remove("is-expanded");
-    back.textContent = own ? "‹ 返回改题" : "‹ 实验库";
+    back.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 18-6-6 6-6"/></svg><span>${own ? "返回改题" : "实验库"}</span>`;
     back.setAttribute("aria-label", own ? "返回改题" : "返回实验库");
     $(".mobile-dock-edit span", dock).textContent = own ? "改题" : "换题";
     queueProblemSync();
   }
   window.addEventListener("masterlab:phone-experiment-open", () => {
     if (isExperimentShareRoute() || location.hash) return;
+    hideLibrary({ restoreFocus: false });
     const own = homeView?.source === "question";
     if (own) homeView.draft = state.generatedQuestion;
     setQuestionOrigin(own);
     if (!history.state?.phoneExperiment) {
-      history.pushState({ ...history.state, phoneExperiment: state.subject, phoneOwnQuestion: own }, "");
+      const { phoneLibrary, ...rest } = history.state || {};
+      history.pushState({ ...rest, phoneExperiment: state.subject, phoneOwnQuestion: own }, "");
     }
     inPhoneExperiment = true;
   });
-  function returnToLibrary() {
+  // 从实验页回到首页；实验是从实验库打开的，且是按浏览历史返回时，重新打开实验库并停在原来那一项
+  function returnToLibrary({ reopenLibrary = false } = {}) {
     if (!state.hasGenerated) return;
     inPhoneExperiment = false;
     saveCurrentSubjectSnapshot();
@@ -436,14 +575,16 @@
     applyWaitingState(previous?.subject || state.subject);
     input.value = previous?.draft || "";
     closeDisclosures();
-    showAll = previous?.showAll || false;
-    quickKey = `${state.subject}|${state.gradeLevel}`;
-    renderQuickStart(true);
-    const origin = previous?.focus;
-    const target = editing ? input : origin?.dataset.quickPreset ? quickGrid.querySelector(`[data-quick-preset="${CSS.escape(origin.dataset.quickPreset)}"]`)
-      : origin?.isConnected && !origin.matches("body") ? origin : quickLibrary;
-    target?.focus({ preventScroll: true });
     window.scrollTo({ top: previous?.scroll || 0, behavior: "instant" });
+    if (reopenLibrary && previous?.source === "library") {
+      librarySubject = previous.librarySubject || state.subject;
+      showLibrary({ focusItem: previous.libraryItem, scroll: previous.libraryScroll || 0 });
+      return;
+    }
+    const origin = previous?.focus;
+    const target = editing ? input
+      : origin?.isConnected && !origin.matches("body") && !library.contains(origin) ? origin : libraryButton;
+    target?.focus({ preventScroll: true });
   }
   back.addEventListener("click", () => {
     if ($("#generateButton").classList.contains("loading")) return;
@@ -461,12 +602,22 @@
     if (location.hash || isExperimentShareRoute() || document.body.classList.contains("ai-tutor-route")) return;
     const subject = event.state?.phoneExperiment;
     if (subject && state.generatedSubjects.has(subject)) {
+      hideLibrary({ restoreFocus: false });
       if (inPhoneExperiment && state.hasGenerated && state.subject === subject) return;
       inPhoneExperiment = true;
       setQuestionOrigin(Boolean(event.state.phoneOwnQuestion));
       if (!state.hasGenerated || state.subject !== subject) applySubject(subject, true, { restore: true });
       focusExperimentCard();
-    } else if (inPhoneExperiment) returnToLibrary();
+      return;
+    }
+    const wantsLibrary = Boolean(event.state?.phoneLibrary) && phoneLabLayout();
+    if (inPhoneExperiment) { returnToLibrary({ reopenLibrary: wantsLibrary }); return; }
+    if (wantsLibrary && !state.hasGenerated) {
+      if (!libraryOpen()) {
+        librarySubject ||= state.subject;
+        showLibrary();
+      }
+    } else hideLibrary();
   });
 
   const params = $(".experiment-card > .parameters");
@@ -580,12 +731,39 @@
   }
   cellChoices.querySelectorAll(".cell-structure-tag").forEach(button => button.addEventListener("click", finishStructureChoice));
 
+  // 横屏手机的实验页：实验卡改为左右两栏（左侧画面，右侧标题、播放、参数），实验解析与 AI 导师也移到右栏。
+  // 内嵌的 AI 导师随锚点一起移动，ai-tutor.js 收回小窗或整页问答时仍放回锚点后面。
+  const experimentCard = $(".experiment-card");
+  const insight = $(".insight-column");
+  const contentGrid = $(".content-grid");
+  const tutorAnchor = tutorWorkspace?.previousSibling?.nodeType === Node.COMMENT_NODE ? tutorWorkspace.previousSibling : null;
+  function placeSideColumn(sideBySide) {
+    if (!experimentCard || !insight || !contentGrid) return;
+    if (sideBySide && insight.parentNode !== experimentCard) {
+      experimentCard.append(insight);
+      if (tutorAnchor) {
+        const inline = tutorWorkspace.parentNode === contentGrid;
+        insight.prepend(tutorAnchor);
+        if (inline) tutorAnchor.after(tutorWorkspace);
+      }
+    } else if (!sideBySide && insight.parentNode !== contentGrid) {
+      if (tutorAnchor) {
+        const inline = tutorWorkspace.parentNode === insight;
+        contentGrid.append(tutorAnchor);
+        if (inline) tutorAnchor.after(tutorWorkspace);
+        contentGrid.insertBefore(insight, tutorAnchor);
+      } else contentGrid.append(insight);
+    }
+  }
+
   function placePhoneControls() {
     const phone = phoneLabLayout();
-    document.body.classList.toggle("phone-lab", phone);
+    const body = document.body;
+    body.classList.toggle("phone-lab", phone);
+    const landscape = phone && landscapeQuery.matches;
+    body.classList.toggle("phone-landscape", landscape);
+    if (!phone) hideLibrary({ restoreFocus: false });
     placeCellControls();
-    if (phone && subjectTabs.parentNode !== filters) filters.append(subjectTabs);
-    if (!phone && subjectTabs.parentNode !== filterHome) filterHome.prepend(subjectTabs);
     const regular = phone && !document.fullscreenElement && !scene.closest(".immersive-mode");
     if (regular && transport.previousElementSibling !== scene) {
       scene.after(transport, steps, params, details);
@@ -598,21 +776,50 @@
       readout.firstElementChild.after(liveResult);
       details.remove();
     }
+    placeSideColumn(landscape && regular && !body.classList.contains("awaiting-generation")
+      && !body.classList.contains("ai-tutor-route"));
     syncSteps();
   }
   document.addEventListener("fullscreenchange", placePhoneControls);
   new MutationObserver(placePhoneControls).observe($(".experiment-card"), { attributes: true, attributeFilter: ["class"] });
 
+  /* ---------- 手机上的下拉选择：与电脑相同的下拉列表 ---------- */
+  // 安卓 WebView 会把原生 select 弹成整屏单选对话框。手机版把页面里的 select 都交给 menu-select.js
+  // （电脑上 AI 回答方式、模型选择已在用的下拉列表）；原生 select 保留为数据源，监听器与取值不变。
+  // menu-select.js 在本脚本之后加载，所以首次增强放到文档解析完成后。
+  function enhanceSelects(root = document) {
+    const api = window.MasterLabMenuSelect;
+    if (!api || !phoneLabLayout() || !root.querySelectorAll) return;
+    const selects = root.matches?.("select") ? [root] : root.querySelectorAll("select");
+    selects.forEach(select => {
+      if (select.multiple || select.size > 1 || select.dataset.menuSelectReady || select.closest(".phone-library")) return;
+      if (api.enhance(select)) select.nextElementSibling?.classList.add("phone-menu-select");
+    });
+  }
+  const watchSelects = new MutationObserver(records => {
+    if (!phoneLabLayout()) return;
+    records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType === 1 && (node.matches("select") || node.querySelector("select"))) enhanceSelects(node);
+    }));
+  });
+  const startSelectEnhancement = () => {
+    enhanceSelects();
+    watchSelects.observe(document.querySelector(".app-shell") || document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startSelectEnhancement, { once: true });
+  else setTimeout(startSelectEnhancement, 0);
+
   /* ---------- 状态同步 ---------- */
   new MutationObserver(() => {
-    renderQuickStart();
+    placePhoneControls();
+    if (libraryOpen()) renderLibrary();
     queueProblemSync();
     if (document.body.classList.contains("fullscreen-in-header") !== buttonsInHeader()) placeFullscreenButtons();
     queueTransportFlag();
     queueProjectileFit();
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   document.querySelectorAll(".grade-seg button").forEach(button => {
-    new MutationObserver(() => renderQuickStart()).observe(button, { attributes: true, attributeFilter: ["aria-pressed"] });
+    new MutationObserver(() => { if (libraryOpen()) renderLibrary(); }).observe(button, { attributes: true, attributeFilter: ["aria-pressed"] });
   });
 
   const onLayoutChange = () => {
@@ -624,12 +831,12 @@
     leaveFloatingOnPhone();
   };
   phoneQuery.addEventListener?.("change", onLayoutChange);
-  phoneQuery.addEventListener?.("change", () => requestAnimationFrame(retypesetSceneFormulas));
+  phoneQuery.addEventListener?.("change", () => scheduleFrame(retypesetSceneFormulas));
+  landscapeQuery.addEventListener?.("change", onLayoutChange);
   headerQuery.addEventListener?.("change", onLayoutChange);
   window.addEventListener("resize", onLayoutChange);
 
   placePhoneControls();
-  renderQuickStart(true);
   queueProblemSync();
   placeFullscreenButtons();
 })();
