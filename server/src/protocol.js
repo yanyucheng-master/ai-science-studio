@@ -131,8 +131,7 @@ function tutorResponseText(response, { visibleOnly = false } = {}) {
     ...(!visibleOnly || summaryVisible ? [response.summary] : []),
     ...(response.steps || []),
     ...(response.formulas || []),
-    response.finalAnswer,
-    ...(!visibleOnly ? response.checks || [] : [])
+    response.finalAnswer
   ].filter(Boolean).join('\n');
 }
 
@@ -151,7 +150,7 @@ const TUTOR_TOPIC_ANCHORS = Object.freeze([
   { requested: /镁|(?<![A-Za-z])Mg(?![a-z])/, answered: /镁|(?<![A-Za-z])Mg(?![a-z])/ },
   { requested: /铝|(?<![A-Za-z])Al(?![a-z])/, answered: /铝|(?<![A-Za-z])Al(?![a-z])/ },
   { requested: /DNA/i, answered: /DNA/i },
-  { requested: /(?:DNA|同位素|标记)[\s\S]*15N|15N[\s\S]*(?:DNA|同位素|标记)/i, answered: /15N/i }
+  { requested: /¹⁵N|氮[-－]?15|(?:DNA|同位素|标记)[\s\S]*15\s*N|15\s*N[\s\S]*(?:DNA|同位素|标记|培养基)/i, answered: /15\s*N|¹⁵N|氮[-－]?15|重氮/i }
 ]);
 
 // Answers write 15N as ^{15}\mathrm{N}, {}^{15}_{7}N, $^{15}$N or ¹⁵N, and Mg as \ce{Mg}.
@@ -337,6 +336,7 @@ export function findMissingTutorCoverage(request, response) {
   if (!request || !response || !['steps', 'explain', 'check'].includes(request.responseLevel)) {
     return [];
   }
+  if (['hint', 'clarification', 'refusal'].includes(response.mode)) return [];
   const targetedFollowUp = isTargetedTutorFollowUp(request);
   const latestMessage = latestTutorQuestion(request);
   const rawRequestText = request.responseLevel === 'steps' && !targetedFollowUp
@@ -663,9 +663,9 @@ function sanitizeSuggestedQuestions(value, mode) {
   return value.filter(item => {
     if (typeof item !== 'string') return false;
     const question = item.trim();
-    const key = question.replace(/[\s？?。.!！]/g, '').toLowerCase();
+    const key = question.replace(/[？?。.!！]+$/, '').trim();
     if (question.length < 4 || question.length > 120 || /[<>\n\r]|https?:\/\/|```/i.test(question) ||
-      /^(yes|no|是|好的|继续|继续讲解|给我一点提示|解释当前步骤|检查我的思路|生成一道变式|查看完整步骤)$/.test(key) || seen.has(key)) return false;
+      /^(yes|no|是|好的|继续|继续讲解|给我一点提示|解释当前步骤|检查我的思路|生成一道变式|查看完整步骤)$/i.test(key) || seen.has(key)) return false;
     seen.add(key);
     return true;
   }).slice(0, 3).map(item => item.trim());
@@ -676,13 +676,14 @@ export function validateTutorChatResponse(raw, request) {
     return null;
   }
   const summary = sanitizeText(raw.summary, 1000);
-  const steps = Array.isArray(raw.steps)
+  const summaryOnly = ['clarification', 'refusal'].includes(raw.mode);
+  const steps = !summaryOnly && Array.isArray(raw.steps)
     ? raw.steps.slice(0, 8).map((step) => sanitizeText(step, 1200)).filter(Boolean)
     : [];
   if (!summary && steps.length === 0) {
     return null;
   }
-  const formulas = Array.isArray(raw.formulas)
+  const formulas = !summaryOnly && Array.isArray(raw.formulas)
     ? raw.formulas.slice(0, 8).map((formula) => sanitizeText(formula, 300)).filter(Boolean)
     : [];
   const checks = Array.isArray(raw.checks)
@@ -700,11 +701,11 @@ export function validateTutorChatResponse(raw, request) {
     summary,
     steps,
     formulas,
-    finalAnswer: request.responseLevel === 'hint' ? null : sanitizeText(raw.finalAnswer, 1200) || null,
+    finalAnswer: summaryOnly || request.responseLevel === 'hint' ? null : sanitizeText(raw.finalAnswer, 1200) || null,
     checks,
-    followUp: sanitizeText(raw.followUp, 500),
+    followUp: raw.mode === 'refusal' ? '' : sanitizeText(raw.followUp, 500),
     suggestedQuestions: sanitizeSuggestedQuestions(raw.suggestedQuestions, raw.mode),
-    parameterPatch: validateChatPatch(raw.parameterPatch, request.context),
+    parameterPatch: summaryOnly || request.responseLevel === 'hint' ? null : validateChatPatch(raw.parameterPatch, request.context),
     warnings
   };
   if (findTutorTopicMismatches(request, result).length > 0) {

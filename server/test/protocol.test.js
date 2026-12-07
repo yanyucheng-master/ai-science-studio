@@ -52,6 +52,26 @@ test('optional follow-up suggestions cannot turn malformed metadata into an inva
   assert.deepEqual(clarification.suggestedQuestions, []);
 });
 
+test('clarifications discard stale solution fields and keep the question for the student', () => {
+  const request = sanitizeTutorChatRequest({ message: '求加速度和时间。', responseLevel: 'steps',
+    context: { mode: 'question', originalQuestion: '求加速度和时间。' } });
+  const answer = validateTutorChatResponse({ mode: 'clarification', summary: '请补充运动条件。',
+    steps: ['加速度为 4 m/s²。'], finalAnswer: '2 s', formulas: ['v=at'], followUp: '已知初速度是多少？' }, request);
+  assert.deepEqual(answer.steps, []);
+  assert.deepEqual(answer.formulas, []);
+  assert.equal(answer.finalAnswer, null);
+  assert.equal(answer.followUp, '已知初速度是多少？');
+  assert.ok(answer.warnings.every(line => !line.includes('完整性提醒')));
+});
+
+test('suggestions keep decimal points and case-sensitive units', () => {
+  const request = sanitizeTutorChatRequest({ message: '请解释电压。', responseLevel: 'explain', context: { mode: 'question' } });
+  const questions = ['电压为 1.2 mV 时呢？', '电压为 12 mV 时呢？', '电压为 12 MV 时呢？'];
+  const answer = validateTutorChatResponse({ mode: 'explain', summary: '电压表示电势差。',
+    suggestedQuestions: [questions[0], questions[0], ...questions.slice(1)] }, request);
+  assert.deepEqual(answer.suggestedQuestions, questions);
+});
+
 test('quoted old goals do not expand a targeted follow-up into the full original problem', () => {
   const request = sanitizeTutorChatRequest({
     message: '【引用片段，仅作提问材料】\n1. AI 回答："求加速度、所需时间、产生的热量，并核对能量关系。"\n【本次问题】\n请解释这里为什么用能量守恒。\n\n【回答规范】覆盖全部小问。',
