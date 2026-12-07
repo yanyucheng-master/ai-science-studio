@@ -32,9 +32,9 @@
     current = { scene: checked.scene, question };
     title.textContent = Core.displayText(scene.title); window.ScienceFormula?.enhance(title); details.replaceChildren();
     paragraphs('题目给定', scene.givens);
-    paragraphs('受力依据与解释', [...scene.basis, ...scene.explanation]);
-    paragraphs('示意边界', ['图形位置、颜色和长度用于表达关系，不作为测量结果；本图不是精确仿真。', ...scene.assumptions]);
-    status.textContent = `图示已生成 · ${checked.checks.geometry} 项几何约束已核对；箭头长度不表示力的大小。`;
+    paragraphs('受力依据', scene.basis);
+    paragraphs('示意边界', scene.explanation.slice(-1));
+    status.textContent = `图示已生成 · ${checked.checks.geometry} 项几何约束已核对。`;
     panel.hidden = false; panel.setAttribute('aria-busy', 'false');
     $('instantCancel').hidden = true; $('instantActions').hidden = false;
     document.body.classList.add('instant-active');

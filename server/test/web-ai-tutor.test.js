@@ -30,12 +30,13 @@ function loadTutor(fetchImpl = () => { throw new Error('Unexpected network reque
   vm.runInNewContext(checksSource, sandbox);
   vm.runInNewContext(source.replace(/\n  initializeTutor\(\);/, `
     globalThis.tutorTest = { readSseChat, extractJsonObject, fallbackChatFromText,
-      completeTutorChat, apiRequest, errorMessage, writeStoredApiKey, state,
+      completeTutorChat, apiRequest, personalRequestConfig, updatePersonalSettings, errorMessage, state,
       getAnswerPresentation, structuredToHistoryText, CHAT_SYSTEM_PROMPT, ACTIONS,
       contextScope, gatewayChatRequest, selectResponseLevel, softValidateChat, composeQuotedMessage,
       savedSession, savedQuotes, contextSnapshot, boundedHistory, readSessionStore,
       requestWithQueue, BUSY_RETRY_DELAYS_MS, partialChatContent, checkedTutorChat, answerPlainText, wantsDiagram };`), sandbox);
-  return sandbox.tutorTest;
+  const api = sandbox.tutorTest;
+  return { ...api, apiRequest: (path, body, timeout) => api.apiRequest(path, body, timeout, api.personalRequestConfig()) };
 }
 
 function sseFrame(delta = {}, finishReason = null) {
@@ -214,8 +215,8 @@ test('web: full steps preserve split UTF-8, CRLF, reasoning and escaped formulas
   assert.equal(requests.length, 1);
   assert.equal(requests[0].stream, true);
   assert.equal(requests[0].model, 'deepseek-flash');
-  assert.equal(requests[0].reasoning_effort, 'max');
-  assert.equal(requests[0].max_tokens, 32768);
+  assert.equal(requests[0].reasoning_effort, 'high');
+  assert.equal(requests[0].max_tokens, thinking.maxTokens);
   assert.equal(result.finalAnswer, answer.finalAnswer);
   assert.equal(result.formulas[0], answer.formulas[0]);
 });
@@ -262,14 +263,14 @@ test('web: a JSON response to a streaming request is parsed without an unnecessa
   assert.equal(calls, 1);
 });
 
-test('web: token truncation is terminal and never causes a lower-effort retry', async () => {
+test('web: truncated and malformed attempts never display a partial answer', async () => {
   let calls = 0;
   const broken = '{"mode":"steps","summary":"先求刹车距离","steps":["代入';
   const tutor = loadTutor(async () => ++calls === 1
     ? sseResponse(sseFrame({ content: broken }, 'length') + 'data: [DONE]\n\n')
     : jsonResponse(broken));
   await assert.rejects(tutor.completeTutorChat([], input, thinking), { code: 'INVALID_AI_RESPONSE' });
-  assert.equal(calls, 1);
+  assert.equal(calls, 2);
 });
 
 test('web: finish_reason length rejects even syntactically valid partial answers', async () => {
@@ -289,10 +290,12 @@ test('web: an unfinished stream or malformed event is rejected', async () => {
 test('web: reasoning JSON is never promoted to the final answer', async () => {
   let calls = 0;
   const tutor = loadTutor(async () => ++calls === 1
-    ? sseResponse(sseFrame({ reasoning_content: JSON.stringify(answer) }, 'stop') + 'data: [DONE]\n\n')
+    ? sseResponse(sseFrame({ reasoning_content: 'PRIVATE_REASONING_SENTINEL' }, 'stop') + 'data: [DONE]\n\n')
     : jsonResponse());
-  await assert.rejects(tutor.completeTutorChat([], input, thinking), { code: 'INVALID_AI_RESPONSE' });
-  assert.equal(calls, 1);
+  const result = await tutor.completeTutorChat([], input, thinking);
+  assert.equal(calls, 2);
+  assert.equal(result.finalAnswer, answer.finalAnswer);
+  assert.doesNotMatch(JSON.stringify(result), /PRIVATE_REASONING_SENTINEL/);
 });
 
 test('web: fenced and trailing-comma JSON preserve escaped textbook formulas', () => {
@@ -334,7 +337,7 @@ for (const reason of ['timeout', undefined]) {
   });
 }
 
-test('web: non-stream hints still use maximum thinking and hide the final answer', async () => {
+test('web: non-stream DeepSeek hints use quick mode and hide the final answer', async () => {
   let request;
   const tutor = loadTutor(async (_url, options) => {
     request = JSON.parse(options.body);
@@ -342,8 +345,8 @@ test('web: non-stream hints still use maximum thinking and hide the final answer
   });
   const result = await tutor.completeTutorChat([], { responseLevel: 'hint' }, { thinking: false, timeoutMs: 1000 });
   assert.equal(request.stream, false);
-  assert.equal(request.thinking.type, 'enabled');
-  assert.equal(request.reasoning_effort, 'max');
+  assert.equal(request.thinking.type, 'disabled');
+  assert.equal(request.reasoning_effort, undefined);
   assert.equal(result.finalAnswer, null);
 });
 
@@ -395,8 +398,8 @@ test('web: personal key takes priority, then clearing it restores the default ro
   const direct = JSON.parse(calls[0].options.body);
   assert.equal(direct.model, 'deepseek-flash');
   assert.equal(direct.thinking.type, 'enabled');
-  assert.equal(direct.reasoning_effort, 'max');
-  tutor.writeStoredApiKey('');
+  assert.equal(direct.reasoning_effort, 'high');
+  tutor.updatePersonalSettings([['masterLab.deepseekApiKey', null]]);
   await tutor.apiRequest('/api/v1/tutor/chat', input, 1000);
   assert.equal(calls.length, 2);
   assert.match(calls[1].url, /masterlab-harmony-ai-2026/);
@@ -416,10 +419,10 @@ test('web: invalid personal credentials do not fall back to the public balance',
 test('web: default-service network and capacity failures are not labelled missing personal keys', async () => {
   const offline = loadTutor(async () => { throw new TypeError('fixture offline'); }, { noKey: true });
   await assert.rejects(offline.apiRequest('/api/v1/tutor/chat', input, 1000), { code: 'GATEWAY_UNREACHABLE' });
-  assert.match(offline.errorMessage({ code: 'GATEWAY_UNREACHABLE' }), /公益默认.*唤醒/);
+  assert.match(offline.errorMessage({ code: 'GATEWAY_UNREACHABLE' }), /AI 服务.*唤醒/);
   assert.match(offline.errorMessage({ code: 'NETWORK_ERROR' }), /检查网络/);
   assert.match(offline.errorMessage({ code: 'AI_BUSY' }), /正忙.*自动排队/);
-  assert.match(offline.errorMessage({ code: 'AI_UNAVAILABLE' }), /公益默认.*可能余额不足或临时故障/);
+  assert.match(offline.errorMessage({ code: 'AI_UNAVAILABLE' }), /AI 服务暂时不可用/);
   const busy = loadTutor(async () => new Response('{"error":"AI_BUSY"}', { status: 429 }), { noKey: true });
   await assert.rejects(busy.apiRequest('/api/v1/tutor/chat', input, 1000), { code: 'AI_BUSY' });
 });

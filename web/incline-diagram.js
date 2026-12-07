@@ -38,14 +38,15 @@
     return { version: 1, status: 'scene', subject: '物理', title: c.motion === 'static' ? '斜面上静止物块受力示意图' : '斜面上匀速下滑物块受力示意图',
       givens: [question], basis: ['重力方向竖直向下。', '斜面对物块的支持力垂直斜面并指向外侧。',
         c.motion === 'static' ? '物块有沿斜面下滑的趋势，静摩擦力沿斜面向上。' : '物块相对斜面向下滑动，滑动摩擦力沿斜面向上。'],
-      assumptions: ['图形仅作示意，不按比例。'], explanation: [c.motion === 'static' ? '物块静止，受到重力、支持力和静摩擦力。' : '物块匀速下滑，受到重力、支持力和滑动摩擦力。',
-        `重力竖直向下；支持力指向${right ? '左上' : '右上'}；${frictionName}沿斜面向${right ? '右上' : '左上'}。`,
+      assumptions: ['图形仅作示意，不按比例。'], explanation: [
+        `重力 G 竖直向下，支持力 F_N 垂直斜面指向${right ? '左上' : '右上'}。`,
+        `${c.motion === 'static' ? '物块有沿斜面下滑的趋势' : '物块相对斜面向下滑动'}，因此${frictionName}沿斜面向${right ? '右上' : '左上'}，图中用 f 表示。`,
         '箭头等长只为表示方向，不表示各力大小相等；绘制的斜面倾角与长度仅作示意，不用于测量。'],
       objects: [{ id: 'surface', type: 'line', role: 'surface', color: 'ink', from: surfaceFrom, to: surfaceTo },
         { id: 'body', type: 'polygon', role: 'body', color: 'ink', fill: 'pale', points: [p0, p1, shift(p1, normal, height), shift(p0, normal, height)] },
         arrow('gravity', 'gravity', [0, 1], 'orange'), arrow('normal_force', 'normal_force', normal, 'blue'), arrow('friction', 'friction', uphill, 'teal')],
       labels: [{ target: 'surface', text: '粗糙斜面' }, { target: 'body', text: '物块' }, { target: 'gravity', text: '重力 G' },
-        { target: 'normal_force', text: '支持力 N' }, { target: 'friction', text: frictionName + ' f' },
+        { target: 'normal_force', text: '支持力 F_N' }, { target: 'friction', text: frictionName + ' f' },
         ...annotations.map(a => ({ target: a.kind === 'mass' ? 'body' : 'surface', text: a.text }))],
       relations: [{ type: 'perpendicular', objects: ['surface', 'normal_force'] }, { type: 'parallel', objects: ['surface', 'friction'] },
         { type: 'equalLength', objects: ['gravity', 'normal_force'] }, { type: 'equalLength', objects: ['gravity', 'friction'] }], calculations: [] };
