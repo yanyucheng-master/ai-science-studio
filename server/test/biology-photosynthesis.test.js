@@ -75,7 +75,7 @@ test('fixed protocol and asks are validated for direct models and restoration',(
 test('visual is local markup and does not echo untrusted input or add a player',()=>{
  const html=t.visual(t.model(1,1,f));assert.equal((html.match(/data-photosynthesis-step=/g)||[]).length,6);
  assert.equal(/<script|onclick=|requestAnimationFrame|data-photo-play/.test(html),false);
- assert.match(html,/水浴/);assert.match(html,/不是真实生理速率/);
+ assert.match(html,/水浴/);assert.match(html,/不能单独据此[^。]*计算光合速率/);
  assert.equal(t.parseQuestion(q+'<img src=x onerror=alert(1)>').ok,false);
 });
 

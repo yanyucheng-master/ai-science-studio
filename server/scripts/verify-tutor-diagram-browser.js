@@ -53,6 +53,7 @@ async function run(name,action,{direct=false,width=1280,height=720,mode='valid'}
   if(url.origin===base&&url.pathname==='/api/v1/tutor/chat'){
    assert.equal(req.headers().authorization,undefined);row.chat++;row.gateway=(row.gateway||0)+1;row.lastChatContext=req.postDataJSON().context;
    // 截断场景下网关的回答与个人模型的截断回答区分开，便于确认页面显示的是回退后的网关回答
+   if (mode === 'left-incline') return json({...reply,summary:'物块有沿斜面向右下滑动的趋势，静摩擦力沿斜面向左上。',suggestedQuestions:[]});
    return json(mode==='truncated'?{...reply,summary:'（公益网关）'+reply.summary}:reply);
   }
   if(['fonts.googleapis.com','fonts.gstatic.com'].includes(url.hostname))return route.fulfill({status:200,body:''});
@@ -90,6 +91,28 @@ try{
   await send(page,'为什么静摩擦力沿斜面向上？');assert.equal(row.scene,0);assert.equal(row.chat,2);
   assert.equal(row.lastChatContext.originalQuestion,question);assert.equal(row.lastChatContext.subject,'物理');
  });
+ await run('redraw-from-current-conditions',async({page,row})=>{
+  const original='一个物块静止在左高右低的粗糙斜面上，不受其他外力。';
+  await send(page,original);
+  await send(page,'请画出它的受力图。');
+  const reply=page.locator('.ai-message.assistant').last();
+  assert.equal(row.chat,1);
+  assert.equal(await reply.locator('.ai-diagram svg').count(),1);
+  assert.match(await reply.locator('.ai-message-source').innerText(),/本地受力图解/);
+  assert.match(await reply.locator('svg desc').textContent(),/静摩擦力沿斜面向左上/);
+  assert.doesNotMatch(await reply.locator('svg desc').textContent(),/角度标签/);
+  const labelHeights=await reply.locator('.instant-force-label').evaluateAll(labels=>labels.map(label=>label.getBoundingClientRect().height));
+  assert.equal(labelHeights.length,3);assert(labelHeights.every(h=>h>=14));
+  await reply.locator('figure').screenshot({path:resolve(output,'mobile-left-incline.png')});
+  await send(page,'请解释为什么静摩擦力向左上。');
+  assert.match(row.lastChatContext.originalQuestion,/左高右低/);
+ },{width:360,height:800,mode:'left-incline'});
+ await run('drawing-and-calculation-needs-a-text-answer',async({page,row})=>{
+  await send(page,question+' 并求支持力。');
+  assert.equal(row.chat,1);assert.equal(await page.locator('.ai-diagram svg').count(),0);
+  assert.match(await page.locator('.ai-message.assistant').last().innerText(),/求解或推导/);
+ });
+
  await run('personal-inline-drawing',async({page,row})=>{await send(page);assert.equal(row.scene,0);assert.equal(row.chat,0);assert.equal(await page.locator('.ai-diagram-canvas svg').count(),1);},{direct:true});
  await run('suggested-math-followup-personal',async({page,row})=>{
   await send(page,'请解释绝对值函数为什么有折点。');assert.equal(row.chat,1);

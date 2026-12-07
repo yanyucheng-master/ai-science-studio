@@ -53,3 +53,18 @@ test('browser checks match the gateway on every request and reply pair', () => {
     }
   }
 });
+
+test('judge scientific terms and subanswers using the visible answer on both routes', () => {
+  const request = { message: '请完整解答', responseLevel: 'steps', context: { mode: 'question', originalQuestion: '物体重力 G=mg，另受水平拉力15N。求所需时间。' } };
+  const partial = { mode: 'steps', steps: ['先分析受力。'], checks: ['所需时间 t=3 s。'] };
+  for (const check of [checks.topicMismatches, findTutorTopicMismatches]) {
+    assert.deepEqual(Array.from(check(request, partial)), []);
+    const chemistry = { ...request, context: { mode: 'question', originalQuestion: 'Mg 和 Al 分别有什么性质？' } };
+    assert.equal(check(chemistry, partial).length, 2);
+    assert.deepEqual(Array.from(check(chemistry, { mode: 'clarification', summary: '请说明要比较镁和铝的哪种性质。' })), []);
+  }
+  for (const check of [checks.missingCoverage, findMissingTutorCoverage]) {
+    assert.deepEqual(Array.from(check(request, partial)), ['所需时间']);
+    assert.deepEqual(Array.from(check(request, { mode: 'clarification', summary: '还需提供路程。' })), []);
+  }
+});
