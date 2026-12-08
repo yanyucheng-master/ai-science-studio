@@ -64,7 +64,7 @@ test('does not retry permanent authentication failures', async () => {
       return { ok: false, status: 401 };
     }
   });
-  await assert.rejects(() => client.generate('测试题目'), /DeepSeek HTTP 401/);
+  await assert.rejects(() => client.generate('测试题目'), /AI upstream HTTP 401/);
   assert.equal(calls, 1);
 });
 

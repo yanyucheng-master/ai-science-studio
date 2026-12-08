@@ -2,6 +2,16 @@
   "version": 1,
   "announcements": [
     {
+      "id": "20261208-tutor-gateway",
+      "revision": 1,
+      "date": "2026-12-08",
+      "title": "公益 AI 网关支持多轮换题和教学配图",
+      "summary": "按本次题面作答，并可随解答返回函数图像和几何关系的结构化数据。",
+      "details": [
+        "校验教学配图的点、线、坐标和文字标签。照片识题保留题图中明示的关系，无法辨认的条件标示待核对。"
+      ]
+    },
+    {
       "id": "20261207-gateway-tutor-replies",
       "revision": 1,
       "date": "2026-12-07",

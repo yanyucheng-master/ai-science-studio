@@ -1,3 +1,4 @@
+import TutorDiagram from '../../web/tutor-diagram.js';
 export const TEMPLATE_IDS = Object.freeze([
   'brake',
   'fe_cuso4',
@@ -708,6 +709,8 @@ export function validateTutorChatResponse(raw, request) {
     parameterPatch: summaryOnly || request.responseLevel === 'hint' ? null : validateChatPatch(raw.parameterPatch, request.context),
     warnings
   };
+  const diagram = !summaryOnly && request.responseLevel !== 'hint' && TutorDiagram.validate(raw.diagram);
+  if (diagram) result.diagram = diagram;
   if (findTutorTopicMismatches(request, result).length > 0) {
     return null;
   }
