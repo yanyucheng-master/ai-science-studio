@@ -89,8 +89,16 @@ try{
   const draft=await page.locator('#aiTutorInput').inputValue();assert.match(draft,/力/);
   await send(page,draft);assert.equal(row.chat,1);assert.equal(row.scene,0);
   assert.equal(row.lastChatContext.originalQuestion,question);assert.equal(row.lastChatContext.subject,'物理');
+  assert.match(row.lastChatContext.currentStep,/重力 G、支持力 F_N、静摩擦力 f/);
   await send(page,'为什么静摩擦力沿斜面向上？');assert.equal(row.scene,0);assert.equal(row.chat,2);
   assert.equal(row.lastChatContext.originalQuestion,question);assert.equal(row.lastChatContext.subject,'物理');
+ });
+ await run('use-visible-arrows-in-compound-answer',async({page,row})=>{
+  await send(page,question+' 再判断斜面对物块的总作用力指向哪里，并说明理由。');
+  assert.equal(row.chat,1);
+  assert.equal(await page.locator('.instant-force-label').count(),3);
+  assert.match(row.lastChatContext.currentStep,/重力 G、支持力 F_N、静摩擦力 f/);
+  assert.match(row.lastChatContext.currentStep,/合力与分力只在文字中推导/);
  });
  await run('redraw-from-current-conditions',async({page,row})=>{
   const original='一个物块静止在左高右低的粗糙斜面上，不受其他外力。';

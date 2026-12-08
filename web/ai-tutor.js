@@ -3180,8 +3180,16 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     try {
       const diagram = responseLevel === "hint" ? null : await requestChatDiagram(question, quotes.length ? "" : request.context.originalQuestion);
       if (requestSerial !== state.requestSerial) return null;
+      // Describe the same validated arrows that the renderer will show.
+      // Keep this with the problem so follow-up questions can refer to the figure.
+      const answerContext = diagram?.scene ? contextSnapshot({
+        mode: "question", subject: diagram.scene.subject, originalQuestion: diagram.question,
+        currentStep: "当前受力图仅绘出这些箭头：" + diagram.scene.labels
+          .filter(label => diagram.scene.objects.some(object => object.type === "arrow" && object.id === label.target))
+          .map(label => label.text).join("、") + "。合力与分力只在文字中推导，不作为图中已有的箭头。"
+      }) : request.context;
       const needsExplanation = diagram?.scene && /[？?]|总作用力|该不该|再判断|论证/.test(question);
-      const payload = (!needsExplanation && diagram?.payload) || await requestWithQueue("/api/v1/tutor/chat", request, CHAT_TIMEOUT_MS, attempt => {
+      const payload = (!needsExplanation && diagram?.payload) || await requestWithQueue("/api/v1/tutor/chat", { ...request, context: answerContext }, CHAT_TIMEOUT_MS, attempt => {
         setPendingStage(`公益 AI 正在处理其他同学的问题，已自动排队，第 ${attempt} 次重新提交……`);
         elements.status.textContent = "AI 服务繁忙，正在自动排队";
       });
@@ -3199,8 +3207,6 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
         window.MasterLabInclineDiagram?.enabled?.() !== false && !diagram?.scene && !payload.diagram;
       if (missingDrawing) payload.warnings = [diagram?.notice || "本次回复未生成可显示的图，下面保留文字解答。", ...(payload.warnings || [])];
       if (requestSerial !== state.requestSerial) return null;
-      const answerContext = diagram?.scene ? contextSnapshot({ mode: "question", subject: diagram.scene.subject,
-        originalQuestion: diagram.question, templateId: "", parameters: {}, deterministicResult: {}, formula: "", currentStep: "" }) : request.context;
       if (diagram?.scene) {
         state.followHost = false;
         updateContext(answerContext);
