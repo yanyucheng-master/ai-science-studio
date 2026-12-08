@@ -229,6 +229,10 @@
     }));
   }
   const REST = 2100, EXIT_AT = 2300, EXIT_DUR = 620, MAX_WAIT = 6000, INTRO_FRAME_MS = 1000 / 60;
+  // 退场曲线：与 E.ioc（三次缓入缓出）、E.oc（三次缓出）一致，交给 Web Animations 在合成线程上播放。
+  const EASE_IOC = "cubic-bezier(.65, 0, .35, 1)", EASE_OC = "cubic-bezier(.33, 1, .68, 1)";
+  // 触屏设备上字标不做模糊渐显：文字模糊每帧都要重新栅格化整行大字，手机上会卡住描线动画。
+  const touchOnly = () => Boolean(window.matchMedia && window.matchMedia("(hover: none)").matches);
   function renderIntro(R, t) {
     const g = seg(t, 0, 900);
     R.glowOp = E.oc(g) * .78;
@@ -252,7 +256,7 @@
     const w1 = seg(t, 1250, 1780), w2 = seg(t, 1400, 1950);
     R.title.style.opacity = E.oc(w1).toFixed(3);
     R.title.style.transform = `translateY(${(16 * (1 - E.oc(w1))).toFixed(1)}px)`;
-    R.title.style.filter = w1 < 1 ? `blur(${(6 * (1 - w1)).toFixed(2)}px)` : "";
+    R.title.style.filter = w1 < 1 && !R.noBlur ? `blur(${(6 * (1 - w1)).toFixed(2)}px)` : "";
     R.kick.style.opacity = E.oc(w2).toFixed(3);
     // 字间距会改变居中容器的宽度并触发整页布局；只缩放固定尺寸的字标。
     R.kick.style.transform = `scaleX(${E.lerp(1.4, 1, E.oc(w2)).toFixed(3)})`;
@@ -289,17 +293,21 @@
       tile: el.querySelector(".ml-splash-tile"), word: el.querySelector(".ml-splash-word"), title: el.querySelector(".ml-splash-word b"),
       kick: el.querySelector(".ml-splash-word span"), skip: el.querySelector(".ml-splash-skip"),
       halves: qa(".fx-half"), interior: q(".fx-interior"), lq: q(".fx-lq"), rv: q(".fx-rv"), liq: q(".fx-liq-wrap"),
-      b1: q(".fx-b1"), b2: q(".fx-b2"), comets: qa(".fx-comet").map(gp => PIECES.map(([c]) => gp.querySelector("." + c))), glint: q(".fx-glint"), glowOp: 0
+      b1: q(".fx-b1"), b2: q(".fx-b2"), comets: qa(".fx-comet").map(gp => PIECES.map(([c]) => gp.querySelector("." + c))), glint: q(".fx-glint"), glowOp: 0,
+      noBlur: touchOnly()
     };
     let ready = document.readyState !== "loading";
     let t0 = null, exitAt = null, flip = null, target = null, done = false, lastT = 0, lastPaint = null;
     let resting = false, skipRequested = false, revealAt = null, revealLast = null, revealStable = 0;
-    let raf = 0, prepareRaf = 0, fontTimer = 0, waitTimer = 0, safetyTimer = 0;
+    let raf = 0, prepareRaf = 0, fontTimer = 0, waitTimer = 0, safetyTimer = 0, exitTimer = 0, exitAnims = [];
     const finish = () => {
       if (done) return; done = true;
       cancelAnimationFrame(raf); cancelAnimationFrame(prepareRaf);
-      clearTimeout(fontTimer); clearTimeout(waitTimer); clearTimeout(safetyTimer);
+      clearTimeout(fontTimer); clearTimeout(waitTimer); clearTimeout(safetyTimer); clearTimeout(exitTimer);
       el.remove(); root.classList.remove("ml-splashing", "ml-splash-revealing");
+      // 先去掉隐藏页首 Logo 的类，再取消退场动画，页首 Logo 不会闪一下。
+      exitAnims.forEach(a => { try { a.cancel(); } catch { /* 忽略 */ } });
+      exitAnims = [];
       if (target) target.style.opacity = "";
       document.removeEventListener("DOMContentLoaded", prepare);
       reduceQuery?.removeEventListener?.("change", onReduceChange);
@@ -319,12 +327,37 @@
         R.tile.style.borderWidth = (1 / s).toFixed(2) + "px";
         R.tile.style.boxShadow = `0 ${(10 / s).toFixed(1)}px ${(22 / s).toFixed(1)}px rgba(31, 91, 236, .12)`;
       }
+      playExit();
     };
+    // 退场只动 transform / opacity，全部交给合成线程。原来每帧在主线程里改样式，真机上首页同时在初始化、
+    // 栅格化，Logo 会停在半路，最后一下跳到页首（2026-12-08 真机录屏）。
+    function playExit() {
+      if (!R.logo.animate) { finish(); return; }
+      const timing = { duration: EXIT_DUR, fill: "forwards" };
+      const play = (node, frames) => { if (node) exitAnims.push(node.animate(frames, timing)); };
+      const fade = (from, at, easing = "linear") => [{ opacity: from, offset: 0 }, { opacity: from, offset: at[0], easing }, { opacity: 0, offset: at[1] }, { opacity: 0, offset: 1 }];
+      if (flip) {
+        play(R.logo, [{ transform: "none", easing: EASE_IOC }, { transform: `translate(${flip.dx.toFixed(2)}px, ${flip.dy.toFixed(2)}px) scale(${flip.s.toFixed(4)})` }]);
+        play(R.logo, fade(1, [.86, 1]));
+        play(R.tile, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .3, easing: EASE_OC }, { opacity: 1, offset: .85 }, { opacity: 1, offset: 1 }]);
+        if (target) play(target, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .86 }, { opacity: 1, offset: 1 }]);
+      } else {
+        play(R.logo, [{ opacity: 1, transform: "none", easing: EASE_OC }, { opacity: 0, transform: "scale(.92)" }]);
+      }
+      play(R.glow, fade(R.glowOp, [0, .35]));
+      play(R.word, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px)", offset: .3 }, { opacity: 0, transform: "translateY(10px)" }]);
+      play(R.skip, fade(Number(R.skip.style.opacity || 1), [0, .2]));
+      play(R.bg, fade(Number(R.bg.style.opacity || 1), [.18, 1], EASE_OC));
+      Promise.all(exitAnims.map(a => a.finished)).then(finish, finish);
+      exitTimer = setTimeout(finish, EXIT_DUR + 400);
+    }
     function scheduleFrame() { if (!done && !raf) raf = requestAnimationFrame(frame); }
     function revealPage(now) {
       if (revealAt !== null) return;
       revealAt = revealLast = now;
       root.classList.add("ml-splash-revealing");
+      // 退场要淡出、移动的几层提前单独成层，在 Logo 定格时就栅格化好，退场第一帧不用再等。
+      el.classList.add("is-ready");
       // 极小透明度解除合成器的遮挡剔除，让背后的首页真正完成 GPU 预绘。
       R.bg.style.opacity = ".999";
     }
@@ -384,7 +417,7 @@
       try {
         if (exitAt === null) {
           // 描线/液体/遮罩按约 60 次/秒更新，避免高刷屏重复栅格化多层 SVG。
-          // 退场只改 transform/opacity，继续跟随屏幕刷新率。
+          // 退场由 playExit 交给合成线程，之后不再申请动画帧。
           if (t0 === null) t0 = now;
           lastT = now - t0;
           if (!resting) {
@@ -393,25 +426,7 @@
             renderIntro(R, Math.min(lastT, REST));
             if (lastT >= REST) { resting = true; revealPage(now); }
           }
-          if (resting && pagePaintReady(now) && (skipRequested || lastT >= EXIT_AT)) startExit(now);
-        } else {
-          const x = E.clamp((now - exitAt) / EXIT_DUR), e = E.ioc(x);
-          if (flip) {
-            R.logo.style.transform = `translate(${(flip.dx * e).toFixed(2)}px, ${(flip.dy * e).toFixed(2)}px) scale(${(1 + (flip.s - 1) * e).toFixed(4)})`;
-            R.tile.style.opacity = E.oc(seg(x, .3, .85)).toFixed(3);
-            const sw = seg(x, .86, 1);
-            R.logo.style.opacity = (1 - sw).toFixed(3);
-            if (target) target.style.opacity = sw.toFixed(3);
-          } else {
-            R.logo.style.opacity = (1 - E.oc(x)).toFixed(3);
-            R.logo.style.transform = `scale(${(1 - .08 * E.oc(x)).toFixed(4)})`;
-          }
-          R.glow.style.opacity = (R.glowOp * (1 - seg(x, 0, .35))).toFixed(3);
-          R.word.style.opacity = (1 - seg(x, 0, .3)).toFixed(3);
-          R.word.style.transform = `translateY(${(10 * seg(x, 0, .3)).toFixed(1)}px)`;
-          R.skip.style.opacity = (1 - seg(x, 0, .2)).toFixed(3);
-          R.bg.style.opacity = (1 - E.oc(seg(x, .18, 1))).toFixed(3);
-          if (x >= 1) { finish(); return; }
+          if (resting && pagePaintReady(now) && (skipRequested || lastT >= EXIT_AT)) { startExit(now); return; }
         }
       } catch { finish(); return; }
       scheduleFrame();
