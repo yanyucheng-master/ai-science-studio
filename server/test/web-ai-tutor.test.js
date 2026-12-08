@@ -6,6 +6,7 @@ import Scene from '../../web/instant-scene.js';
 
 const source = (await readFile(new URL('../../web/ai-tutor.js', import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
 const checksSource = await readFile(new URL('../../web/tutor-checks.js', import.meta.url), 'utf8');
+const figuresSource = await readFile(new URL('../../web/tutor-figures.js', import.meta.url), 'utf8');
 const answer = {
   mode: 'steps', summary: '用匀变速公式求刹车距离。',
   steps: ['末速度为零。', '代入初速度和减速度得到 40 m。'],
@@ -28,10 +29,11 @@ function loadTutor(fetchImpl = () => { throw new Error('Unexpected network reque
   sandbox.window = sandbox;
   sandbox.MasterLabInstantScene = Scene;
   vm.runInNewContext(checksSource, sandbox);
+  vm.runInNewContext(figuresSource, sandbox);
   vm.runInNewContext(source.replace(/\n  initializeTutor\(\);/, `
     globalThis.tutorTest = { readSseChat, extractJsonObject, fallbackChatFromText,
       completeTutorChat, apiRequest, personalRequestConfig, updatePersonalSettings, errorMessage, state,
-      getAnswerPresentation, structuredToHistoryText, CHAT_SYSTEM_PROMPT, ACTIONS,
+      getAnswerPresentation, structuredToHistoryText, chatSystemPrompt, ACTIONS,
       contextScope, gatewayChatRequest, selectResponseLevel, softValidateChat, composeQuotedMessage,
       savedSession, savedQuotes, contextSnapshot, boundedHistory, readSessionStore,
       requestWithQueue, BUSY_RETRY_DELAYS_MS, partialChatContent, checkedTutorChat, answerPlainText, wantsDiagram };`), sandbox);
@@ -194,11 +196,13 @@ test('web: actual limitations, incomplete answers and offline status are never h
 
 test('web: personal-key prompt keeps internal verification but asks for a concise visible solution', () => {
   const tutor = loadTutor();
-  assert.match(tutor.CHAT_SYSTEM_PROMPT, /精简展示不等于省略验证/);
-  assert.match(tutor.CHAT_SYSTEM_PROMPT, /最后一步只列各小问的简短结论/);
-  assert.match(tutor.CHAT_SYSTEM_PROMPT, /checks 仅承载已完成的内部复核/);
-  assert.match(tutor.CHAT_SYSTEM_PROMPT, /formulas 只列.*不重复/);
-  assert.match(tutor.CHAT_SYSTEM_PROMPT, /followUp 只用于提示式教学或必要澄清/);
+  const prompt = tutor.chatSystemPrompt();
+  assert.match(prompt, /精简展示不等于省略验证/);
+  assert.match(prompt, /最后一步写出各小问的结论/);
+  assert.match(prompt, /checks 仅承载已完成的内部复核/);
+  assert.match(prompt, /formulas 返回空数组/);
+  assert.match(prompt, /followUp 只用于提示式教学或必要澄清/);
+  assert.match(prompt, /不复述题目/);
   assert.doesNotMatch(tutor.ACTIONS.steps.message, /自检/);
 });
 
@@ -673,9 +677,10 @@ test('web: gateway format rules follow the requested depth', () => {
   const tutor = loadTutor(undefined, { noKey: true });
   const request = level => tutor.gatewayChatRequest({ message: '问题', responseLevel: level, history: [], context: {} }).message;
   assert.match(request('explain'), /自然段/);
-  assert.doesNotMatch(request('explain'), /短动作标题/);
+  assert.doesNotMatch(request('explain'), /第N步/);
   assert.match(request('hint'), /一两句话/);
-  assert.match(request('steps'), /短动作标题/);
+  assert.match(request('steps'), /第N步：这一步做什么/);
+  assert.match(request('steps'), /不复述题目/);
 });
 
 test('web: a hint never displays a revealed result even when the model sends a full solution', () => {

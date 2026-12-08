@@ -1,4 +1,5 @@
 import TutorDiagram from '../../web/tutor-diagram.js';
+import TutorFigures from '../../web/tutor-figures.js';
 export const TEMPLATE_IDS = Object.freeze([
   'brake',
   'fe_cuso4',
@@ -126,12 +127,15 @@ const TUTOR_COVERAGE_SIGNALS = Object.freeze([
   }
 ]);
 
+// Tables and figure captions (presentation v2) count as shown answer text.
 function tutorResponseText(response) {
   return [
     response.summary,
     ...(response.steps || []),
     ...(response.formulas || []),
-    response.finalAnswer
+    response.finalAnswer,
+    ...(response.tables || []).flatMap((table) => [table.title, ...(table.headers || []), ...(table.rows || []).flat()]),
+    ...(response.figures || []).flatMap((figure) => [figure.title, figure.note])
   ].filter(Boolean).join('\n');
 }
 
@@ -570,7 +574,9 @@ export function sanitizeTutorChatRequest(raw) {
     message: raw.message.trim(),
     responseLevel: CHAT_RESPONSE_LEVELS.includes(raw.responseLevel) ? raw.responseLevel : 'hint',
     history: sanitizeChatHistory(raw.history),
-    context
+    context,
+    // Only pages that render figures and tables ask for presentation v2.
+    ...(raw.presentation === 'v2' ? { presentation: 'v2' } : {})
   };
 }
 
@@ -627,6 +633,15 @@ export function validateTutorChatResponse(raw, request) {
   };
   const diagram = !summaryOnly && request.responseLevel !== 'hint' && TutorDiagram.validate(raw.diagram);
   if (diagram) result.diagram = diagram;
+  if (request.presentation === 'v2') {
+    result.schemaVersion = '2.0';
+    if (!summaryOnly && request.responseLevel !== 'hint') {
+      const figures = TutorFigures.validateFigures(raw.figures);
+      const tables = TutorFigures.validateTables(raw.tables);
+      if (figures.length) result.figures = figures;
+      if (tables.length) result.tables = tables;
+    }
+  }
   if (findTutorTopicMismatches(request, result).length > 0) {
     return null;
   }
