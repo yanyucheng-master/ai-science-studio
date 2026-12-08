@@ -65,8 +65,27 @@
   .ai-tutor-workspace .ai-message.assistant .ai-message-bubble { font-size: 14px; }
 }
 
-.ai-tutor-workspace .ai-tutor-composer > .ai-composer-input {grid-template-columns:auto minmax(0,1fr) auto auto;align-items:end}
-.ai-file-button {width:36px;height:36px;border:1px solid #c6d5e8;border-radius:9px;background:#fff;color:#235590;font-size:23px;cursor:pointer}
+.ai-tutor-workspace .ai-tutor-composer > .ai-composer-input {
+  display: flex;
+  align-items: flex-end;
+}
+.ai-composer-input > textarea { flex: 1 1 0%; min-width: 0; }
+.ai-composer-input > button { flex: none; }
+.ai-file-button {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #f0f5fc;
+  color: #3d608d;
+  font: 400 24px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.ai-file-button:hover { background: #e4eefc; }
+.ai-file-button:focus-visible { outline: 2px solid #3174e8; outline-offset: 2px; }
 .ai-file-review {box-sizing:border-box;width:min(35rem,94vw);max-height:90dvh;overflow:auto;padding:1.2rem;border:1px solid #c6d5e8;border-radius:14px;color:#193857}
 .ai-file-review::backdrop {background:#102b494d}
 .ai-file-review h2 {margin:0;font-size:1.2rem}

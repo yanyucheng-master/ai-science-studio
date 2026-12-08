@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="biology-leaf-disks.css?v=20261102-leaf-disks-1">
   <link rel="stylesheet" href="photosynthesis-learning.css?v=20261117-manual-steps-1">
   <link rel="stylesheet" href="instant-experiment.css?v=20261018-instant-1">
-  <link rel="stylesheet" href="tutor-focus.css?v=20261207-chat-files">
+  <link rel="stylesheet" href="tutor-focus.css?v=20261208-attachment-position">
   <link rel="stylesheet" href="photo-question.css?v=20261031-photo-1">
   <link rel="stylesheet" href="mobile.css?v=20261208-flask-video-1">
   <link rel="stylesheet" href="ui-motion.css?v=20261207-mobile-1">
@@ -981,10 +981,10 @@
             <label class="ai-visually-hidden" for="aiTutorInput">向大师 AI 导师提问</label>
             <section class="ai-quote-list" id="aiTutorQuotes" aria-label="本次提问引用" hidden></section>
             <div class="ai-composer-input">
-              <button id="tutorFileButton" class="ai-file-button" type="button" aria-label="添加图片或文件" title="添加图片或文件">＋</button>
-              <input id="tutorFilePicker" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.txt,.md,.csv" hidden>
               <textarea id="aiTutorInput" rows="2" maxlength="2000" aria-describedby="aiTutorInputHint aiTutorInputCount" placeholder="输入问题，或选中文字追问…"></textarea>
               <button class="ai-tutor-stop" id="aiTutorStopButton" type="button" disabled>停止</button>
+              <button id="tutorFileButton" class="ai-file-button" type="button" aria-label="添加图片或文件" title="添加图片或文件">+</button>
+              <input id="tutorFilePicker" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.txt,.md,.csv" hidden>
               <button class="ai-tutor-send" id="aiTutorSendButton" type="submit">发送</button>
             </div>
             <p class="ai-composer-hint"><span id="aiTutorInputHint">Enter 发送 · Shift + Enter 换行</span><span id="aiTutorInputCount"></span></p>
