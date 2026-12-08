@@ -90,6 +90,20 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   .gen-aurora-blob, .gen-halo-blob,
   .generation-overlay.show :is(.gen-aurora-blob, .gen-halo-blob) { animation: none; will-change: auto; }
   @keyframes gen-skeleton-pulse { from { opacity: .45; } to { opacity: 1; } }
+
+  /* 生成动画的图层要少且固定（2026-12-08 真机录屏：卡片成块空白、露出背后的蓝色光斑，烧瓶只剩前半圈星环）。
+     新版 WebView 会把 SVG 内部的 CSS 动画（液面波浪、彗星、气泡、完成粒子）各自提升为合成层，又都在遮罩里，
+     一枚烧瓶拆成约 40 层（含遮罩层）；每到阶段切换、完成时这些层和卡片里的步骤、标题层反复增减，
+     新层来不及栅格化就先显示，于是出现空块和闪烁。手机上：
+     - 轨道烧瓶 SVG 的内部动画不单独成层（will-change: contents），整枚图标随所在图层一起绘制；
+     - 卡片内的动画同样不单独成层；等待层从出现到退场固定为“整层 + 卡片区”两层；
+     - 背景光斑完成时不再变亮（过渡期间光斑会临时成层，把上面的整张卡片挤进新层）。 */
+  .fx,
+  .gen-core.gen-core-flask .fx,
+  .generation-card { will-change: contents; }
+  .generation-overlay:is(.show, .is-leaving) .generation-stage { will-change: opacity; }
+  .gen-halo-blob,
+  .generation-overlay[data-stage="complete"] .gen-halo-blob { opacity: .78; transition: none; }
 }
 
 /* ---------- 2b. 全屏按钮放在收藏、分享那一排 ----------

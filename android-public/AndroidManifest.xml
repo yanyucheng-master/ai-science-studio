@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application android:label="大师实验室" android:icon="@drawable/lab_icon"
         android:allowBackup="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="false"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/LabTheme">
         <provider android:name=".PhotoProvider" android:authorities="cn.masterlab.publicdemo.photos"
             android:exported="false" android:grantUriPermissions="true" />
         <activity android:name=".MainActivity" android:exported="true"

@@ -10939,6 +10939,10 @@ body.subject-math-active.subject-generic-template-active:not(.awaiting-generatio
 .ml-splash-word span { padding-left: .32em; color: #2d73f6; font-size: calc(var(--logo) * .074); font-weight: 700; line-height: 1; letter-spacing: .32em; opacity: 0; }
 .ml-splash-skip { position: absolute; right: 26px; bottom: 22px; padding: 7px 14px; color: #929db0; font-size: 13px; border: 0; background: transparent; opacity: 0; }
 .ml-splashing .topbar-logo { opacity: 0; }
+/* Logo 定格（is-ready）后，退场要淡出、移动的几层先单独成层并栅格化，退场第一帧不用再等。 */
+.ml-splash.is-ready :is(.ml-splash-bg, .ml-splash-glow, .ml-splash-tile, .ml-splash-skip),
+.ml-splash-revealing .topbar-logo { will-change: opacity; }
+.ml-splash.is-ready .ml-splash-word { will-change: opacity, transform; }
 /* 保留尺寸与初始化，只暂停开屏背后的首次绘制；Logo 定格时再预绘首页。 */
 .ml-splashing:not(.ml-splash-revealing) .app-shell,
 .ml-splashing:not(.ml-splash-revealing) .app-shell * { visibility: hidden !important; }

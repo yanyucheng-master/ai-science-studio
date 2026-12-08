@@ -63,6 +63,8 @@ public final class MainActivity extends Activity {
 
         files = new LabFiles(this);
         lab = findViewById(R.id.lab);
+        // 页面绘出首帧前 WebView 默认是白底；与开屏背景同色，避免启动时白屏一闪。
+        lab.setBackgroundColor(0xFFF7F9FD);
         WebView.setWebContentsDebuggingEnabled(false);
         WebSettings settings = lab.getSettings();
         settings.setJavaScriptEnabled(true);

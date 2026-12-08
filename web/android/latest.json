@@ -1,8 +1,8 @@
 {
   "packageName": "cn.masterlab.publicdemo",
-  "versionCode": 6,
-  "versionName": "1.1.4",
-  "apk": "master-lab-6.apk",
+  "versionCode": 7,
+  "versionName": "1.1.5",
+  "apk": "master-lab-7.apk",
   "sizeBytes": 2291347,
-  "sha256": "04d3112febd48ba976428ed19a2ce7c47d8830eafffd430fc51220e636ccce62"
+  "sha256": "c50e162da8b4dc7c2f655598fa24d579db1b731d95497d3ae84131b992f6fe0e"
 }

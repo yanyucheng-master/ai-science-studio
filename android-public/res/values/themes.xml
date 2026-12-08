@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 启动窗口与 WebView 绘出首帧前的底色和开屏背景一致，打开应用时不再先白屏一闪。 -->
+    <color name="lab_background">#fff7f9fd</color>
+    <style name="LabTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/lab_background</item>
+    </style>
+</resources>
