@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Figures from '../../web/tutor-figures.js';
+import Diagram from '../../web/tutor-diagram.js';
 
 const value = (source, at, variable = 'x') => Figures.compileExpression(source, variable)(at);
 
@@ -38,6 +39,17 @@ test('figures: plots keep only drawable data and never store compiled functions'
   const parametric = Figures.validateFigure({ kind: 'plot', title: '椭圆', functions: [{ x: '2*cos(t)', y: 'sin(t)', t: [0, 6.2832] }] });
   assert.equal(parametric.equal, true);
   assert.equal(Figures.validateFigure({ kind: 'plot', title: '空图', functions: [{ expr: 'ln(x)' }], x: [-5, -1] }), null);
+});
+
+test('figures: known constant acceleration yields a playable curve from the problem data', () => {
+  const question = '滑块初速度为 6 m/s，方向向右。加速度始终向左，大小为 2 m/s²。取向右为正。请画出前 8 s 的速度—时间图像。';
+  const motion = Figures.fromKnownMotion(Diagram.fromQuestion(question), 1);
+  assert.equal(motion.step, 1);
+  const speed = Figures.compileExpression(motion.functions[0].expr, motion.variable);
+  assert.deepEqual([0, 3, 8].map(speed), [6, 0, -10]);
+  assert.deepEqual(motion.move, { function: 0, from: 0, to: 8 });
+  assert.deepEqual(Figures.validateFigure(motion), motion);
+  assert.equal(Figures.fromKnownMotion(Diagram.fromQuestion(question + ' 随后发生碰撞。'), 1), null);
 });
 
 test('figures: geometry and solids resolve points by name in any subscript spelling', () => {

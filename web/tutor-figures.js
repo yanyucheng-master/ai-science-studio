@@ -792,6 +792,23 @@
     return null;
   }
 
+  // Use only the two endpoints from TutorDiagram.fromQuestion's constant-acceleration model.
+  function fromKnownMotion(diagram, step) {
+    if (diagram?.kind !== "plot" || diagram.xLabel !== "t (s)" || diagram.yLabel !== "v (m/s)" || diagram.series.length !== 1) return null;
+    const { points } = diagram.series[0];
+    if (points.length !== 2 || points[0][0] !== 0 || points[1][0] <= 0) return null;
+    const [, initialVelocity] = points[0];
+    const [end, finalVelocity] = points[1];
+    const acceleration = (finalVelocity - initialVelocity) / end;
+    return validateFigure({
+      kind: "plot", step, title: diagram.title, variable: "t", xLabel: diagram.xLabel, yLabel: diagram.yLabel,
+      x: [0, end], functions: [{ expr: `(${initialVelocity})+(${acceleration})*t`, label: "速度 v" }],
+      points: [...points.map(([x, y]) => ({ x, y, label: `(${formatNumber(x)}, ${formatNumber(y)})` })),
+        ...diagram.marks.map(([x, y, label]) => ({ x, y, label }))],
+      move: { function: 0, from: 0, to: end }
+    });
+  }
+
   // Plain text for history, copies and screen readers.
   function figureText(figure) {
     return figure ? `[图：${plainLabel(figure.title)}${figure.note ? "。" + plainLabel(figure.note) : ""}]` : "";
@@ -2042,7 +2059,7 @@
 
   const api = Object.freeze({
     MAX_FIGURES, MAX_TABLES, compileExpression, normalizeExpression, validateFigure, validateFigures, validateTable,
-    validateTables, fromLegacy, figureText, plainLabel, labelRuns, render, scopePrompt, stylePrompt, prompt, schemaPrompt
+    validateTables, fromLegacy, fromKnownMotion, figureText, plainLabel, labelRuns, render, scopePrompt, stylePrompt, prompt, schemaPrompt
   });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.MasterLabTutorFigures = api;
