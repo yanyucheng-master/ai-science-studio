@@ -10957,6 +10957,19 @@ body.subject-math-active.subject-generic-template-active:not(.awaiting-generatio
 /* 烧瓶 SVG 每帧都要重绘：单独成层并隔离布局，重绘只限于这个小图标，不牵动整张卡片。 */
 .gen-core.gen-core-flask { contain: layout style; }
 .gen-core.gen-core-flask .fx { width: 100%; height: 100%; will-change: transform; }
+/* 手机上的预渲染烧瓶视频（brand-motion.js prepareLoaderVideo）。画面按 88px 图标录制，四周多留了完成粒子的位置：
+   左 2px、上 19px、宽 92px、高 110px，这里换算成相对图标的百分比，横屏 84px 时同样对齐。确认能透明播放后才显示。 */
+.gen-core-flask .gen-flask-video {
+  position: absolute;
+  top: -21.59%;
+  left: -2.27%;
+  width: 104.55%;
+  height: 125%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gen-core-flask.use-video .gen-flask-video { visibility: visible; }
+.gen-core-flask.use-video .fx { display: none; }
 .gen-core-flask .fx-burst { transform: scale(.72); transform-origin: 626px 208px; }
 /* 退场（is-leaving）期间不暂停，否则完成徽章和对勾会停在半途。 */
 .generation-overlay:not(.show):not(.is-leaving) .gen-core-flask * { animation-play-state: paused; }

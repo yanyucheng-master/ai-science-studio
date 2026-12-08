@@ -137,6 +137,7 @@
     svg.classList.remove("is-done");
     setLevel(svg, 0, true);
     rampRate(svg, 1, 1);
+    playLoaderVideo(root);
   }
   function loaderStage(root, index, progress) {
     const svg = loaderSvg(root); if (!svg) return;
@@ -149,6 +150,72 @@
     retrigger(svg, "is-done");
     // 完成后彗星和液面波动在 0.6 秒内缓停：随后生成实验页会占用主线程，静止的图标不会出现“卡住”的帧。
     rampRate(svg, 0, 600);
+  }
+
+  /* ---------- 生成实验：手机改播预渲染视频 ---------- */
+  // 2026-12-08 真机：手机的系统浏览器和安装包（新版系统 Chromium 内核）逐帧绘制带遮罩的烧瓶时，隔一帧丢一次
+  // 整块画面（烧瓶只剩半圈星环、卡片露出背后的光斑）；微信内置内核正常。手机上改播同一段动画的透明视频
+  // （VP9 + Alpha），由视频解码直接合成，不再逐帧绘制。视频按 app.js GENERATION_TIMING.full 录制：
+  // 0 / 640 / 1280ms 三个阶段，1900ms 完成，共 3.4 秒，停在最后一帧。
+  // 解不出透明通道（读出来是黑底）、加载或播放失败、开启“减少动态效果”时，继续用 SVG 动画。
+  const LOADER_VIDEO = "assets/motion/gen-flask-20261208.webm";
+  const loaderCore = root => root && root.querySelector(".gen-core-flask");
+  function loaderVideoWanted() {
+    return Boolean(window.matchMedia && matchMedia("(hover: none)").matches) && !reducedMotion() &&
+      typeof HTMLVideoElement === "function";
+  }
+  async function prepareLoaderVideo(root = document) {
+    const core = loaderCore(root);
+    // 先等烧瓶图标挂载：mount() 只给空容器填图标，提前插入视频会让图标不再挂载。
+    if (!core || !core.querySelector("svg") || core.querySelector(".gen-flask-video") || !loaderVideoWanted()) return;
+    const video = document.createElement("video");
+    video.className = "gen-flask-video";
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    ["muted", "playsinline", "disablepictureinpicture", "disableremoteplayback"].forEach(name => video.setAttribute(name, ""));
+    video.setAttribute("aria-hidden", "true");
+    let objectUrl;
+    const drop = () => {
+      core.classList.remove("use-video");
+      video.remove();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+    video.addEventListener("error", drop, { once: true });
+    video.addEventListener("loadeddata", () => {
+      try {
+        // 左上角在整段视频里都是透明的；读出不透明（黑底）说明这个内核不支持透明视频。
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth || 276;
+        canvas.height = video.videoHeight || 330;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0);
+        if (ctx.getImageData(2, 2, 1, 1).data[3] > 16) { drop(); return; }
+        video.dataset.alphaReady = "true";
+      } catch { drop(); }
+    }, { once: true });
+    core.append(video);
+    try {
+      // APK 的本地资源请求返回完整内容。用 Blob 播放，让视频重播直接在内存中定位。
+      if (window.masterLabAndroid) {
+        const response = await fetch(LOADER_VIDEO);
+        if (!response.ok) throw new Error("Could not load the bundled flask video");
+        objectUrl = URL.createObjectURL(await response.blob());
+      }
+      video.src = objectUrl || LOADER_VIDEO;
+    } catch { drop(); }
+  }
+  async function playLoaderVideo(root) {
+    const core = loaderCore(root);
+    if (!core) return;
+    core.classList.remove("use-video");
+    const video = core.querySelector('.gen-flask-video[data-alpha-ready="true"]');
+    if (!video || !loaderVideoWanted()) return;
+    try {
+      video.currentTime = 0;
+      await video.play();
+      if (video.isConnected && loaderVideoWanted()) core.classList.add("use-video");
+    } catch { /* SVG 继续跟随本次生成的进度 */ }
   }
 
   /* ---------- 断网 ---------- */
@@ -445,4 +512,12 @@
   try { runSplash(); } catch { document.querySelector(".ml-splash")?.remove(); document.documentElement.classList.remove("ml-splashing", "ml-splash-revealing"); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mount());
   else mount();
+  // 页面加载完再预载视频（约 380KB），不和首屏资源抢带宽；在烧瓶图标挂载之后进行。
+  // load 事件可能被挂住的外部字体请求拖住，所以首屏解析完 3 秒后无论如何开始预载（重复调用会直接返回）。
+  const loadLoaderVideo = () => setTimeout(() => prepareLoaderVideo(), 400);
+  if (document.readyState === "complete") loadLoaderVideo();
+  else {
+    window.addEventListener("load", loadLoaderVideo, { once: true });
+    setTimeout(() => prepareLoaderVideo(), 3000);
+  }
 })();

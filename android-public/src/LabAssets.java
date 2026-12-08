@@ -54,6 +54,7 @@ final class LabAssets extends WebViewClient {
                 case "json": case "webmanifest": mime = "application/json"; break;
                 case "svg": mime = "image/svg+xml"; break;
                 case "woff": case "woff2": case "ttf": mime = "font/" + ext; break;
+                case "webm": mime = "video/webm"; break;
                 default: mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
             }
             if (mime == null) mime = "application/octet-stream";

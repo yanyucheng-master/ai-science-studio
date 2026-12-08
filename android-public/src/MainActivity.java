@@ -74,6 +74,8 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        // 生成实验的烧瓶动画是静音视频（assets/motion），由页面在生成时直接播放，不需要再点一次。
+        settings.setMediaPlaybackRequiresUserGesture(false);
         lab.setWebViewClient(new LabAssets(getAssets()));
         lab.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
