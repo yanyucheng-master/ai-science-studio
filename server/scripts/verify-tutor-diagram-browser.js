@@ -32,7 +32,7 @@ async function run(name,action,{direct=false,width=1280,height=720,mode='valid'}
  await context.addInitScript(({base,direct})=>{window.MASTER_LAB_API_URL=base;if(direct)localStorage.setItem('masterLab.deepseekApiKey','fixture-only-never-valid');},{base,direct});
  const page=await context.newPage(),row={name,scene:0,chat:0,errors:[],unexpected:[]};
  page.setDefaultTimeout(10000);
- const reply=mode==='model-diagram'?{...answer,diagram:{kind:'plot',title:'绝对值函数',xLabel:'x',yLabel:'y',
+ const reply=mode==='prose-recap'?{...answer,summary:'接触力与重力平衡，方向竖直向上。',finalAnswer:'斜面的总作用力竖直向上。它与重力等大反向。'}:mode==='model-diagram'?{...answer,diagram:{kind:'plot',title:'绝对值函数',xLabel:'x',yLabel:'y',
   series:[{label:'y=|x−1|+0.5',points:[[-3,4.5],[1,0.5],[5,4.5]]}]}}:mode==='long-formula'?{...answer,summary:'由感应电流计算安培力，再用合力求加速度。',
   formulas:[String.raw`a(v)=\frac{F-\frac{B^{2}L^{2}v}{R}}{m}`,String.raw`v_{临界}=\frac{FR}{B^{2}L^{2}}`]}:answer;
  page.on('pageerror',e=>row.errors.push(e.message));
@@ -100,6 +100,13 @@ try{
   assert.match(row.lastChatContext.currentStep,/重力 G、支持力 F_N、静摩擦力 f/);
   assert.match(row.lastChatContext.currentStep,/合力与分力只在文字中推导/);
  });
+ await run('prose-recap-is-available-on-demand',async({page})=>{
+  await send(page,'为什么匀速下滑物体所受的总作用力有这个方向？');
+  const recap=page.locator('.ai-answer-recap');
+  assert.equal(await recap.locator('.ai-answer-conclusion').isVisible(),false);
+  await recap.locator('summary').click();
+  assert.equal(await recap.locator('.ai-answer-conclusion').isVisible(),true);
+ },{mode:'prose-recap'});
  await run('redraw-from-current-conditions',async({page,row})=>{
   const original='一个物块静止在左高右低的粗糙斜面上，不受其他外力。';
   await send(page,original);
