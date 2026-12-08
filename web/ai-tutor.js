@@ -1431,7 +1431,7 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
       ? "格式（优先于通用格式说明）：在 summary 中用一两句话写出线索，不编号、不分点，steps 为空数组，finalAnswer 为 null；可在 followUp 留一个引导思考的问题。"
       : responseLevel === "explain"
       ? "格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不分点、不加“列式：”“结论：”等标题，steps 为空数组，finalAnswer 为 null；需要的算式直接写在句中。followUp 留空。"
-      : "格式：用必要的紧凑步骤，以短动作标题开始，不添加开场总结；计算放在前面的步骤，最后一步仅汇总各小问的简短结论，有物理量时写单位，纯数学不补“无单位”说明；finalAnswer 逐字复制该步结论，勿同义重写。本次只是概念或原理问题、无需求解时，改为在 summary 中写连贯段落，steps 为空数组。followUp 除变式或必要澄清外留空。";
+      : "格式：用必要的紧凑步骤，以短动作标题开始，不添加开场总结；计算放在前面的步骤，最后一步仅汇总各小问的简短结论，有物理量时写单位，纯数学不补“无单位”说明；finalAnswer 逐字复制该步结论，勿同义重写。本次只是概念或原理问题、无需求解时，改为在 summary 中写完整讲解，steps 为空数组、finalAnswer 为 null。followUp 除变式或必要澄清外留空。";
     return "\n\n【回答规范】" + scope + "历史条件仅供对比，按本次context作答，不混用新旧参数。" +
       "需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。" +
       "输出前复核条件、计算、单位和边界。不展示内部思考过程或思考耗时；按题意选择图文解答，用结构化图形数据配图，不输出字符画或绘图代码。formulas 只补充正文未出现的关键关系，不重复正文公式。" + layout +
@@ -2730,7 +2730,16 @@ mode 不使用 check 或 variant；需要时用 explain。parameterPatch 只可�
     } else if (display.layout === "prose" && (display.paragraphs.length || display.result)) {
       const prose = createElement("div", "ai-answer-prose");
       display.paragraphs.forEach(paragraph => prose.append(createMathElement("p", "", paragraph)));
-      if (display.result) prose.append(createMathElement("p", "ai-answer-conclusion", display.result));
+      if (display.result) {
+        const result = createMathElement("p", "ai-answer-conclusion", display.result);
+        // Some providers return a second, multi-sentence recap after a complete prose answer.
+        // Keep it accessible, including any extra detail, without showing both versions by default.
+        if (payload.mode === "explain" && !payload.steps?.length && /[。！？][^。！？\s]/u.test(display.result)) {
+          const details = createElement("details", "ai-answer-recap");
+          details.append(createElement("summary", "", "查看结论"), result);
+          prose.append(details);
+        } else prose.append(result);
+      }
       bubble.append(prose);
     }
     if (display.steps.length) {
