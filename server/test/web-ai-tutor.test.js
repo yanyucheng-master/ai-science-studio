@@ -517,9 +517,10 @@ test('web: gateway format rules follow the requested depth', () => {
   const tutor = loadTutor(undefined, { noKey: true });
   const request = level => tutor.gatewayChatRequest({ message: '问题', responseLevel: level, history: [], context: {} }).message;
   assert.match(request('explain'), /自然段/);
-  assert.doesNotMatch(request('explain'), /短动作标题/);
+  assert.doesNotMatch(request('explain'), /第N步/);
   assert.match(request('hint'), /一两句话/);
-  assert.match(request('steps'), /短动作标题/);
+  assert.match(request('steps'), /第N步：这一步做什么/);
+  assert.match(request('steps'), /不复述题目/);
 });
 
 test('web: a hint withholds computed results when the model sends a full solution', () => {

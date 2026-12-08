@@ -1,0 +1,67 @@
+/* AI answers in the solution layout (presentation v2) and their teaching figures. */
+.ai-answer-lead { margin: 2px 0 8px; color: #44566e; }
+.ai-tutor-workspace .ai-answer-section ol.ai-solution,
+.ai-answer-section ol.ai-solution { display: grid; gap: 16px; margin: 4px 0 0; padding: 0; list-style: none; }
+.ai-solution > li.ai-step { margin: 0; padding: 0; }
+.ai-solution > li.ai-step::marker { content: none; }
+.ai-solution .ai-step-heading { margin: 0 0 4px; color: #142338; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.ai-solution .ai-step-body { display: grid; gap: 6px; }
+.ai-solution .ai-step-body > p { margin: 0; }
+.ai-tutor-workspace .ai-answer-section .ai-solution .ai-final-step,
+.ai-solution .ai-final-step { padding: 0; background: none; border-radius: 0; color: inherit; }
+.ai-solution .ai-final-step .ai-step-title { color: inherit; }
+.ai-answer-section.ai-solution-section { margin-top: 10px; }
+.ai-answer-section .ai-step-list { margin: 0; padding-left: 1.1em; }
+.ai-answer-section .ai-step-list li { margin: 2px 0; }
+.ai-message-bubble .ai-em { color: #10233d; font-weight: 700; }
+.ai-solution .ai-inline-math, .ai-answer-lead .ai-inline-math, .ai-answer-prose .ai-inline-math,
+.ai-answer-table .ai-inline-math, .ai-figure figcaption .ai-inline-math { margin: 0 0.14em; }
+.ai-message-bubble .ai-display-block { display: block; margin: 4px 0; overflow-x: auto; overflow-y: hidden; text-align: center; }
+.ai-message-bubble .ai-display-block .katex-display { margin: 0.2em 0; }
+.ai-answer-prose > .ai-figure,
+.ai-answer-prose > .ai-table-wrap { margin: 4px 0; }
+
+.ai-figure { margin: 10px 0 6px; }
+.ai-figure-stage { position: relative; padding: 14px 12px 8px; border: 1px solid #e3e8ef; border-radius: 14px; background: #fff; }
+.ai-figure-svg { display: block; width: 100%; max-width: 470px; height: auto; margin: 0 auto; overflow: visible; fill: none; stroke: none; stroke-width: 1;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; touch-action: pan-y;
+  -webkit-user-select: none; user-select: none; }
+.ai-figure figcaption { position: relative; margin-top: 8px; padding: 0 34px; text-align: center; }
+.ai-figure-title { display: block; color: #1e293b; font-size: 15px; font-weight: 500; line-height: 1.6; }
+.ai-figure-note { display: block; margin: 2px -28px 0; color: #6b7280; font-size: 12.5px; line-height: 1.6; text-align: left; }
+.ai-figure-replay { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 28px; height: 28px; padding: 0;
+  color: #8a99ad; font-size: 15px; line-height: 1; border: 0; border-radius: 8px; background: transparent; cursor: pointer; opacity: .75; }
+.ai-figure-replay:hover { color: #3b5b85; background: #f1f5fa; opacity: 1; }
+.ai-figure-replay:focus-visible, .ai-figure-play:focus-visible { outline: 2px solid #3174e8; outline-offset: 2px; }
+.ai-figure-player { display: flex; align-items: center; gap: 10px; margin: 8px 2px 0; flex-wrap: wrap; }
+.ai-figure-play { min-width: 56px; min-height: 30px; padding: 4px 12px; color: #1d4ed8; font-size: 13px; border: 1px solid #c9d8f0;
+  border-radius: 999px; background: #f4f8ff; cursor: pointer; }
+.ai-figure-play:hover { background: #e9f1ff; }
+.ai-figure-player input[type="range"] { flex: 1 1 140px; min-width: 120px; accent-color: #2563eb; }
+.ai-figure-readout { color: #334155; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.ai-table-wrap { margin: 6px 0 2px; overflow-x: auto; }
+.ai-answer-table { width: 100%; max-width: 720px; border-collapse: collapse; font-size: 14.5px; }
+.ai-answer-table caption { padding: 0 0 4px; color: #64748b; font-size: 12.5px; text-align: left; caption-side: top; }
+.ai-answer-table th { padding: 6px 22px 6px 0; color: #334155; font-weight: 600; text-align: left; white-space: nowrap; border-bottom: 1px solid #d6dee8; }
+.ai-answer-table td { padding: 8px 22px 8px 0; text-align: left; vertical-align: middle; border-bottom: 1px solid #edf1f5; }
+.ai-answer-table tr:last-child td { border-bottom: 0; }
+
+/* Strokes are drawn in solving order the first time a figure scrolls into view. */
+.ai-figure.is-pending .fx-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ai-figure.is-pending .fx-fade { opacity: 0; }
+.ai-figure.is-animating .fx-draw { stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: ai-fx-draw .55s cubic-bezier(.4, 0, .2, 1) var(--fx-delay, 0s) forwards; }
+.ai-figure.is-animating .fx-fade { opacity: 0; animation: ai-fx-fade .32s ease-out var(--fx-delay, 0s) forwards; }
+@keyframes ai-fx-draw { to { stroke-dashoffset: 0; } }
+@keyframes ai-fx-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ai-figure .fx-draw, .ai-figure .fx-fade { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+}
+
+@media (max-width: 640px) {
+  .ai-figure-stage { padding: 10px 6px 6px; border-radius: 12px; }
+  .ai-solution .ai-step-heading { font-size: 15.5px; }
+  .ai-answer-table { font-size: 14px; }
+  .ai-answer-table th, .ai-answer-table td { padding-right: 14px; }
+}

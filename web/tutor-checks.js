@@ -48,12 +48,15 @@
     { requested: /¹⁵N|氮[-－]?15|15\s*N\s*(?:标记|培养基)|(?:同位素|重氮|氮源)(?:为|是)?\s*15\s*N/, answered: /15\s*N|¹⁵N|氮[-－]?15|重氮/ }
   ]);
 
+  // Tables and figure captions (presentation v2) count as shown answer text.
   function responseText(response) {
     return [
       response.summary,
       ...(response.steps || []),
       ...(response.formulas || []),
-      response.finalAnswer
+      response.finalAnswer,
+      ...(response.tables || []).flatMap(table => [table.title, ...(table.headers || []), ...(table.rows || []).flat()]),
+      ...(response.figures || []).flatMap(figure => [figure.title, figure.note])
     ].filter(Boolean).join("\n");
   }
 
