@@ -3409,14 +3409,20 @@
       if (diagrams && responseLevel !== "hint" && !["refusal","clarification"].includes(payload.mode) &&
           window.MasterLabInclineDiagram?.enabled?.() !== false && !diagrams.textOnly(question) && (wantsDiagram(question) || !diagrams.textOnly(request.context.originalQuestion))) {
         if (!diagram?.scene && payload.source !== "local_fallback") {
-          // Model figures (presentation v2) come first; the earlier single diagram stays as a fallback.
-          const figures = figuresApi?.validateFigures(payload.figures) || [];
+          const fromGivens = (question === request.context.originalQuestion || wantsDiagram(question)) && diagrams.fromQuestion(request.context.originalQuestion);
+          const modelFigures = figuresApi?.validateFigures(payload.figures) || [];
+          const requestedVelocityPlot = question === request.context.originalQuestion || /速度.{0,3}时间|v[-–—]t/i.test(question);
+          const motion = requestedVelocityPlot
+            ? figuresApi?.fromKnownMotion?.(fromGivens, modelFigures.find(figure => figure.kind === "plot")?.step ?? 1)
+            : null;
+          const figures = motion
+            ? [motion, ...modelFigures.filter(figure => figure.kind !== "plot")].slice(0, figuresApi.MAX_FIGURES)
+            : modelFigures;
           if (figures.length) {
             payload.figures = figures;
             delete payload.diagram;
           } else {
             delete payload.figures;
-            const fromGivens = (question === request.context.originalQuestion || wantsDiagram(question)) && diagrams.fromQuestion(request.context.originalQuestion);
             const selected = fromGivens || diagrams.validate(payload.diagram);
             if (selected) payload.diagram = selected;
           }
