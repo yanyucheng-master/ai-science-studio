@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="biology-leaf-disks.css?v=20261102-leaf-disks-1">
   <link rel="stylesheet" href="photosynthesis-learning.css?v=20261117-manual-steps-1">
   <link rel="stylesheet" href="instant-experiment.css?v=20261018-instant-1">
-  <link rel="stylesheet" href="tutor-focus.css?v=20261019-tutor-followups-1">
+  <link rel="stylesheet" href="tutor-focus.css?v=20261207-chat-files">
   <link rel="stylesheet" href="photo-question.css?v=20261031-photo-1">
   <link rel="stylesheet" href="mobile.css?v=20261208-mobile-motion-1">
   <link rel="stylesheet" href="ui-motion.css?v=20261207-mobile-1">
@@ -981,6 +981,8 @@
             <label class="ai-visually-hidden" for="aiTutorInput">向大师 AI 导师提问</label>
             <section class="ai-quote-list" id="aiTutorQuotes" aria-label="本次提问引用" hidden></section>
             <div class="ai-composer-input">
+              <button id="tutorFileButton" class="ai-file-button" type="button" aria-label="添加图片或文件" title="添加图片或文件">＋</button>
+              <input id="tutorFilePicker" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.txt,.md,.csv" hidden>
               <textarea id="aiTutorInput" rows="2" maxlength="2000" aria-describedby="aiTutorInputHint aiTutorInputCount" placeholder="输入问题，或选中文字追问…"></textarea>
               <button class="ai-tutor-stop" id="aiTutorStopButton" type="button" disabled>停止</button>
               <button class="ai-tutor-send" id="aiTutorSendButton" type="submit">发送</button>
@@ -1140,13 +1142,22 @@
   <script src="vendor/katex/katex.min.js?v=0.19.0"></script>
   <script src="vendor/katex/mhchem.min.js?v=0.19.0"></script>
   <script src="tutor-checks.js?v=20261207-tutor-review"></script>
-  <script src="ai-tutor.js?v=20261207-tutor-gateway"></script>
+  <script src="tutor-diagram.js?v=20261207-chat-files"></script>
+  <script src="ai-tutor.js?v=20261207-chat-files"></script>
   <script src="instant-scene-renderer.js?v=20261207-tutor-review"></script>
   <script src="instant-experiment.js?v=20261207-tutor-review"></script>
   <script src="announcements.js?v=20261008-announcements-2"></script>
-  <script src="photo-question.js?v=20261102-photo-2"></script>
+  <script src="photo-question.js?v=20261207-chat-files"></script>
   <script src="mobile-shell.js?v=20261207-mobile-1"></script>
   <script src="ui-motion.js?v=20261206-polish-1"></script>
   <script src="menu-select.js?v=20261107-menu-select-1"></script>
+  <dialog id="tutorFileReview" class="ai-file-review" aria-labelledby="tutorFileTitle">
+    <h2 id="tutorFileTitle">附件题面</h2><p id="tutorFileName"></p>
+    <p role="status" id="tutorFileStatus"></p>
+    <label id="tutorFilePages" hidden>页码 <input id="tutorFilePage" type="number" min="1" value="1"><span id="tutorFileCount"></span></label>
+    <textarea id="tutorFileText" rows="9" aria-label="可编辑的附件题面"></textarea>
+    <div><button id="tutorFileCancel" type="button">取消</button><button id="tutorFileInsert" type="button" disabled>加入提问</button></div>
+  </dialog>
+  <script src="tutor-attachments.js?v=20261207-chat-files"></script>
 </body>
 </html>
