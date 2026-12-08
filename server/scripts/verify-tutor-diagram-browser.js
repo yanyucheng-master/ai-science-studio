@@ -32,7 +32,8 @@ async function run(name,action,{direct=false,width=1280,height=720,mode='valid'}
  await context.addInitScript(({base,direct})=>{window.MASTER_LAB_API_URL=base;if(direct)localStorage.setItem('masterLab.deepseekApiKey','fixture-only-never-valid');},{base,direct});
  const page=await context.newPage(),row={name,scene:0,chat:0,errors:[],unexpected:[]};
  page.setDefaultTimeout(10000);
- const reply=mode==='long-formula'?{...answer,summary:'由感应电流计算安培力，再用合力求加速度。',
+ const reply=mode==='model-diagram'?{...answer,diagram:{kind:'plot',title:'绝对值函数',xLabel:'x',yLabel:'y',
+  series:[{label:'y=|x−1|+0.5',points:[[-3,4.5],[1,0.5],[5,4.5]]}]}}:mode==='long-formula'?{...answer,summary:'由感应电流计算安培力，再用合力求加速度。',
   formulas:[String.raw`a(v)=\frac{F-\frac{B^{2}L^{2}v}{R}}{m}`,String.raw`v_{临界}=\frac{FR}{B^{2}L^{2}}`]}:answer;
  page.on('pageerror',e=>row.errors.push(e.message));
  await context.route('**/*',async route=>{
@@ -140,10 +141,14 @@ try{
   const box=await page.locator('.ai-diagram-canvas svg').boundingBox();assert(box.height<=320.1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  },{width:390,height:844});
- for(const direct of [false,true])await run('unsupported-keeps-text-'+direct,async({page,row})=>{
-  await send(page,unsupported);assert.equal(row.chat,1);assert.equal(await page.locator('.ai-diagram-canvas svg').count(),0);
-  assert.match(await page.locator('.ai-message.assistant').innerText(),/暂不绘图.*仅支持.*粗糙斜面/s);
- },{direct});
+ for(const direct of [false,true])await run('model-diagram-and-text-'+direct,async({page,row})=>{
+  await send(page,unsupported);assert.equal(row.chat,1);assert.equal(await page.locator('.ai-teaching-figure svg').count(),1);
+  assert.match(await page.locator('.ai-message.assistant').innerText(),/最低点/);
+ },{direct,mode:'model-diagram'});
+ await run('missing-model-diagram-keeps-text',async({page})=>{
+  await send(page,unsupported);assert.equal(await page.locator('.ai-teaching-figure').count(),0);
+  assert.match(await page.locator('.ai-message.assistant').innerText(),/本次回复未生成可显示的图/);
+ });
  await run('local-engine-error-keeps-text',async({page,row})=>{
   await page.evaluate(()=>{window.MasterLabInstant={...MasterLabInstant,createScene:async()=>{throw new Error('fixture engine error');}};});
   await send(page);assert.equal(row.chat,1);assert.equal(await page.locator('.ai-diagram-canvas svg').count(),0);

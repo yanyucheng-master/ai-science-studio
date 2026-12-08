@@ -109,3 +109,12 @@ test('diagrams: a direction-only drawing cannot complete a second calculation or
   }
   assert.equal(Incline.createScene(q + '，不用计算力的大小。').mode, 'instant');
 });
+
+test('presentation: a copied conclusion at the end of a working step appears once', () => {
+  const api = load();
+  const last = '根据折叠关系得到 x = 3。最终，BP = 4 cm，AE = 3 cm。';
+  const shown = api.getAnswerPresentation({...answer,steps:['列式。',last],finalAnswer:'最终，BP = 4 cm，AE = 3 cm。'},{responseLevel:'steps'});
+  assert.equal(shown.result,'');
+  const distinct = api.getAnswerPresentation({...answer,steps:['列式。',last],finalAnswer:'BP = 4 cm，AE = 3.1 cm。'},{responseLevel:'steps'});
+  assert.match(distinct.result,/3\.1/);
+});
