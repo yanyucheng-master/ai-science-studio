@@ -125,6 +125,27 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 }
 .generation-overlay.mobile-generation[data-stage="complete"] .gen-title { color: #1a56d6; }
 
+/* 竖屏手机上的数学动画（勾股定理拼图、单位圆等）画面高过一屏，播放栏在画面下方（2026-12-09 评测）：
+   播放栏贴在屏幕底部，往上看动画时仍能暂停、拖动进度；点播放时 mobile-shell.js 把画面顶部滚回屏幕内。
+   卡片改用 overflow: clip（裁切但不形成滚动容器），粘性定位才相对整页生效；不支持 clip 的旧内核保持原样。 */
+@media (max-width: 640px) and (orientation: portrait) {
+  :root body.phone-lab.subject-generic-template-active:not(.experiment-static-playback):not(.experiment-step-playback) .experiment-card:not(:fullscreen):not(.immersive-mode):has(.math-lab-scene) { overflow: clip; }
+  :root body.phone-lab.subject-generic-template-active:not(.experiment-static-playback):not(.experiment-step-playback) .experiment-card:not(:fullscreen):not(.immersive-mode):has(.math-lab-scene) .transport {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+  }
+  :root body.phone-lab.subject-generic-template-active:not(.experiment-static-playback):not(.experiment-step-playback) .experiment-card:not(:fullscreen):not(.immersive-mode):has(.math-lab-scene) .transport::before {
+    position: absolute;
+    z-index: -1;
+    inset: -6px -13px 0;
+    border-radius: 16px 16px 0 0;
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 -8px 18px rgba(34, 64, 128, .1);
+    content: "";
+  }
+}
+
 /* ---------- 2b. 全屏按钮放在收藏、分享那一排 ----------
    手机竖屏（≤640px）和横屏手机（矮屏、触屏）上由 mobile-shell.js 把播放栏和场景角上的全屏按钮
    移到标题区，并给 body 加 fullscreen-in-header；播放栏里的按钮跟随播放栏显隐（transport-visible）。 */
