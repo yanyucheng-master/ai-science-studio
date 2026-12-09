@@ -7654,6 +7654,8 @@ function clearDemoTimers() {
 function clearGenerationTimers() {
   state.generationTimers.forEach(timer => clearTimeout(timer));
   state.generationTimers = [];
+  // 正在等烧瓶视频开播的那次生成也作废，不再补排阶段计时。
+  state.generationRun = (state.generationRun || 0) + 1;
 }
 
 const GENERATION_TIMING = Object.freeze({
@@ -7811,7 +7813,9 @@ function showGenerationOverlay(stages = null, options = {}) {
   }));
   state.generationStages = activeStages;
   overlay.classList.remove("is-leaving");
-  window.MasterLabBrandMotion?.loaderReset(overlay);
+  // 手机版烧瓶是预渲染视频：loaderReset 返回“视频已开播（或放弃等待，最长约 1 秒）”的 Promise，
+  // 阶段计时从那一刻开始，视频里的三个阶段和完成对勾与卡片步骤对齐。电脑版返回 null，计时立即开始。
+  const flaskStarted = window.MasterLabBrandMotion?.loaderReset(overlay);
   overlay.dataset.subject = GENERATION_SUBJECT_KEYS[options.subject] || "physics";
   elements.generationTitle.textContent = "正在把题目生成实验";
   elements.generationKicker.textContent = "SEMANTIC INPUT";
@@ -7831,12 +7835,18 @@ function showGenerationOverlay(stages = null, options = {}) {
   if (compat) return Promise.resolve();
 
   const timing = generationTiming();
+  const run = state.generationRun;
   return new Promise(resolve => {
-    state.generationTimers = [
-      ...timing.stageStarts.slice(1).map((delay, offset) => setTimeout(() => setGenerationStage(offset + 1), delay)),
-      setTimeout(completeGenerationOverlay, timing.complete),
-      setTimeout(resolve, timing.resolve)
-    ];
+    const startTimeline = () => {
+      if (run !== state.generationRun) return;
+      state.generationTimers = [
+        ...timing.stageStarts.slice(1).map((delay, offset) => setTimeout(() => setGenerationStage(offset + 1), delay)),
+        setTimeout(completeGenerationOverlay, timing.complete),
+        setTimeout(resolve, timing.resolve)
+      ];
+    };
+    if (typeof flaskStarted?.then === "function") flaskStarted.then(startTimeline, startTimeline);
+    else startTimeline();
   });
 }
 
