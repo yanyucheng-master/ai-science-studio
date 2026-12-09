@@ -126,18 +126,34 @@
   }
 
   /* ---------- 生成实验：液面 = 进度 ---------- */
-  const loaderSvg = root => root && root.querySelector(".gen-core-flask svg");
+  const loaderSvg = root => root &&
+    (!root.classList.contains("mobile-generation") || root.classList.contains("svg-fallback")) &&
+    root.querySelector(".gen-core-flask:not(.use-video) svg");
   function setLevel(svg, p, instant) {
     if (instant) svg.classList.add("lv-instant");
     svg.style.setProperty("--lv", Math.max(0, Math.min(1, p)).toFixed(3));
     if (instant) { void svg.getBoundingClientRect(); svg.classList.remove("lv-instant"); }
   }
+  // 手机版返回“烧瓶视频已开播（或放弃等待）”的 Promise，app.js showGenerationOverlay 等它再开始阶段计时；
+  // 电脑版返回 null，计时立即开始。
   function loaderReset(root) {
-    const svg = loaderSvg(root); if (!svg) return;
-    svg.classList.remove("is-done");
-    setLevel(svg, 0, true);
-    rampRate(svg, 1, 1);
-    playLoaderVideo(root);
+    if (!root) return null;
+    const core = loaderCore(root);
+    if (!core) return null;
+    const run = ++loaderRun;
+    const mobile = mobileLoaderWanted();
+    const browserSvgFallback = mobile && !window.masterLabAndroid && !reducedMotion();
+    root.classList.toggle("mobile-generation", mobile);
+    root.classList.toggle("svg-fallback", browserSvgFallback);
+    core.classList.remove("use-video", "is-starting");
+    delete core.dataset.flaskMode;
+    const svg = loaderSvg(root);
+    if (svg) {
+      svg.classList.remove("is-done");
+      setLevel(svg, 0, true);
+      rampRate(svg, 1, 1);
+    }
+    return mobile ? playLoaderVideo(core, run) : null;
   }
   function loaderStage(root, index, progress) {
     const svg = loaderSvg(root); if (!svg) return;
@@ -153,21 +169,29 @@
   }
 
   /* ---------- 生成实验：手机改播预渲染视频 ---------- */
-  // 2026-12-08 真机：手机的系统浏览器和安装包（新版系统 Chromium 内核）逐帧绘制带遮罩的烧瓶时，隔一帧丢一次
-  // 整块画面（烧瓶只剩半圈星环、卡片露出背后的光斑）；微信内置内核正常。手机上改播同一段动画的透明视频
-  // （VP9 + Alpha），由视频解码直接合成，不再逐帧绘制。视频按 app.js GENERATION_TIMING.full 录制：
+  // 手机录屏中生成卡片曾出现成块空白，烧瓶只剩半圈星环。预渲染的透明视频（VP9 + Alpha）可避开
+  // 手机实时绘制带遮罩的 SVG。视频按 app.js GENERATION_TIMING.full 录制：
   // 0 / 640 / 1280ms 三个阶段，1900ms 完成，共 3.4 秒，停在最后一帧。
-  // 解不出透明通道（读出来是黑底）、加载或播放失败、开启“减少动态效果”时，继续用 SVG 动画。
+  // 视频不可用时网页保留动态 SVG。Android 安装包和启用减少动态效果的手机使用静态烧瓶。
+  // 阶段计时等视频开播后再开始（最长等 LOADER_START_LIMIT_MS），短暂缓冲时保留视频画面。
   const LOADER_VIDEO = "assets/motion/gen-flask-20261208.webm";
+  const LOADER_START_LIMIT_MS = 1000;
+  const LOADER_PRELOAD_LIMIT = 2;
+  let loaderRun = 0;
+  let loaderPreloads = 0;
   const loaderCore = root => root && root.querySelector(".gen-core-flask");
+  function mobileLoaderWanted() {
+    return Boolean(window.masterLabAndroid || window.matchMedia?.("(hover: none), (max-width: 640px)").matches);
+  }
   function loaderVideoWanted() {
-    return Boolean(window.matchMedia && matchMedia("(hover: none)").matches) && !reducedMotion() &&
-      typeof HTMLVideoElement === "function";
+    return mobileLoaderWanted() && !reducedMotion() && typeof HTMLVideoElement === "function";
   }
   async function prepareLoaderVideo(root = document) {
     const core = loaderCore(root);
     // 先等烧瓶图标挂载：mount() 只给空容器填图标，提前插入视频会让图标不再挂载。
-    if (!core || !core.querySelector("svg") || core.querySelector(".gen-flask-video") || !loaderVideoWanted()) return;
+    if (!core || !core.querySelector("svg") || core.querySelector(".gen-flask-video") ||
+        !loaderVideoWanted() || loaderPreloads >= LOADER_PRELOAD_LIMIT) return;
+    loaderPreloads++;
     const video = document.createElement("video");
     video.className = "gen-flask-video";
     video.muted = true;
@@ -176,12 +200,27 @@
     ["muted", "playsinline", "disablepictureinpicture", "disableremoteplayback"].forEach(name => video.setAttribute(name, ""));
     video.setAttribute("aria-hidden", "true");
     let objectUrl;
-    const drop = () => {
-      core.classList.remove("use-video");
+    let settleReady;
+    // 预载结果：true = 能透明播放；false = 已放弃（元素已移除）。正在等待开播的那次生成也读这个结果。
+    video._mlReady = new Promise(resolve => { settleReady = resolve; });
+    const drop = reason => {
+      if (!video.isConnected) return;
+      const wasPlaying = core.dataset.flaskMode === "video" && core.closest(".generation-overlay.show");
+      core.classList.remove("use-video", "is-starting");
       video.remove();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
+      core.dataset.flaskReason = reason;
+      settleReady(false);
+      if (wasPlaying) loaderNote(core, "static", reason);
+      // 加载或解码偶发失败时重新预载一次；内核不支持透明视频（alpha）时重试也没用。
+      if (reason === "alpha") loaderPreloads = LOADER_PRELOAD_LIMIT;
+      else if (loaderPreloads < LOADER_PRELOAD_LIMIT) setTimeout(() => prepareLoaderVideo(), 1500);
     };
-    video.addEventListener("error", drop, { once: true });
+    video.addEventListener("error", () => drop("error"), { once: true });
+    // 播完后（等待层已关）回到开头，下次生成直接从第一帧起播，显示时也不会先闪出上一次的末帧。
+    video.addEventListener("ended", () => {
+      if (!core.closest(".generation-overlay.show")) video.currentTime = 0;
+    });
     video.addEventListener("loadeddata", () => {
       try {
         // 左上角在整段视频里都是透明的；读出不透明（黑底）说明这个内核不支持透明视频。
@@ -190,9 +229,10 @@
         canvas.height = video.videoHeight || 330;
         const ctx = canvas.getContext("2d", { willReadFrequently: true });
         ctx.drawImage(video, 0, 0);
-        if (ctx.getImageData(2, 2, 1, 1).data[3] > 16) { drop(); return; }
+        if (ctx.getImageData(2, 2, 1, 1).data[3] > 16) { drop("alpha"); return; }
         video.dataset.alphaReady = "true";
-      } catch { drop(); }
+        settleReady(true);
+      } catch { drop("alpha"); }
     }, { once: true });
     core.append(video);
     try {
@@ -203,19 +243,61 @@
         objectUrl = URL.createObjectURL(await response.blob());
       }
       video.src = objectUrl || LOADER_VIDEO;
-    } catch { drop(); }
+    } catch { drop("load"); }
   }
-  async function playLoaderVideo(root) {
-    const core = loaderCore(root);
-    if (!core) return;
-    core.classList.remove("use-video");
-    const video = core.querySelector('.gen-flask-video[data-alpha-ready="true"]');
-    if (!video || !loaderVideoWanted()) return;
-    try {
-      video.currentTime = 0;
-      await video.play();
-      if (video.isConnected && loaderVideoWanted()) core.classList.add("use-video");
-    } catch { /* SVG 继续跟随本次生成的进度 */ }
+  function loaderNote(core, mode, reason = "") {
+    const shownMode = mode === "static" && core.closest(".generation-overlay.svg-fallback") ? "svg" : mode;
+    core.dataset.flaskMode = shownMode;
+    core.dataset.flaskReason = reason;
+    window.dispatchEvent(new CustomEvent("masterlab:flask-mode", { detail: { mode: shownMode, reason } }));
+  }
+  // 返回 Promise：视频开播后（或超过 LOADER_START_LIMIT_MS、视频不可用时）兑现，app.js 这时才开始阶段计时。
+  function playLoaderVideo(core, run) {
+    const video = core.querySelector(".gen-flask-video");
+    if (!video || !video._mlReady || !loaderVideoWanted()) {
+      loaderNote(core, "static", !loaderVideoWanted() ? "off" : core.dataset.flaskReason || "missing");
+      return null;
+    }
+    // 视频停在第一帧时直接显示，起播前后画面连贯；否则（仍在预载、或停在别处）先留空，开播后再显示，不先闪静态标志。
+    const atStart = video.dataset.alphaReady === "true" && video.readyState >= 2 && !video.seeking && video.currentTime === 0;
+    core.classList.add(atStart ? "use-video" : "is-starting");
+    return new Promise(resolve => {
+      let settled = false;
+      let limit = 0;
+      const finish = (mode, reason = "") => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(limit);
+        video.removeEventListener("playing", onPlaying);
+        video.removeEventListener("error", onError);
+        if (run === loaderRun) {
+          core.classList.remove("is-starting");
+          core.classList.toggle("use-video", mode === "video");
+          loaderNote(core, mode, reason);
+        }
+        resolve(mode === "video");
+      };
+      const started = () => !video.paused && video.currentTime < .3;
+      const onPlaying = () => { if (started()) finish("video"); };
+      const onError = () => finish("static", "error");
+      video.addEventListener("playing", onPlaying);
+      video.addEventListener("error", onError, { once: true });
+      limit = setTimeout(() => {
+        finish("static", "timeout");
+        // 本次已按静态烧瓶推进，停下视频省电；下次生成重新起播。
+        if (run === loaderRun) video.pause();
+      }, LOADER_START_LIMIT_MS);
+      video._mlReady.then(async ready => {
+        if (settled) return;
+        if (run !== loaderRun) { finish("static"); return; }
+        if (!ready || !video.isConnected) { finish("static", core.dataset.flaskReason || "unavailable"); return; }
+        try {
+          if (video.currentTime !== 0) video.currentTime = 0;
+          await video.play();
+          if (started()) finish("video");
+        } catch { finish("static", "play"); }
+      });
+    });
   }
 
   /* ---------- 断网 ---------- */
@@ -519,5 +601,9 @@
   else {
     window.addEventListener("load", loadLoaderVideo, { once: true });
     setTimeout(() => prepareLoaderVideo(), 3000);
+    // 安装包里的资源都在本地，不和网络争带宽：首屏解析完（android-app.js 已执行）就预载，开屏结束前视频已就绪。
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.masterLabAndroid) setTimeout(() => prepareLoaderVideo(), 200);
+    }, { once: true });
   }
 })();

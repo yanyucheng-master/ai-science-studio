@@ -67,48 +67,63 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   .card, .metric-panel, .brake-model-indicator, .scene-tip, .scene-actions button, .scene-fullscreen-button,
   .projectile-readout, .circuit-readout, .circuit-standard-badge, .generic-physics-readout,
   .solenoid-rule-card, .solenoid-inspector, .chem-label, .math-label, .bio-label,
-  .board-slider-constants, .board-slider-live-card, .scene-empty-state, .ai-thinking-badge, .generation-overlay {
+  .board-slider-constants, .board-slider-live-card, .scene-empty-state, .ai-thinking-badge {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
   .card { background: rgba(255, 255, 255, .93); }
-
-  /* 生成实验动画：去掉全屏模糊、旋转的渐变描边（遮罩每帧重绘）、标题与骨架条的背景位移、
-     圆球的圆角变形和文字模糊过渡，只保留位移、缩放、透明度这类可由 GPU 合成的动画 */
-  .generation-overlay { background: radial-gradient(120% 90% at 50% 42%, rgba(248, 251, 255, .97), rgba(231, 239, 253, .985)); }
-  .generation-stage,
-  .generation-overlay.show .generation-stage,
-  .generation-overlay.is-leaving .generation-stage { filter: none; }
-  .gen-edge { display: none; }
-  .generation-card { border-color: rgba(120, 160, 232, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 18px 40px rgba(34, 64, 128, .14); }
-  .generation-overlay.show:not([data-stage="complete"]) .gen-title { animation: none; background-position: 40% 0; }
-  .generation-overlay.show .gen-step-skeleton i { animation: gen-skeleton-pulse 1.1s ease-in-out infinite alternate; background-position: 50% 0; }
-  .generation-overlay.show .gen-core-orb { animation: none; }
-  .gen-step-text, .gen-step[data-state="active"] .gen-step-text, .gen-step[data-state="done"] .gen-step-text { filter: none; }
-  .gen-aurora-blob.blob-c { display: none; }
-  /* 背景光斑在手机上静止：每块都是超过整屏大小的半透明图层，持续移动会占满手机 GPU 的填充率和显存。 */
-  .gen-aurora-blob, .gen-halo-blob,
-  .generation-overlay.show :is(.gen-aurora-blob, .gen-halo-blob) { animation: none; will-change: auto; }
-  @keyframes gen-skeleton-pulse { from { opacity: .45; } to { opacity: 1; } }
-
-  /* 生成动画（2026-12-08 第二次真机录屏）：手机的系统浏览器和安装包（新版系统 Chromium 内核）逐帧重绘卡片时，
-     隔一帧丢一次整块画面，微信内置内核正常。上一轮曾让烧瓶和卡片内的动画都在卡片图层里逐帧重绘
-     （will-change: contents），这正好触发该问题，已撤回。烧瓶改播预渲染视频（见 brand-motion.js 与 styles.css
-     的 .gen-flask-video），卡片本身不再逐帧重绘。
-     等待层显示期间舞台固定为一层；背景光斑完成时不再变亮（过渡期间光斑会临时成层，把上面的卡片挤进新层）。 */
-  .generation-overlay:is(.show, .is-leaving) .generation-stage { will-change: opacity; }
-  /* 卡片内不再有逐帧重绘的动画：标题行小圆点的光晕（box-shadow 无限循环）、题干数值的高亮扫光、
-     完成时标题的模糊弹出、骨架条呼吸和步骤高亮框的高度过渡都会让整张卡片每帧重绘，在出问题的内核上会隔帧丢画面。
-     手机上改为静止或只做一次性的状态切换；转圈、进度条、高亮框位移仍由合成线程播放。 */
-  .generation-overlay.show:not([data-stage="complete"]) .gen-kicker i,
-  .generation-overlay.show .gen-token,
-  .generation-overlay.show[data-stage="0"] .gen-question::after,
-  .generation-overlay[data-stage="complete"] .gen-title,
-  .generation-overlay.show .gen-step-skeleton i { animation: none; }
-  .gen-steps-highlight { transition: transform 560ms var(--gen-out), opacity 280ms ease; }
-  .gen-halo-blob,
-  .generation-overlay[data-stage="complete"] .gen-halo-blob { opacity: .78; transition: none; }
 }
+
+/* 手机生成实验：固定绘制卡片，保留步骤和进度条。网页可继续用 SVG，安装包使用静态标志兜底。 */
+.generation-overlay.mobile-generation {
+  background: radial-gradient(120% 90% at 50% 42%, #f8fbff, #e7effd);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: none;
+}
+.generation-overlay.mobile-generation .generation-stage {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+.generation-overlay.mobile-generation :is(.gen-aurora, .gen-halo, .gen-edge),
+.generation-overlay.mobile-generation:not(.svg-fallback) .gen-core-flask > svg,
+.generation-overlay.mobile-generation .gen-core-flask.is-starting > svg { display: none; }
+.generation-overlay.mobile-generation .generation-card {
+  background: linear-gradient(165deg, #fff, #f7faff);
+  border-color: rgba(120, 160, 232, .5);
+  box-shadow: 0 18px 40px rgba(34, 64, 128, .14);
+}
+/* is-starting：等视频起播的片刻（brand-motion.js playLoaderVideo）先留空，开播后直接显示视频第一帧，不先闪静态标志。 */
+.generation-overlay.mobile-generation:not(.svg-fallback) .gen-core-flask:not(.use-video):not(.is-starting) {
+  background: url("assets/brand/orbit-flask-2026-10-04/logo.svg") center / contain no-repeat;
+}
+.generation-overlay.mobile-generation:not(.show) .gen-flask-video { visibility: hidden; }
+.generation-overlay.mobile-generation:not(.svg-fallback)[data-stage="complete"] .gen-core-flask:not(.use-video):not(.is-starting)::after {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--gen-blue);
+  color: #fff;
+  content: "✓";
+}
+.generation-overlay.mobile-generation .generation-card :is(.gen-title, .gen-kicker i, .gen-token, .gen-step-skeleton i, .gen-step-icon, .gen-step-spinner),
+.generation-overlay.mobile-generation .generation-card .gen-question::after { animation: none; }
+.generation-overlay.mobile-generation .generation-card :is(.gen-kicker, .gen-steps-highlight, .gen-step-icon, .gen-step-icon svg, .gen-step-copy strong, .gen-step-skeleton, .gen-step-text),
+.generation-overlay.mobile-generation .generation-card :is(.gen-step, .gen-step-icon)::after { transition: none; }
+.generation-overlay.mobile-generation .generation-card .gen-step-text { filter: none; }
+.generation-overlay.mobile-generation .generation-card .gen-title {
+  color: var(--gen-ink);
+  background: none;
+}
+.generation-overlay.mobile-generation[data-stage="complete"] .gen-title { color: #1a56d6; }
 
 /* ---------- 2b. 全屏按钮放在收藏、分享那一排 ----------
    手机竖屏（≤640px）和横屏手机（矮屏、触屏）上由 mobile-shell.js 把播放栏和场景角上的全屏按钮
