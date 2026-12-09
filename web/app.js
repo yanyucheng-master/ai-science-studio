@@ -122,8 +122,10 @@ const SUBJECTS = {
   }
 };
 
-// 专用实验的固定展示字段（引擎名、读数标签等）。同一学科切换回专用实验时恢复，避免沿用通用模板写入的内容。
+// 专用实验的固定展示字段（标题、引擎名、读数标签等）。同一学科切换回专用实验时恢复，避免沿用通用模板写入的内容。
+// 2026-12-09：标题原来不在其中，先开硝酸钾等化学模板、再开铁与硫酸铜时，大标题仍是“硝酸钾”。
 const SUBJECT_BASE_FIELDS = Object.freeze(Object.fromEntries(Object.entries(SUBJECTS).map(([subject, config]) => [subject, Object.freeze({
+  title: config.title,
   engine: config.engine,
   ar: config.ar,
   metrics: config.metrics,
@@ -134,6 +136,7 @@ function restoreSubjectBaseFields(subject) {
   const base = SUBJECT_BASE_FIELDS[subject];
   if (!base) return;
   const target = SUBJECTS[subject];
+  target.title = base.title;
   target.engine = base.engine;
   target.ar = base.ar;
   target.metrics = base.metrics;

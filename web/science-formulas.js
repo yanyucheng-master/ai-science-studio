@@ -270,7 +270,23 @@
     }
   }
 
-  function appendText(container, source) { appendNodes(container, parse(source)); }
+  // 数值、带角标的量、分式都是 inline-block：浏览器允许在它和后面的“。，、”之间换行，窄屏上标点会单独落到下一行
+  // （2026-12-09 评测：320px 刹车实验“…x = 40m”后的句号）。连接符 U+2060 在 Chrome 中拦不住这里的换行，
+  // 改为把公式和紧跟的收尾标点包进 <nobr>（浏览器默认 white-space: nowrap）。不用 span：各处按 span 设的
+  // 颜色、外边距会套到包裹层上；站内样式和脚本都没有针对 nobr 或公式的直接子元素选择器。
+  const CLOSING_PUNCTUATION = /^[，。、；：！？）」』》〉】]/;
+  function keepClosingPunctuation(container) {
+    for (const math of [...container.childNodes]) {
+      if (math.nodeType !== 1 || !math.classList.contains("science-math")) continue;
+      const next = math.nextSibling;
+      if (next?.nodeType !== 3 || !CLOSING_PUNCTUATION.test(next.data)) continue;
+      const keep = document.createElement("nobr");
+      math.before(keep);
+      keep.append(math, next.data[0]);
+      if (next.data.length > 1) next.data = next.data.slice(1); else next.remove();
+    }
+  }
+  function appendText(container, source) { appendNodes(container, parse(source)); keepClosingPunctuation(container); }
   function enhance(root, markHint = null) {
     if (!root || root.closest?.(".science-math, .katex, [data-no-formula], [data-sym], textarea, input")) return;
     if (root.namespaceURI === SVG_NS) {
@@ -282,7 +298,7 @@
     for (const node of [...root.childNodes]) {
       if (node.nodeType === 3) {
         const nodes = parse(node.data);
-        if (changed(nodes) || hasSymbol(nodes, mark)) { const fragment = document.createDocumentFragment(); appendNodes(fragment, nodes, mark); node.replaceWith(fragment); }
+        if (changed(nodes) || hasSymbol(nodes, mark)) { const fragment = document.createDocumentFragment(); appendNodes(fragment, nodes, mark); keepClosingPunctuation(fragment); node.replaceWith(fragment); }
       } else if (node.nodeType === 1 && !node.matches("script, style, textarea, input, code, pre, .science-math, .katex, .ai-inline-math, .ai-display-math, [data-no-formula], [data-sym]")) enhance(node, mark);
     }
     if (root.matches?.(".vfrac:not(.science-math)")) {

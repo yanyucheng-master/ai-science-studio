@@ -1,6 +1,7 @@
 /* New math scenes follow the public experiment header and single scene boundary. */
-body.subject-math-active:not(.awaiting-generation) .experiment-card:has(.math-lab-scene) .transport { display: flex; }
-body.subject-math-active:not(.awaiting-generation) .experiment-card:has(.math-lab-scene) .parameters .parameter:nth-child(2) { display: grid; }
+/* 只在数学通用模板生效时：先开单位圆等数学模板、再开“动点与切线”（专用静态实验）时，留在页面里的旧场景不再让播放栏显示出来。 */
+body.subject-math-active.subject-generic-template-active:not(.awaiting-generation) .experiment-card:has(.math-lab-scene) .transport { display: flex; }
+body.subject-math-active.subject-generic-template-active:not(.awaiting-generation) .experiment-card:has(.math-lab-scene) .parameters .parameter:nth-child(2) { display: grid; }
 .scene.subject-generic-physics:has(.math-lab-scene) { height: auto; min-height: 0; background: var(--surface); box-shadow: none; }
 .scene:has(.math-lab-scene)::before { content: none; }
 .experiment-card:is(:fullscreen, .immersive-mode) .scene:has(.math-lab-scene) { flex: 0 0 auto; }

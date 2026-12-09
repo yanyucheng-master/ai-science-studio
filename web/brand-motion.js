@@ -601,9 +601,11 @@
   else {
     window.addEventListener("load", loadLoaderVideo, { once: true });
     setTimeout(() => prepareLoaderVideo(), 3000);
-    // 安装包里的资源都在本地，不和网络争带宽：首屏解析完（android-app.js 已执行）就预载，开屏结束前视频已就绪。
+    // 首屏脚本解析完（安装包里 android-app.js 也已执行）就在开屏期间预载，开屏结束时视频已就绪。
+    // 2026-12-09：国内打不开 Google 字体时 load 事件迟迟不来，原来网页要等 3 秒兜底；开屏一结束就点“生成实验”，
+    // 视频还没创建，会退回 SVG 动画（华为浏览器等新内核上正是会闪的那种）。
     document.addEventListener("DOMContentLoaded", () => {
-      if (window.masterLabAndroid) setTimeout(() => prepareLoaderVideo(), 200);
+      setTimeout(() => prepareLoaderVideo(), window.masterLabAndroid ? 200 : 0);
     }, { once: true });
   }
 })();

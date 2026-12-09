@@ -836,6 +836,21 @@
   headerQuery.addEventListener?.("change", onLayoutChange);
   window.addEventListener("resize", onLayoutChange);
 
+  /* ---------- 数学动画：点播放时把画面滚回屏幕内（2026-12-09 评测） ---------- */
+  // 竖屏手机上勾股定理、单位圆的画面高过一屏，播放键在画面下方：点播放后动画在屏幕外进行。
+  // 画面大部分已滚出屏幕时，把画面顶部平滑滚回来；播放栏由 mobile.css 贴在屏幕底部，仍可暂停和拖动。
+  const portraitQuery = window.matchMedia("(max-width: 640px) and (orientation: portrait)");
+  $("#playButton")?.addEventListener("click", () => {
+    if (!portraitQuery.matches || !appReady() || !state.playing) return;
+    const card = $(".experiment-card");
+    const mathScene = card && !card.matches(":fullscreen, .immersive-mode") ? $(".math-lab-scene", card) : null;
+    if (!mathScene || !mathScene.offsetParent) return;
+    const box = mathScene.getBoundingClientRect();
+    if (box.bottom > window.innerHeight * .45) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, window.scrollY + box.top - 12), behavior: reduce ? "auto" : "smooth" });
+  });
+
   placePhoneControls();
   queueProblemSync();
   placeFullscreenButtons();
