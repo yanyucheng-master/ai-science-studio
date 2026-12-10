@@ -12,22 +12,26 @@
 - 发布目录：`web`，Root Directory 留空，不需要构建命令。
 - 自动部署：On Commit，无路径过滤。
 
-`master` 与公网分支包含不同的更新。公网分支有独立的 AI 导师改进，包括公益默认服务与个人密钥优先、Flash max 思考及解答呈现。把 Render 直接切换到 `master` 会回退这些功能。
+2026-12-10 起两分支源码统一：公网分支已合并进 `master`（合并提交中 `web/`、`android-public/` 以公网版本为准），`master` 是唯一源码。Render 静态服务仍监听 `codex/public-demo-byo-key`，控制台设置不需要改；该分支只作发布指针。（此前 `master` 与公网分支各有不同更新，不能直接切换 Render 分支；该限制已随合并解除。）
 
-## 发布流程
+## 发布流程（2026-12-10 起）
 
 1. 核对 Render 当前的仓库、分支与 Live 提交；`render.yaml` 不能代替控制台核验，手动创建的服务不会因该文件变化而自动同步全部配置。
-2. 在隔离工作区把需要上线的提交同步到公网分支。若首页的资源版本号发生冲突，应同时保留新的公告/图标资源引用和公网现用的 AI 导师脚本版本。
-3. 对照完整发布差异同步维护 `web/announcements.json`，写明每轮已经完成的更新；新增唯一 `id`，修订旧内容时增加 `revision`。保留公网分支已有的 AI 路由与回答行为，公告不能声称未在该分支完成的改动。具体规则见 [更新公告](announcements.md)。
-4. 仅暂存审核过的明确文件清单，执行 `node server/scripts/check-announcement-release.js --base HEAD --staged`；提交后针对 fetch 到的目标远端引用执行同一脚本的 `--committed` 检查，核对完整待推送范围，然后正常推送。默认不运行本地测试或浏览器回归，保留原有 GitHub 自动 CI；用户明确要求功能验证时再执行相应测试。不要提交本地 `artifacts/`、设计候选或密钥，不要强制推送。
+2. 所有改动先在 `master` 上提交。对照完整发布差异维护 `web/announcements.json`，写明每轮已经完成的更新；新增唯一 `id`，修订旧内容时增加 `revision`。具体规则见 [更新公告](announcements.md)。
+3. 仅暂存审核过的明确文件清单，提交前执行 `node server/scripts/check-announcement-release.js --base HEAD --staged`。不要提交本地 `artifacts/`、设计候选或密钥。
+4. 选定 `master` 上要上线的已验证提交，先 `git fetch origin`，再执行 `node server/scripts/check-announcement-release.js --base origin/codex/public-demo-byo-key --committed`（在该提交上运行），通过后用快进方式推送：`git push origin <提交>:codex/public-demo-byo-key`。不在公网分支上单独提交，不强推；推送被拒说明公网分支有不在 `master` 上的提交，应先查明原因。
 5. 在 Render 等待该提交显示 `Deploy succeeded | Live`，检查日志中的完整提交 SHA。
 6. 用普通 URL 与唯一查询参数 URL 核验本次更新涉及的公网文件，必须包含公告 JSON 和页面实际引用版本的公告脚本。核对新公告的标识、修订号、日期及内容；需要用户界面验证时打开首页及公告窗口。实测响应头与 `render.yaml` 可能不同，应分别记录，不能把仓库缓存声明当作线上已生效。
+
+### 2026-12-10 合并时的公告基线（一次性）
+
+合并后 `master` 的公告文件以公网已发布的公告为准，另加 `20261210-source-unification`。因此推送这次合并到 `master` 时，公告检查以 `origin/codex/public-demo-byo-key` 为基线（`--base origin/codex/public-demo-byo-key --committed`），不以旧的 `origin/master` 为基线：旧 `master` 上有两条只存在于主分支、从未在公网展示的公告（`20261205-phone-question-and-experiments`、`20261021-drawing-regression`），合并后不再保留，原文仍在 git 历史中；另有几条公告在两边修订号不同，以公网版本为准。以后的提交恢复按上面的流程检查。
 
 GitHub 推送成功与公网更新成功是两个验收步骤。手动部署也只会发布 Render 当前监听的分支，不能把另一个分支的提交带上线。
 
 以上流程主要涉及正式 Demo 的静态站点。普通前端更新不需要重新部署 AI 后台或修改其环境变量。
 
-2026-12-07 主线源码将默认远程 AI 地址改为 `https://masterlab-harmony-ai-2026.onrender.com`，与公网 Demo 共用公益额度。Render 中该网关监听 `codex/harmony-flash-max`。两版前端仍分别维护，主线的 `localhost` 和 `127.0.0.1` 开发预览默认连接 `http://127.0.0.1:10000`；如需指定网关，在加载 `ai-tutor.js` 前设置 `window.MASTER_LAB_API_URL`。跨域部署时，页面来源须在网关允许列表内。
+2026-12-07 主线源码将默认远程 AI 地址改为 `https://masterlab-harmony-ai-2026.onrender.com`，与公网 Demo 共用公益额度。Render 中该网关监听 `codex/harmony-flash-max`。（2026-12-10 起两版前端已合并为一份。）主线的 `localhost` 和 `127.0.0.1` 开发预览默认连接 `http://127.0.0.1:10000`；如需指定网关，在加载 `ai-tutor.js` 前设置 `window.MASTER_LAB_API_URL`。跨域部署时，页面来源须在网关允许列表内。
 
 ## 2026-10-20 比赛版斜面绘图
 
