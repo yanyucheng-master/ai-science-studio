@@ -8,6 +8,7 @@
   const DEEPSEEK_BASE_URL = "https://api.deepseek.com";
   const DEEPSEEK_MODEL = "deepseek-flash";
   const DEEPSEEK_MODEL_LABEL = "DeepSeek V4.1 Flash";
+  const PUBLIC_KIMI_MODEL = "kimi-k3.1-pro-highspeed";
   const PERSONAL_MODEL_STORAGE = "masterLab.personalAiModel";
   const PERSONAL_MODELS = Object.freeze({
     [DEEPSEEK_MODEL]: Object.freeze({
@@ -17,11 +18,16 @@
     "kimi-k3.1-pro": Object.freeze({
       id: "kimi-k3.1-pro", label: "Kimi K3.1 Pro", provider: "Kimi",
       baseUrl: "https://api.moonshot.cn/v1", keyStorage: "masterLab.kimiApiKey", source: "kimi-browser"
+    }),
+    // 官方名称与 API 模型 ID：Kimi K3.1 Pro Highspeed / kimi-k3.1-pro-highspeed，与 K3.1 Pro 共用同一 Kimi 密钥
+    "kimi-k3.1-pro-highspeed": Object.freeze({
+      id: "kimi-k3.1-pro-highspeed", label: "Kimi K3.1 Pro Highspeed", provider: "Kimi",
+      baseUrl: "https://api.moonshot.cn/v1", keyStorage: "masterLab.kimiApiKey", source: "kimi-browser"
     })
   });
-  const CHAT_TIMEOUT_MS = 130000;
-  // Free gateway instances can take about a minute to wake after idling.
-  const GENERATE_TIMEOUT_MS = 90000;
+  const isKimiModel = model => model?.provider === "Kimi";
+  const CHAT_TIMEOUT_MS = 540000;
+  const GENERATE_TIMEOUT_MS = 540000;
   const COLD_START_NOTICE_MS = 10000;
   const MAX_HISTORY_ITEMS = 12;
   const MAX_CHAT_REQUEST_BYTES = 14 * 1024;
@@ -122,6 +128,10 @@
     composing: false,
     viewReturnFocus: null,
     apiKeyReturnFocus: null,
+    apiKeyEnterTutor: false,
+    publicTutorModel: "",
+    publicAiEnterTutor: false,
+    publicAiAvailabilityRequest: null,
     followHost: true,
     responseMode: "auto",
     hintMode: false,
@@ -180,6 +190,12 @@
     undoBar: document.querySelector("#aiTutorUndoBar"),
     undoButton: document.querySelector("#aiTutorUndoButton"),
     appShell: document.querySelector(".app-shell"),
+    publicAiDialog: document.querySelector("#publicAiDialog"),
+    publicAiForm: document.querySelector("#publicAiForm"),
+    publicAiModel: document.querySelector("#publicAiModel"),
+    publicAiOffer: document.querySelector("#publicAiOffer"),
+    publicAiStatus: document.querySelector("#publicAiStatus"),
+    publicAiApply: document.querySelector("#publicAiApply"),
     apiKeyModal: document.querySelector("#apiKeyModal"),
     apiKeyInput: document.querySelector("#apiKeyInput"),
     apiKeyModelSelect: document.querySelector("#apiKeyModelSelect"),
@@ -290,7 +306,7 @@
     const payload = softValidateChat(value.payload, level, { context, message: text(value.question) });
     if (!payload) return null;
     // Persist display data only. Never restore executable patches or provider reasoning.
-    payload.source = value.payload.source === "local_fallback" ? "local_fallback" : "saved";
+    payload.source = ["kimi", "local_fallback"].includes(value.payload.source) ? value.payload.source : "saved";
     const message = text(value.question).slice(0, 2000);
     const sceneQuestion = text(value.sceneQuestion).slice(0, 2000);
     const validated = value.scene && window.MasterLabInstantScene?.validateDiagram(value.scene, sceneQuestion);
@@ -578,12 +594,12 @@
       BODY_TOO_LARGE: "题目或对话内容过长，请精简本次提问或清空对话后重试。",
       MESSAGE_TOO_LONG: "本次提问过长，请精简后发送；原题和已有对话已保留。",
       INVALID_MATH: "本次公式未通过排版校验，请重试以重新生成完整公式。",
+      AI_BUSY: "公益后台的 AI 正忙，已自动排队重试 3 次仍未轮到，请稍后点“重试上一问”。",
       AI_TIMEOUT: "这道题分析时间较长，本次请求已超时。你可以重试，或先请求一个简短提示。",
       AI_UNAVAILABLE: "AI 服务暂时不可用，题目和当前实验状态均已保留。",
       INVALID_AI_RESPONSE: "AI 返回格式不符合约定，已拦截显示。请再试一次，或换个问法。",
       ORIGIN_NOT_ALLOWED: "当前网页地址尚未加入 AI 服务允许列表。",
       ABORTED: "已停止本次回答。",
-      AI_BUSY: "AI 服务正忙，已自动排队重试仍未轮到，请稍后点“重试上一问”。",
       ANSWER_CHECK_FAILED: "AI 的回答没有通过题意或数值核对，已拦截显示。可以点“重试上一问”，或换个问法。",
       GATEWAY_NOT_FOUND: "当前 AI 网关未提供这个接口（404）。请核对服务地址。",
       GATEWAY_UNREACHABLE: "暂时连不上 AI 服务（可能正在唤醒，或当前网络无法访问），题目和对话已保留，请稍后点“重试上一问”。",
@@ -667,16 +683,19 @@
   function syncApiKeyUi() {
     const model = readStoredModel();
     const key = readStoredApiKey(model);
-    const ready = key.length > 0;
     syncComposer();
     document.querySelectorAll(".mentor-card .online, .ai-tutor-identity .online").forEach((node) => {
+      const usePublic = state.publicTutorModel && node.closest(".ai-tutor-identity");
+      const ready = !usePublic && key.length > 0;
       const label = node.childNodes[node.childNodes.length - 1];
       if (label && label.nodeType === Node.TEXT_NODE) {
         label.textContent = ready ? " 个人 AI" : " 公益 AI";
       }
+      // 默认（公益）模式不显示状态行；配置个人密钥后显示“个人密钥模式”
+      node.hidden = !ready;
       node.title = ready
         ? `个人密钥 · ${model.label}`
-        : "公益 AI · DeepSeek；右键烧瓶图标可配置个人密钥";
+        : "点击烧瓶图标可选择问答模型";
     });
     syncApiKeyForm();
   }
@@ -685,12 +704,12 @@
     const active = readStoredModel();
     const model = personalModel(elements.apiKeyModelSelect?.value || active.id);
     const saved = readStoredApiKey(model);
-    const ready = hasBrowserApiKey();
+    const ready = !state.publicTutorModel && hasBrowserApiKey();
     if (elements.apiKeyInputLabel) elements.apiKeyInputLabel.textContent = `${model.provider} API Key`;
     if (elements.apiKeyStatus) {
       elements.apiKeyStatus.textContent = ready
         ? `当前：${active.label} · 个人密钥${active.id !== model.id ? "；保存后切换" : ""}`
-        : "当前：公益 AI · DeepSeek";
+        : `当前问答：公益 AI · ${state.publicTutorModel === PUBLIC_KIMI_MODEL ? "Kimi K3.1 Pro Highspeed" : "DeepSeek"}`;
       elements.apiKeyStatus.classList.toggle("is-ready", ready);
       elements.apiKeyStatus.classList.remove("is-error");
     }
@@ -709,9 +728,18 @@
     }
   }
 
-  function openApiKeyModal() {
+  // 手机端不提供个人密钥配置：所有入口（含长按烧瓶）都转到公益 AI 弹窗
+  // 与 app.js 的 phoneLabLayout() 同一条件：横屏手机也按手机处理
+  const isPhoneLayout = () => Boolean(window.matchMedia?.("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)")?.matches);
+
+  function openApiKeyModal(enterTutor = false) {
+    if (isPhoneLayout() && elements.publicAiDialog) {
+      openPublicAiDialog(enterTutor);
+      return;
+    }
     if (!elements.apiKeyModal) return;
     state.apiKeyReturnFocus = document.activeElement;
+    state.apiKeyEnterTutor = enterTutor;
     hideSelectionAction();
     if (elements.apiKeyModelSelect) elements.apiKeyModelSelect.value = readStoredModel().id;
     syncApiKeyUi();
@@ -726,6 +754,41 @@
     elements.apiKeyModal.setAttribute("aria-hidden", "true");
     if (elements.apiKeyInput) elements.apiKeyInput.value = "";
     if (state.apiKeyReturnFocus?.isConnected) state.apiKeyReturnFocus.focus({ preventScroll: true });
+  }
+
+  async function openPublicAiDialog(enterTutor = false) {
+    const dialog = elements.publicAiDialog;
+    if (!dialog || dialog.open) return;
+    const select = elements.publicAiModel;
+    const kimiOption = select.options[1];
+    kimiOption.disabled = true;
+    select.value = DEEPSEEK_MODEL;
+    elements.publicAiOffer.hidden = true;
+    elements.publicAiStatus.textContent = "正在检查 Kimi 服务…";
+    state.publicAiEnterTutor = enterTutor;
+    elements.publicAiApply.textContent = enterTutor ? "开始问答" : "使用此模型";
+    dialog.showModal();
+    hideSelectionAction();
+
+    state.publicAiAvailabilityRequest?.abort();
+    const controller = new AbortController();
+    state.publicAiAvailabilityRequest = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    let available = false;
+    try {
+      const response = await fetch(`${API_BASE_URL}/health`, { cache: "no-store", signal: controller.signal });
+      if (response.ok) {
+        markServiceAwake();
+        const health = await response.json();
+        available = health.publicKimiModel === PUBLIC_KIMI_MODEL;
+      }
+    } catch { /* DeepSeek remains selectable if the capability check fails. */ }
+    finally { window.clearTimeout(timeout); }
+    if (!dialog.open || state.publicAiAvailabilityRequest !== controller) return;
+    kimiOption.disabled = !available;
+    elements.publicAiOffer.hidden = !available;
+    elements.publicAiStatus.textContent = available ? "" : "公益 Kimi 暂未开放，可直接使用 DeepSeek。";
+    if (available && state.publicTutorModel === PUBLIC_KIMI_MODEL) select.value = PUBLIC_KIMI_MODEL;
   }
 
   function saveApiKeyFromModal() {
@@ -748,8 +811,10 @@
       showApiKeyError("无法保存，请允许此网站使用浏览器存储后重试");
       return;
     }
+    state.publicTutorModel = "";
     syncApiKeyUi();
     closeApiKeyModal();
+    if (state.apiKeyEnterTutor) openStandalone();
     notify(`已保存，后续问答使用 ${model.label}`);
   }
 
@@ -761,7 +826,7 @@
     }
     if (elements.apiKeyModelSelect) elements.apiKeyModelSelect.value = DEEPSEEK_MODEL;
     syncApiKeyUi();
-    notify("已清除个人密钥，后续问答使用公益 AI · DeepSeek");
+    notify(`已清除个人密钥，后续问答使用公益 AI · ${state.publicTutorModel === PUBLIC_KIMI_MODEL ? "Kimi K3.1 Pro Highspeed" : "DeepSeek"}`);
   }
 
   function extractJsonObject(rawText) {
@@ -1120,7 +1185,7 @@
     // Snapshot model + key together, including retries, if settings change mid-request.
     const { model, apiKey } = options.personalConfig || personalRequestConfig();
     if (!apiKey) throw new TutorRequestError("AI_NOT_CONFIGURED");
-    const isKimi = model.id === "kimi-k3.1-pro";
+    const isKimi = isKimiModel(model);
     if (state.controller) state.controller.abort();
     const controller = new AbortController();
     state.controller = controller;
@@ -1263,7 +1328,7 @@
         timeoutMs: 45000,
         maxTokens: 2200
       });
-      fallback.warnings.push(options.personalConfig?.model.id === "kimi-k3.1-pro"
+      fallback.warnings.push(isKimiModel(options.personalConfig?.model)
         ? "深度回答未完成，已降低推理强度重新生成；请核对完整步骤与结论。"
         : "深度回答未完成，已改用快速模式重新生成；请核对完整步骤与结论。");
       return fallback;
@@ -1303,7 +1368,7 @@
     const history = (request.history || []).map((item) => ({ role: item.role, content: item.content }));
     // Saved history is rendered teaching text, not the provider's original assistant
     // messages. Give Kimi that transcript as context instead of fabricating reasoning.
-    const transcriptHistory = personalConfig.model.id === "kimi-k3.1-pro";
+    const transcriptHistory = isKimiModel(personalConfig.model);
     const messages = [
       { role: "system", content: chatSystemPrompt() },
       ...(transcriptHistory ? [] : history),
@@ -1625,7 +1690,12 @@
         return browserGenerate(body.question, body.preferredSubject || "", personalConfig);
       }
     }
-    if (path === "/api/v1/tutor/chat") body = gatewayChatRequest(body);
+    if (path === "/api/v1/tutor/chat") {
+      if (personalConfig.publicModel === PUBLIC_KIMI_MODEL) {
+        body = { ...body, publicModel: PUBLIC_KIMI_MODEL };
+      }
+      body = gatewayChatRequest(body);
+    }
     if (state.controller) state.controller.abort();
     const controller = new AbortController();
     state.controller = controller;
@@ -1661,6 +1731,10 @@
         const code = payload && typeof payload.error === "string" ? payload.error :
           (response.status === 429 ? "RATE_LIMITED" : "AI_UNAVAILABLE");
         throw new TutorRequestError(code, response.status);
+      }
+      if (personalConfig.publicModel === PUBLIC_KIMI_MODEL &&
+          (payload?.model !== PUBLIC_KIMI_MODEL || payload?.source !== "kimi")) {
+        throw new TutorRequestError("INVALID_AI_RESPONSE", response.status);
       }
       return path === "/api/v1/tutor/chat" ? validateGatewayChat(payload, body.responseLevel, body) : payload;
     } catch (error) {
@@ -2975,6 +3049,10 @@
     }
     const pad = value => String(value).padStart(2, "0");
     const name = `大师实验室-AI对话-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.md`;
+    if (window.masterLabAndroid?.saveMarkdown) {
+      window.masterLabAndroid.saveMarkdown(name, lines.join("\n"));
+      return;
+    }
     const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }));
     const link = createElement("a");
     link.href = url;
@@ -3016,6 +3094,7 @@
 
   function replySourceLabel(source, scene) {
     if (scene && (!source || source === "local_diagram")) return "大师 · 本地受力图解";
+    if (source === "kimi") return "大师 · Kimi Highspeed";
     return source === "local_fallback" ? "大师 · 本地提示" : "大师 · AI 导师";
   }
 
@@ -3166,11 +3245,12 @@
     return `个人 ${model.label} ${reason}，已自动转用公益 AI（DeepSeek）。`;
   }
 
-  // Keep credentials fixed within the personal attempt; fail over only once to
-  // the public gateway, without sending it the personal key or changing settings.
-  // Public AI_BUSY responses retain the existing bounded, cancellable queue.
+  // Keep routing fixed for this request. DeepSeek fallback uses the public
+  // gateway and its bounded, cancellable queue.
   async function requestWithQueue(path, body, timeoutMs, onQueue) {
-    let route = personalRequestConfig();
+    let route = path === "/api/v1/tutor/chat" && state.publicTutorModel
+      ? { apiKey: "", publicModel: state.publicTutorModel }
+      : personalRequestConfig();
     const requestSerial = state.requestSerial;
     let fallbackNotice = "";
     let attempt = 0;
@@ -3189,9 +3269,12 @@
         if (error?.code === "ABORTED" || error?.name === "AbortError" || requestSerial !== state.requestSerial) {
           throw new TutorRequestError("ABORTED");
         }
-        if (route.apiKey) {
-          fallbackNotice = personalFallbackNotice(error, route.model);
-          route = { model: personalModel(DEEPSEEK_MODEL), apiKey: "" };
+        if (route.apiKey || route.publicModel === PUBLIC_KIMI_MODEL) {
+          fallbackNotice = route.apiKey ? personalFallbackNotice(error, route.model)
+            : error?.code === "PUBLIC_KIMI_LIMIT"
+              ? "公益 Kimi 已达到本小时用量上限，本次改用公益 AI · DeepSeek。"
+              : "公益 Kimi 暂不可用，本次改用公益 AI · DeepSeek。";
+          route = { apiKey: "" };
           clearPendingPreview();
           updatePendingReasoning("");
           notify(fallbackNotice);
@@ -3629,7 +3712,11 @@
     openWorkspace(true);
   });
   elements.openPage?.addEventListener("click", () => openStandalone());
-  elements.entry?.addEventListener("click", () => openStandalone());
+  elements.entry?.addEventListener("click", () => {
+    if (elements.publicAiDialog && isPhoneLayout()) {
+      openPublicAiDialog(true);
+    } else openStandalone();
+  });
   elements.float?.addEventListener("click", openFloating);
   elements.page?.addEventListener("click", () => openStandalone(state.context || currentHostContext()));
   elements.back?.addEventListener("click", returnToExperiment);
@@ -3760,11 +3847,31 @@
   window.visualViewport?.addEventListener("scroll", resizeWorkspace);
   if (typeof ResizeObserver === "function") new ResizeObserver(clampFloating).observe(elements.workspace);
   document.querySelectorAll(".mentor-mark").forEach((mark) => {
+    mark.addEventListener("click", () => openPublicAiDialog());
     mark.addEventListener("contextmenu", (event) => {
       event.preventDefault();
       event.stopPropagation();
       openApiKeyModal();
     });
+  });
+  document.querySelector("#aiTutorModelButton")?.addEventListener("click", () => {
+    if (more) more.open = false;
+    openPublicAiDialog();
+  });
+  document.querySelector("#publicAiClose")?.addEventListener("click", () => elements.publicAiDialog.close());
+  document.querySelector("#publicAiPersonal")?.addEventListener("click", () => {
+    if (isPhoneLayout()) return;
+    elements.publicAiDialog.close();
+    openApiKeyModal(state.publicAiEnterTutor);
+  });
+  elements.publicAiForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const selected = elements.publicAiModel.selectedOptions[0];
+    state.publicTutorModel = selected?.value === PUBLIC_KIMI_MODEL && !selected.disabled
+      ? PUBLIC_KIMI_MODEL : DEEPSEEK_MODEL;
+    elements.publicAiDialog.close();
+    syncApiKeyUi();
+    if (state.publicAiEnterTutor) openStandalone();
   });
   elements.apiKeySave?.addEventListener("click", saveApiKeyFromModal);
   elements.apiKeyModelSelect?.addEventListener("change", syncApiKeyForm);
@@ -3785,6 +3892,7 @@
     }
   });
   document.addEventListener("keydown", (event) => {
+    if (elements.publicAiDialog?.open) return;
     if (event.key === "Escape" && elements.apiKeyModal?.classList.contains("show")) {
       event.preventDefault();
       closeApiKeyModal();

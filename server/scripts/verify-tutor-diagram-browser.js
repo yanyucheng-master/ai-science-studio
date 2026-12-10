@@ -6,12 +6,12 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { inclineQuestion } from './helpers/drawing-browser.js';
+
 const require=createRequire(import.meta.url), { chromium }=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=process.env.TUTOR_DIAGRAM_ROOT||fileURLToPath(new URL('../../',import.meta.url));
 const output=process.env.TUTOR_QA_OUTPUT||resolve(root,'artifacts/tutor-diagram');
 await mkdir(output,{recursive:true});
-const question=inclineQuestion;
+const question='一个物块静止在左低右高的粗糙斜面上，除重力和斜面对它的接触力外，不受其他外力。请画出物块的受力示意图，分别标注重力、支持力和静摩擦力，只表示方向，不设定质量、角度或力的数值。';
 const unsupported='绘制函数 y=abs(x-1)+0.5 的图像，观察区间为 x=-3 到 x=5。请画出坐标轴和函数曲线。';
 const followup=String.raw`若观察区间改为 \(-2\le x\le4\)，图像的端点坐标会怎样变化？`;
 const answer={mode:'explain',summary:'绝对值使左右两侧形成两条直线，最低点位于(1,0.5)。',steps:[],formulas:[],finalAnswer:null,checks:[],followUp:'',warnings:[],parameterPatch:null,suggestedQuestions:[followup]};

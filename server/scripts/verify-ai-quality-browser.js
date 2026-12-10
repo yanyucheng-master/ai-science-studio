@@ -86,6 +86,7 @@ try{
       }else{
         if (name === 'math_mobile') {
           await page.locator('#aiTutorEntryButton').click();
+          await page.locator('#publicAiApply').click();
           await page.waitForURL('**/#/ai-tutor');
         } else {
           await generate(q1);

@@ -821,7 +821,7 @@
 
           <section class="mentor-card card">
             <div class="mentor-head">
-              <div class="mentor-mark mentor-mark-compact mentor-mark-orbit" role="img" aria-label="大师实验室 AI 导师标志，右键可配置 API 密钥" title="右键配置个人 API 密钥" tabindex="0">
+              <button type="button" class="mentor-mark mentor-mark-compact mentor-mark-orbit" aria-label="选择 AI 导师模型" aria-haspopup="dialog" aria-controls="publicAiDialog" title="选择 AI 模型">
                 <span class="mentor-mark-aura" aria-hidden="true"></span>
                 <svg class="mentor-mark-glyph mentor-orbit-glyph" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
                   <defs>
@@ -853,7 +853,7 @@
                     </g>
                   </g>
                 </svg>
-              </div>
+              </button>
               <div>
                 <span class="online"><i></i> AI 导师在线</span>
                 <h3>关键追问</h3>
@@ -891,7 +891,7 @@
           <header class="ai-tutor-header">
             <button class="ai-tutor-drag" id="aiTutorDragHandle" type="button" aria-label="移动 AI 小窗：拖动或使用方向键，Shift 加方向键快速移动" title="拖动小窗 · 方向键也可移动" hidden>⠿</button>
             <div class="ai-tutor-identity">
-              <div class="mentor-mark mentor-mark-large ai-tutor-avatar mentor-mark-orbit" role="img" aria-label="大师实验室 AI 导师标志，右键可配置 API 密钥" title="右键配置个人 API 密钥" tabindex="0">
+              <button type="button" class="mentor-mark mentor-mark-large ai-tutor-avatar mentor-mark-orbit" aria-label="选择 AI 导师模型" aria-haspopup="dialog" aria-controls="publicAiDialog" title="选择 AI 模型">
                 <span class="mentor-mark-aura" aria-hidden="true"></span>
                 <svg class="mentor-mark-glyph mentor-orbit-glyph" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
                   <defs>
@@ -923,7 +923,7 @@
                     </g>
                   </g>
                 </svg>
-              </div>
+              </button>
               <div class="ai-tutor-heading-copy">
                 <span class="online"><i></i> AI 导师在线</span>
                 <h2 id="aiTutorHeading">AI 问答</h2>
@@ -942,6 +942,7 @@
                 <summary aria-label="更多问答操作">更多 <span aria-hidden="true">⌄</span></summary>
                 <div class="ai-tutor-more-panel" role="group" aria-label="会话与窗口操作">
                   <button id="aiTutorHistoryButton" type="button" aria-expanded="false" aria-controls="aiTutorHistoryPanel">最近会话</button>
+                  <button id="aiTutorModelButton" type="button" aria-haspopup="dialog" aria-controls="publicAiDialog">AI 模型</button>
                   <button id="aiTutorExportButton" type="button" title="把当前对话连同题目与参数条件导出为 Markdown 文件">导出</button>
                   <button id="aiTutorFloatButton" type="button" aria-pressed="false" title="在本页打开可拖动小窗">小窗</button>
                   <button id="aiTutorPageButton" type="button">全屏</button>
@@ -1053,6 +1054,26 @@
     </div>
   </div>
 
+  <dialog class="ar-modal api-key-modal public-ai-dialog" id="publicAiDialog" aria-labelledby="publicAiTitle">
+    <form id="publicAiForm">
+      <button class="modal-close" id="publicAiClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <h2 id="publicAiTitle">公益 AI <span id="publicAiOffer" hidden>限时免费</span></h2>
+      <p class="api-key-hint">无需配置个人密钥，可直接问导师。</p>
+      <label class="api-key-label" for="publicAiModel">问答模型</label>
+      <select id="publicAiModel" class="api-key-select" aria-describedby="publicAiStatus" data-menu-select>
+        <option value="deepseek-flash">DeepSeek V4.1 Flash</option>
+        <option value="kimi-k3.1-pro-highspeed" disabled>Kimi K3.1 Pro Highspeed</option>
+      </select>
+      <p id="publicAiStatus" role="status"></p>
+      <div class="api-key-actions">
+        <button type="button" id="publicAiPersonal">个人密钥（可选）</button>
+        <button type="submit" class="modal-primary" id="publicAiApply">开始问答</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="modal-backdrop" id="apiKeyModal" aria-hidden="true">
     <div class="ar-modal api-key-modal" role="dialog" aria-modal="true" aria-labelledby="apiKeyModalTitle">
       <button class="modal-close" id="apiKeyModalClose" type="button" aria-label="关闭">
@@ -1064,6 +1085,7 @@
       <select id="apiKeyModelSelect" class="api-key-select" data-menu-select>
         <option value="deepseek-flash">DeepSeek V4.1 Flash</option>
         <option value="kimi-k3.1-pro">Kimi K3.1 Pro</option>
+        <option value="kimi-k3.1-pro-highspeed">Kimi K3.1 Pro Highspeed</option>
       </select>
       <label class="api-key-label" id="apiKeyInputLabel" for="apiKeyInput">DeepSeek API Key</label>
       <input id="apiKeyInput" class="api-key-input" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="粘贴 DeepSeek 密钥" maxlength="512" aria-describedby="apiKeyPrivacy apiKeyStatus">
