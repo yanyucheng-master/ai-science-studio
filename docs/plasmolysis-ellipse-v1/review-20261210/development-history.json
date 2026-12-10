@@ -1,0 +1,202 @@
+{
+  "scope": "Development failures retained separately from frozen final results. Raw local logs were not uploaded.",
+  "runs": [
+    {
+      "run": "baseline-msedge",
+      "previewSource": "bd50a41236d907c6996760decad2aa88caa1c38e, initial new review checker",
+      "checksReached": 56,
+      "passed": 26,
+      "failed": 30,
+      "failureLabels": [
+        "1366x1000-mouse loss record explicitly compares initial water baseline",
+        "1366x1000-mouse recovery record explicitly compares preceding sucrose state",
+        "1366x1000-mouse editing answer immediately withdraws old verdict",
+        "1366x1000-mouse clearing answer immediately withdraws old verdict",
+        "1366x1000-mouse empty record survives previous-next",
+        "1366x1000-mouse missing record is not silently restored or marked correct",
+        "1366x1000-mouse prediction edit also withdraws verdict",
+        "1366x1000-mouse one continuous slider gesture reaches ~80%",
+        "1366x1000-mouse native slider survives multiple input events in one gesture",
+        "1366x1000-mouse overlapping objects have discoverable focus/point selectors",
+        "390x844-touch loss record explicitly compares initial water baseline",
+        "390x844-touch recovery record explicitly compares preceding sucrose state",
+        "390x844-touch editing answer immediately withdraws old verdict",
+        "390x844-touch clearing answer immediately withdraws old verdict",
+        "390x844-touch empty record survives previous-next",
+        "390x844-touch missing record is not silently restored or marked correct",
+        "390x844-touch prediction edit also withdraws verdict",
+        "390x844-touch one continuous slider gesture reaches ~80%",
+        "390x844-touch native slider survives multiple input events in one gesture",
+        "390x844-touch overlapping objects have discoverable focus/point selectors",
+        "360x844-touch loss record explicitly compares initial water baseline",
+        "360x844-touch recovery record explicitly compares preceding sucrose state",
+        "360x844-touch editing answer immediately withdraws old verdict",
+        "360x844-touch clearing answer immediately withdraws old verdict",
+        "360x844-touch empty record survives previous-next",
+        "360x844-touch missing record is not silently restored or marked correct",
+        "360x844-touch prediction edit also withdraws verdict",
+        "360x844-touch one continuous slider gesture reaches ~80%",
+        "360x844-touch native slider survives multiple input events in one gesture",
+        "360x844-touch overlapping objects have discoverable focus/point selectors"
+      ],
+      "exitCode": 1,
+      "timeout": false,
+      "notReachedAgainstFinal74": 18,
+      "note": "Initial checker lacked final restore precondition assertions; blocked focus-specific checks are not passes."
+    },
+    {
+      "run": "debug-review",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 71,
+      "passed": 69,
+      "failed": 2,
+      "failureLabels": [
+        "390x844-touch from overlapping M only trajectory position changes",
+        "360x844-touch from overlapping M only trajectory position changes"
+      ],
+      "exitCode": 1,
+      "timeout": false,
+      "notReachedAgainstFinal74": 3,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-2",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 71,
+      "passed": 69,
+      "failed": 2,
+      "failureLabels": [
+        "390x844-touch from overlapping M only trajectory position changes",
+        "360x844-touch from overlapping M only trajectory position changes"
+      ],
+      "exitCode": 1,
+      "timeout": false,
+      "notReachedAgainstFinal74": 3,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-3",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 71,
+      "passed": 69,
+      "failed": 2,
+      "failureLabels": [
+        "390x844-touch from overlapping M only trajectory position changes",
+        "360x844-touch from overlapping M only trajectory position changes"
+      ],
+      "exitCode": 1,
+      "timeout": false,
+      "notReachedAgainstFinal74": 3,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-4",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 43,
+      "passed": 43,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 1,
+      "timeout": true,
+      "notReachedAgainstFinal74": 31,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-5",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 43,
+      "passed": 43,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 1,
+      "timeout": true,
+      "notReachedAgainstFinal74": 31,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-6",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 43,
+      "passed": 43,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 1,
+      "timeout": true,
+      "notReachedAgainstFinal74": 31,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-7",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 43,
+      "passed": 43,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 1,
+      "timeout": true,
+      "notReachedAgainstFinal74": 31,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-8",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 43,
+      "passed": 43,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 1,
+      "timeout": true,
+      "notReachedAgainstFinal74": 31,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-9",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 43,
+      "passed": 43,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 1,
+      "timeout": true,
+      "notReachedAgainstFinal74": 31,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-10",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 43,
+      "passed": 43,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 1,
+      "timeout": true,
+      "notReachedAgainstFinal74": 31,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-11",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 43,
+      "passed": 43,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 1,
+      "timeout": true,
+      "notReachedAgainstFinal74": 31,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    },
+    {
+      "run": "debug-review-12",
+      "previewSource": "uncommitted development, not final SHA evidence",
+      "checksReached": 74,
+      "passed": 74,
+      "failed": 0,
+      "failureLabels": [],
+      "exitCode": 0,
+      "timeout": false,
+      "notReachedAgainstFinal74": 0,
+      "note": "Checker and preview evolved during diagnosis. Counts are not a same-source A/B or final results."
+    }
+  ],
+  "extraUnverifiedPath": "In headless mobile diagnosis, fill then tap the submit button without leaving the numeric edit emitted pointer/touch events but no click. Root cause unconfirmed; not claimed fixed or verified. Final setup explicitly uses native Tab to leave the input, then the normal button. Gesture and state expectations are unchanged."
+}

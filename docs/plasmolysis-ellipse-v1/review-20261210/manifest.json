@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-10",
+  "sourceSHA": "45c9120b4a0a76c825ec8f011342d3932363f8e0",
+  "sourceTree": "e841b34d8a12e632a8739e61276244deaf130192",
+  "reviewedHead": "bd50a41236d907c6996760decad2aa88caa1c38e",
+  "branchBase": "1f3444c06f3bf7da1bba6c885a46dcdf37054715",
+  "fetchedMaster": "bad24ce688377605add890bf8749f74711b39bc1",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "node": "v24.22.1"
+  },
+  "runs": [
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "sourceSHA": "45c9120b4a0a76c825ec8f011342d3932363f8e0",
+      "channel": "msedge",
+      "started": "2026-12-10T14:36:39.792Z",
+      "finished": "2026-12-10T14:36:45.417Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "158.0.4370.61",
+      "passed": 136,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-review-20261210.cjs",
+      "sourceSHA": "45c9120b4a0a76c825ec8f011342d3932363f8e0",
+      "channel": "msedge",
+      "started": "2026-12-10T14:36:42.367Z",
+      "finished": "2026-12-10T14:36:48.227Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "158.0.4370.61",
+      "passed": 74,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "sourceSHA": "45c9120b4a0a76c825ec8f011342d3932363f8e0",
+      "channel": "chromium",
+      "started": "2026-12-10T14:36:42.702Z",
+      "finished": "2026-12-10T14:36:49.920Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "151.0.7922.34",
+      "passed": 136,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-review-20261210.cjs",
+      "sourceSHA": "45c9120b4a0a76c825ec8f011342d3932363f8e0",
+      "channel": "chromium",
+      "started": "2026-12-10T14:36:42.450Z",
+      "finished": "2026-12-10T14:36:50.231Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "151.0.7922.34",
+      "passed": 74,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    }
+  ],
+  "independent": {
+    "command": "python -X utf8 docs/plasmolysis-ellipse-v1/checks/verify-design.py",
+    "exitCode": 0,
+    "passed": 15
+  },
+  "sourceFiles": [
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/index.html",
+      "gitBlobSHA256": "db0ef8e3614992328fb96c41f48b57d16a73e3b2c21be2b578efe01925564c9a",
+      "executedWorkingFileSHA256": "db0ef8e3614992328fb96c41f48b57d16a73e3b2c21be2b578efe01925564c9a"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/preview.css",
+      "gitBlobSHA256": "555abdb274db7c1f12dd6b2613dbdddcf4a7bce6837438da77fe05a3bbec1740",
+      "executedWorkingFileSHA256": "555abdb274db7c1f12dd6b2613dbdddcf4a7bce6837438da77fe05a3bbec1740"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/preview.js",
+      "gitBlobSHA256": "797beaa8ff384a6eda4dff7d6aa21528be4085c539fee9dfd6547c4b120cc67f",
+      "executedWorkingFileSHA256": "e4755c048567ecd161567762df35a1ea07149da9c681f0b860652fbd01d0669b"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/biology-preview.js",
+      "gitBlobSHA256": "e5a6c4c7973664548adb3666be51c3d62bda38c91cb4758278c32d607287896c",
+      "executedWorkingFileSHA256": "e5a6c4c7973664548adb3666be51c3d62bda38c91cb4758278c32d607287896c"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/ellipse-preview.js",
+      "gitBlobSHA256": "330f259f297c2c239cc3a90b04168791e3ecebc259d931c966a52b13756fb6e5",
+      "executedWorkingFileSHA256": "330f259f297c2c239cc3a90b04168791e3ecebc259d931c966a52b13756fb6e5"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "gitBlobSHA256": "3784a6ce39f94dd2d64e11aa4d8e7e1eccbf06da76bc44f3c6ed76b2768395a0",
+      "executedWorkingFileSHA256": "400da0896e50877d2b8f12159fbdd866bee48ee09a761cbc2db7074f688e4c80"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-review-20261210.cjs",
+      "gitBlobSHA256": "2a8033fe98422c9d5b1728b5edce1c11e6fbb67cc31db7d176a4ab24a16a0e9b",
+      "executedWorkingFileSHA256": "2a8033fe98422c9d5b1728b5edce1c11e6fbb67cc31db7d176a4ab24a16a0e9b"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-design.py",
+      "gitBlobSHA256": "1c0b6c0b0513a0023491e9f670934236e853819e1fbdb8ccdaf3657c3b30d3ec",
+      "executedWorkingFileSHA256": "a3ee297020f91a2af9c1563ad6c596bd620e3d1817e827f7eb90835fe889fe59"
+    },
+    {
+      "file": "web/styles.css",
+      "gitBlobSHA256": "80ca8775d96e46654521385dc470faaef8cd4a31778c549fd723aff74d4bb06e",
+      "executedWorkingFileSHA256": "44f166f45ded3050a2ba5edf60bc0b45d692335b897c4c871a50c0048ca692a3"
+    }
+  ],
+  "files": [
+    {
+      "file": "chromium-original.json",
+      "bytes": 14309,
+      "sha256": "8a178764419944f325d6fb258260d9d9c483664f73f5e51f1a9a4cef938fc269"
+    },
+    {
+      "file": "chromium-review.json",
+      "bytes": 15211,
+      "sha256": "531d1302f1209278acdc5a010a0068ffec6ca4946a5bb89b554e9ed009668676"
+    },
+    {
+      "file": "development-history.json",
+      "bytes": 8787,
+      "sha256": "0652709009e6af7bdae8b849fc36b6794a83a0790fb77c9d39ff52e63d89ecbe"
+    },
+    {
+      "file": "focus-1366.png",
+      "bytes": 192936,
+      "sha256": "bbaf971edd2e096cdb82b2b418a2da3c3bd3417b662d5ec97c9634bce3b856de",
+      "width": 1366,
+      "height": 1000
+    },
+    {
+      "file": "focus-390.png",
+      "bytes": 108543,
+      "sha256": "c3a32b45269a1fa769fd2084a5b08014e840d65c8892d34091205786838d81f7",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "independent-design.json",
+      "bytes": 929,
+      "sha256": "4a112f7787f22900aca586b2cf2647536e52510c90dc95109d199a78b310f70e"
+    },
+    {
+      "file": "msedge-original.json",
+      "bytes": 14309,
+      "sha256": "d5b74ea873b4ab8f655f634ce66a5dde1c8292ba1c02a9ab2726c8c6d116a8fc"
+    },
+    {
+      "file": "msedge-review.json",
+      "bytes": 15209,
+      "sha256": "fe8133ca37a6048d980b70084e7ec4a072b1171a50cb23237068664d98e6fac1"
+    },
+    {
+      "file": "objects-1366.png",
+      "bytes": 190863,
+      "sha256": "b6653a51d8a7447233246ea821bfc0b8839124a6288ff1e78139ec5d8521b9d8",
+      "width": 1366,
+      "height": 1000
+    },
+    {
+      "file": "objects-360.png",
+      "bytes": 104404,
+      "sha256": "a9d24c38befe49f7288e9264707c13aa8085ee5792c2841fcb7abbd695adf4d9",
+      "width": 360,
+      "height": 844
+    },
+    {
+      "file": "objects-390.png",
+      "bytes": 109724,
+      "sha256": "eb7328ffc26e22dfa7471e91c7a6b05da1f738fc8e9f1f6d2274fc59df995741",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "records-empty-1366.png",
+      "bytes": 221411,
+      "sha256": "1311ae2838611f4e5404a3fdf078b5bd1e4a2f6161ce508131a090024f082067",
+      "width": 1366,
+      "height": 1000
+    },
+    {
+      "file": "records-empty-390.png",
+      "bytes": 74343,
+      "sha256": "382fd1b3cb4023988bde2144c8882343f03fe32bddaf3a90f258a7076158f1a2",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "slider-1366.png",
+      "bytes": 176859,
+      "sha256": "8c533e87e47f29c81ed0fc134d5d3514362f72f186ca753688e42872a76967b9",
+      "width": 1366,
+      "height": 1000
+    },
+    {
+      "file": "slider-390.png",
+      "bytes": 68581,
+      "sha256": "e11d34074171d749c7dc168eb6548fb3ce7c94a84f8089d83168ef441d77ce83",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "slider-scene-390.png",
+      "bytes": 98225,
+      "sha256": "abc598375d85d27f0fd5ba241d90fdb0f2fe3df511cd6d5b89291e4b00d3c860",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "notExecuted": [
+    "unblurred numeric fill immediately followed by touch-submit remains unverified",
+    "mobile virtual keyboard/physical device",
+    "Firefox/Safari",
+    "production integration and full product regression",
+    "actual BFCache/fullscreen",
+    "real AI/live",
+    "deployment",
+    "CI/security scan"
+  ]
+}
