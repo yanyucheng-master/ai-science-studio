@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-11",
+  "applicationSourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "applicationSourceTree": "189dcf659ea1dd88c1ff9e0b5cb33e675fad0eb3",
+  "baseSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "node": "v24.22.1"
+  },
+  "files": [
+    {
+      "path": "web/app.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "74c9a58b680e5a96789a0e3ccd1f44ed274657d30783a2136ce09b2b98a96b5f",
+      "executedBytesSHA256": "ea7c33a11a2a9b68a70b7d32bcdf84d57ef214972e10e5e522d92e4be3bd3b6a",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/index.html",
+      "sourceSHA": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+      "sha256": "896d1d7e5ae2693ad1fa7a67477da7c61bb4cf379ba2c220e127ce49dad1c864",
+      "executedBytesSHA256": "80b41fd159608d2e3a27b71bfb1c0c3a1431e03fb07daa27edddeb8d73f5e2aa",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/ai-tutor.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "172bf3f8fbdefb30b337132898092333d0a907bdc33a1c398af3403a7f5a50a8",
+      "executedBytesSHA256": "35bc0820d93a86126534b700d3ddb0c2cd872c6c34db90f4f5c70c5246c2d971",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/styles.css",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "8eda42f910664f7217327c0ca4535f480c2fc630d7b296bb83ca471e57271721",
+      "executedBytesSHA256": "8bd75bbdf2ae0a42b61bdbdb59c963297eb6e8e88479bf4e78af5d824ff4ebf7",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/menu-select.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "ebb0605f7250038ced90ccb1134cce9fae457622a30dc95ecd039012fc158078",
+      "executedBytesSHA256": "beffea79344669c8b58e116aefbc0ae58f4b35537b2b1ad7d6e605fbba918f68",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/menu-select.css",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "aeae47c38f9086aca390b2840f34e6136ece6117923c7cdcef55f10a7ca3a64b",
+      "executedBytesSHA256": "bef47d91290e7eab4f433e224049a23f813c3ee77200fdccfad78f1b2bfe0077",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/announcements.json",
+      "sourceSHA": "staged-announcement-r7; parent 3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+      "sha256": "6884064467a6e414a03cb09455d53626de73b35d05e69af50f5d06e2b838456b",
+      "executedBytesSHA256": "66a0b2cfc2bc95221fa1f74ccb6fe228b6e174862c697cc73f5ae1422097bbb3",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/experiment-share.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "d7f82a7e75eb1cdba3248a54893101bbf7feed2eea16b46f69149a0e55e8657e",
+      "executedBytesSHA256": "f85561dffea92d06e91b5e0064ac6744e01577285436d89c0cecf7747a8a7f5a",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/experiment-icons.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "fbbfed74ef96836c5f4cd5a8bbe069d0cd3d30ebdf3e7dbf3cd05ae8ee4d5af7",
+      "executedBytesSHA256": "348b35968750cc64b014aa2e4ec18ce100ab7c27fe38d5868ca94d030a1ebafd",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/joule-heating-core.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "0c512b222bca693e46a12c2f9cfc9567732c592e266c81532aaa8f6966dc3ea1",
+      "executedBytesSHA256": "0c512b222bca693e46a12c2f9cfc9567732c592e266c81532aaa8f6966dc3ea1",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/joule-heating-questions.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "f59ae8cf8e7d9e8e8f91ab2c0694e8643f506a9392920647d195f9aedc676f61",
+      "executedBytesSHA256": "f59ae8cf8e7d9e8e8f91ab2c0694e8643f506a9392920647d195f9aedc676f61",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/joule-heating.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "3702b1d56b27dd8eaaf7b1079c7726616728170c5420f737c6751fa988186822",
+      "executedBytesSHA256": "3702b1d56b27dd8eaaf7b1079c7726616728170c5420f737c6751fa988186822",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "web/joule-heating.css",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "411f1c989256cc570c3e50ea2c108a02589da029f50f6e7f244208818ea223c6",
+      "executedBytesSHA256": "411f1c989256cc570c3e50ea2c108a02589da029f50f6e7f244208818ea223c6",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "server/eval/local-template-bank.json",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "8e2a60b9a7c236304e8da2aec4d134e4032aed717e696da12f6da99bf11fd6f7",
+      "executedBytesSHA256": "6264e8b52d6238146adf764bd69fde50b3f9b0b8846e111eb48a7bffdb289836",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "server/eval/baselines/local-plans.json",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "15d4a04ed2c342876ef792dbcdcabc487281c343a7a1e9dc83fa00c7bc2100f2",
+      "executedBytesSHA256": "c7bac27f47409dfb43700eb563a70cb05cbaad9d83325f2339a7f87f2fc5e2dc",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "server/scripts/verify-joule-heating-browser.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "2d26c8bdd7ad69c93f8ccb8eda419aceda84418d748fa5bb6656cdb247e34e2d",
+      "executedBytesSHA256": "ed013b78ebd6eb5f2fe9cd6382925e76eaffedd0e09e2d11562f1a47bc9106fd",
+      "equivalentAfterCRLFNormalization": true
+    },
+    {
+      "path": "server/test/joule-heating.test.js",
+      "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+      "sha256": "3a837a0c80b96284ba42f4043787d28116ee0952fb799662feb77046ddcdf775",
+      "executedBytesSHA256": "3a837a0c80b96284ba42f4043787d28116ee0952fb799662feb77046ddcdf775",
+      "equivalentAfterCRLFNormalization": true
+    }
+  ],
+  "additionalLayoutChecker": {
+    "path": "docs/joule-heating-v1/checks/capture-integrated.cjs",
+    "sha256": "b0a20f26be9496d5e6cca6bd18c783c2c8ab6d67715fa4807145bc9fe0da5804",
+    "changesProductionCode": false
+  },
+  "media": [
+    {
+      "path": "current-1366.png",
+      "sha256": "1199768554695693d13725efabdc51cdc84b2b695d7bd29529862feaa43ebbdf",
+      "dimensions": [
+        930,
+        1238
+      ],
+      "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb"
+    },
+    {
+      "path": "current-390.png",
+      "sha256": "8774385f44be9d131675f022a1e40117065e91c3b22fcb84f9651cbe7ce4b4c3",
+      "dimensions": [
+        366,
+        1510
+      ],
+      "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb"
+    },
+    {
+      "path": "resistance-1366.png",
+      "sha256": "3fd48e9d67743bd215c0f1c39f6087b7e19038c7fb61963029009833f9291dde",
+      "dimensions": [
+        930,
+        1238
+      ],
+      "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb"
+    },
+    {
+      "path": "resistance-390.png",
+      "sha256": "88e111d874514279109557078cd1aff3eb229c6363d8273c39573bce6385373c",
+      "dimensions": [
+        366,
+        1510
+      ],
+      "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb"
+    },
+    {
+      "path": "stove-1366.png",
+      "sha256": "55bd39a67a7098c42735506d1649de6222998264cb164f8c68e772f989b31c4b",
+      "dimensions": [
+        930,
+        989
+      ],
+      "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb"
+    },
+    {
+      "path": "stove-390.png",
+      "sha256": "0b1d3476e6608fb24a441bbc40875caf70acfe2c8d05df6df8bcc6e488a7ed91",
+      "dimensions": [
+        366,
+        1095
+      ],
+      "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb"
+    }
+  ]
+}

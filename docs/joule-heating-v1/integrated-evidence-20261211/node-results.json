@@ -1,0 +1,40 @@
+{
+  "fullMatrixRun": {
+    "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+    "mode": "node",
+    "command": "node --test",
+    "started": "2026-12-11T13:28:10.752Z",
+    "finished": "2026-12-11T13:28:13.816Z",
+    "exitCode": 0,
+    "timeout": false,
+    "tapSummary": [
+      "ℹ tests 1462",
+      "ℹ suites 0",
+      "ℹ pass 1462",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 2985.5157"
+    ]
+  },
+  "postResourceRun": {
+    "sourceSHA": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+    "mode": "node",
+    "command": "node --test",
+    "started": "2026-12-11T13:43:04.245Z",
+    "finished": "2026-12-11T13:43:05.962Z",
+    "exitCode": 0,
+    "timeout": false,
+    "tapSummary": [
+      "ℹ tests 1462",
+      "ℹ suites 0",
+      "ℹ pass 1462",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 1657.7552"
+    ]
+  }
+}

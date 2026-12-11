@@ -1,0 +1,2239 @@
+{
+  "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "baselineSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "groups": 41,
+  "candidatePassed": 9,
+  "candidateFailed": 32,
+  "candidateOuterTimeout": 0,
+  "baselinePassed": 9,
+  "baselineFailed": 32,
+  "baselineOuterTimeout": 0,
+  "rows": [
+    {
+      "id": "acceptance-fixes",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "acceptance-fixes",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-acceptance-fixes-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:27:30.490Z",
+        "finished": "2026-12-11T13:28:07.006Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 14,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "1366: 场景标题、坐标轴和说明为加酸"
+          },
+          {
+            "case": "reported failure",
+            "message": "390: 参数名跟随加液方向"
+          },
+          {
+            "case": "reported failure",
+            "message": "390: 场景标题、坐标轴和说明为加酸"
+          },
+          {
+            "case": "reported failure",
+            "message": "异常：locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"5\" step=\"0.1\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0\"/>\n    - fill(\"30\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+          }
+        ],
+        "firstFailure": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: 1366: 场景标题、坐标轴和说明为加酸\n390: 参数名跟随加液方向\n390: 场景标题、坐标轴和说明为加酸\n异常：locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"5\" step=\"0.1\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0\"/>\n    - fill(\"30\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n\n4 !== 0\n\n    at file:///<local>/server/scripts/verify-acceptance-fixes-browser.js:205:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 4,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.22.1",
+        "signature": "AssertionError [ERR_ASSERTION]: 1366: 场景标题、坐标轴和说明为加酸 | locator('.parameters input[type=range]').nth(1) | verify-acceptance-fixes-browser.js:205:8",
+        "failureSite": "verify-acceptance-fixes-browser.js:205:8",
+        "assertionDetails": {
+          "actual": "4",
+          "expected": "0",
+          "operator": "'strictEqual'"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "acceptance-fixes",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-acceptance-fixes-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:27:43.513Z",
+        "finished": "2026-12-11T13:28:20.160Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 14,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "1366: 场景标题、坐标轴和说明为加酸"
+          },
+          {
+            "case": "reported failure",
+            "message": "390: 参数名跟随加液方向"
+          },
+          {
+            "case": "reported failure",
+            "message": "390: 场景标题、坐标轴和说明为加酸"
+          },
+          {
+            "case": "reported failure",
+            "message": "异常：locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"5\" step=\"0.1\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0\"/>\n    - fill(\"30\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+          }
+        ],
+        "firstFailure": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: 1366: 场景标题、坐标轴和说明为加酸\n390: 参数名跟随加液方向\n390: 场景标题、坐标轴和说明为加酸\n异常：locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"5\" step=\"0.1\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0\"/>\n    - fill(\"30\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n\n4 !== 0\n\n    at file:///<local>/server/scripts/verify-acceptance-fixes-browser.js:205:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 4,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.22.1",
+        "signature": "AssertionError [ERR_ASSERTION]: 1366: 场景标题、坐标轴和说明为加酸 | locator('.parameters input[type=range]').nth(1) | verify-acceptance-fixes-browser.js:205:8",
+        "failureSite": "verify-acceptance-fixes-browser.js:205:8",
+        "assertionDetails": {
+          "actual": "4",
+          "expected": "0",
+          "operator": "'strictEqual'"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "ai-quality",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "ai-quality",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-ai-quality-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:27:30.490Z",
+        "finished": "2026-12-11T13:27:54.423Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "parameters_pending",
+            "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '大师 · AI 导师\n' +\n+   '\n' +\n+   '第一步：列式\n' +\n+   '\n' +\n+   '速度位移公式为\n' +\n+   '𝑣\n' +\n+   '2\n' +\n+   '−\n' +\n+   '𝑣\n' +\n+   '0\n' +\n+   '2\n' +\n+   '=\n' +\n+   '2\n' +\n+   '𝑎\n' +\n+   '𝑠\n' +\n+   'v\n' +\n+   '2\n' +\n+   '−v\n' +\n+   '0\n' +\n+   '2\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '=2as。\n' +\n+   '\n' +\n+   '第二步：结论\n' +\n+   '\n' +\n+   '刹车距离为40m。\n' +\n+   '\n' +\n+   '关键公式\n' +\n+   '𝑠\n' +\n+   '=\n' +\n+   '𝑣\n' +\n+   '0\n' +\n+   '2\n' +\n+   '2\n' +\n+   '∣\n' +\n+   '𝑎\n' +\n+   '∣\n' +\n+   's=\n' +\n+   '2∣a∣\n' +\n+   'v\n' +\n+   '0\n' +\n+   '2\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '复制回答\n' +\n+   '本条回答的题目与条件'\n- ''\n"
+          },
+          {
+            "case": "regenerate_pending",
+            "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '大师 · AI 导师\n' +\n+   '\n' +\n+   '第一步：列式\n' +\n+   '\n' +\n+   '速度位移公式为\n' +\n+   '𝑣\n' +\n+   '2\n' +\n+   '−\n' +\n+   '𝑣\n' +\n+   '0\n' +\n+   '2\n' +\n+   '=\n' +\n+   '2\n' +\n+   '𝑎\n' +\n+   '𝑠\n' +\n+   'v\n' +\n+   '2\n' +\n+   '−v\n' +\n+   '0\n' +\n+   '2\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '=2as。\n' +\n+   '\n' +\n+   '第二步：结论\n' +\n+   '\n' +\n+   '刹车距离为40m。\n' +\n+   '\n' +\n+   '关键公式\n' +\n+   '𝑠\n' +\n+   '=\n' +\n+   '𝑣\n' +\n+   '0\n' +\n+   '2\n' +\n+   '2\n' +\n+   '∣\n' +\n+   '𝑎\n' +\n+   '∣\n' +\n+   's=\n' +\n+   '2∣a∣\n' +\n+   'v\n' +\n+   '0\n' +\n+   '2\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '复制回答\n' +\n+   '本条回答的题目与条件'\n- ''\n"
+          }
+        ],
+        "firstFailure": "{\"name\":\"empty_gateway\",\"passed\":true}\n{\"name\":\"null_gateway\",\"passed\":true}\n{\"name\":\"unknown_gateway\",\"passed\":true}\n{\"name\":\"invalid_math\",\"passed\":true}\n{\"name\":\"parameters_pending\",\"passed\":false,\"error\":\"Expected values to be strictly equal:\n+ actual - expected\n\n+ '大师 · AI 导师\\\n' +\n+   '\\\n' +\n+   '第一步：列式\\\n' +\n+   '\\\n' +\n+   '速度位移公式为\\\n' +\n+   '𝑣\\\n' +\n+   '2\\\n' +\n+   '−\\\n' +\n+   '𝑣\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '=\\\n' +\n+   '2\\\n' +\n+   '𝑎\\\n' +\n+   '𝑠\\\n' +\n+   'v\\\n' +\n+   '2\\\n' +\n+   '−v\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '=2as。\\\n' +\n+   '\\\n' +\n+   '第二步：结论\\\n' +\n+   '\\\n' +\n+   '刹车距离为40m。\\\n' +\n+   '\\\n' +\n+   '关键公式\\\n' +\n+   '𝑠\\\n' +\n+   '=\\\n' +\n+   '𝑣\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '2\\\n' +\n+   '∣\\\n' +\n+   '𝑎\\\n' +\n+   '∣\\\n' +\n+   's=\\\n' +\n+   '2∣a∣\\\n' +\n+   'v\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '复制回答\\\n' +\n+   '本条回答的题目与条件'\n- ''\n\"}\n{\"name\":\"regenerate_pending\",\"passed\":false,\"error\":\"Expected values to be strictly equal:\n+ actual - expected\n\n+ '大师 · AI 导师\\\n' +\n+   '\\\n' +\n+   '第一步：列式\\\n' +\n+   '\\\n' +\n+   '速度位移公式为\\\n' +\n+   '𝑣\\\n' +\n+   '2\\\n' +\n+   '−\\\n' +\n+   '𝑣\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '=\\\n' +\n+   '2\\\n' +\n+   '𝑎\\\n' +\n+   '𝑠\\\n' +\n+   'v\\\n' +\n+   '2\\\n' +\n+   '−v\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '=2as。\\\n' +\n+   '\\\n' +\n+   '第二步：结论\\\n' +\n+   '\\\n' +\n+   '刹车距离为40m。\\\n' +\n+   '\\\n' +\n+   '关键公式\\\n' +\n+   '𝑠\\\n' +\n+   '=\\\n' +\n+   '𝑣\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '2\\\n' +\n+   '∣\\\n' +\n+   '𝑎\\\n' +\n+   '∣\\\n' +\n+   's=\\\n' +\n+   '2∣a∣\\\n' +\n+   'v\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '复制回答\\\n' +\n+   '本条回答的题目与条件'\n- ''\n\"}\n{\"name\":\"clear_pending\",\"passed\":true}\n{\"name\":\"gateway_loading\",\"passed\":true}\n{\"name\":\"composer_full\",\"passed\":true}\n{\"name\":\"non_template\",\"passed\":true}\n{\"name\":\"non_template_unavailable\",\"passed\":true}\n{\"name\":\"chemistry_truncated_replay\",\"passed\":true}\n{\"name\":\"genetics_mixed_formulas\",\"passed\":true}\n{\"name\":\"genetics_text_escape\",\"passed\":true}\n{\"name\":\"text_safety\",\"passed\":true}\n{\"name\":\"math_mobile\",\"passed\":true}\n{\"name\":\"long_history\",\"passed\":true}",
+        "signature": "{\"name\":\"empty_gateway\",\"passed\":true}",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "ai-quality",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-ai-quality-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:27:43.519Z",
+        "finished": "2026-12-11T13:28:07.246Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "parameters_pending",
+            "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '大师 · AI 导师\n' +\n+   '\n' +\n+   '第一步：列式\n' +\n+   '\n' +\n+   '速度位移公式为\n' +\n+   '𝑣\n' +\n+   '2\n' +\n+   '−\n' +\n+   '𝑣\n' +\n+   '0\n' +\n+   '2\n' +\n+   '=\n' +\n+   '2\n' +\n+   '𝑎\n' +\n+   '𝑠\n' +\n+   'v\n' +\n+   '2\n' +\n+   '−v\n' +\n+   '0\n' +\n+   '2\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '=2as。\n' +\n+   '\n' +\n+   '第二步：结论\n' +\n+   '\n' +\n+   '刹车距离为40m。\n' +\n+   '\n' +\n+   '关键公式\n' +\n+   '𝑠\n' +\n+   '=\n' +\n+   '𝑣\n' +\n+   '0\n' +\n+   '2\n' +\n+   '2\n' +\n+   '∣\n' +\n+   '𝑎\n' +\n+   '∣\n' +\n+   's=\n' +\n+   '2∣a∣\n' +\n+   'v\n' +\n+   '0\n' +\n+   '2\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '复制回答\n' +\n+   '本条回答的题目与条件'\n- ''\n"
+          },
+          {
+            "case": "regenerate_pending",
+            "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '大师 · AI 导师\n' +\n+   '\n' +\n+   '第一步：列式\n' +\n+   '\n' +\n+   '速度位移公式为\n' +\n+   '𝑣\n' +\n+   '2\n' +\n+   '−\n' +\n+   '𝑣\n' +\n+   '0\n' +\n+   '2\n' +\n+   '=\n' +\n+   '2\n' +\n+   '𝑎\n' +\n+   '𝑠\n' +\n+   'v\n' +\n+   '2\n' +\n+   '−v\n' +\n+   '0\n' +\n+   '2\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '=2as。\n' +\n+   '\n' +\n+   '第二步：结论\n' +\n+   '\n' +\n+   '刹车距离为40m。\n' +\n+   '\n' +\n+   '关键公式\n' +\n+   '𝑠\n' +\n+   '=\n' +\n+   '𝑣\n' +\n+   '0\n' +\n+   '2\n' +\n+   '2\n' +\n+   '∣\n' +\n+   '𝑎\n' +\n+   '∣\n' +\n+   's=\n' +\n+   '2∣a∣\n' +\n+   'v\n' +\n+   '0\n' +\n+   '2\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '\t​\n' +\n+   '\n' +\n+   '复制回答\n' +\n+   '本条回答的题目与条件'\n- ''\n"
+          }
+        ],
+        "firstFailure": "{\"name\":\"empty_gateway\",\"passed\":true}\n{\"name\":\"null_gateway\",\"passed\":true}\n{\"name\":\"unknown_gateway\",\"passed\":true}\n{\"name\":\"invalid_math\",\"passed\":true}\n{\"name\":\"parameters_pending\",\"passed\":false,\"error\":\"Expected values to be strictly equal:\n+ actual - expected\n\n+ '大师 · AI 导师\\\n' +\n+   '\\\n' +\n+   '第一步：列式\\\n' +\n+   '\\\n' +\n+   '速度位移公式为\\\n' +\n+   '𝑣\\\n' +\n+   '2\\\n' +\n+   '−\\\n' +\n+   '𝑣\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '=\\\n' +\n+   '2\\\n' +\n+   '𝑎\\\n' +\n+   '𝑠\\\n' +\n+   'v\\\n' +\n+   '2\\\n' +\n+   '−v\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '=2as。\\\n' +\n+   '\\\n' +\n+   '第二步：结论\\\n' +\n+   '\\\n' +\n+   '刹车距离为40m。\\\n' +\n+   '\\\n' +\n+   '关键公式\\\n' +\n+   '𝑠\\\n' +\n+   '=\\\n' +\n+   '𝑣\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '2\\\n' +\n+   '∣\\\n' +\n+   '𝑎\\\n' +\n+   '∣\\\n' +\n+   's=\\\n' +\n+   '2∣a∣\\\n' +\n+   'v\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '复制回答\\\n' +\n+   '本条回答的题目与条件'\n- ''\n\"}\n{\"name\":\"regenerate_pending\",\"passed\":false,\"error\":\"Expected values to be strictly equal:\n+ actual - expected\n\n+ '大师 · AI 导师\\\n' +\n+   '\\\n' +\n+   '第一步：列式\\\n' +\n+   '\\\n' +\n+   '速度位移公式为\\\n' +\n+   '𝑣\\\n' +\n+   '2\\\n' +\n+   '−\\\n' +\n+   '𝑣\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '=\\\n' +\n+   '2\\\n' +\n+   '𝑎\\\n' +\n+   '𝑠\\\n' +\n+   'v\\\n' +\n+   '2\\\n' +\n+   '−v\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '=2as。\\\n' +\n+   '\\\n' +\n+   '第二步：结论\\\n' +\n+   '\\\n' +\n+   '刹车距离为40m。\\\n' +\n+   '\\\n' +\n+   '关键公式\\\n' +\n+   '𝑠\\\n' +\n+   '=\\\n' +\n+   '𝑣\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '2\\\n' +\n+   '∣\\\n' +\n+   '𝑎\\\n' +\n+   '∣\\\n' +\n+   's=\\\n' +\n+   '2∣a∣\\\n' +\n+   'v\\\n' +\n+   '0\\\n' +\n+   '2\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '\\\t​\\\n' +\n+   '\\\n' +\n+   '复制回答\\\n' +\n+   '本条回答的题目与条件'\n- ''\n\"}\n{\"name\":\"clear_pending\",\"passed\":true}\n{\"name\":\"gateway_loading\",\"passed\":true}\n{\"name\":\"composer_full\",\"passed\":true}\n{\"name\":\"non_template\",\"passed\":true}\n{\"name\":\"non_template_unavailable\",\"passed\":true}\n{\"name\":\"chemistry_truncated_replay\",\"passed\":true}\n{\"name\":\"genetics_mixed_formulas\",\"passed\":true}\n{\"name\":\"genetics_text_escape\",\"passed\":true}\n{\"name\":\"text_safety\",\"passed\":true}\n{\"name\":\"math_mobile\",\"passed\":true}\n{\"name\":\"long_history\",\"passed\":true}",
+        "signature": "{\"name\":\"empty_gateway\",\"passed\":true}",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "animation",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "animation",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-animation-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:27:54.480Z",
+        "finished": "2026-12-11T13:28:22.623Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: [\n {\n  \"callback\": \"runFrameTasks\",\n  \"stack\": \"Error\n    at window.requestAnimationFrame (<anonymous>:9:509)\n    at scheduleFrame (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:24:35)\n    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:834:49)\",\n  \"pending\": [\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261211-joule-1:6191:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   },\n   {\n    \"callback\": \"runFrameTasks\",\n    \"stack\": \"    at scheduleFrame (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:24:35) |     at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:834:49)\"\n   }\n  ]\n },\n {\n  \"callback\": \"frame\",\n  \"stack\": \"Error\n    at window.requestAnimationFrame (<anonymous>:9:509)\n    at request (http://127.0.0.1:<port>/app.js?v=20261211-joule-1:6191:24)\n    at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43)\n    at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\n    at <anonymous>:9:182\",\n  \"pending\": [\n   {\n    \"callback\": \"runFrameTasks\",\n    \"stack\": \"    at scheduleFrame (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:24:35) |     at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:834:49)\"\n   },\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261211-joule-1:6191:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   }\n  ]\n },\n {\n  \"callback\": \"runFrameTasks\",\n  \"stack\": \"Error\n    at window.requestAnimationFrame (<anonymous>:9:509)\n    at scheduleFrame (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:24:35)\n    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:834:49)\",\n  \"pending\": [\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261211-joule-1:6191:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   },\n   {\n    \"callback\": \"runFrameTasks\",\n    \"stack\": \"    at scheduleFr",
+        "signature": "AssertionError [ERR_ASSERTION]: [ | verify-animation-browser.js:252:44",
+        "failureSite": "verify-animation-browser.js:252:44",
+        "assertionDetails": {
+          "actual": "2",
+          "expected": "1",
+          "operator": "'strictEqual'"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "animation",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-animation-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:07.303Z",
+        "finished": "2026-12-11T13:28:35.197Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: [\n {\n  \"callback\": \"runFrameTasks\",\n  \"stack\": \"Error\n    at window.requestAnimationFrame (<anonymous>:9:509)\n    at scheduleFrame (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:24:35)\n    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:834:49)\",\n  \"pending\": [\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261209-review-1:6168:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   },\n   {\n    \"callback\": \"runFrameTasks\",\n    \"stack\": \"    at scheduleFrame (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:24:35) |     at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:834:49)\"\n   }\n  ]\n },\n {\n  \"callback\": \"frame\",\n  \"stack\": \"Error\n    at window.requestAnimationFrame (<anonymous>:9:509)\n    at request (http://127.0.0.1:<port>/app.js?v=20261209-review-1:6168:24)\n    at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43)\n    at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\n    at <anonymous>:9:182\",\n  \"pending\": [\n   {\n    \"callback\": \"runFrameTasks\",\n    \"stack\": \"    at scheduleFrame (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:24:35) |     at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:834:49)\"\n   },\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261209-review-1:6168:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   }\n  ]\n },\n {\n  \"callback\": \"runFrameTasks\",\n  \"stack\": \"Error\n    at window.requestAnimationFrame (<anonymous>:9:509)\n    at scheduleFrame (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:24:35)\n    at MediaQueryList.<anonymous> (http://127.0.0.1:<port>/mobile-shell.js?v=20261209-review-1:834:49)\",\n  \"pending\": [\n   {\n    \"callback\": \"frame\",\n    \"stack\": \"    at request (http://127.0.0.1:<port>/app.js?v=20261209-review-1:6168:24) |     at reconcile (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:17:43) |     at frame (http://127.0.0.1:<port>/science-motion.js?v=20261108-diagram-fixes-1:25:67)\"\n   },\n   {\n    \"callback\": \"runFrameTasks\",\n    \"stack\": \"    at schedu",
+        "signature": "AssertionError [ERR_ASSERTION]: [ | verify-animation-browser.js:252:44",
+        "failureSite": "verify-animation-browser.js:252:44",
+        "assertionDetails": {
+          "actual": "2",
+          "expected": "1",
+          "operator": "'strictEqual'"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "announcements",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "announcements",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-announcements-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:07.061Z",
+        "finished": "2026-12-11T13:28:13.477Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 8,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "announcements",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-announcements-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:20.220Z",
+        "finished": "2026-12-11T13:28:25.802Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 8,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "chemistry",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "chemistry",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-chemistry-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:13.544Z",
+        "finished": "2026-12-11T13:28:37.867Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 39,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "caco3-390: controls have usable geometry",
+        "signature": "caco3-390: controls have usable geometry",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "chemistry",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-chemistry-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:25.862Z",
+        "finished": "2026-12-11T13:28:49.765Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 39,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "caco3-390: controls have usable geometry",
+        "signature": "caco3-390: controls have usable geometry",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "chemistry-equilibria",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "chemistry-equilibria",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-chemistry-equilibria-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:22.702Z",
+        "finished": "2026-12-11T13:28:59.086Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 11,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"100\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('#timeline')",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "chemistry-equilibria",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-chemistry-equilibria-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:35.262Z",
+        "finished": "2026-12-11T13:29:11.316Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 11,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#timeline')\n    - locator resolved to <input min=\"0\" max=\"100\" value=\"0\" type=\"range\" id=\"timeline\" aria-label=\"实验进度\" class=\"timeline um-p-0 um-pf-0\"/>\n    - fill(\"100\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('#timeline')",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "custom-models",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "custom-models",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-custom-models-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:37.930Z",
+        "finished": "2026-12-11T13:29:12.695Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 29,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nlocator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#customModelDialog .menu-select-option').filter({ hasText: '自定义' }).first()\n    - locator resolved to <div role=\"option\" data-index=\"13\" aria-selected=\"false\" class=\"menu-select-option\" id=\"customModelProvider-menu-8-option-13\">自定义（填写 Base URL）</div>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is not stable\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is not visible\n  - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at pick (<local>\\server\\scripts\\verify-custom-models-browser.js:105:82)\n    at async file:///<local>/server/scripts/verify-custom-models-browser.js:187:3 {\n  log: [\n    \"  - waiting for locator('#customModelDialog .menu-select-option').filter({ hasText: '自定义' }).first()\",\n    '    - locator resolved to <div role=\"option\" data-index=\"13\" aria-selected=\"false\" class=\"menu-select-option\" id=\"customModelProvider-menu-8-option-13\">自定义（填写 Base URL）</div>',\n    '  - attempting click action',\n    '    - waiting for element to be visible, enabled and stable',\n    '    - element is not stable',\n    '  - retrying click action',\n    '    - waiting for element to be visible, enabled and stable',\n    '    - element is not visible',\n    '  - retrying click action',\n    '    - waiting 20ms',\n    '    2 × waiting for element to be visible, enabled and stable',\n    '      - element is not visible',\n    '    - retrying click action',\n    '      - waiting 100ms',\n    '    58 × waiting for element to be visible, enabled and stable',\n    '       - element is not visible',\n    '     - retrying click action',\n    '       - waiting 500ms'\n  ],\n  name: 'TimeoutError'\n}\n\nNode.js v24.22.1",
+        "signature": "locator.click: Timeout 30000ms exceeded. | locator('#customModelDialog .menu-select-option').filter({ hasText: '自定义' }).first() | verify-custom-models-browser.js:187:3",
+        "failureSite": "verify-custom-models-browser.js:187:3",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "custom-models",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-custom-models-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:49.819Z",
+        "finished": "2026-12-11T13:29:24.292Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 29,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nlocator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#customModelDialog .menu-select-option').filter({ hasText: '自定义' }).first()\n    - locator resolved to <div role=\"option\" data-index=\"13\" aria-selected=\"false\" class=\"menu-select-option\" id=\"customModelProvider-menu-8-option-13\">自定义（填写 Base URL）</div>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is not stable\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is not visible\n  - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at pick (<local>\\server\\scripts\\verify-custom-models-browser.js:105:82)\n    at async file:///<local>/server/scripts/verify-custom-models-browser.js:187:3 {\n  log: [\n    \"  - waiting for locator('#customModelDialog .menu-select-option').filter({ hasText: '自定义' }).first()\",\n    '    - locator resolved to <div role=\"option\" data-index=\"13\" aria-selected=\"false\" class=\"menu-select-option\" id=\"customModelProvider-menu-8-option-13\">自定义（填写 Base URL）</div>',\n    '  - attempting click action',\n    '    - waiting for element to be visible, enabled and stable',\n    '    - element is not stable',\n    '  - retrying click action',\n    '    - waiting for element to be visible, enabled and stable',\n    '    - element is not visible',\n    '  - retrying click action',\n    '    - waiting 20ms',\n    '    2 × waiting for element to be visible, enabled and stable',\n    '      - element is not visible',\n    '    - retrying click action',\n    '      - waiting 100ms',\n    '    58 × waiting for element to be visible, enabled and stable',\n    '       - element is not visible',\n    '     - retrying click action',\n    '       - waiting 500ms'\n  ],\n  name: 'TimeoutError'\n}\n\nNode.js v24.22.1",
+        "signature": "locator.click: Timeout 30000ms exceeded. | locator('#customModelDialog .menu-select-option').filter({ hasText: '自定义' }).first() | verify-custom-models-browser.js:187:3",
+        "failureSite": "verify-custom-models-browser.js:187:3",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "experiment-layout",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "experiment-layout",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-experiment-layout-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:28:59.139Z",
+        "finished": "2026-12-11T13:30:26.062Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 19,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "FAIL brake-1366x768: brake-1366x768: parameters remain after the original scene\nFAIL projectile-1366x768: projectile-1366x768: parameters remain after the original scene\nFAIL boardSlider-1366x768: boardSlider-1366x768: parameters remain after the original scene\nFAIL feCuSO4-1366x768: feCuSO4-1366x768: parameters remain after the original scene\nFAIL caco3Hcl-1366x768: caco3Hcl-1366x768: parameters remain after the original scene\nFAIL naclSolution-1366x768: naclSolution-1366x768: preserve playback visibility\n\nfalse !== true\n\nFAIL brake-820x900: brake-820x900: parameters remain after the original scene\nFAIL projectile-820x900: projectile-820x900: parameters remain after the original scene\nFAIL boardSlider-820x900: boardSlider-820x900: parameters remain after the original scene\nFAIL feCuSO4-820x900: feCuSO4-820x900: parameters remain after the original scene\nFAIL caco3Hcl-820x900: caco3Hcl-820x900: parameters remain after the original scene\nFAIL naclSolution-820x900: naclSolution-820x900: preserve playback visibility\n\nfalse !== true\n\nFAIL brake-390x844: brake-390x844: toolbar precedes the scene\nFAIL projectile-390x844: projectile-390x844: toolbar precedes the scene\nFAIL boardSlider-390x844: boardSlider-390x844: toolbar precedes the scene\nFAIL feCuSO4-390x844: feCuSO4-390x844: toolbar precedes the scene\nFAIL caco3Hcl-390x844: caco3Hcl-390x844: toolbar precedes the scene\nFAIL naclSolution-390x844: naclSolution-390x844: preserve playback visibility\n\nfalse !== true\n\nFAIL brake-1265x638: brake-1265x638: parameters remain after the original scene\nFAIL projectile-1265x638: projectile-1265x638: parameters remain after the original scene\nFAIL boardSlider-1265x638: boardSlider-1265x638: parameters remain after the original scene\nFAIL feCuSO4-1265x638: feCuSO4-1265x638: parameters remain after the original scene\nFAIL caco3Hcl-1265x638: caco3Hcl-1265x638: parameters remain after the original scene\nFAIL naclSolution-1265x638: naclSolution-1265x638: preserve playback visibility\n\nfalse !== true\n\nFAIL demo-1366: demo-1366: parameters remain after the original scene\nFAIL demo-1265: demo-1265: parameters remain after the original scene\nFAIL transitions-favorites-and-share: transition-to-math: parameters remain after the original scene",
+        "signature": "FAIL brake-1366x768: brake-1366x768: parameters remain after the original scene",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "experiment-layout",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-experiment-layout-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:29:11.371Z",
+        "finished": "2026-12-11T13:30:41.587Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 19,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "FAIL brake-1366x768: brake-1366x768: parameters remain after the original scene\nFAIL projectile-1366x768: projectile-1366x768: parameters remain after the original scene\nFAIL boardSlider-1366x768: boardSlider-1366x768: parameters remain after the original scene\nFAIL feCuSO4-1366x768: feCuSO4-1366x768: parameters remain after the original scene\nFAIL caco3Hcl-1366x768: caco3Hcl-1366x768: parameters remain after the original scene\nFAIL naclSolution-1366x768: naclSolution-1366x768: preserve playback visibility\n\nfalse !== true\n\nFAIL brake-820x900: brake-820x900: parameters remain after the original scene\nFAIL projectile-820x900: projectile-820x900: parameters remain after the original scene\nFAIL boardSlider-820x900: boardSlider-820x900: parameters remain after the original scene\nFAIL feCuSO4-820x900: feCuSO4-820x900: parameters remain after the original scene\nFAIL caco3Hcl-820x900: caco3Hcl-820x900: parameters remain after the original scene\nFAIL naclSolution-820x900: naclSolution-820x900: preserve playback visibility\n\nfalse !== true\n\nFAIL brake-390x844: brake-390x844: toolbar precedes the scene\nFAIL projectile-390x844: projectile-390x844: toolbar precedes the scene\nFAIL boardSlider-390x844: boardSlider-390x844: toolbar precedes the scene\nFAIL feCuSO4-390x844: feCuSO4-390x844: toolbar precedes the scene\nFAIL caco3Hcl-390x844: caco3Hcl-390x844: toolbar precedes the scene\nFAIL naclSolution-390x844: naclSolution-390x844: preserve playback visibility\n\nfalse !== true\n\nFAIL brake-1265x638: brake-1265x638: parameters remain after the original scene\nFAIL projectile-1265x638: projectile-1265x638: parameters remain after the original scene\nFAIL boardSlider-1265x638: boardSlider-1265x638: parameters remain after the original scene\nFAIL feCuSO4-1265x638: feCuSO4-1265x638: parameters remain after the original scene\nFAIL caco3Hcl-1265x638: caco3Hcl-1265x638: parameters remain after the original scene\nFAIL naclSolution-1265x638: naclSolution-1265x638: preserve playback visibility\n\nfalse !== true\n\nFAIL demo-1366: demo-1366: parameters remain after the original scene\nFAIL demo-1265: demo-1265: parameters remain after the original scene\nFAIL transitions-favorites-and-share: transition-to-math: parameters remain after the original scene",
+        "signature": "FAIL brake-1366x768: brake-1366x768: parameters remain after the original scene",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "formula",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "formula",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-formula-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:29:12.760Z",
+        "finished": "2026-12-11T13:29:46.985Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "DOM: htmlIdempotent"
+          },
+          {
+            "case": "reported failure",
+            "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.subject-tab[data-subject=\"物理\"]')\n    - locator resolved to <button data-subject=\"物理\" aria-selected=\"true\" class=\"subject-tab active\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at preset (<local>\\server\\scripts\\verify-formula-browser.js:33:56)\n    at <local>\\server\\scripts\\verify-formula-browser.js:161:10"
+          }
+        ],
+        "firstFailure": "layout 390 projectile\n{\n  \"layouts\": 1,\n  \"ai\": 0,\n  \"failures\": [\n    \"DOM: htmlIdempotent\",\n    \"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.subject-tab[data-subject=\\\"物理\\\"]')\n    - locator resolved to <button data-subject=\\\"物理\\\" aria-selected=\\\"true\\\" class=\\\"subject-tab active\\\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at preset (<local>\\server\\scripts\\verify-formula-browser.js:33:56)\n    at <local>\\server\\scripts\\verify-formula-browser.js:161:10\"\n  ]\n}",
+        "signature": "\"locator.click: Timeout 30000ms exceeded. | locator('.subject-tab[data-subject=\\\"物理\\\"]') | verify-formula-browser.js:161:10",
+        "failureSite": "verify-formula-browser.js:161:10",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "formula",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-formula-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:29:24.359Z",
+        "finished": "2026-12-11T13:29:58.709Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "DOM: htmlIdempotent"
+          },
+          {
+            "case": "reported failure",
+            "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.subject-tab[data-subject=\"物理\"]')\n    - locator resolved to <button data-subject=\"物理\" aria-selected=\"true\" class=\"subject-tab active\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at preset (<local>\\server\\scripts\\verify-formula-browser.js:33:56)\n    at <local>\\server\\scripts\\verify-formula-browser.js:161:10"
+          }
+        ],
+        "firstFailure": "layout 390 projectile\n{\n  \"layouts\": 1,\n  \"ai\": 0,\n  \"failures\": [\n    \"DOM: htmlIdempotent\",\n    \"locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.subject-tab[data-subject=\\\"物理\\\"]')\n    - locator resolved to <button data-subject=\\\"物理\\\" aria-selected=\\\"true\\\" class=\\\"subject-tab active\\\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at preset (<local>\\server\\scripts\\verify-formula-browser.js:33:56)\n    at <local>\\server\\scripts\\verify-formula-browser.js:161:10\"\n  ]\n}",
+        "signature": "\"locator.click: Timeout 30000ms exceeded. | locator('.subject-tab[data-subject=\\\"物理\\\"]') | verify-formula-browser.js:161:10",
+        "failureSite": "verify-formula-browser.js:161:10",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "genetics",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "genetics",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-genetics-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:29:47.056Z",
+        "finished": "2026-12-11T13:31:59.003Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 445,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": true
+      },
+      "baseline": {
+        "id": "genetics",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-genetics-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:29:58.830Z",
+        "finished": "2026-12-11T13:32:13.861Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 445,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": true
+      }
+    },
+    {
+      "id": "genetics-context",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "genetics-context",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-genetics-context-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:30:26.168Z",
+        "finished": "2026-12-11T13:30:59.759Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 2,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#aiTutorEntryButton')\n    - locator resolved to <button type=\"button\" title=\"AI 导师 · 全屏问答\" class=\"ai-entry-button\" id=\"aiTutorEntryButton\" aria-label=\"进入 AI 导师全屏问答\" aria-controls=\"aiTutorWorkspace\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-genetics-context-browser.js:40:44",
+        "signature": "locator.click: Timeout 30000ms exceeded. | locator('#aiTutorEntryButton') | verify-genetics-context-browser.js:40:44",
+        "failureSite": "verify-genetics-context-browser.js:40:44",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "genetics-context",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-genetics-context-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:30:41.672Z",
+        "finished": "2026-12-11T13:31:15.044Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 2,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#aiTutorEntryButton')\n    - locator resolved to <button type=\"button\" title=\"AI 导师 · 全屏问答\" class=\"ai-entry-button\" id=\"aiTutorEntryButton\" aria-label=\"进入 AI 导师全屏问答\" aria-controls=\"aiTutorWorkspace\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-genetics-context-browser.js:40:44",
+        "signature": "locator.click: Timeout 30000ms exceeded. | locator('#aiTutorEntryButton') | verify-genetics-context-browser.js:40:44",
+        "failureSite": "verify-genetics-context-browser.js:40:44",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "genetics-semantics",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "genetics-semantics",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-genetics-semantics-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:30:59.862Z",
+        "finished": "2026-12-11T13:31:34.198Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 7,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求可能的子代基因型。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at generate (<local>\\server\\scripts\\verify-genetics-semantics-browser.js:29:70)\n    at <local>\\server\\scripts\\verify-genetics-semantics-browser.js:58:58",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('#questionInput') | verify-genetics-semantics-browser.js:58:58",
+        "failureSite": "verify-genetics-semantics-browser.js:58:58",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "genetics-semantics",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-genetics-semantics-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:31:15.132Z",
+        "finished": "2026-12-11T13:31:49.640Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 7,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"白化病与红绿色盲教材题，白化病为常染色体隐性遗传，红绿色盲为伴X隐性遗传，表型正常夫妇生育一个两病均患男孩，两个位点独立遗传，完全外显，无新突变，男女机会各半，求可能的子代基因型。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at generate (<local>\\server\\scripts\\verify-genetics-semantics-browser.js:29:70)\n    at <local>\\server\\scripts\\verify-genetics-semantics-browser.js:58:58",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('#questionInput') | verify-genetics-semantics-browser.js:58:58",
+        "failureSite": "verify-genetics-semantics-browser.js:58:58",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "incline--competition",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "incline--competition",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-incline-diagram-browser.js --competition",
+        "channel": "msedge",
+        "started": "2026-12-11T13:39:25.669Z",
+        "finished": "2026-12-11T13:39:41.930Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 19,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "incline--competition",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-incline-diagram-browser.js --competition",
+        "channel": "msedge",
+        "started": "2026-12-11T13:39:40.920Z",
+        "finished": "2026-12-11T13:39:57.246Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 19,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "incline--data",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "incline--data",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-incline-diagram-browser.js --data",
+        "channel": "msedge",
+        "started": "2026-12-11T13:39:42.013Z",
+        "finished": "2026-12-11T13:40:08.132Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 32,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "incline--data",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-incline-diagram-browser.js --data",
+        "channel": "msedge",
+        "started": "2026-12-11T13:39:57.321Z",
+        "finished": "2026-12-11T13:40:21.405Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 32,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "incline--guard-only",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "incline--guard-only",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-incline-diagram-browser.js --guard-only",
+        "channel": "msedge",
+        "started": "2026-12-11T13:39:11.829Z",
+        "finished": "2026-12-11T13:39:17.187Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 6,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "incline--guard-only",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-incline-diagram-browser.js --guard-only",
+        "channel": "msedge",
+        "started": "2026-12-11T13:39:24.210Z",
+        "finished": "2026-12-11T13:39:30.741Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 6,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "incline--render",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "incline--render",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-incline-diagram-browser.js --render",
+        "channel": "msedge",
+        "started": "2026-12-11T13:39:17.236Z",
+        "finished": "2026-12-11T13:39:25.601Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 11,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "incline--render",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-incline-diagram-browser.js --render",
+        "channel": "msedge",
+        "started": "2026-12-11T13:39:30.807Z",
+        "finished": "2026-12-11T13:39:40.855Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 11,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "incline-diagram",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "incline-diagram",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-incline-diagram-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:31:34.303Z",
+        "finished": "2026-12-11T13:31:44.959Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 7,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "incline-diagram",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-incline-diagram-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:31:49.761Z",
+        "finished": "2026-12-11T13:32:00.093Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 7,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "instant",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "instant",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-instant-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:31:45.064Z",
+        "finished": "2026-12-11T13:32:18.360Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 12,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "FAIL diagram-return-zoom-favorites-and-tutor: locator.fill: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"一个物块静止在左低右高的粗糙斜面上，除重力和斜面对它的接触力外，不受其他外力。请画出物块的受力示意图，分别标注重力、支持力和静摩擦力，只表示方向，不设定质量、角度或力的数值。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    20 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms",
+        "signature": "FAIL diagram-return-zoom-favorites-and-tutor: locator.fill: Timeout 10000ms exceeded. | locator('#questionInput')",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "instant",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-instant-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:00.227Z",
+        "finished": "2026-12-11T13:32:33.305Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 12,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "FAIL diagram-return-zoom-favorites-and-tutor: locator.fill: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"一个物块静止在左低右高的粗糙斜面上，除重力和斜面对它的接触力外，不受其他外力。请画出物块的受力示意图，分别标注重力、支持力和静摩擦力，只表示方向，不设定质量、角度或力的数值。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    20 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms",
+        "signature": "FAIL diagram-return-zoom-favorites-and-tutor: locator.fill: Timeout 10000ms exceeded. | locator('#questionInput')",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "instant-routing",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "instant-routing",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-instant-routing-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:31:59.117Z",
+        "finished": "2026-12-11T13:32:11.152Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 4,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "FAIL gateway-mapped: fixture must reach the mapping route\n\ntrue !== false\n\nFAIL personal-mapped: fixture must reach the mapping route\n\ntrue !== false\n\nFAIL gateway-offline: fixture must reach the mapping route\n\ntrue !== false\n\nFAIL gateway-local-fallback: fixture must reach the mapping route\n\ntrue !== false",
+        "signature": "FAIL gateway-mapped: fixture must reach the mapping route",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "instant-routing",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-instant-routing-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:13.961Z",
+        "finished": "2026-12-11T13:32:25.547Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 4,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "FAIL gateway-mapped: fixture must reach the mapping route\n\ntrue !== false\n\nFAIL personal-mapped: fixture must reach the mapping route\n\ntrue !== false\n\nFAIL gateway-offline: fixture must reach the mapping route\n\ntrue !== false\n\nFAIL gateway-local-fallback: fixture must reach the mapping route\n\ntrue !== false",
+        "signature": "FAIL gateway-mapped: fixture must reach the mapping route",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "leaf-disks",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "leaf-disks",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-leaf-disks-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:11.264Z",
+        "finished": "2026-12-11T13:32:16.128Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 8,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: leaf-step2-1366: readable captions and touch targets\n    at check (file:///<local>/server/scripts/verify-leaf-disks-browser.js:27:28)\n    at layout (file:///<local>/server/scripts/verify-leaf-disks-browser.js:39:287)\n    at async file:///<local>/server/scripts/verify-leaf-disks-browser.js:50:28",
+        "signature": "AssertionError [ERR_ASSERTION]: leaf-step2-1366: readable captions and touch targets | verify-leaf-disks-browser.js:50:28",
+        "failureSite": "verify-leaf-disks-browser.js:50:28",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "leaf-disks",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-leaf-disks-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:25.634Z",
+        "finished": "2026-12-11T13:32:29.673Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 8,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: leaf-step2-1366: readable captions and touch targets\n    at check (file:///<local>/server/scripts/verify-leaf-disks-browser.js:27:28)\n    at layout (file:///<local>/server/scripts/verify-leaf-disks-browser.js:39:287)\n    at async file:///<local>/server/scripts/verify-leaf-disks-browser.js:50:28",
+        "signature": "AssertionError [ERR_ASSERTION]: leaf-step2-1366: readable captions and touch targets | verify-leaf-disks-browser.js:50:28",
+        "failureSite": "verify-leaf-disks-browser.js:50:28",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "math-experiments",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "math-experiments",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-math-experiments-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:16.225Z",
+        "finished": "2026-12-11T13:32:20.742Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 5,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "pythagoras-1366: controls usable; public UI playback/scene/parameters order",
+        "signature": "pythagoras-1366: controls usable; public UI playback/scene/parameters order",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "math-experiments",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-math-experiments-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:29.753Z",
+        "finished": "2026-12-11T13:32:33.143Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 5,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "pythagoras-1366: controls usable; public UI playback/scene/parameters order",
+        "signature": "pythagoras-1366: controls usable; public UI playback/scene/parameters order",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "mendel",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "mendel",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-mendel-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:18.479Z",
+        "finished": "2026-12-11T13:32:22.942Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 1,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: 1366: scene encloses content before parameters\n    at check (file:///<local>/server/scripts/verify-mendel-browser.js:27:28)\n    at file:///<local>/server/scripts/verify-mendel-browser.js:60:3",
+        "signature": "AssertionError [ERR_ASSERTION]: 1366: scene encloses content before parameters | verify-mendel-browser.js:60:3",
+        "failureSite": "verify-mendel-browser.js:60:3",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "mendel",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-mendel-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:33.220Z",
+        "finished": "2026-12-11T13:32:37.033Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 1,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: 1366: scene encloses content before parameters\n    at check (file:///<local>/server/scripts/verify-mendel-browser.js:27:28)\n    at file:///<local>/server/scripts/verify-mendel-browser.js:60:3",
+        "signature": "AssertionError [ERR_ASSERTION]: 1366: scene encloses content before parameters | verify-mendel-browser.js:60:3",
+        "failureSite": "verify-mendel-browser.js:60:3",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "microscope",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "microscope",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-microscope-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:20.876Z",
+        "finished": "2026-12-11T13:32:55.053Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 4,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').first()\n    - locator resolved to <input min=\"1\" max=\"100\" value=\"20\" step=\"0.01\" type=\"range\" id=\"speedRange\" class=\"um-p-39 um-pf-4\"/>\n    - fill(\"20\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at change (<local>\\server\\scripts\\verify-microscope-browser.js:30:92)\n    at <local>\\server\\scripts\\verify-microscope-browser.js:69:11",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('.parameters input[type=range]').first() | verify-microscope-browser.js:69:11",
+        "failureSite": "verify-microscope-browser.js:69:11",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "microscope",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-microscope-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:33.381Z",
+        "finished": "2026-12-11T13:33:07.131Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 4,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').first()\n    - locator resolved to <input min=\"1\" max=\"100\" value=\"20\" step=\"0.01\" type=\"range\" id=\"speedRange\" class=\"um-p-39 um-pf-4\"/>\n    - fill(\"20\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at change (<local>\\server\\scripts\\verify-microscope-browser.js:30:92)\n    at <local>\\server\\scripts\\verify-microscope-browser.js:69:11",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('.parameters input[type=range]').first() | verify-microscope-browser.js:69:11",
+        "failureSite": "verify-microscope-browser.js:69:11",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "photosynthesis",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "photosynthesis",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-photosynthesis-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:23.069Z",
+        "finished": "2026-12-11T13:32:27.555Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 11,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: photo-step4-1366: readable captions and touch targets\n    at check (file:///<local>/server/scripts/verify-photosynthesis-browser.js:27:28)\n    at layout (file:///<local>/server/scripts/verify-photosynthesis-browser.js:39:287)\n    at async file:///<local>/server/scripts/verify-photosynthesis-browser.js:49:28",
+        "signature": "AssertionError [ERR_ASSERTION]: photo-step4-1366: readable captions and touch targets | verify-photosynthesis-browser.js:49:28",
+        "failureSite": "verify-photosynthesis-browser.js:49:28",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "photosynthesis",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-photosynthesis-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:37.122Z",
+        "finished": "2026-12-11T13:32:40.749Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 11,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: photo-step4-1366: readable captions and touch targets\n    at check (file:///<local>/server/scripts/verify-photosynthesis-browser.js:27:28)\n    at layout (file:///<local>/server/scripts/verify-photosynthesis-browser.js:39:287)\n    at async file:///<local>/server/scripts/verify-photosynthesis-browser.js:49:28",
+        "signature": "AssertionError [ERR_ASSERTION]: photo-step4-1366: readable captions and touch targets | verify-photosynthesis-browser.js:49:28",
+        "failureSite": "verify-photosynthesis-browser.js:49:28",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "photosynthesis-integration",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "photosynthesis-integration",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-photosynthesis-integration-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:27.649Z",
+        "finished": "2026-12-11T13:32:31.450Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 3,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: 1366: unique shared controls photosynthesis\n    at check (file:///<local>/server/scripts/verify-photosynthesis-integration-browser.js:27:28)\n    at file:///<local>/server/scripts/verify-photosynthesis-integration-browser.js:44:4",
+        "signature": "AssertionError [ERR_ASSERTION]: 1366: unique shared controls photosynthesis | verify-photosynthesis-integration-browser.js:44:4",
+        "failureSite": "verify-photosynthesis-integration-browser.js:44:4",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "photosynthesis-integration",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-photosynthesis-integration-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:40.797Z",
+        "finished": "2026-12-11T13:32:43.584Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 3,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: 1366: unique shared controls photosynthesis\n    at check (file:///<local>/server/scripts/verify-photosynthesis-integration-browser.js:27:28)\n    at file:///<local>/server/scripts/verify-photosynthesis-integration-browser.js:44:4",
+        "signature": "AssertionError [ERR_ASSERTION]: 1366: unique shared controls photosynthesis | verify-photosynthesis-integration-browser.js:44:4",
+        "failureSite": "verify-photosynthesis-integration-browser.js:44:4",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "photosynthesis-intent",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "photosynthesis-intent",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-photosynthesis-routing-browser.js --intent",
+        "channel": "msedge",
+        "started": "2026-12-11T13:40:08.205Z",
+        "finished": "2026-12-11T13:41:37.928Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 34,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "{'id': 'junior-mixed-numbered-reference', 'noTutor': False, 'grade': 'senior', 'order': 'junior', 'message': 'locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\\'#questionInput\\')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"实验室的展示卡片记录了酒精水浴脱色及稍停片刻用清水冲掉碘液再观察。另有一道物理题：平面镜成像，物体距镜面20cm，物高5cm，求像距和物像距离及像高。请问上述两步的意义是什么？\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n'}"
+          },
+          {
+            "case": "junior-mixed-numbered-reference",
+            "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"实验室的展示卡片记录了酒精水浴脱色及稍停片刻用清水冲掉碘液再观察。另有一道物理题：平面镜成像，物体距镜面20cm，物高5cm，求像距和物像距离及像高。请问上述两步的意义是什么？\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+          }
+        ],
+        "firstFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.subject-tab[data-subject=\"数学\"]')\n    - locator resolved to <button data-subject=\"数学\" aria-selected=\"true\" class=\"subject-tab active\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at seed (<local>\\server\\scripts\\verify-photosynthesis-routing-browser.js:53:62)\n    at async file:///<local>/server/scripts/verify-photosynthesis-routing-browser.js:76:86",
+        "signature": "locator.click: Timeout 30000ms exceeded. | locator('.subject-tab[data-subject=\"数学\"]') | verify-photosynthesis-routing-browser.js:76:86",
+        "failureSite": "verify-photosynthesis-routing-browser.js:76:86",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "photosynthesis-intent",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-photosynthesis-routing-browser.js --intent",
+        "channel": "msedge",
+        "started": "2026-12-11T13:40:21.471Z",
+        "finished": "2026-12-11T13:41:50.691Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 34,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "{'id': 'junior-mixed-numbered-reference', 'noTutor': False, 'grade': 'senior', 'order': 'junior', 'message': 'locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\\'#questionInput\\')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"实验室的展示卡片记录了酒精水浴脱色及稍停片刻用清水冲掉碘液再观察。另有一道物理题：平面镜成像，物体距镜面20cm，物高5cm，求像距和物像距离及像高。请问上述两步的意义是什么？\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n'}"
+          },
+          {
+            "case": "junior-mixed-numbered-reference",
+            "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"实验室的展示卡片记录了酒精水浴脱色及稍停片刻用清水冲掉碘液再观察。另有一道物理题：平面镜成像，物体距镜面20cm，物高5cm，求像距和物像距离及像高。请问上述两步的意义是什么？\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+          }
+        ],
+        "firstFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.subject-tab[data-subject=\"数学\"]')\n    - locator resolved to <button data-subject=\"数学\" aria-selected=\"true\" class=\"subject-tab active\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at seed (<local>\\server\\scripts\\verify-photosynthesis-routing-browser.js:53:62)\n    at async file:///<local>/server/scripts/verify-photosynthesis-routing-browser.js:76:86",
+        "signature": "locator.click: Timeout 30000ms exceeded. | locator('.subject-tab[data-subject=\"数学\"]') | verify-photosynthesis-routing-browser.js:76:86",
+        "failureSite": "verify-photosynthesis-routing-browser.js:76:86",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "photosynthesis-learning",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "photosynthesis-learning",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-photosynthesis-learning-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:31.551Z",
+        "finished": "2026-12-11T13:32:35.322Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(result.time-(step-1)/6)<1e-8)\n\n    at file:///<local>/server/scripts/verify-photosynthesis-learning-browser.js:95:16",
+        "signature": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value: | verify-photosynthesis-learning-browser.js:95:16",
+        "failureSite": "verify-photosynthesis-learning-browser.js:95:16",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "photosynthesis-learning",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-photosynthesis-learning-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:43.638Z",
+        "finished": "2026-12-11T13:32:46.441Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(Math.abs(result.time-(step-1)/6)<1e-8)\n\n    at file:///<local>/server/scripts/verify-photosynthesis-learning-browser.js:95:16",
+        "signature": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value: | verify-photosynthesis-learning-browser.js:95:16",
+        "failureSite": "verify-photosynthesis-learning-browser.js:95:16",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "photosynthesis-review",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "photosynthesis-review",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-photosynthesis-review-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:35.414Z",
+        "finished": "2026-12-11T13:33:28.528Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 340,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: explicit local service failure receives new question only\n    at check (file:///<local>/server/scripts/verify-photosynthesis-review-browser.js:39:28)\n    at file:///<local>/server/scripts/verify-photosynthesis-review-browser.js:83:992",
+        "signature": "AssertionError [ERR_ASSERTION]: explicit local service failure receives new question only | verify-photosynthesis-review-browser.js:83:992",
+        "failureSite": "verify-photosynthesis-review-browser.js:83:992",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "photosynthesis-review",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-photosynthesis-review-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:46.501Z",
+        "finished": "2026-12-11T13:33:38.856Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 340,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "AssertionError [ERR_ASSERTION]: explicit local service failure receives new question only\n    at check (file:///<local>/server/scripts/verify-photosynthesis-review-browser.js:39:28)\n    at file:///<local>/server/scripts/verify-photosynthesis-review-browser.js:83:992",
+        "signature": "AssertionError [ERR_ASSERTION]: explicit local service failure receives new question only | verify-photosynthesis-review-browser.js:83:992",
+        "failureSite": "verify-photosynthesis-review-browser.js:83:992",
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "photosynthesis-routing",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "photosynthesis-routing",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-photosynthesis-routing-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:32:55.109Z",
+        "finished": "2026-12-11T13:34:17.406Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 12,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "{'id': 'mirror-control', 'noTutor': False, 'grade': 'senior', 'order': 'junior', 'message': 'locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\\'#questionInput\\')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"平面镜成像，物体距镜面20cm，物高5cm，求像距和物像距离及像高。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n'}"
+          },
+          {
+            "case": "mirror-control",
+            "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"平面镜成像，物体距镜面20cm，物高5cm，求像距和物像距离及像高。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+          }
+        ],
+        "firstFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.subject-tab[data-subject=\"物理\"]')\n    - locator resolved to <button data-subject=\"物理\" aria-selected=\"true\" class=\"subject-tab active\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at seed (<local>\\server\\scripts\\verify-photosynthesis-routing-browser.js:53:62)\n    at async file:///<local>/server/scripts/verify-photosynthesis-routing-browser.js:76:86",
+        "signature": "locator.click: Timeout 30000ms exceeded. | locator('.subject-tab[data-subject=\"物理\"]') | verify-photosynthesis-routing-browser.js:76:86",
+        "failureSite": "verify-photosynthesis-routing-browser.js:76:86",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "photosynthesis-routing",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-photosynthesis-routing-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:33:07.182Z",
+        "finished": "2026-12-11T13:34:29.429Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 12,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "{'id': 'mirror-control', 'noTutor': False, 'grade': 'senior', 'order': 'junior', 'message': 'locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\\'#questionInput\\')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"平面镜成像，物体距镜面20cm，物高5cm，求像距和物像距离及像高。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n'}"
+          },
+          {
+            "case": "mirror-control",
+            "message": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">一辆汽车以 20m/s 的速度行驶，紧急刹车后加速度大小为 5m/s²，求刹车距离。</textarea>\n    - fill(\"平面镜成像，物体距镜面20cm，物高5cm，求像距和物像距离及像高。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+          }
+        ],
+        "firstFailure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.subject-tab[data-subject=\"物理\"]')\n    - locator resolved to <button data-subject=\"物理\" aria-selected=\"true\" class=\"subject-tab active\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at seed (<local>\\server\\scripts\\verify-photosynthesis-routing-browser.js:53:62)\n    at async file:///<local>/server/scripts/verify-photosynthesis-routing-browser.js:76:86",
+        "signature": "locator.click: Timeout 30000ms exceeded. | locator('.subject-tab[data-subject=\"物理\"]') | verify-photosynthesis-routing-browser.js:76:86",
+        "failureSite": "verify-photosynthesis-routing-browser.js:76:86",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "photosynthesis-separators",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "photosynthesis-separators",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-photosynthesis-separators-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:33:28.581Z",
+        "finished": "2026-12-11T13:34:01.476Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">杠杆右侧挂 6N 重物，阻力臂为 20cm。若左侧施加 4N 的力，力臂为 30cm，请判断杠杆是…</textarea>\n    - fill(\"按人教版生物学七年级下册教材，探究绿叶在光下制造有机物，盆栽天竺葵先暗处理一昼夜，同一叶片用黑纸片从上下两面局部遮光，放在阳光下几小时后摘叶并移去黑纸片，酒精水浴脱色，清水漂洗后置于培养皿滴加碘液，稍停片刻用清水冲掉碘液再观察，说明实验结论、实验现象、操作目的、实验步骤。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-photosynthesis-separators-browser.js:62:38",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('#questionInput') | verify-photosynthesis-separators-browser.js:62:38",
+        "failureSite": "verify-photosynthesis-separators-browser.js:62:38",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "photosynthesis-separators",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-photosynthesis-separators-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:33:38.898Z",
+        "finished": "2026-12-11T13:34:11.684Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#questionInput')\n    - locator resolved to <textarea rows=\"1\" wrap=\"soft\" enterkeyhint=\"go\" id=\"questionInput\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"输入理科题目\" placeholder=\"请输入或粘贴一道理科题目\">杠杆右侧挂 6N 重物，阻力臂为 20cm。若左侧施加 4N 的力，力臂为 30cm，请判断杠杆是…</textarea>\n    - fill(\"按人教版生物学七年级下册教材，探究绿叶在光下制造有机物，盆栽天竺葵先暗处理一昼夜，同一叶片用黑纸片从上下两面局部遮光，放在阳光下几小时后摘叶并移去黑纸片，酒精水浴脱色，清水漂洗后置于培养皿滴加碘液，稍停片刻用清水冲掉碘液再观察，说明实验结论、实验现象、操作目的、实验步骤。\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-photosynthesis-separators-browser.js:62:38",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('#questionInput') | verify-photosynthesis-separators-browser.js:62:38",
+        "failureSite": "verify-photosynthesis-separators-browser.js:62:38",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "population",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "population",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-population-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:34:17.461Z",
+        "finished": "2026-12-11T13:34:50.076Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 5,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"20\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0\"/>\n    - fill(\"0\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at change (<local>\\server\\scripts\\verify-population-browser.js:30:92)\n    at <local>\\server\\scripts\\verify-population-browser.js:68:9",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('.parameters input[type=range]').nth(1) | verify-population-browser.js:68:9",
+        "failureSite": "verify-population-browser.js:68:9",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "population",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-population-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:34:29.480Z",
+        "finished": "2026-12-11T13:35:02.207Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 5,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"20\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0\"/>\n    - fill(\"0\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at change (<local>\\server\\scripts\\verify-population-browser.js:30:92)\n    at <local>\\server\\scripts\\verify-population-browser.js:68:9",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('.parameters input[type=range]').nth(1) | verify-population-browser.js:68:9",
+        "failureSite": "verify-population-browser.js:68:9",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "population-background",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "population-background",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-population-background-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:34:01.519Z",
+        "finished": "2026-12-11T13:34:35.734Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"20\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0\"/>\n    - fill(\"8\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-population-background-browser.js:41:134",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('.parameters input[type=range]').nth(1) | verify-population-background-browser.js:41:134",
+        "failureSite": "verify-population-background-browser.js:41:134",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "population-background",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-population-background-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:34:11.750Z",
+        "finished": "2026-12-11T13:34:46.065Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.parameters input[type=range]').nth(1)\n    - locator resolved to <input min=\"0\" max=\"20\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-20 um-pf-0\"/>\n    - fill(\"8\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-population-background-browser.js:41:134",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('.parameters input[type=range]').nth(1) | verify-population-background-browser.js:41:134",
+        "failureSite": "verify-population-background-browser.js:41:134",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "question-bank",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "question-bank",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-question-bank-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:34:35.798Z",
+        "finished": "2026-12-11T13:41:54.191Z",
+        "exitCode": 0,
+        "timeout": false,
+        "outerDeadlineMs": 1800000,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "question-bank",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-question-bank-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:34:46.122Z",
+        "finished": "2026-12-11T13:42:03.111Z",
+        "exitCode": 0,
+        "timeout": false,
+        "outerDeadlineMs": 1800000,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "share",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "share",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-share-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:34:50.128Z",
+        "finished": "2026-12-11T13:36:05.154Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 13,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported case",
+            "message": ""
+          }
+        ],
+        "firstFailure": "page.waitForFunction: Timeout 30000ms exceeded.\n    at <local>\\server\\scripts\\verify-share-browser.js:301:16",
+        "signature": "page.waitForFunction: Timeout 30000ms exceeded. | verify-share-browser.js:301:16",
+        "failureSite": "verify-share-browser.js:301:16",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "share",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-share-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:35:02.276Z",
+        "finished": "2026-12-11T13:36:16.962Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 13,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported case",
+            "message": ""
+          }
+        ],
+        "firstFailure": "page.waitForFunction: Timeout 30000ms exceeded.\n    at <local>\\server\\scripts\\verify-share-browser.js:301:16",
+        "signature": "page.waitForFunction: Timeout 30000ms exceeded. | verify-share-browser.js:301:16",
+        "failureSite": "verify-share-browser.js:301:16",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "tutor",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "tutor",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-tutor-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:36:05.206Z",
+        "finished": "2026-12-11T13:36:22.247Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: full_steps\n    at file:///<local>/server/scripts/verify-tutor-browser.js:249:14 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: '你\n' +\n    '\n' +\n    '请完整解答，保留必要条件、公式、代入和最终结论。\n' +\n    '\n' +\n    '大师 · AI 导师\n' +\n    '\n' +\n    '本题 context.mode=question，parameters 与 deterministicResult 为空。\n' +\n    '\n' +\n    '第一步\n' +\n    '\n' +\n    '已知初速度 v\n' +\n    '0\n' +\n    ' = 20 m/s，减速度大小 a = 5 m/s\n' +\n    '2\n' +\n    '。\n' +\n    '\n' +\n    '第二步\n' +\n    '\n' +\n    '由 v\n' +\n    '2\n' +\n    ' − v\n' +\n    '2\n' +\n    '0\n' +\n    ' = −2as，代入求得 s = 40 m。\n' +\n    '\n' +\n    '刹车距离为 40 m。\n' +\n    '\n' +\n    '关键公式\n' +\n    '𝑠\n' +\n    '=\n' +\n    '𝑣\n' +\n    '0\n' +\n    '2\n' +\n    '2\n' +\n    '𝑎\n' +\n    's=\n' +\n    '2a\n' +\n    'v\n' +\n    '0\n' +\n    '2\n' +\n    '\t​\n' +\n    '\n' +\n    '\t​\n' +\n    '\n' +\n    '复制回答\n' +\n    '本条回答的题目与条件',\n  expected: /结果自检|内部复核专用|context\\.mode|deterministicResult/,\n  operator: 'doesNotMatch',\n  diff: 'simple'\n}\n\nNode.js v24.22.1",
+        "signature": "AssertionError [ERR_ASSERTION]: full_steps | verify-tutor-browser.js:249:14",
+        "failureSite": "verify-tutor-browser.js:249:14",
+        "assertionDetails": {
+          "actual": "'你\n' +",
+          "expected": "/结果自检|内部复核专用|context\\.mode|deterministicResult/",
+          "operator": "'doesNotMatch'"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "tutor",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-tutor-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:36:17.030Z",
+        "finished": "2026-12-11T13:36:35.467Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: full_steps\n    at file:///<local>/server/scripts/verify-tutor-browser.js:249:14 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: '你\n' +\n    '\n' +\n    '请完整解答，保留必要条件、公式、代入和最终结论。\n' +\n    '\n' +\n    '大师 · AI 导师\n' +\n    '\n' +\n    '本题 context.mode=question，parameters 与 deterministicResult 为空。\n' +\n    '\n' +\n    '第一步\n' +\n    '\n' +\n    '已知初速度 v\n' +\n    '0\n' +\n    ' = 20 m/s，减速度大小 a = 5 m/s\n' +\n    '2\n' +\n    '。\n' +\n    '\n' +\n    '第二步\n' +\n    '\n' +\n    '由 v\n' +\n    '2\n' +\n    ' − v\n' +\n    '2\n' +\n    '0\n' +\n    ' = −2as，代入求得 s = 40 m。\n' +\n    '\n' +\n    '刹车距离为 40 m。\n' +\n    '\n' +\n    '关键公式\n' +\n    '𝑠\n' +\n    '=\n' +\n    '𝑣\n' +\n    '0\n' +\n    '2\n' +\n    '2\n' +\n    '𝑎\n' +\n    's=\n' +\n    '2a\n' +\n    'v\n' +\n    '0\n' +\n    '2\n' +\n    '\t​\n' +\n    '\n' +\n    '\t​\n' +\n    '\n' +\n    '复制回答\n' +\n    '本条回答的题目与条件',\n  expected: /结果自检|内部复核专用|context\\.mode|deterministicResult/,\n  operator: 'doesNotMatch',\n  diff: 'simple'\n}\n\nNode.js v24.22.1",
+        "signature": "AssertionError [ERR_ASSERTION]: full_steps | verify-tutor-browser.js:249:14",
+        "failureSite": "verify-tutor-browser.js:249:14",
+        "assertionDetails": {
+          "actual": "'你\n' +",
+          "expected": "/结果自检|内部复核专用|context\\.mode|deterministicResult/",
+          "operator": "'doesNotMatch'"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "tutor-diagram",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "tutor-diagram",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-tutor-diagram-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:36:22.320Z",
+        "finished": "2026-12-11T13:36:40.356Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 21,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "FAIL gateway-inline-drawing-and-restore: drawing offers three relevant directions\n\n2 !== 3\n\nFAIL model-diagram-and-text-false: Expected values to be strictly equal:\n\n0 !== 1\n\nFAIL model-diagram-and-text-true: Expected values to be strictly equal:\n\n0 !== 1",
+        "signature": "FAIL gateway-inline-drawing-and-restore: drawing offers three relevant directions",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "tutor-diagram",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-tutor-diagram-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:36:35.539Z",
+        "finished": "2026-12-11T13:36:53.903Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 21,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "FAIL gateway-inline-drawing-and-restore: drawing offers three relevant directions\n\n2 !== 3\n\nFAIL model-diagram-and-text-false: Expected values to be strictly equal:\n\n0 !== 1\n\nFAIL model-diagram-and-text-true: Expected values to be strictly equal:\n\n0 !== 1",
+        "signature": "FAIL gateway-inline-drawing-and-restore: drawing offers three relevant directions",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "tutor-presentation",
+      "classification": "both-pass",
+      "candidate": {
+        "id": "tutor-presentation",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-tutor-presentation-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:36:40.429Z",
+        "finished": "2026-12-11T13:37:02.780Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 27,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "tutor-presentation",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-tutor-presentation-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:36:53.981Z",
+        "finished": "2026-12-11T13:37:15.796Z",
+        "exitCode": 0,
+        "timeout": false,
+        "completedChecksReported": 27,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "",
+        "signature": "",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "none reported",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "ui-interactions",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "ui-interactions",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-ui-interactions-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:37:02.848Z",
+        "finished": "2026-12-11T13:37:59.600Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 76,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "aborted: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#announcementsButton')\n    - locator resolved to <button type=\"button\" class=\"icon-button\" aria-expanded=\"false\" title=\"更新公告 · 42 条未读\" aria-haspopup=\"dialog\" id=\"announcementsButton\" aria-label=\"更新公告，有 42 条未读\" aria-controls=\"announcementsDialog\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at ui02 (<local>\\server\\scripts\\verify-ui-interactions-browser.js:184:46)\n    at async file:///<local>/server/scripts/verify-ui-interactions-browser.js:431:5"
+          }
+        ],
+        "firstFailure": "PASS desktop UI-01 参照：数学的 pythagoras 题与该学科默认题不同（断言有意义）\nPASS desktop UI-01 命令面板 物理→数学「勾股定理面积拼图」：题目框等于所选实验的题，不是数学默认题\nPASS desktop UI-01 参照：化学的 kno3Cooling 题与该学科默认题不同（断言有意义）\nPASS desktop UI-01 命令面板 物理→化学「硝酸钾冷却结晶」：题目框等于所选实验的题，不是化学默认题\nPASS desktop UI-01 参照：物理的 projectile 题与该学科默认题不同（断言有意义）\nPASS desktop UI-01 命令面板 生物→物理「平抛运动：水平位移与落地时间」：题目框等于所选实验的题，不是物理默认题\nPASS desktop UI-01 同学科菜单点预设行为不变\nPASS desktop UI-01 命令面板同学科选预设\nPASS desktop UI-01 收藏已出现在收藏列表\nPASS desktop UI-01 命令面板跨学科载入收藏\nPASS desktop UI-01 无控制台错误\nPASS desktop-reduced UI-01 参照：数学的 pythagoras 题与该学科默认题不同（断言有意义）\nPASS desktop-reduced UI-01 命令面板 物理→数学「勾股定理面积拼图」：题目框等于所选实验的题，不是数学默认题\nPASS desktop-reduced UI-01 参照：化学的 kno3Cooling 题与该学科默认题不同（断言有意义）\nPASS desktop-reduced UI-01 命令面板 物理→化学「硝酸钾冷却结晶」：题目框等于所选实验的题，不是化学默认题\nPASS desktop-reduced UI-01 参照：物理的 projectile 题与该学科默认题不同（断言有意义）\nPASS desktop-reduced UI-01 命令面板 生物→物理「平抛运动：水平位移与落地时间」：题目框等于所选实验的题，不是物理默认题\nPASS desktop-reduced UI-01 同学科菜单点预设行为不变\nPASS desktop-reduced UI-01 命令面板同学科选预设\nPASS desktop-reduced UI-01 收藏已出现在收藏列表\nPASS desktop-reduced UI-01 命令面板跨学科载入收藏\nPASS desktop-reduced UI-01 无控制台错误\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 f：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 r：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 /：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 [：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 ]：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 ArrowLeft：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 ArrowRight：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 ?：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 Control+k：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 按键后模型弹窗仍打开（焦点 close-button）\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 f：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 r：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 /：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 [：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 ]：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 ArrowLeft：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 ArrowRight：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 ?：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 Control+k：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 按键后模型弹窗仍打开（焦点 body）\nPASS desktop UI-02 关闭弹窗后 ] 恢复提速\nPASS desktop UI-02 关闭弹窗后 → 恢复下一步\nPASS desktop UI-02 关闭弹窗后 ? 恢复快捷键一览\nPASS desktop UI-02 关闭弹窗后 Ctrl+K 恢复命令面板\nPASS desktop UI-02 命令面板打开时 Ctrl+K 关闭它\nPASS desktop UI-02 公告打开时 Ctrl+K 不在其上方弹出命令面板\nPAS",
+        "signature": "ABORT locator.click: Timeout 30000ms exceeded. | locator('#announcementsButton') | verify-ui-interactions-browser.js:431:5",
+        "failureSite": "verify-ui-interactions-browser.js:431:5",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "ui-interactions",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-ui-interactions-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:37:15.866Z",
+        "finished": "2026-12-11T13:38:11.934Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 76,
+        "reportedCounters": null,
+        "failedCasesReported": [
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 刹车实验显示 3 个步骤刻度 :: {\"info\":{\"template\":\"brake\",\"duration\":4,\"rate\":1},\"one\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 倍速按钮到 1.5× 后刻度与快捷键路径一致 :: {\"rateNow\":1.5,\"button\":null,\"shortcut\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 倍速按钮到 2× 后刻度与快捷键路径一致 :: {\"rateNow\":2,\"button\":null,\"shortcut\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 倍速按钮到 0.5× 后刻度与快捷键路径一致 :: {\"rateNow\":0.5,\"button\":null,\"shortcut\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "desktop UI-03 倍速按钮到 1× 后刻度与快捷键路径一致 :: {\"rateNow\":1,\"button\":null,\"shortcut\":null}"
+          },
+          {
+            "case": "reported failure",
+            "message": "aborted: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#announcementsButton')\n    - locator resolved to <button type=\"button\" class=\"icon-button\" aria-expanded=\"false\" title=\"更新公告 · 42 条未读\" aria-haspopup=\"dialog\" id=\"announcementsButton\" aria-label=\"更新公告，有 42 条未读\" aria-controls=\"announcementsDialog\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at ui02 (<local>\\server\\scripts\\verify-ui-interactions-browser.js:184:46)\n    at async file:///<local>/server/scripts/verify-ui-interactions-browser.js:431:5"
+          }
+        ],
+        "firstFailure": "PASS desktop UI-01 参照：数学的 pythagoras 题与该学科默认题不同（断言有意义）\nPASS desktop UI-01 命令面板 物理→数学「勾股定理面积拼图」：题目框等于所选实验的题，不是数学默认题\nPASS desktop UI-01 参照：化学的 kno3Cooling 题与该学科默认题不同（断言有意义）\nPASS desktop UI-01 命令面板 物理→化学「硝酸钾冷却结晶」：题目框等于所选实验的题，不是化学默认题\nPASS desktop UI-01 参照：物理的 projectile 题与该学科默认题不同（断言有意义）\nPASS desktop UI-01 命令面板 生物→物理「平抛运动：水平位移与落地时间」：题目框等于所选实验的题，不是物理默认题\nPASS desktop UI-01 同学科菜单点预设行为不变\nPASS desktop UI-01 命令面板同学科选预设\nPASS desktop UI-01 收藏已出现在收藏列表\nPASS desktop UI-01 命令面板跨学科载入收藏\nPASS desktop UI-01 无控制台错误\nPASS desktop-reduced UI-01 参照：数学的 pythagoras 题与该学科默认题不同（断言有意义）\nPASS desktop-reduced UI-01 命令面板 物理→数学「勾股定理面积拼图」：题目框等于所选实验的题，不是数学默认题\nPASS desktop-reduced UI-01 参照：化学的 kno3Cooling 题与该学科默认题不同（断言有意义）\nPASS desktop-reduced UI-01 命令面板 物理→化学「硝酸钾冷却结晶」：题目框等于所选实验的题，不是化学默认题\nPASS desktop-reduced UI-01 参照：物理的 projectile 题与该学科默认题不同（断言有意义）\nPASS desktop-reduced UI-01 命令面板 生物→物理「平抛运动：水平位移与落地时间」：题目框等于所选实验的题，不是物理默认题\nPASS desktop-reduced UI-01 同学科菜单点预设行为不变\nPASS desktop-reduced UI-01 命令面板同学科选预设\nPASS desktop-reduced UI-01 收藏已出现在收藏列表\nPASS desktop-reduced UI-01 命令面板跨学科载入收藏\nPASS desktop-reduced UI-01 无控制台错误\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 f：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 r：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 /：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 [：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 ]：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 ArrowLeft：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 ArrowRight：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 ?：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 close-button）时按 Control+k：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 按键后模型弹窗仍打开（焦点 close-button）\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 f：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 r：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 /：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 [：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 ]：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 ArrowLeft：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 ArrowRight：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 ?：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 模型弹窗打开（焦点 body）时按 Control+k：实验状态不变、命令面板与快捷键一览不弹出\nPASS desktop UI-02 按键后模型弹窗仍打开（焦点 body）\nPASS desktop UI-02 关闭弹窗后 ] 恢复提速\nPASS desktop UI-02 关闭弹窗后 → 恢复下一步\nPASS desktop UI-02 关闭弹窗后 ? 恢复快捷键一览\nPASS desktop UI-02 关闭弹窗后 Ctrl+K 恢复命令面板\nPASS desktop UI-02 命令面板打开时 Ctrl+K 关闭它\nPASS desktop UI-02 公告打开时 Ctrl+K 不在其上方弹出命令面板\nPAS",
+        "signature": "ABORT locator.click: Timeout 30000ms exceeded. | locator('#announcementsButton') | verify-ui-interactions-browser.js:431:5",
+        "failureSite": "verify-ui-interactions-browser.js:431:5",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "unit-circle",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "unit-circle",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-unit-circle-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:37:59.663Z",
+        "finished": "2026-12-11T13:38:02.567Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 10,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "unit-circle-1366: existing shared playback/scene/parameter order and controls",
+        "signature": "unit-circle-1366: existing shared playback/scene/parameter order and controls",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "unit-circle",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-unit-circle-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:38:12.010Z",
+        "finished": "2026-12-11T13:38:14.947Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 10,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "unit-circle-1366: existing shared playback/scene/parameter order and controls",
+        "signature": "unit-circle-1366: existing shared playback/scene/parameter order and controls",
+        "failureSite": null,
+        "assertionDetails": {
+          "actual": "false",
+          "expected": "true",
+          "operator": "'=='"
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "week1",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "week1",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-week1-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:38:02.626Z",
+        "finished": "2026-12-11T13:38:37.229Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "320-parallelCircuit: diagram font too small 10.084468482905983\n320-parallelCircuit: readout font too small 11.5\n320-parallelCircuit: parameter text size or layout\nlocator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#speedRange')\n    - locator resolved to <input min=\"1\" max=\"30\" step=\"0.5\" value=\"20\" type=\"range\" id=\"speedRange\" class=\"um-p-17 um-pf-2\"/>\n    - fill(\"1\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-week1-browser.js:106:43",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('#speedRange') | verify-week1-browser.js:106:43",
+        "failureSite": "verify-week1-browser.js:106:43",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "week1",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-week1-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:38:15.015Z",
+        "finished": "2026-12-11T13:38:49.736Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": null,
+        "reportedCounters": null,
+        "failedCasesReported": [],
+        "firstFailure": "320-parallelCircuit: diagram font too small 10.084468482905983\n320-parallelCircuit: readout font too small 11.5\n320-parallelCircuit: parameter text size or layout\nlocator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#speedRange')\n    - locator resolved to <input min=\"1\" max=\"30\" step=\"0.5\" value=\"20\" type=\"range\" id=\"speedRange\" class=\"um-p-17 um-pf-2\"/>\n    - fill(\"1\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    60 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-week1-browser.js:106:43",
+        "signature": "locator.fill: Timeout 30000ms exceeded. | locator('#speedRange') | verify-week1-browser.js:106:43",
+        "failureSite": "verify-week1-browser.js:106:43",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    },
+    {
+      "id": "week2",
+      "classification": "both-fail-same-signature",
+      "candidate": {
+        "id": "week2",
+        "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+        "command": "node scripts/verify-week2-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:38:37.307Z",
+        "finished": "2026-12-11T13:39:11.771Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 32,
+        "reportedCounters": {
+          "executed": 33,
+          "failed": 1,
+          "passed": 32
+        },
+        "failedCasesReported": [],
+        "firstFailure": "Week 2: 33 checks, 1 failures.\n摩擦双学段：locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#accelRange')\n    - locator resolved to <input min=\"1\" max=\"3\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-0 um-pf-0\"/>\n    - fill(\"3\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-week2-browser.js:249:39",
+        "signature": "摩擦双学段：locator.fill: Timeout 30000ms exceeded. | locator('#accelRange') | verify-week2-browser.js:249:39",
+        "failureSite": "verify-week2-browser.js:249:39",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      },
+      "baseline": {
+        "id": "week2",
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node scripts/verify-week2-browser.js",
+        "channel": "msedge",
+        "started": "2026-12-11T13:38:49.805Z",
+        "finished": "2026-12-11T13:39:24.153Z",
+        "exitCode": 1,
+        "timeout": false,
+        "completedChecksReported": 32,
+        "reportedCounters": {
+          "executed": 33,
+          "failed": 1,
+          "passed": 32
+        },
+        "failedCasesReported": [],
+        "firstFailure": "Week 2: 33 checks, 1 failures.\n摩擦双学段：locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#accelRange')\n    - locator resolved to <input min=\"1\" max=\"3\" step=\"1\" value=\"5\" type=\"range\" id=\"accelRange\" class=\"um-p-0 um-pf-0\"/>\n    - fill(\"3\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n\n    at <local>\\server\\scripts\\verify-week2-browser.js:249:39",
+        "signature": "摩擦双学段：locator.fill: Timeout 30000ms exceeded. | locator('#accelRange') | verify-week2-browser.js:249:39",
+        "failureSite": "verify-week2-browser.js:249:39",
+        "assertionDetails": {
+          "actual": null,
+          "expected": null,
+          "operator": null
+        },
+        "notReached": "Not counted as passed. For fail-fast scripts, assertions after the stopping point were not reached; exact dynamic total is unknown. Aggregate scripts may continue; failed cases are listed.",
+        "reportComplete": null
+      }
+    }
+  ]
+}

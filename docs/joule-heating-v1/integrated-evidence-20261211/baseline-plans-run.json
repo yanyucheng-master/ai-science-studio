@@ -1,0 +1,10 @@
+{
+  "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "mode": "plans",
+  "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+  "started": "2026-12-11T13:29:56.190Z",
+  "finished": "2026-12-11T13:32:39.100Z",
+  "exitCode": 1,
+  "timeout": false,
+  "tapSummary": []
+}

@@ -1,0 +1,19 @@
+{
+  "run": {
+    "sourceSHA": "3f23134+staged-announcement-r7",
+    "command": "node scripts/verify-announcements-browser.js",
+    "channel": "msedge",
+    "started": "2026-12-11T13:48:32.521Z",
+    "finished": "2026-12-11T13:48:36.989Z",
+    "exitCode": 0,
+    "timeout": false
+  },
+  "parentCommit": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+  "stagedRevision": 7,
+  "earlierEvidenceOnlyStagedCheck": {
+    "exitCode": 1,
+    "reason": "31 evidence/document files changed without an effective announcement revision; corrected by adding actual delivery note and revision7."
+  },
+  "checkedAnnouncementSHA256": "6884064467a6e414a03cb09455d53626de73b35d05e69af50f5d06e2b838456b",
+  "note": "The final evidence commit includes this exact staged announcement. Final commit SHA/tree are reported externally after commit, avoiding a self-referencing manifest."
+}

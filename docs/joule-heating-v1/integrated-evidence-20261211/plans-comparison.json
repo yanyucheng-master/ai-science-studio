@@ -1,0 +1,61 @@
+{
+  "candidateRun": {
+    "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+    "mode": "plans",
+    "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+    "started": "2026-12-11T13:29:43.423Z",
+    "finished": "2026-12-11T13:32:23.650Z",
+    "exitCode": 1,
+    "timeout": false,
+    "tapSummary": []
+  },
+  "initialFullRun": {
+    "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+    "mode": "plans",
+    "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+    "started": "2026-12-11T13:29:43.423Z",
+    "finished": "2026-12-11T13:32:23.650Z",
+    "exitCode": 1,
+    "timeout": false,
+    "tapSummary": []
+  },
+  "total": 631,
+  "local": 298,
+  "nonLocal": 333,
+  "completedComparison": 631,
+  "matchingStored": 630,
+  "mismatchingStored": 1,
+  "unreached": 0,
+  "storedDifferenceIndices": [
+    267
+  ],
+  "actualMasterDifferenceIndices": [
+    37
+  ],
+  "intentionalUpdate": {
+    "sourceSnapshotSHA": "95215be4281b4422b25cca8e3cfb32c183c528bd",
+    "updatedEntries": [
+      37
+    ],
+    "metadata": [
+      "bankHash",
+      "local"
+    ],
+    "oldStoredSHA256": "8aeba7ad2ec0899b521499fc7f83eb7a8c196f13d5b496dd4c5e9f05b0ec800f",
+    "newStoredSHA256": "6c969219c9a0c6c3b7d252be4f8bd4de1d7fd455dbf2194eafb7380e4e4924b5",
+    "reason": "Authorized original stove question now handled locally; #267 untouched, no bulk --write."
+  },
+  "metadataCorrection": {
+    "oldBankHash": "4546eedb969c1333",
+    "newBankHash": "985308686516534e",
+    "updatedQuestionIndex": 37,
+    "questionTextUnchanged": true,
+    "changedBaselineFields": [
+      "bankHash"
+    ],
+    "reason": "Complete mandatory kind and strengthen visible result expectations only"
+  },
+  "actualSnapshotSHA256": "aaa66b36ba70d818ade7da74c52f622fe8458c54bac193c53791b50c97224ec9",
+  "storedSnapshotSHA256": "c7bac27f47409dfb43700eb563a70cb05cbaad9d83325f2339a7f87f2fc5e2dc",
+  "note": "Only stove #37 intentionally changed from AI to local. #267 retained, same actual result as clean master, not a pass and not bulk-updated."
+}

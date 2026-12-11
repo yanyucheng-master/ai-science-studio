@@ -1,0 +1,80 @@
+{
+  "candidate": {
+    "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+    "command": "node scripts/verify-question-bank-browser.js",
+    "channel": "msedge",
+    "started": "2026-12-11T13:34:35.798Z",
+    "finished": "2026-12-11T13:41:54.191Z",
+    "exitCode": 0,
+    "timeout": false,
+    "outerDeadlineMs": 1800000,
+    "total": 631,
+    "localPagesCompleted": 298,
+    "notLocalPlannedOnly": 333,
+    "stdout": "题库 631 题：本地 298，交给 AI 333\n全部通过\n",
+    "complete": true
+  },
+  "baseline": {
+    "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+    "command": "node scripts/verify-question-bank-browser.js",
+    "channel": "msedge",
+    "started": "2026-12-11T13:34:46.122Z",
+    "finished": "2026-12-11T13:42:03.111Z",
+    "exitCode": 0,
+    "timeout": false,
+    "outerDeadlineMs": 1800000,
+    "total": 631,
+    "localPagesCompleted": 297,
+    "notLocalPlannedOnly": 334,
+    "stdout": "题库 631 题：本地 297，交给 AI 334\n全部通过\n",
+    "complete": true
+  },
+  "metadataCorrection": {
+    "oldBankHash": "4546eedb969c1333",
+    "newBankHash": "985308686516534e",
+    "updatedQuestionIndex": 37,
+    "questionTextUnchanged": true,
+    "changedBaselineFields": [
+      "bankHash"
+    ],
+    "reason": "Complete mandatory kind and strengthen visible result expectations only"
+  },
+  "initialOuterTimeoutPreservedIn": "validation-history.json / earlierMasterRound",
+  "supersededCandidateInterrupted": {
+    "stoppedCandidateLong": 1,
+    "reason": "Original stove local expectation omitted mandatory kind; fixing test data before final bank run",
+    "baselineLongContinues": true
+  },
+  "sandboxStartupFailures": {
+    "bank-candidate-final": {
+      "sourceSHA": "3add1770b30baa570f8d91febf90745039bda572",
+      "command": "node scripts/verify-question-bank-browser.js",
+      "channel": "msedge",
+      "started": "2026-12-11T13:21:48.799Z",
+      "finished": "2026-12-11T13:21:59.703Z",
+      "exitCode": 1,
+      "timeout": false,
+      "outerDeadlineMs": 1800000,
+      "failureBeforeAnyAssertions": true,
+      "reason": "Edge launch failed inside sandbox; serial isolated-browser reruns recorded separately."
+    },
+    "post-bank-plans": {
+      "sourceSHA": "3add1770b30baa570f8d91febf90745039bda572",
+      "mode": "plans",
+      "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+      "started": "2026-12-11T13:21:48.805Z",
+      "finished": "2026-12-11T13:21:59.690Z",
+      "exitCode": 1,
+      "timeout": false,
+      "tapSummary": [],
+      "failureBeforeAnyAssertions": true,
+      "reason": "Edge launch failed inside sandbox; serial isolated-browser reruns recorded separately."
+    }
+  },
+  "preLatestInterrupted": {
+    "finalRunRequired": true,
+    "reason": "Mainline integration changed shared served files during run; entire attempt excluded from final evidence",
+    "stoppedCount": 1
+  },
+  "scope": "Original full 631-item verifier; no BANK_FILTER, no changed assertions or action deadlines. Only outer runner budget increased from300s to1800s. Nonlocal cases are planning checks, not actual AI requests. Corrected #37 includes required extra kind and visible 5A,600s,660000J assertions."
+}

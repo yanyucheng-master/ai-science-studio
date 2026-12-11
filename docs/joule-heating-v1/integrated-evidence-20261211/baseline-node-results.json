@@ -1,0 +1,19 @@
+{
+  "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "mode": "node",
+  "command": "node --test",
+  "started": "2026-12-11T13:28:10.767Z",
+  "finished": "2026-12-11T13:28:13.827Z",
+  "exitCode": 0,
+  "timeout": false,
+  "tapSummary": [
+    "ℹ tests 1449",
+    "ℹ suites 0",
+    "ℹ pass 1449",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0",
+    "ℹ duration_ms 2974.7355"
+  ]
+}
