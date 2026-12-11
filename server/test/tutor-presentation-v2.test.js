@@ -68,8 +68,10 @@ test('v2 protocol: only pages that ask for it receive figures and tables; other 
 test('v2 client: the gateway prompt follows the request flag', async () => {
   const systems = [];
   const client = new DeepSeekClient({ apiKey: 'test-only', timeoutMs: 1000, fetchImpl: async (_url, options) => {
-    systems.push(JSON.parse(options.body).messages[0].content);
-    return { ok: true, status: 200, async json() { return { choices: [{ message: { content: '{"mode":"explain","summary":"好","steps":[]}' } }] }; } };
+    const body = JSON.parse(options.body);
+    systems.push(body.messages[0].content);
+    // The gateway client accepts only a completed answer from the requested model.
+    return { ok: true, status: 200, async json() { return { model: body.model, choices: [{ finish_reason: 'stop', message: { content: '{"mode":"explain","summary":"好","steps":[]}' } }] }; } };
   } });
   await client.chat(sanitizeTutorChatRequest(request()));
   await client.chat(sanitizeTutorChatRequest(request({ presentation: 'v2' })));

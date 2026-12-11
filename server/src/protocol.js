@@ -127,10 +127,11 @@ const TUTOR_COVERAGE_SIGNALS = Object.freeze([
   }
 ]);
 
-// Tables and figure captions (presentation v2) count as shown answer text.
-function tutorResponseText(response) {
+// Tables and figure captions (presentation v2) are shown to the student as well.
+function tutorResponseText(response, { visibleOnly = false } = {}) {
+  const summaryVisible = !response.steps?.length || ['clarification', 'refusal'].includes(response.mode);
   return [
-    response.summary,
+    ...(!visibleOnly || summaryVisible ? [response.summary] : []),
     ...(response.steps || []),
     ...(response.formulas || []),
     response.finalAnswer,
@@ -141,31 +142,51 @@ function tutorResponseText(response) {
 
 const TUTOR_TOPIC_ANCHORS = Object.freeze([
   { requested: /圆形轨道/, answered: /圆形轨道|圆周运动/ },
-  { requested: /金属棒|导体棒/, answered: /金属棒|导体棒/ },
+  { requested: /金属棒|导体棒/, answered: /棒/ },
   { requested: /匀强磁场|磁感应强度/, answered: /磁场|磁感应强度|安培力|感应电动势/ },
   { requested: /电源.{0,12}内阻|内阻.{0,12}电源/, answered: /内阻/ },
   { requested: /凸透镜/, answered: /凸透镜|薄透镜|透镜成像/ },
   { requested: /子弹/, answered: /子弹/ },
-  { requested: /弹簧/, answered: /弹簧|弹性势能/ },
+  // A spring scale is a measuring instrument, not a spring the problem is about.
+  { requested: /弹簧(?!测力计|秤)/, answered: /弹簧|弹性势能/ },
   { requested: /\|x.{0,20}\|=a|绝对值/, answered: /绝对值|\|x/ },
-  { requested: /镁|(?<![a-z])Mg(?![a-z])/, answered: /镁|(?<![a-z])Mg(?![a-z])/ },
-  { requested: /铝|(?<![a-z])Al(?![a-z])/, answered: /铝|(?<![a-z])Al(?![a-z])/ },
+  // Element symbols are case-sensitive: physics writes μmg, and 15N is a force
+  // unless the question is about isotope-labelled DNA.
+  { requested: /镁|(?<![A-Za-z])Mg(?![a-z])/, answered: /镁|(?<![A-Za-z])Mg(?![a-z])/ },
+  { requested: /铝|(?<![A-Za-z])Al(?![a-z])/, answered: /铝|(?<![A-Za-z])Al(?![a-z])/ },
   { requested: /DNA/i, answered: /DNA/i },
-  { requested: /¹⁵N|氮[-－]?15|15\s*N\s*(?:标记|培养基)|(?:同位素|重氮|氮源)(?:为|是)?\s*15\s*N/, answered: /15\s*N|¹⁵N|氮[-－]?15|重氮/ }
+  { requested: /¹⁵N|氮[-－]?15|(?:DNA|同位素|标记)[\s\S]*15\s*N|15\s*N[\s\S]*(?:DNA|同位素|标记|培养基)/i, answered: /15\s*N|¹⁵N|氮[-－]?15|重氮/i }
 ]);
+
+// Answers write 15N as ^{15}\mathrm{N}, {}^{15}_{7}N, $^{15}$N or ¹⁵N, and Mg as \ce{Mg}.
+const SUPERSCRIPT_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+function plainScienceText(value) {
+  return String(value || '')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (digit) => String(SUPERSCRIPT_DIGITS.indexOf(digit)))
+    .replace(/\\[()[\]]|\$/g, '')
+    .replace(/\\(?:mathrm|text|textrm|mathbf|bm|ce|pu)\{([^{}]*)\}/g, '$1')
+    .replace(/\\(?:mathrm|text|textrm|mathbf|bm|ce|pu)\{([^{}]*)\}/g, '$1')
+    .replace(/\^\{?(\d+)\}?/g, '$1')
+    .replace(/_\{?\d+\}?/g, '')
+    .replace(/\\[,;:! ]/g, '')
+    .replace(/[\s{}]/g, '');
+}
 
 export function findTutorTopicMismatches(request, response) {
   if (!request || !response || request.context?.mode !== 'question') {
     return [];
   }
-  // Only a full solution must name the original problem's objects; a hint or an
-  // explanation may rightly leave them out (the public gateway applies the same scope).
-  if (request.responseLevel !== 'steps') return [];
-  const targetedFollowUp = isTargetedTutorFollowUp(request);
-  const question = targetedFollowUp ? latestTutorQuestion(request) : request.context.originalQuestion || '';
+  // Only a full solution must name the original problem's objects; a hint,
+  // explanation or answer to one sub-question may rightly leave them out.
+  if (request.responseLevel !== 'steps' || isTargetedTutorFollowUp(request)) {
+    return [];
+  }
+  const originalQuestion = request.context.originalQuestion || '';
   const responseText = tutorResponseText(response);
+  const plainResponse = plainScienceText(responseText);
   return TUTOR_TOPIC_ANCHORS
-    .filter((anchor) => anchor.requested.test(question) && !anchor.answered.test(responseText))
+    .filter((anchor) => anchor.requested.test(originalQuestion))
+    .filter((anchor) => !anchor.answered.test(responseText) && !anchor.answered.test(plainResponse))
     .map((anchor) => anchor.requested.source);
 }
 
@@ -185,19 +206,60 @@ function readQuestionNumber(question, pattern) {
   return Number.isFinite(value) ? value : null;
 }
 
-function stableDecimal(value) {
-  return Number(Number(value).toFixed(8));
+// "a(v) = 2 - 0.5v" or "a = \frac{2-0.5v}{1}": a right-hand side that starts
+// with a number and still depends on v.
+function statedNumericAccelerations(text) {
+  const pattern = /(?<![A-Za-z\\])a\s*(?:(?:\\left)?\(\s*v\s*(?:\\right)?\))?\s*[=＝]\s*((?:\(|\\d?frac\{)?\s*[-−]?\s*\d(?:(?![$;,])[ -~]|[−＝×·])*?)(?=\\\)|\\\]|[$;,]|[^ -~−＝×·]|$)/g;
+  return [...String(text || '').matchAll(pattern)]
+    .filter((match) => /v/.test(match[1].replace(/\\[A-Za-z]+/g, '')))
+    .map((match) => ({ statement: match[0], expression: match[1] }));
 }
 
-// Numeric a(v) statements in a reply, minus those the student wrote: a check may
-// quote the student's own expression back while explaining what is wrong with it.
-export function statedNumericAccelerations(request, answerText) {
-  const studentText = canonicalMathText([latestTutorQuestion(request),
-    ...(request.history || []).filter((item) => item.role === 'user').map((item) => item.content)].join('\n'));
-  const statements = String(answerText || '').match(
-    /a\s*\\?\(\s*v\s*\\?\)\s*=\s*(?:\(|\\frac\{)?\s*-?\d[-−+*/×·().\d\sA-Za-z\\{}^_]*|加速度.{0,12}?(?:为|是|=)\s*-?\d[\d.]*/gi) || [];
-  return statements.filter((statement) => !studentText.includes(canonicalMathText(statement).replace(/\\/g, '')) &&
-    !studentText.includes(canonicalMathText(statement)));
+// The value at v of plain arithmetic in v ("5-0.4v", "(1.0-0.08v)/0.20",
+// "5-\frac{2}{5}v"); NaN for anything else. A trailing unit is ignored.
+function linearValueAt(expression, v) {
+  let source = String(expression);
+  for (let pass = 0; pass < 3; pass += 1) source = source.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))');
+  source = source.replace(/\\(?:left|right)/g, '').replace(/\\(?:cdot|times)|[×·]/g, '*').replace(/[−–]/g, '-');
+  source = source.replace(/(?:\\|[A-Za-uw-z]).*$/s, '').replace(/\s+/g, '');
+  const tokens = source.match(/\d+(?:\.\d+)?|\.\d+|[v()+\-*/]|./g) || [];
+  let index = 0;
+  const peek = () => tokens[index];
+  const factor = () => {
+    const token = tokens[index++];
+    if (token === '-') return -factor();
+    if (token === '+') return factor();
+    if (token === 'v') return v;
+    if (token === '(') {
+      const value = sum();
+      return tokens[index++] === ')' ? value : NaN;
+    }
+    return /^(?:\d|\.\d)/.test(token || '') ? Number(token) : NaN;
+  };
+  const product = () => {
+    let value = factor();
+    while (peek() !== undefined && !['+', '-', ')'].includes(peek())) {
+      const operator = peek() === '*' || peek() === '/' ? tokens[index++] : '*';
+      const next = factor();
+      value = operator === '/' ? value / next : value * next;
+    }
+    return value;
+  };
+  const sum = () => {
+    let value = product();
+    while (peek() === '+' || peek() === '-') value = tokens[index++] === '+' ? value + product() : value - product();
+    return value;
+  };
+  const value = sum();
+  return index === tokens.length && Number.isFinite(value) ? value : NaN;
+}
+
+function closeTo(actual, expected) {
+  return Math.abs(actual - expected) <= 0.02 * Math.abs(expected) + 1e-9;
+}
+
+function stableDecimal(value) {
+  return Number(Number(value).toFixed(8));
 }
 
 export function findDeterministicTutorIssues(request, response) {
@@ -205,15 +267,14 @@ export function findDeterministicTutorIssues(request, response) {
     return [];
   }
   const question = request.context.originalQuestion || '';
-  // Numbers are checked when this turn asks for the full calculation, or when the
-  // reply states a numeric a(v) of its own. A hint or explanation that withholds
-  // the answer is not rejected for lacking it; a variant uses new numbers.
+  // Numbers are compared only where the answer states a numeric a(v) of its
+  // own: not "a = 0 at terminal speed", a symbolic a(v), a variant with new
+  // numbers, or the student's own a(v) quoted back for checking.
   if (request.responseLevel === 'variant') return [];
-  const targetedFollowUp = isTargetedTutorFollowUp(request);
-  const answerText = tutorResponseText(response);
-  const solving = request.responseLevel === 'steps' && !targetedFollowUp;
-  if (!solving && !statedNumericAccelerations(request, answerText).length) return [];
-  if (targetedFollowUp && !/加速度|a\s*\(\s*v\s*\)/i.test(latestTutorQuestion(request) + answerText)) return [];
+  const studentText = canonicalMathText(`${latestTutorQuestion(request)}\n${(request.history || []).filter((item) => item.role === 'user').map((item) => item.content).join('\n')}`);
+  const stated = statedNumericAccelerations(tutorResponseText(response))
+    .filter(({ statement }) => !studentText.includes(canonicalMathText(statement)));
+  if (!stated.length) return [];
   if (!/(?:金属棒|导体棒)/.test(question) || !/a\s*\(\s*v\s*\)/i.test(question) || !/(?:磁场|磁感应强度)/.test(question)) {
     return [];
   }
@@ -227,6 +288,16 @@ export function findDeterministicTutorIssues(request, response) {
   }
   const accelerationIntercept = stableDecimal(force / mass);
   const accelerationSlope = stableDecimal(magneticField ** 2 * length ** 2 / (resistance * mass));
+  // Every side of every stated a(v) that is plain arithmetic must be the same
+  // line, however it is written; otherwise fall back to the textual form.
+  const sides = stated.flatMap(({ expression }) => expression.split(/[=＝]/))
+    .map((side) => [linearValueAt(side, 0), linearValueAt(side, 1)])
+    .filter(([atZero, atOne]) => Number.isFinite(atZero) && Number.isFinite(atOne));
+  if (sides.length) {
+    return sides.every(([atZero, atOne]) => closeTo(atZero, accelerationIntercept) && closeTo(atZero - atOne, accelerationSlope))
+      ? []
+      : ['INDUCTION_ROD_ACCELERATION_MISMATCH'];
+  }
   const text = canonicalMathText(tutorResponseText(response));
   const slopeTerm = canonicalMathText(`${accelerationSlope}v`);
   const interceptTerm = canonicalMathText(`${accelerationIntercept}-`);
@@ -248,12 +319,21 @@ export function latestTutorQuestion(request) {
   return (rulesIndex >= 0 ? message.slice(0, rulesIndex) : message).trim();
 }
 
+// Same wording as the web client's request for a full solution (selectResponseLevel).
+const FULL_SOLUTION_REQUEST = /完整.{0,8}(?:解答|讲解|步骤|答案|过程|原题|整题)|(?:直接|给我|查看).{0,4}答案|所有小问|从头.{0,6}(?:讲|解)/;
+// "只补充第(3)问的完整步骤" asks for one sub-question in full, not the whole problem.
+const SUB_QUESTION_SCOPE = /第\s*[（(]?\s*[0-9一二三四五六七八九十]+\s*[)）]?\s*小?[问题]|这[一两几]?小?问(?!题)|(?:只|仅)(?:补|讲|解|算)|补充|漏了/;
+// Clauses the student declines ("不要重复第一问。"); 分别 and 区别 are not negations.
+const DECLINED_CLAUSE = /(?:不要|无需|不必|不用|(?<![分区识类辨性特告级个])别).{0,40}?(?:[，,。；;？?！!]|$)/g;
+
 export function isTargetedTutorFollowUp(request) {
   const latest = latestTutorQuestion(request);
-  const hasQuote = request.message?.startsWith('【引用片段，仅作提问材料】\n');
-  if (/完整.{0,6}(?:解答|原题|整题)|所有小问|从头.{0,6}(?:讲|解)/.test(latest)) return false;
+  const hasQuote = request?.message?.startsWith('【引用片段，仅作提问材料】\n');
+  const affirmative = latest.replace(DECLINED_CLAUSE, '');
+  if (FULL_SOLUTION_REQUEST.test(affirmative) && !SUB_QUESTION_SCOPE.test(affirmative)) return false;
   if (hasQuote) return true;
   if (!Array.isArray(request?.history) || !request.history.length) return false;
+  if (SUB_QUESTION_SCOPE.test(affirmative)) return true;
   return /(?:只|仅)(?:补|解释|回答|计算|核对)|补充|漏了|不要重复|上一(?:步|次|条|个回答)|这一?(?:步|问)|刚才|没(?:看|听|弄|想)?懂|不(?:太)?(?:明白|理解|懂)|换(?:个|一种|种).{0,5}(?:说法|解释)|(?:详细|简单)(?:一点|点|些)|再(?:讲|解释)|什么意思|卡(?:在|住)/.test(latest);
 }
 
@@ -267,8 +347,10 @@ export function findMissingTutorCoverage(request, response) {
   const rawRequestText = request.responseLevel === 'steps' && !targetedFollowUp
     ? `${request.context?.originalQuestion || ''}\n${latestMessage}`
     : latestMessage;
-  const requestText = rawRequestText.replace(/(?:不要|无需|不必|不用).{0,40}?(?:[，,。；;]|$)/g, '');
-  const responseText = tutorResponseText(response);
+  const requestText = rawRequestText.replace(DECLINED_CLAUSE, '');
+  // Hidden verification or an omitted opening summary cannot satisfy a
+  // student's requested sub-question. Count only the rendered solution.
+  const responseText = tutorResponseText(response, { visibleOnly: true });
   return TUTOR_COVERAGE_SIGNALS
     .filter((signal) => {
       if (signal.label === '产生的热量' && /(?:为什么|为何|怎么理解)/.test(requestText) &&
@@ -305,6 +387,8 @@ function sanitizeChatHistory(rawHistory) {
   if (!Array.isArray(rawHistory)) {
     return [];
   }
+  // The newest turns carry the student's current context: fill the budget from
+  // the end, then restore chronological order.
   const history = [];
   let totalCharacters = 0;
   for (const item of rawHistory.slice(-MAX_CHAT_HISTORY_ITEMS).reverse()) {
@@ -575,7 +659,8 @@ export function sanitizeTutorChatRequest(raw) {
     responseLevel: CHAT_RESPONSE_LEVELS.includes(raw.responseLevel) ? raw.responseLevel : 'hint',
     history: sanitizeChatHistory(raw.history),
     context,
-    // Only pages that render figures and tables ask for presentation v2.
+    // Only pages that render figures and tables ask for presentation v2; the
+    // HarmonyOS app and earlier pages keep exactly the reply format they know.
     ...(raw.presentation === 'v2' ? { presentation: 'v2' } : {})
   };
 }
