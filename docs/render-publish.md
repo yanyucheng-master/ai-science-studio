@@ -33,6 +33,28 @@ GitHub 推送成功与公网更新成功是两个验收步骤。手动部署也�
 
 2026-12-07 主线源码将默认远程 AI 地址改为 `https://masterlab-harmony-ai-2026.onrender.com`，与公网 Demo 共用公益额度。Render 中该网关监听 `codex/harmony-flash-max`。（2026-12-10 起两版前端已合并为一份。）主线的 `localhost` 和 `127.0.0.1` 开发预览默认连接 `http://127.0.0.1:10000`；如需指定网关，在加载 `ai-tutor.js` 前设置 `window.MASTER_LAB_API_URL`。跨域部署时，页面来源须在网关允许列表内。
 
+## AI 网关发布（2026-12-11 起）
+
+2026-12-11 用 Render 连接器核对的网关服务：
+
+- 服务：`masterlab-harmony-ai-2026`，服务 ID `srv-daue6cflot8c73aq28l0`，地址 <https://masterlab-harmony-ai-2026.onrender.com>，新加坡区。
+- 监听分支 `codex/harmony-flash-max`，**自动部署关闭**，部署都是手动触发。
+- Root Directory 留空（仓库根目录），构建 `npm ci --prefix server`，启动 `npm start --prefix server`，健康检查 `/health`。服务端从仓库内引用 `web/tutor-figures.js`、`web/tutor-diagram.js`、`web/instant-scene.js`，所以不能把根目录改成 `server`。
+- 已设置的环境变量（只列名称）：`ALLOWED_ORIGINS`、`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MAX_TOKENS`、`MAX_CONCURRENT_AI_REQUESTS`、`NODE_VERSION`、`PUBLIC_KIMI_API_KEY`、`PUBLIC_KIMI_END_AT`、`RATE_LIMIT_MAX`、`RATE_LIMIT_WINDOW_MS`、`THINKING_TIMEOUT_MS`。未设置的项使用 `server/src/config.js` 的默认值。
+- `render.yaml` 里的 `master-lab-api` 条目是旧网关的说明，没有任何 Blueprint 使用该文件，也不代表线上网关的配置。旧网关 `master-lab-api` 已不在 Render 工作区中。
+
+2026-12-11 起 `server/` 以线上网关（`58e85ec`）为准并入 `master`，网关分支与公网分支一样只作发布指针：
+
+1. 服务端改动先在 `master` 上提交，`cd server && node --test` 通过。
+2. 选定要上线的提交，快进推送：`git push origin <提交>:codex/harmony-flash-max`。不在网关分支单独提交，不强推。
+3. 在 Render 手动部署（控制台 Manual Deploy → Deploy latest commit，或 Render API）。部署前记下当前 Live 的部署 ID 和提交，作为回滚目标。
+4. 确认最新部署的提交 SHA 与推送一致且为 Live，`/health` 中 `aiConfigured` 为 `true`，再从公网页面实测一次 DeepSeek 问答、一次 Kimi 问答（`PUBLIC_KIMI_END_AT` 未到期时）和一次拍照识题，并查看 Render 日志中这几次请求的状态码。实测会消耗公益额度。
+5. 出问题时在 Render 控制台对上一次 Live 部署执行 Rollback；回滚不需要改分支。
+
+网关部署与公网静态站点互相独立：只改 `server/` 时不需要发布静态站点；只改 `web/` 时也不会改变网关，但网关引用的三个共用网页文件改动后，要等网关重新部署才在服务端生效。
+
+个人密钥直连路线使用前端自带的提示词和核验（`web/ai-tutor.js`、`web/tutor-checks.js`），与网关的提示词措辞和少数核验规则仍不相同，差异登记在 `server/test/web-tutor-checks.test.js`，统一放在大更新计划的后续步骤。
+
 ## 2026-10-20 比赛版斜面绘图
 
 本地第 1、2 步将前端自由绘图收窄为条件明确的单物块粗糙斜面：前端独立抽取条件，程序推导受力并生成坐标，再复用现有渲染器。比赛版前端不再调用下文原型的 AI 坐标生成端点，因此本次静态更新不依赖重新部署公益服务；文字导师仍沿用各分支原有服务与个人密钥配置。光滑、外力、多物体及其他未实现类型保留文字。

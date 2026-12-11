@@ -2,6 +2,17 @@
   "version": 1,
   "announcements": [
     {
+      "id": "20261211-gateway-unification",
+      "revision": 1,
+      "date": "2026-12-11",
+      "title": "内部维护：AI 网关源码并入主分支",
+      "summary": "公益 AI 网关的源码并入主分支，此后网页和 AI 网关从同一份源码维护。问答、拍照识题和鸿蒙版的使用方式不变。",
+      "details": [
+        "AI 网关用合并后的源码重新部署，网关自身的代码与 12 月 8 日上线的版本相同。",
+        "网页本次没有改动。"
+      ]
+    },
+    {
       "id": "20261210-source-unification",
       "revision": 1,
       "date": "2026-12-10",
