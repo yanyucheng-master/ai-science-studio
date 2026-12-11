@@ -1,0 +1,22 @@
+{
+  "checks": 15,
+  "passed": 15,
+  "labels": [
+    "p107: distances are 3*sqrt(10)/2 and sqrt(10)/2",
+    "p107: exact given point satisfies x²/10+y²/6=1",
+    "independent integer triangle 5,4,3",
+    "minor-axis endpoint has equal focal distances 5,3",
+    "independent integer triangle 10,8,6",
+    "minor-axis endpoint has equal focal distances 10,6",
+    "independent integer triangle 5,3,4",
+    "minor-axis endpoint has equal focal distances 5,4",
+    "self-authored point (3,16/5) is on 5-3 ellipse",
+    "same point has exact focal distances 34/5 and 16/5",
+    "non-ellipse domain rejected: a=0,c=1",
+    "non-ellipse domain rejected: a=1,c=1",
+    "non-ellipse domain rejected: a=1,c=2",
+    "non-ellipse domain rejected: a=5,c=0",
+    "non-ellipse domain rejected: a=5,c=-1"
+  ],
+  "biology": "qualitative six-step textbook process; no numerical loss rate, volume or threshold is inferred"
+}

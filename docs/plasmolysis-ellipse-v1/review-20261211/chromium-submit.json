@@ -1,0 +1,340 @@
+{
+  "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+  "checks": [
+    {
+      "label": "1366x1000-mouse setup includes actual preceding focus drag",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse filled numeric field remains focused before button",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse no-Tab no-blur no-delay single activation applies current value",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse first activation has exactly one submit",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse unblurred invalid value is rejected without geometry change",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse invalid touch also invokes one submit only",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse native Enter stays functional after touch",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse real key input keeps numeric field focused",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse real key edit plus one activation is not double-submitted",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse two separate intentional activations each submit once",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse moved-out/cancelled press never applies",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse one intentional activation after cancellation still works",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse submit interaction adds no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch setup includes actual preceding focus drag",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch filled numeric field remains focused before button",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch no-Tab no-blur no-delay single activation applies current value",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch first activation has exactly one submit",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch unblurred invalid value is rejected without geometry change",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch invalid touch also invokes one submit only",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch native Enter stays functional after touch",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch real key input keeps numeric field focused",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch real key edit plus one activation is not double-submitted",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch two separate intentional activations each submit once",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch moved-out/cancelled press never applies",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch one intentional activation after cancellation still works",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch submit interaction adds no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch setup includes actual preceding focus drag",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch filled numeric field remains focused before button",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch no-Tab no-blur no-delay single activation applies current value",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch first activation has exactly one submit",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch unblurred invalid value is rejected without geometry change",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch invalid touch also invokes one submit only",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch native Enter stays functional after touch",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch real key input keeps numeric field focused",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch real key edit plus one activation is not double-submitted",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch two separate intentional activations each submit once",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch moved-out/cancelled press never applies",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch one intentional activation after cancellation still works",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch submit interaction adds no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "0 API/non-GET requests",
+      "passed": true
+    },
+    {
+      "label": "0 uncaught page exceptions",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "cases": [
+    {
+      "group": "1366x1000-mouse",
+      "before": 8.1,
+      "first": {
+        "c": 9.99,
+        "a": 10,
+        "submits": 1,
+        "clicks": [
+          {
+            "type": "mouse",
+            "prevented": false,
+            "detail": 1
+          }
+        ]
+      },
+      "final": {
+        "c": 7.5,
+        "a": 10,
+        "submits": 7,
+        "clicks": [
+          {
+            "type": "mouse",
+            "prevented": false,
+            "detail": 1
+          },
+          {
+            "type": "mouse",
+            "prevented": false,
+            "detail": 1
+          },
+          {
+            "type": "",
+            "prevented": false,
+            "detail": 0
+          },
+          {
+            "type": "mouse",
+            "prevented": false,
+            "detail": 1
+          },
+          {
+            "type": "mouse",
+            "prevented": false,
+            "detail": 1
+          },
+          {
+            "type": "mouse",
+            "prevented": false,
+            "detail": 1
+          },
+          {
+            "type": "mouse",
+            "prevented": false,
+            "detail": 1
+          },
+          {
+            "type": "mouse",
+            "prevented": false,
+            "detail": 1
+          }
+        ]
+      }
+    },
+    {
+      "group": "390x844-touch",
+      "before": 6.92,
+      "first": {
+        "c": 9.99,
+        "a": 10,
+        "submits": 1,
+        "clicks": []
+      },
+      "final": {
+        "c": 7.5,
+        "a": 10,
+        "submits": 7,
+        "clicks": [
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 2
+          },
+          {
+            "type": "",
+            "prevented": false,
+            "detail": 0
+          },
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 3
+          },
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 1
+          },
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 2
+          },
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 1
+          }
+        ]
+      }
+    },
+    {
+      "group": "360x844-touch",
+      "before": 6.61,
+      "first": {
+        "c": 9.99,
+        "a": 10,
+        "submits": 1,
+        "clicks": []
+      },
+      "final": {
+        "c": 7.5,
+        "a": 10,
+        "submits": 7,
+        "clicks": [
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 2
+          },
+          {
+            "type": "",
+            "prevented": false,
+            "detail": 0
+          },
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 3
+          },
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 1
+          },
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 2
+          },
+          {
+            "type": "touch",
+            "prevented": true,
+            "detail": 1
+          }
+        ]
+      }
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "screenshots": [
+    "unblurred-apply-1366.png",
+    "unblurred-apply-390.png",
+    "unblurred-apply-360.png"
+  ],
+  "plannedChecks": 41,
+  "browser": "151.0.7922.34",
+  "complete": true,
+  "unreached": 0
+}

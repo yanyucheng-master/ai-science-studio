@@ -1,0 +1,626 @@
+{
+  "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+  "channel": "chromium",
+  "plannedChecks": 80,
+  "checks": [
+    {
+      "label": "1366x1000-mouse loss record explicitly compares initial water baseline",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse recovery record explicitly compares preceding sucrose state",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse correct pair of records still passes",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse editing answer immediately withdraws old verdict",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse recheck uses current incorrect answer",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse clearing answer immediately withdraws old verdict",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse empty record survives previous-next",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse missing record is not silently restored or marked correct",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse corrected record passes again",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse prediction edit also withdraws verdict",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse reset retains blank-record contract",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse one continuous slider gesture reaches ~80%",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse native slider survives multiple input events in one gesture",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse thumb point and model remain synchronized",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse slider target matches independent parameterized point",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse displayed coordinate matches slider target",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse overlapping objects have discoverable focus/point selectors",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse from overlapping F2 center only focus parameter changes",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse focus numeric control tracks actual drag",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse numeric edit remains focused immediately before apply",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse unblurred apply submits exactly once",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse normal apply restores extreme overlap before point test",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse from overlapping M only trajectory position changes",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse thin ellipse still obeys distance-sum relation",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse keyboard activates focus selection",
+      "passed": true
+    },
+    {
+      "label": "1366x1000-mouse revised controls introduce no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch loss record explicitly compares initial water baseline",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch recovery record explicitly compares preceding sucrose state",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch correct pair of records still passes",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch editing answer immediately withdraws old verdict",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch recheck uses current incorrect answer",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch clearing answer immediately withdraws old verdict",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch empty record survives previous-next",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch missing record is not silently restored or marked correct",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch corrected record passes again",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch prediction edit also withdraws verdict",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch reset retains blank-record contract",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch one continuous slider gesture reaches ~80%",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch native slider survives multiple input events in one gesture",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch thumb point and model remain synchronized",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch slider target matches independent parameterized point",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch displayed coordinate matches slider target",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch overlapping objects have discoverable focus/point selectors",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch from overlapping F2 center only focus parameter changes",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch focus numeric control tracks actual drag",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch numeric edit remains focused immediately before apply",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch unblurred apply submits exactly once",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch normal apply restores extreme overlap before point test",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch from overlapping M only trajectory position changes",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch thin ellipse still obeys distance-sum relation",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch keyboard activates focus selection",
+      "passed": true
+    },
+    {
+      "label": "390x844-touch revised controls introduce no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch loss record explicitly compares initial water baseline",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch recovery record explicitly compares preceding sucrose state",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch correct pair of records still passes",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch editing answer immediately withdraws old verdict",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch recheck uses current incorrect answer",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch clearing answer immediately withdraws old verdict",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch empty record survives previous-next",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch missing record is not silently restored or marked correct",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch corrected record passes again",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch prediction edit also withdraws verdict",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch reset retains blank-record contract",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch one continuous slider gesture reaches ~80%",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch native slider survives multiple input events in one gesture",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch thumb point and model remain synchronized",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch slider target matches independent parameterized point",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch displayed coordinate matches slider target",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch overlapping objects have discoverable focus/point selectors",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch from overlapping F2 center only focus parameter changes",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch focus numeric control tracks actual drag",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch numeric edit remains focused immediately before apply",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch unblurred apply submits exactly once",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch normal apply restores extreme overlap before point test",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch from overlapping M only trajectory position changes",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch thin ellipse still obeys distance-sum relation",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch keyboard activates focus selection",
+      "passed": true
+    },
+    {
+      "label": "360x844-touch revised controls introduce no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "0 API/non-GET requests",
+      "passed": true
+    },
+    {
+      "label": "0 uncaught page exceptions",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "cases": [
+    {
+      "group": "1366x1000-mouse",
+      "clearedRecord": "",
+      "emptyFeedback": "请在第4步和第6步分别填写三个观察项，再比较。当前不会替你填入结果。",
+      "slider": {
+        "start": 18,
+        "end": 80,
+        "modelProbe": 80,
+        "sameNode": true,
+        "eventValues": [
+          20.6,
+          23.2,
+          25.7,
+          28.3,
+          30.9,
+          33.5,
+          36.1,
+          38.7,
+          41.2,
+          43.8,
+          46.4,
+          49,
+          51.6,
+          54.2,
+          56.7,
+          59.3,
+          61.9,
+          64.5,
+          67.1,
+          69.7,
+          72.2,
+          74.8,
+          77.4,
+          80
+        ]
+      },
+      "focusDrag": {
+        "before": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 0
+        },
+        "after": {
+          "a": 10,
+          "c": 8.1,
+          "probe": 0
+        }
+      },
+      "restoration": {
+        "inputA": "10",
+        "inputC": "9.99",
+        "afterSubmit": {
+          "step": 0,
+          "kind": "rope",
+          "a": 10,
+          "c": 9.99,
+          "axis": "x",
+          "dragTarget": "focus",
+          "probe": 0,
+          "trace": true,
+          "error": "",
+          "draftA": "10",
+          "draftC": "9.99"
+        },
+        "afterSelection": {
+          "step": 0,
+          "kind": "rope",
+          "a": 10,
+          "c": 9.99,
+          "axis": "x",
+          "dragTarget": "point",
+          "probe": 0,
+          "trace": true,
+          "error": "",
+          "draftA": "10",
+          "draftC": "9.99"
+        }
+      },
+      "pointDrag": {
+        "before": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 0
+        },
+        "after": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 78.73746478621321
+        },
+        "sum": 20
+      }
+    },
+    {
+      "group": "390x844-touch",
+      "clearedRecord": "",
+      "emptyFeedback": "请在第4步和第6步分别填写三个观察项，再比较。当前不会替你填入结果。",
+      "slider": {
+        "start": 18,
+        "end": 80,
+        "modelProbe": 80,
+        "sameNode": true,
+        "eventValues": [
+          23.2,
+          25.7,
+          28.3,
+          30.9,
+          33.5,
+          36.1,
+          38.7,
+          41.3,
+          43.8,
+          46.4,
+          49,
+          51.6,
+          54.2,
+          56.7,
+          59.3,
+          61.9,
+          64.5,
+          67.1,
+          69.7,
+          72.2,
+          74.8,
+          77.4,
+          80
+        ]
+      },
+      "focusDrag": {
+        "before": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 0
+        },
+        "after": {
+          "a": 10,
+          "c": 6.92,
+          "probe": 0
+        }
+      },
+      "restoration": {
+        "inputA": "10",
+        "inputC": "9.99",
+        "afterSubmit": {
+          "step": 0,
+          "kind": "rope",
+          "a": 10,
+          "c": 9.99,
+          "axis": "x",
+          "dragTarget": "focus",
+          "probe": 0,
+          "trace": true,
+          "error": "",
+          "draftA": "10",
+          "draftC": "9.99"
+        },
+        "afterSelection": {
+          "step": 0,
+          "kind": "rope",
+          "a": 10,
+          "c": 9.99,
+          "axis": "x",
+          "dragTarget": "point",
+          "probe": 0,
+          "trace": true,
+          "error": "",
+          "draftA": "10",
+          "draftC": "9.99"
+        }
+      },
+      "pointDrag": {
+        "before": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 0
+        },
+        "after": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 79.66967463520018
+        },
+        "sum": 20
+      }
+    },
+    {
+      "group": "360x844-touch",
+      "clearedRecord": "",
+      "emptyFeedback": "请在第4步和第6步分别填写三个观察项，再比较。当前不会替你填入结果。",
+      "slider": {
+        "start": 18,
+        "end": 80,
+        "modelProbe": 80,
+        "sameNode": true,
+        "eventValues": [
+          25.7,
+          28.3,
+          30.9,
+          33.5,
+          36.1,
+          38.7,
+          41.3,
+          43.8,
+          46.4,
+          49,
+          51.6,
+          54.2,
+          56.7,
+          59.3,
+          61.9,
+          64.5,
+          67.1,
+          69.7,
+          72.2,
+          74.8,
+          77.4,
+          80
+        ]
+      },
+      "focusDrag": {
+        "before": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 0
+        },
+        "after": {
+          "a": 10,
+          "c": 6.61,
+          "probe": 0
+        }
+      },
+      "restoration": {
+        "inputA": "10",
+        "inputC": "9.99",
+        "afterSubmit": {
+          "step": 0,
+          "kind": "rope",
+          "a": 10,
+          "c": 9.99,
+          "axis": "x",
+          "dragTarget": "focus",
+          "probe": 0,
+          "trace": true,
+          "error": "",
+          "draftA": "10",
+          "draftC": "9.99"
+        },
+        "afterSelection": {
+          "step": 0,
+          "kind": "rope",
+          "a": 10,
+          "c": 9.99,
+          "axis": "x",
+          "dragTarget": "point",
+          "probe": 0,
+          "trace": true,
+          "error": "",
+          "draftA": "10",
+          "draftC": "9.99"
+        }
+      },
+      "pointDrag": {
+        "before": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 0
+        },
+        "after": {
+          "a": 10,
+          "c": 9.99,
+          "probe": 79.2215128129217
+        },
+        "sum": 20
+      }
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "screenshots": [
+    "records-empty-1366.png",
+    "slider-1366.png",
+    "slider-scene-1366.png",
+    "focus-1366.png",
+    "objects-1366.png",
+    "records-empty-390.png",
+    "slider-390.png",
+    "slider-scene-390.png",
+    "focus-390.png",
+    "objects-390.png",
+    "records-empty-360.png",
+    "slider-360.png",
+    "slider-scene-360.png",
+    "focus-360.png",
+    "objects-360.png"
+  ],
+  "fatal": null,
+  "browser": "151.0.7922.34",
+  "complete": true,
+  "unreached": 0
+}

@@ -1,0 +1,28 @@
+{
+  "preMergeAnnouncementChecks": [
+    {
+      "check": "HEAD --staged, first resolution",
+      "result": "failed: daily detail count 9; corrected without removing mainline text"
+    },
+    {
+      "check": "HEAD --staged, corrected JSON",
+      "result": "failed: old master-only announcement intentionally removed by already-approved source unification"
+    },
+    {
+      "check": "origin/master --staged before merge commit",
+      "result": "not applicable: new parent is not ancestor of pre-merge HEAD; built-in ancestry check stops it"
+    },
+    {
+      "check": "origin/master --committed after local merge",
+      "result": "passed; fetched master entries retained; old preview IDs retained in separate history. No remote push before passing."
+    }
+  ],
+  "initialPlansLaunch": {
+    "exitCode": 1,
+    "result": "npm CLI missing; script did not start. Ran exactly package.json check:plans JS directly, without installing or rewriting baseline."
+  },
+  "notProductFailures": [
+    "diagnostic fixture setup and dependency-path failures are not product assertions"
+  ],
+  "githubTransport": "Initial identity requests failed with EOF; no write made. HTTP/1.1 + TLS1.2 retry verified soxheks before Issue17 reply."
+}

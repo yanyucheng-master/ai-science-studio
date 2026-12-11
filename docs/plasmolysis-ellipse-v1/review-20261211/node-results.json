@@ -1,0 +1,20 @@
+{
+  "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+  "mode": "node",
+  "command": "node --test",
+  "started": "2026-12-11T02:15:10.845Z",
+  "finished": "2026-12-11T02:15:14.161Z",
+  "exitCode": 0,
+  "timeout": false,
+  "tapSummary": [],
+  "counts": {
+    "tests": 1358,
+    "suites": 0,
+    "pass": 1358,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "stdoutSHA256": "c4332cc86c53a144c3c2428bbde6b77a466ed5fa4559e103a9e3f07ddc1da576"
+}
