@@ -1,0 +1,11 @@
+{
+  "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76",
+  "modelExitCode": 0,
+  "handExitCode": 0,
+  "modelCommand": "node --test docs/joule-heating-v1/checks/model.test.cjs",
+  "modelPassed": 12,
+  "modelFailed": 0,
+  "handCommand": "python -X utf8 docs/joule-heating-v1/checks/hand-calculation.py",
+  "handPassed": 13,
+  "handFailed": 0
+}

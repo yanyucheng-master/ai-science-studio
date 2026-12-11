@@ -1,0 +1,831 @@
+{
+  "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76",
+  "checks": [
+    {
+      "label": "1366x1000 apparatus has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 prediction starts blank",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 same current/time shows stronger right effect for 10ohm",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 pair calculation is independently 200/400J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 qualitative experiment is not claimed to prove square law",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 prediction feedback explains controlled quantity",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 changing prediction immediately clears old verdict",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 reset clears prediction and restores initial scene",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 equal resistance pair counts right container only, 200/50J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 shunt is actually outside the sealed containers",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 same R/time and different container currents are visible",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 all apparatus labels stay within SVG",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 initial 2A/5ohm/60s =1200J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 field remains focused before direct apply",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 single unblurred apply halves current, heat becomes300J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 double time gives2400J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 calculation reset restores original time and current",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 fixedI comparison begins with200J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 fixedI R5to10 gives400J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 constraint change explicitly establishes10V",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 fixedU same10ohm gives100J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 fixedU R5 gives200J",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 bank question text is preserved exactly",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 10min explicitly becomes600s",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 stove answer660000J and5A",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 zero resistance rejected and old result kept",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 missing time never uses a default",
+      "passed": true
+    },
+    {
+      "label": "1366x1000 final calculator has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "820x1180 apparatus has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "820x1180 prediction starts blank",
+      "passed": true
+    },
+    {
+      "label": "820x1180 same current/time shows stronger right effect for 10ohm",
+      "passed": true
+    },
+    {
+      "label": "820x1180 pair calculation is independently 200/400J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 qualitative experiment is not claimed to prove square law",
+      "passed": true
+    },
+    {
+      "label": "820x1180 prediction feedback explains controlled quantity",
+      "passed": true
+    },
+    {
+      "label": "820x1180 changing prediction immediately clears old verdict",
+      "passed": true
+    },
+    {
+      "label": "820x1180 reset clears prediction and restores initial scene",
+      "passed": true
+    },
+    {
+      "label": "820x1180 equal resistance pair counts right container only, 200/50J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 shunt is actually outside the sealed containers",
+      "passed": true
+    },
+    {
+      "label": "820x1180 same R/time and different container currents are visible",
+      "passed": true
+    },
+    {
+      "label": "820x1180 all apparatus labels stay within SVG",
+      "passed": true
+    },
+    {
+      "label": "820x1180 initial 2A/5ohm/60s =1200J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 field remains focused before direct apply",
+      "passed": true
+    },
+    {
+      "label": "820x1180 single unblurred apply halves current, heat becomes300J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 double time gives2400J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 calculation reset restores original time and current",
+      "passed": true
+    },
+    {
+      "label": "820x1180 fixedI comparison begins with200J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 fixedI R5to10 gives400J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 constraint change explicitly establishes10V",
+      "passed": true
+    },
+    {
+      "label": "820x1180 fixedU same10ohm gives100J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 fixedU R5 gives200J",
+      "passed": true
+    },
+    {
+      "label": "820x1180 bank question text is preserved exactly",
+      "passed": true
+    },
+    {
+      "label": "820x1180 10min explicitly becomes600s",
+      "passed": true
+    },
+    {
+      "label": "820x1180 stove answer660000J and5A",
+      "passed": true
+    },
+    {
+      "label": "820x1180 zero resistance rejected and old result kept",
+      "passed": true
+    },
+    {
+      "label": "820x1180 missing time never uses a default",
+      "passed": true
+    },
+    {
+      "label": "820x1180 final calculator has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "390x844 apparatus has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "390x844 prediction starts blank",
+      "passed": true
+    },
+    {
+      "label": "390x844 same current/time shows stronger right effect for 10ohm",
+      "passed": true
+    },
+    {
+      "label": "390x844 pair calculation is independently 200/400J",
+      "passed": true
+    },
+    {
+      "label": "390x844 qualitative experiment is not claimed to prove square law",
+      "passed": true
+    },
+    {
+      "label": "390x844 prediction feedback explains controlled quantity",
+      "passed": true
+    },
+    {
+      "label": "390x844 changing prediction immediately clears old verdict",
+      "passed": true
+    },
+    {
+      "label": "390x844 reset clears prediction and restores initial scene",
+      "passed": true
+    },
+    {
+      "label": "390x844 equal resistance pair counts right container only, 200/50J",
+      "passed": true
+    },
+    {
+      "label": "390x844 shunt is actually outside the sealed containers",
+      "passed": true
+    },
+    {
+      "label": "390x844 same R/time and different container currents are visible",
+      "passed": true
+    },
+    {
+      "label": "390x844 all apparatus labels stay within SVG",
+      "passed": true
+    },
+    {
+      "label": "390x844 initial 2A/5ohm/60s =1200J",
+      "passed": true
+    },
+    {
+      "label": "390x844 field remains focused before direct apply",
+      "passed": true
+    },
+    {
+      "label": "390x844 single unblurred apply halves current, heat becomes300J",
+      "passed": true
+    },
+    {
+      "label": "390x844 double time gives2400J",
+      "passed": true
+    },
+    {
+      "label": "390x844 calculation reset restores original time and current",
+      "passed": true
+    },
+    {
+      "label": "390x844 fixedI comparison begins with200J",
+      "passed": true
+    },
+    {
+      "label": "390x844 fixedI R5to10 gives400J",
+      "passed": true
+    },
+    {
+      "label": "390x844 constraint change explicitly establishes10V",
+      "passed": true
+    },
+    {
+      "label": "390x844 fixedU same10ohm gives100J",
+      "passed": true
+    },
+    {
+      "label": "390x844 fixedU R5 gives200J",
+      "passed": true
+    },
+    {
+      "label": "390x844 bank question text is preserved exactly",
+      "passed": true
+    },
+    {
+      "label": "390x844 10min explicitly becomes600s",
+      "passed": true
+    },
+    {
+      "label": "390x844 stove answer660000J and5A",
+      "passed": true
+    },
+    {
+      "label": "390x844 zero resistance rejected and old result kept",
+      "passed": true
+    },
+    {
+      "label": "390x844 missing time never uses a default",
+      "passed": true
+    },
+    {
+      "label": "390x844 final calculator has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "360x844 apparatus has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "360x844 prediction starts blank",
+      "passed": true
+    },
+    {
+      "label": "360x844 same current/time shows stronger right effect for 10ohm",
+      "passed": true
+    },
+    {
+      "label": "360x844 pair calculation is independently 200/400J",
+      "passed": true
+    },
+    {
+      "label": "360x844 qualitative experiment is not claimed to prove square law",
+      "passed": true
+    },
+    {
+      "label": "360x844 prediction feedback explains controlled quantity",
+      "passed": true
+    },
+    {
+      "label": "360x844 changing prediction immediately clears old verdict",
+      "passed": true
+    },
+    {
+      "label": "360x844 reset clears prediction and restores initial scene",
+      "passed": true
+    },
+    {
+      "label": "360x844 equal resistance pair counts right container only, 200/50J",
+      "passed": true
+    },
+    {
+      "label": "360x844 shunt is actually outside the sealed containers",
+      "passed": true
+    },
+    {
+      "label": "360x844 same R/time and different container currents are visible",
+      "passed": true
+    },
+    {
+      "label": "360x844 all apparatus labels stay within SVG",
+      "passed": true
+    },
+    {
+      "label": "360x844 initial 2A/5ohm/60s =1200J",
+      "passed": true
+    },
+    {
+      "label": "360x844 field remains focused before direct apply",
+      "passed": true
+    },
+    {
+      "label": "360x844 single unblurred apply halves current, heat becomes300J",
+      "passed": true
+    },
+    {
+      "label": "360x844 double time gives2400J",
+      "passed": true
+    },
+    {
+      "label": "360x844 calculation reset restores original time and current",
+      "passed": true
+    },
+    {
+      "label": "360x844 fixedI comparison begins with200J",
+      "passed": true
+    },
+    {
+      "label": "360x844 fixedI R5to10 gives400J",
+      "passed": true
+    },
+    {
+      "label": "360x844 constraint change explicitly establishes10V",
+      "passed": true
+    },
+    {
+      "label": "360x844 fixedU same10ohm gives100J",
+      "passed": true
+    },
+    {
+      "label": "360x844 fixedU R5 gives200J",
+      "passed": true
+    },
+    {
+      "label": "360x844 bank question text is preserved exactly",
+      "passed": true
+    },
+    {
+      "label": "360x844 10min explicitly becomes600s",
+      "passed": true
+    },
+    {
+      "label": "360x844 stove answer660000J and5A",
+      "passed": true
+    },
+    {
+      "label": "360x844 zero resistance rejected and old result kept",
+      "passed": true
+    },
+    {
+      "label": "360x844 missing time never uses a default",
+      "passed": true
+    },
+    {
+      "label": "360x844 final calculator has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "844x390 apparatus has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "label": "844x390 prediction starts blank",
+      "passed": true
+    },
+    {
+      "label": "844x390 same current/time shows stronger right effect for 10ohm",
+      "passed": true
+    },
+    {
+      "label": "844x390 pair calculation is independently 200/400J",
+      "passed": true
+    },
+    {
+      "label": "844x390 qualitative experiment is not claimed to prove square law",
+      "passed": true
+    },
+    {
+      "label": "844x390 prediction feedback explains controlled quantity",
+      "passed": true
+    },
+    {
+      "label": "844x390 changing prediction immediately clears old verdict",
+      "passed": true
+    },
+    {
+      "label": "844x390 reset clears prediction and restores initial scene",
+      "passed": true
+    },
+    {
+      "label": "844x390 equal resistance pair counts right container only, 200/50J",
+      "passed": true
+    },
+    {
+      "label": "844x390 shunt is actually outside the sealed containers",
+      "passed": true
+    },
+    {
+      "label": "844x390 same R/time and different container currents are visible",
+      "passed": true
+    },
+    {
+      "label": "844x390 all apparatus labels stay within SVG",
+      "passed": true
+    },
+    {
+      "label": "844x390 initial 2A/5ohm/60s =1200J",
+      "passed": true
+    },
+    {
+      "label": "844x390 field remains focused before direct apply",
+      "passed": true
+    },
+    {
+      "label": "844x390 single unblurred apply halves current, heat becomes300J",
+      "passed": true
+    },
+    {
+      "label": "844x390 double time gives2400J",
+      "passed": true
+    },
+    {
+      "label": "844x390 calculation reset restores original time and current",
+      "passed": true
+    },
+    {
+      "label": "844x390 fixedI comparison begins with200J",
+      "passed": true
+    },
+    {
+      "label": "844x390 fixedI R5to10 gives400J",
+      "passed": true
+    },
+    {
+      "label": "844x390 constraint change explicitly establishes10V",
+      "passed": true
+    },
+    {
+      "label": "844x390 fixedU same10ohm gives100J",
+      "passed": true
+    },
+    {
+      "label": "844x390 fixedU R5 gives200J",
+      "passed": true
+    },
+    {
+      "label": "844x390 bank question text is preserved exactly",
+      "passed": true
+    },
+    {
+      "label": "844x390 10min explicitly becomes600s",
+      "passed": true
+    },
+    {
+      "label": "844x390 stove answer660000J and5A",
+      "passed": true
+    },
+    {
+      "label": "844x390 zero resistance rejected and old result kept",
+      "passed": true
+    },
+    {
+      "label": "844x390 missing time never uses a default",
+      "passed": true
+    },
+    {
+      "label": "844x390 final calculator has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "0 API/non-GET requests",
+      "passed": true
+    },
+    {
+      "label": "0 page errors",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "cases": [
+    {
+      "group": "1366x1000",
+      "labels": [
+        {
+          "text": "电源（按给定电流调节）",
+          "inside": true
+        },
+        {
+          "text": "R₁ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₁ = 2A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₂ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₂ = 1A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₃=5Ω",
+          "inside": true
+        }
+      ],
+      "final": {
+        "ok": true,
+        "I": 5,
+        "U": 220,
+        "R": 44,
+        "seconds": 600,
+        "Q": 660000,
+        "mode": "U",
+        "time": 10,
+        "unit": "min"
+      }
+    },
+    {
+      "group": "820x1180",
+      "labels": [
+        {
+          "text": "电源（按给定电流调节）",
+          "inside": true
+        },
+        {
+          "text": "R₁ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₁ = 2A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₂ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₂ = 1A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₃=5Ω",
+          "inside": true
+        }
+      ],
+      "final": {
+        "ok": true,
+        "I": 5,
+        "U": 220,
+        "R": 44,
+        "seconds": 600,
+        "Q": 660000,
+        "mode": "U",
+        "time": 10,
+        "unit": "min"
+      }
+    },
+    {
+      "group": "390x844",
+      "labels": [
+        {
+          "text": "电源（按给定电流调节）",
+          "inside": true
+        },
+        {
+          "text": "R₁ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₁ = 2A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₂ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₂ = 1A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₃=5Ω",
+          "inside": true
+        }
+      ],
+      "final": {
+        "ok": true,
+        "I": 5,
+        "U": 220,
+        "R": 44,
+        "seconds": 600,
+        "Q": 660000,
+        "mode": "U",
+        "time": 10,
+        "unit": "min"
+      }
+    },
+    {
+      "group": "360x844",
+      "labels": [
+        {
+          "text": "电源（按给定电流调节）",
+          "inside": true
+        },
+        {
+          "text": "R₁ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₁ = 2A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₂ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₂ = 1A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₃=5Ω",
+          "inside": true
+        }
+      ],
+      "final": {
+        "ok": true,
+        "I": 5,
+        "U": 220,
+        "R": 44,
+        "seconds": 600,
+        "Q": 660000,
+        "mode": "U",
+        "time": 10,
+        "unit": "min"
+      }
+    },
+    {
+      "group": "844x390",
+      "labels": [
+        {
+          "text": "电源（按给定电流调节）",
+          "inside": true
+        },
+        {
+          "text": "R₁ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₁ = 2A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₂ = 5Ω",
+          "inside": true
+        },
+        {
+          "text": "通电后I₂ = 1A",
+          "inside": true
+        },
+        {
+          "text": "U形管",
+          "inside": true
+        },
+        {
+          "text": "R₃=5Ω",
+          "inside": true
+        }
+      ],
+      "final": {
+        "ok": true,
+        "I": 5,
+        "U": 220,
+        "R": 44,
+        "seconds": 600,
+        "Q": 660000,
+        "mode": "U",
+        "time": 10,
+        "unit": "min"
+      }
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "screenshots": [
+    "resistance-1366.png",
+    "current-1366.png",
+    "stove-1366.png",
+    "resistance-820.png",
+    "current-820.png",
+    "stove-820.png",
+    "resistance-390.png",
+    "current-390.png",
+    "stove-390.png"
+  ],
+  "browser": "151.0.7922.34",
+  "complete": true
+}

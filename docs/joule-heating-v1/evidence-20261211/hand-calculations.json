@@ -1,0 +1,71 @@
+{
+  "checks": 13,
+  "passed": 13,
+  "cases": [
+    {
+      "case": "2A 5ohm 60s",
+      "exact": "1200",
+      "expected": 1200
+    },
+    {
+      "case": "1A 5ohm 60s",
+      "exact": "300",
+      "expected": 300
+    },
+    {
+      "case": "2A 5ohm 120s",
+      "exact": "2400",
+      "expected": 2400
+    },
+    {
+      "case": "fixedI 5ohm",
+      "exact": "200",
+      "expected": 200
+    },
+    {
+      "case": "fixedI 10ohm",
+      "exact": "400",
+      "expected": 400
+    },
+    {
+      "case": "fixedU 5ohm",
+      "exact": "200",
+      "expected": 200
+    },
+    {
+      "case": "fixedU 10ohm",
+      "exact": "100",
+      "expected": 100
+    },
+    {
+      "case": "stove current",
+      "exact": "5",
+      "expected": 5
+    },
+    {
+      "case": "stove time",
+      "exact": "600",
+      "expected": 600
+    },
+    {
+      "case": "stove heat",
+      "exact": "660000",
+      "expected": 660000
+    },
+    {
+      "case": "p124 exercise1",
+      "exact": "480",
+      "expected": 480
+    },
+    {
+      "case": "external split",
+      "exact": "1",
+      "expected": 1
+    },
+    {
+      "case": "right container only",
+      "exact": "50",
+      "expected": 50
+    }
+  ]
+}
