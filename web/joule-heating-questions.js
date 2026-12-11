@@ -26,6 +26,8 @@
   const unitMap={A:['I',1],mA:['I',.001],安:['I',1],安培:['I',1],V:['U',1],伏:['U',1],伏特:['U',1],'Ω':['R',1],欧:['R',1],欧姆:['R',1],s:['t',1],秒:['t',1],秒钟:['t',1],min:['t',60],分钟:['t',60]};
   s=s.replace(/([+-]?(?:\d+(?:\.\d+)?|\.\d+))(mA|A|安培|安|V|伏特|伏|Ω|欧姆|欧|分钟|min|秒钟|秒|s)/g,(full,num,unit,at,whole)=>{
    const [kind,scale]=unitMap[unit],lead=whole.slice(Math.max(0,at-12),at),tail=whole.slice(at+full.length,at+full.length+12);
+   const places=(num.split('.')[1]||'').replace(/0+$/,'').length,allowed=kind==='I'&&unit==='mA'?0:kind==='R'||kind==='t'?2:3;
+   if(num.length>24||places>allowed)role='数值超过受支持精度或长度；不能先转换成0或舍入后再接受。';
    for(const [k,re]of [['I',/电流(?:为|是|=|约)?$/],['U',/电压(?:为|是|=|约)?$/],['R',/(?:电阻|阻值)(?:为|是|=|约)?$/],['t',/(?:时间)(?:为|是|=|约)?$/]])if(re.test(lead)&&k!==kind)role='数量单位与前面的物理量名称冲突。';
    if(/剩余|反应后|额定|消耗后/.test(lead+tail))role='不能把剩余量或过程后的值当作恒定通电条件。';
    if(values[kind])duplicate='同一物理量出现多个值，需先明确条件，不能忽略矛盾或额外约束。';values[kind]={value:Number(num)*scale,raw:Number(num),unit};return ' ';
@@ -42,7 +44,7 @@
   if(s)return fail(`无法核对条件或所问：“${s.slice(0,100)}”。请明确指定恒定电阻，不忽略此项。`);
   return {ok:true,p1:drive,p2:values.R.value,fixed:f};
  }
- function plan(text){const s=normalize(text),owned=s.startsWith('焦耳定律控制变量实验:')||/焦耳定律计算/.test(s)||(/(?:求|计算|多少).*(?:热量|焦耳)|产生多少热量/.test(s)&&/电阻|电炉|电流|通电|电动机/.test(s));if(!owned)return {owned:false};const p=parse(text);return {owned:true,ok:p.ok,subject:'物理',localOnly:true,kind:'extra',templateId:'jouleHeating',parse:{...p,templateId:'jouleHeating'}};}
+ function plan(text){const s=normalize(text),owned=s.startsWith('焦耳定律控制变量实验:')||/焦耳定律计算/.test(s)||(/(?:求|计算)[^，,。；;?？]{0,60}(?:热量|焦耳)|产生多少热量/.test(s)&&/电阻|电炉|电流|通电|电动机/.test(s));if(!owned)return {owned:false};const p=parse(text);return {owned:true,ok:p.ok,subject:'物理',localOnly:true,kind:'extra',templateId:'jouleHeating',parse:{...p,templateId:'jouleHeating'}};}
  function comparison(question,c){const p=parse(question);if(!p.ok||!c||!Array.isArray(c.params)||c.params.length!==2||!c.mode||Object.keys(c.mode).sort().join(',')!=='constraint,time,unit')return null;const f={...p.fixed,...c.mode};if(C.issue(...c.params,f))return null;return {params:[...c.params],mode:{constraint:f.constraint,time:f.time,unit:f.unit}};}
  const api={defaults,question,parse,plan,comparison};scope.MasterLabJouleQuestions=Object.freeze(api);if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
