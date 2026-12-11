@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-11",
+  "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+  "sourceTree": "c6f57b730eac0188c4008ea624c396c79af97226",
+  "mergedMaster": "148a92c6cca6ebcd56748a60a16aeaa3f811d617",
+  "mergeCommit": "7b69d0b4c73fed2b119411b8c6259726572bad01",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "node": "v24.22.1"
+  },
+  "browserRuns": [
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+      "channel": "msedge",
+      "started": "2026-12-11T02:15:05.981Z",
+      "finished": "2026-12-11T02:15:15.187Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "158.0.4370.61",
+      "passed": 136,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-review-20261210.cjs",
+      "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+      "channel": "msedge",
+      "started": "2026-12-11T02:15:09.017Z",
+      "finished": "2026-12-11T02:15:17.016Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "158.0.4370.61",
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-touch-submit.cjs",
+      "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+      "channel": "msedge",
+      "started": "2026-12-11T02:15:08.963Z",
+      "finished": "2026-12-11T02:15:15.912Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "158.0.4370.61",
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+      "channel": "chromium",
+      "started": "2026-12-11T02:15:07.721Z",
+      "finished": "2026-12-11T02:15:15.948Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "151.0.7922.34",
+      "passed": 136,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-review-20261210.cjs",
+      "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+      "channel": "chromium",
+      "started": "2026-12-11T02:15:07.843Z",
+      "finished": "2026-12-11T02:15:15.788Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "151.0.7922.34",
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    },
+    {
+      "command": "node docs/plasmolysis-ellipse-v1/checks/verify-touch-submit.cjs",
+      "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+      "channel": "chromium",
+      "started": "2026-12-11T02:15:08.840Z",
+      "finished": "2026-12-11T02:15:14.782Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "151.0.7922.34",
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "unreached": 0,
+      "apiRequests": 0
+    }
+  ],
+  "node": {
+    "tests": 1358,
+    "suites": 0,
+    "pass": 1358,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "plans": {
+    "candidateEqualsCleanMaster": true,
+    "total": 631,
+    "matchedStored": 630,
+    "failedStored": 1,
+    "exitCodeCandidate": 1,
+    "exitCodeMaster": 1,
+    "unreached": 0
+  },
+  "runtimePathsDifferentFromMaster": [
+    "web/announcements.json"
+  ],
+  "sourceFiles": [
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/index.html",
+      "gitBlobSHA256": "6d3f119cfb38c88942a771ffad70b7247ac0763d64762e902e2ce954331f34d9",
+      "executedWorkingFileSHA256": "6d3f119cfb38c88942a771ffad70b7247ac0763d64762e902e2ce954331f34d9"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/biology-preview.js",
+      "gitBlobSHA256": "e5a6c4c7973664548adb3666be51c3d62bda38c91cb4758278c32d607287896c",
+      "executedWorkingFileSHA256": "e5a6c4c7973664548adb3666be51c3d62bda38c91cb4758278c32d607287896c"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/ellipse-preview.js",
+      "gitBlobSHA256": "330f259f297c2c239cc3a90b04168791e3ecebc259d931c966a52b13756fb6e5",
+      "executedWorkingFileSHA256": "330f259f297c2c239cc3a90b04168791e3ecebc259d931c966a52b13756fb6e5"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/preview.js",
+      "gitBlobSHA256": "797beaa8ff384a6eda4dff7d6aa21528be4085c539fee9dfd6547c4b120cc67f",
+      "executedWorkingFileSHA256": "e4755c048567ecd161567762df35a1ea07149da9c681f0b860652fbd01d0669b"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/parameter-submit.js",
+      "gitBlobSHA256": "8da689b3db1a40b8837434126d847c4f8ce741b7fc84d38ef732eec910ca67f7",
+      "executedWorkingFileSHA256": "8da689b3db1a40b8837434126d847c4f8ce741b7fc84d38ef732eec910ca67f7"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/preview/preview.css",
+      "gitBlobSHA256": "555abdb274db7c1f12dd6b2613dbdddcf4a7bce6837438da77fe05a3bbec1740",
+      "executedWorkingFileSHA256": "555abdb274db7c1f12dd6b2613dbdddcf4a7bce6837438da77fe05a3bbec1740"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-preview.cjs",
+      "gitBlobSHA256": "3784a6ce39f94dd2d64e11aa4d8e7e1eccbf06da76bc44f3c6ed76b2768395a0",
+      "executedWorkingFileSHA256": "400da0896e50877d2b8f12159fbdd866bee48ee09a761cbc2db7074f688e4c80"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-review-20261210.cjs",
+      "gitBlobSHA256": "0d6efa63e55f3fc13912f15c0e1078d21a754da58920de6a1fc2fedb03585340",
+      "executedWorkingFileSHA256": "0d6efa63e55f3fc13912f15c0e1078d21a754da58920de6a1fc2fedb03585340"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-touch-submit.cjs",
+      "gitBlobSHA256": "bd8ff8454de44a5d4a6687ac8f3611fd58fe9a6b31ea1051b3b911f3774e5314",
+      "executedWorkingFileSHA256": "bd8ff8454de44a5d4a6687ac8f3611fd58fe9a6b31ea1051b3b911f3774e5314"
+    },
+    {
+      "file": "docs/plasmolysis-ellipse-v1/checks/verify-design.py",
+      "gitBlobSHA256": "1c0b6c0b0513a0023491e9f670934236e853819e1fbdb8ccdaf3657c3b30d3ec",
+      "executedWorkingFileSHA256": "a3ee297020f91a2af9c1563ad6c596bd620e3d1817e827f7eb90835fe889fe59"
+    },
+    {
+      "file": "web/styles.css",
+      "gitBlobSHA256": "f345409ab934309e9efdc6201b94ec8acf22d6f94e8b194b2163794f196be442",
+      "executedWorkingFileSHA256": "e60d6fca8dd1102463ede786c47dc9173bebba3700dc003ec211aad7cb48a40b"
+    }
+  ],
+  "files": [
+    {
+      "file": "biology-390.png",
+      "bytes": 92648,
+      "sha256": "007d099867f0e5c7e56603afa4198a33120119b46c25d60f64070370858bc0ea",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "chromium-original.json",
+      "bytes": 14309,
+      "sha256": "15f81e47b7535774b9dae7b4df1ea439054cfb35891c358bfbd28b47cd80833e"
+    },
+    {
+      "file": "chromium-review.json",
+      "bytes": 15908,
+      "sha256": "1e1e1ecf4fe2d6374f537f765f67d6d2a2c5124e1ac5a80cafaf053028c73941"
+    },
+    {
+      "file": "chromium-submit.json",
+      "bytes": 8523,
+      "sha256": "a2f38d2ac111902223c8d6e56386029c63e025b778bdd02cbe9eac42007f2c6f"
+    },
+    {
+      "file": "diagnosis.json",
+      "bytes": 36783,
+      "sha256": "1322c38bfbdb0481d271a80df82e80400a91ea5b91cc2903e058ec93224d86ef"
+    },
+    {
+      "file": "ellipse-390.png",
+      "bytes": 79179,
+      "sha256": "90aead3a0c4dc6f26d59a2dfdc504a50c4517ab3471196371677b093be554945",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "focus-390.png",
+      "bytes": 108543,
+      "sha256": "c3a32b45269a1fa769fd2084a5b08014e840d65c8892d34091205786838d81f7",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "independent-design.json",
+      "bytes": 929,
+      "sha256": "4a112f7787f22900aca586b2cf2647536e52510c90dc95109d199a78b310f70e"
+    },
+    {
+      "file": "merged-preview-announcement-history.json",
+      "bytes": 1776,
+      "sha256": "ab4583c63ab878cf56e1ac1dadd81e4173877dd2106e5517909198f75f47208a"
+    },
+    {
+      "file": "msedge-original.json",
+      "bytes": 14309,
+      "sha256": "cd54baaf5b4b230033dad6b4e4c909282828d8086996dda25b7ea110e4460dba"
+    },
+    {
+      "file": "msedge-review.json",
+      "bytes": 15906,
+      "sha256": "9d76d763b7b5e7a9e76cfccd92ece301f2f7bcb0362e29dd38c033c9ed823f12"
+    },
+    {
+      "file": "msedge-submit.json",
+      "bytes": 8523,
+      "sha256": "f6ba9ac70789050d64f2d8cdd531038cb46f9350a57ae0e883f15a256928e84c"
+    },
+    {
+      "file": "node-results.json",
+      "bytes": 494,
+      "sha256": "817d1b1553271a68d51b09dd6fd229a8797285d482d31d88f2b64975f595ee45"
+    },
+    {
+      "file": "objects-390.png",
+      "bytes": 109797,
+      "sha256": "84c50c8f0cec920edd51edec4bead2f38a5b439ae7a73dc41719a66551e9f866",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "plans-comparison.json",
+      "bytes": 2547,
+      "sha256": "44ac624a4ea5a9c85096fe36aa2eb61a52686e871ac7ef282d17e20aa9a9ceff"
+    },
+    {
+      "file": "records-empty-390.png",
+      "bytes": 74343,
+      "sha256": "085aee275aaa07166855f107f4772ed1bfb65ef17acf1d7407c5d62ef393035c",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "slider-1366.png",
+      "bytes": 176859,
+      "sha256": "8c533e87e47f29c81ed0fc134d5d3514362f72f186ca753688e42872a76967b9",
+      "width": 1366,
+      "height": 1000
+    },
+    {
+      "file": "slider-scene-390.png",
+      "bytes": 98225,
+      "sha256": "abc598375d85d27f0fd5ba241d90fdb0f2fe3df511cd6d5b89291e4b00d3c860",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "unblurred-apply-1366.png",
+      "bytes": 188447,
+      "sha256": "7c4237c28ccd68791fc071258d54ef128a5e807b1b2e5bafecf13f78322e902f",
+      "width": 1366,
+      "height": 1000
+    },
+    {
+      "file": "unblurred-apply-360.png",
+      "bytes": 69347,
+      "sha256": "d9291f2c5dc78f32c058c9427f40c84054c3626e5f6848aac23a0e9793b0488f",
+      "width": 360,
+      "height": 844
+    },
+    {
+      "file": "unblurred-apply-390.png",
+      "bytes": 72365,
+      "sha256": "3e162d19ba88c8c36c61927085fdf86033d54fd322ab284e69c325fa98cc4eae",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "validation-history.json",
+      "bytes": 1256,
+      "sha256": "98518192dd743d8d442c61e40ae874d3e640243830ca99a5f3204e55ee2ea746"
+    }
+  ],
+  "notExecuted": [
+    "physical device and software keyboard",
+    "Firefox/Safari",
+    "production entry/favorites/share/tutor/BFCache/fullscreen",
+    "real AI/live",
+    "deployment",
+    "CI/security scan"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "candidateRun": {
+    "sourceSHA": "2de626f1e1933cde5630f2ff118c1a0e301749ed",
+    "mode": "plans",
+    "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+    "started": "2026-12-11T02:15:54.264Z",
+    "finished": "2026-12-11T02:17:33.603Z",
+    "exitCode": 1,
+    "timeout": false,
+    "tapSummary": []
+  },
+  "masterRun": {
+    "sourceSHA": "148a92c6cca6ebcd56748a60a16aeaa3f811d617",
+    "mode": "plans",
+    "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+    "started": "2026-12-11T02:18:22.919Z",
+    "finished": "2026-12-11T02:20:02.718Z",
+    "exitCode": 1,
+    "timeout": false,
+    "tapSummary": []
+  },
+  "candidateEqualsCleanMaster": true,
+  "total": 631,
+  "local": 297,
+  "nonLocal": 334,
+  "bankHash": "939ff3938f0c9736",
+  "storedBankHash": "939ff3938f0c9736",
+  "completedComparison": 631,
+  "matchingStoredItems": 630,
+  "mismatchingStoredItems": 1,
+  "unreached": 0,
+  "differences": [
+    {
+      "index": 267,
+      "question": "解方程组 0.5x + y = 2，x − y = 1。",
+      "planHash": "ebb0d4d4eb430f4e",
+      "storedPlanHash": "ebb0d4d4eb430f4e",
+      "textHash": "94a491f04b14ec25",
+      "storedTextHash": "9218c1d5e5978d75",
+      "templateId": "linearSystem",
+      "render": {
+        "subject": "数学",
+        "template": "brake",
+        "p1": 2,
+        "p2": 1,
+        "sliders": [
+          2,
+          1
+        ],
+        "textHash": "94a491f04b14ec25",
+        "reasoning": "解题路径 4 / 4 加减消元 · 两直线交点 方程组的解 = 两直线交点 结果 交点 (2, 1)：x = 2，y = 1 1 已完成 列出方程组 ① 0.5x + y = 2；② x − y = 1 2 已完成 加减消元 ① + ②，消去 y：1.5x = 3，x = 2 3 已完成 求出另一个未知数 把 x = 2 代入①，得 y = 1 4 当前步骤 图像解释 两条直线交于点 (2, 1)，方程组的解就是交点的坐标",
+        "errors": []
+      }
+    }
+  ],
+  "storedSnapshotSHA256": "8aeba7ad2ec0899b521499fc7f83eb7a8c196f13d5b496dd4c5e9f05b0ec800f",
+  "candidateSnapshotSHA256": "5f5f81039a6a3fb85b3c7c826d18b344cdfb5c7e406a53b2fc63cd623b12b248",
+  "masterSnapshotSHA256": "5f5f81039a6a3fb85b3c7c826d18b344cdfb5c7e406a53b2fc63cd623b12b248",
+  "note": "Script output snapshot is written before its built-in retry; both final stderr logs still report exactly #267 after retry. No --write or baseline modification."
+}

@@ -1,0 +1,1455 @@
+[
+  {
+    "run": "diagnostic3",
+    "variant": "native-fill",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "c",
+      "value": "9.99"
+    },
+    "after": {
+      "active": "",
+      "result": "9.99",
+      "events": [
+        {
+          "type": "focusin",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "input",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "c"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "mousedown",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "change",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "mouseup",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "submit",
+          "target": "f",
+          "text": "",
+          "prevented": true,
+          "active": ""
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic3",
+    "variant": "native-type",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "c",
+      "value": "9.99"
+    },
+    "after": {
+      "active": "",
+      "result": "9.99",
+      "events": [
+        {
+          "type": "focusin",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "input",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "c"
+        },
+        {
+          "type": "input",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "c"
+        },
+        {
+          "type": "input",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "c"
+        },
+        {
+          "type": "input",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "c"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "mousedown",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": "c"
+        },
+        {
+          "type": "change",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "c",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "mouseup",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "text": "搴旂敤鍙傛暟",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "submit",
+          "target": "f",
+          "text": "",
+          "prevented": true,
+          "active": ""
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic3",
+    "variant": "app-change-fill",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "point",
+        "probe": 18,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 9.99,
+        "axis": "x",
+        "dragTarget": "point",
+        "probe": 18,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "9.99"
+      },
+      "events": [
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "mousedown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "change",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "mouseup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "submit",
+          "target": "ellipse-parameters",
+          "text": "",
+          "prevented": true,
+          "active": ""
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic3",
+    "variant": "app-change-type",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "point",
+        "probe": 18,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 9.99,
+        "axis": "x",
+        "dragTarget": "point",
+        "probe": 18,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "9.99"
+      },
+      "events": [
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "mousedown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "change",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "mouseup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "submit",
+          "target": "ellipse-parameters",
+          "text": "",
+          "prevented": true,
+          "active": ""
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic3",
+    "variant": "app-drag-fill",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "events": [
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "F₂ 焦点",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic3",
+    "variant": "app-drag-type",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 9.99,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "9.99"
+      },
+      "events": [
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "F₂ 焦点",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "mousedown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "change",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "mouseup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "submit",
+          "target": "ellipse-parameters",
+          "text": "",
+          "prevented": true,
+          "active": ""
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic4",
+    "variant": "app-drag-fill",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "events": [
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "F₂ 焦点",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic4",
+    "variant": "app-drag-type",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 9.99,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "9.99"
+      },
+      "events": [
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "F₂ 焦点",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "mousedown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "change",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "mouseup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "submit",
+          "target": "ellipse-parameters",
+          "text": "",
+          "prevented": true,
+          "active": ""
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic4",
+    "variant": "app-drag-fill-frame",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "events": [
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "F₂ 焦点",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic4",
+    "variant": "app-drag-fill-delay150",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 9.99,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "9.99"
+      },
+      "events": [
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "F₂ 焦点",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "mousedown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "change",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "mouseup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "submit",
+          "target": "ellipse-parameters",
+          "text": "",
+          "prevented": true,
+          "active": ""
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  },
+  {
+    "run": "diagnostic4",
+    "variant": "app-drag-fill-delay600",
+    "sourceSHA": "cd401c03d4c7aabc830a094d0ca7c48892eb9c7e",
+    "before": {
+      "active": "semi-focus",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 6.92,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "6.92"
+      },
+      "value": "9.99"
+    },
+    "after": {
+      "active": "",
+      "state": {
+        "step": 0,
+        "kind": "rope",
+        "a": 10,
+        "c": 9.99,
+        "axis": "x",
+        "dragTarget": "focus",
+        "probe": 0,
+        "trace": false,
+        "error": "",
+        "draftA": "10",
+        "draftC": "9.99"
+      },
+      "events": [
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "F₂ 焦点",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "input",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "composing": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerdown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchstart",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "pointerup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "touchend",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "mousedown",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": "semi-focus"
+        },
+        {
+          "type": "change",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "semi-focus",
+          "text": "",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusin",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "mouseup",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "click",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "focusout",
+          "target": "BUTTON",
+          "text": "应用参数",
+          "prevented": false,
+          "active": ""
+        },
+        {
+          "type": "submit",
+          "target": "ellipse-parameters",
+          "text": "",
+          "prevented": true,
+          "active": ""
+        }
+      ]
+    },
+    "note": "Temporary independent diagnostic, not final regression; native form has novalidate, same fixed value. Timed variants are diagnosis only, never the fix."
+  }
+]
