@@ -4,7 +4,7 @@ const fs=require('node:fs/promises'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'../../..');
 const out=process.env.PE_QA_OUTPUT||path.join(root,'artifacts/pe-review-20261210');
-const report={sourceSHA:process.env.PE_SOURCE_SHA||'working-tree',channel:process.env.BROWSER_CHANNEL||'msedge',plannedChecks:74,checks:[],failures:[],cases:[],requests:[],errors:[],screenshots:[],fatal:null};
+const report={sourceSHA:process.env.PE_SOURCE_SHA||'working-tree',channel:process.env.BROWSER_CHANNEL||'msedge',plannedChecks:80,checks:[],failures:[],cases:[],requests:[],errors:[],screenshots:[],fatal:null};
 function check(value,label){report.checks.push({label,passed:!!value});if(!value)report.failures.push(label);console.log(value?'PASS':'FAIL',label);}
 const server=createServer(async(req,res)=>{
  if(req.method!=='GET'||req.url.startsWith('/api/')){report.requests.push({method:req.method,path:req.url});res.writeHead(503).end();return;}
@@ -92,11 +92,14 @@ async function run(){
     await p.screenshot({path:path.join(out,`focus-${width}.png`)});report.screenshots.push(`focus-${width}.png`);
     // Restore overlap through actual controls and move M instead of F2.
     await p.locator('#semi-focus').fill('9.99');
-    // Commit the native numeric edit before activating its normal submit button.
-    await p.locator('#semi-focus').press('Tab');
+    // No Tab, blur, delay or internal setter before the normal touch button.
+    check(await p.locator('#semi-focus').evaluate(el=>document.activeElement===el),group+' numeric edit remains focused immediately before apply');
+    await p.evaluate(()=>{window.reviewSubmits=0;document.addEventListener('submit',()=>{window.reviewSubmits++;});});
     details.restoration={inputA:await p.locator('#semi-major').inputValue(),inputC:await p.locator('#semi-focus').inputValue()};
     await tap('#ellipse-parameters button');
     await p.waitForFunction(()=>PE_Preview.state().ellipse.c===9.99);
+    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    check(await p.evaluate(()=>window.reviewSubmits===1),group+' unblurred apply submits exactly once');
     details.restoration.afterSubmit=await p.evaluate(()=>PE_Preview.state().ellipse);
     check(details.restoration.afterSubmit.c===9.99,group+' normal apply restores extreme overlap before point test');
     await tap('[data-math-drag="point"]');details.restoration.afterSelection=await p.evaluate(()=>PE_Preview.state().ellipse);await p.locator('#ellipse-svg').scrollIntoViewIfNeeded();
