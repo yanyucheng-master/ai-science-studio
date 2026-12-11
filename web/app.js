@@ -8789,6 +8789,8 @@ async function generateExperiment(options = {}) {
   clearReasoningTimers();
   let question = String(options.questionOverride ?? $("#questionInput").value).trim();
   let displayQuestion = String(options.displayQuestion ?? question).trim();
+  const jouleFavorite = options.shared ? null : state.joulePendingFavorite;
+  state.joulePendingFavorite = null;
   if (!question) {
     showToast("请先输入一道理科题目");
     return;
@@ -8904,7 +8906,7 @@ async function buildLocalExperiment(plan, displayQuestion, options, phonePage) {
     genericParse = plan.parse;
     if (genericParse.templateId === "jouleHeating") {
       window.MasterLabJoule?.clear();
-      const pending = state.joulePendingFavorite;
+      const pending = jouleFavorite;
       const comparison = pending?.question === displayQuestion ? window.MasterLabJouleQuestions.comparison(displayQuestion, pending.comparison) : null;
       state.joulePendingFavorite = null;
       if (comparison) genericParse = {...genericParse,p1:comparison.params[0],p2:comparison.params[1],fixed:{...genericParse.fixed,...comparison.mode}};
