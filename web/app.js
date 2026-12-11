@@ -8841,7 +8841,7 @@ async function generateExperiment(options = {}) {
   button.classList.add("loading");
   $("span", button).textContent = "生成中";
   try {
-    return await buildLocalExperiment(plan, displayQuestion, options, phonePage);
+    return await buildLocalExperiment(plan, displayQuestion, options, phonePage, jouleFavorite);
   } finally {
     button.classList.remove("loading");
     $("span", button).textContent = "生成实验";
@@ -8849,7 +8849,7 @@ async function generateExperiment(options = {}) {
   }
 }
 
-async function buildLocalExperiment(plan, displayQuestion, options, phonePage) {
+async function buildLocalExperiment(plan, displayQuestion, options, phonePage, jouleFavorite = null) {
   const detected = plan.subject;
   window.MasterLabPhotosynthesisLearning?.clear(elements.genericPhysicsVisual);
   // A prompt can switch subjects without clicking a subject tab. Save the
