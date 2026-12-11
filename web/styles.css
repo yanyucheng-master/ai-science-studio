@@ -3849,9 +3849,178 @@ body.ai-tutor-route .ai-tutor-messages { min-height: 360px; max-height: calc(100
   margin-bottom: 8px;
 }
 
-/* 手机端不展示个人密钥配置，只保留公益 AI */
+/* 模型弹窗：选中“我的模型”里的一项时显示平台、密钥尾号和编辑 / 删除 */
+.public-ai-custom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 6px 6px 6px 10px;
+  color: #526987;
+  font-size: 12px;
+  border-radius: 10px;
+  background: #f1f5fc;
+}
+
+.public-ai-custom[hidden] {
+  display: none;
+}
+
+.public-ai-custom span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.public-ai-custom button {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  color: #2057d9;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #d8e2f1;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.public-ai-custom #publicAiCustomDelete {
+  color: #b42318;
+}
+
+/* 添加 / 编辑模型（叠在模型弹窗上） */
+.custom-model-dialog {
+  width: min(520px, calc(100vw - 32px));
+}
+
+.custom-model-dialog h2 {
+  margin-bottom: 20px;
+}
+
+.custom-model-dialog .api-key-select,
+.custom-model-dialog .menu-select,
+.custom-model-field {
+  margin-bottom: 18px;
+}
+
+.custom-model-field[hidden] {
+  display: none;
+}
+
+.custom-model-dialog .custom-model-note {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.custom-model-key-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.custom-model-key {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.custom-model-key .api-key-input {
+  padding-right: 44px;
+}
+
+.custom-model-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #71829f;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.custom-model-eye svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.custom-model-eye .eye-open,
+.custom-model-eye[aria-pressed="true"] .eye-closed {
+  display: none;
+}
+
+.custom-model-eye[aria-pressed="true"] .eye-open {
+  display: block;
+}
+
+.custom-model-test {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  color: #1c2d4d;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #d5e0f1;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.custom-model-test:disabled {
+  color: #8796ad;
+  cursor: progress;
+}
+
+.custom-model-dialog .api-key-input[aria-invalid="true"],
+.custom-model-dialog select[aria-invalid="true"] + .menu-select .menu-select-trigger {
+  border-color: #e0786a;
+}
+
+.custom-model-dialog .menu-select.is-placeholder .menu-select-value {
+  color: #98a6ba;
+}
+
+.custom-model-dialog .api-key-status {
+  margin-top: 14px;
+}
+
+.custom-model-dialog .api-key-status:empty {
+  display: none;
+}
+
+.api-key-modal .api-key-status.is-warn {
+  color: #8a5a00;
+  background: #fff7e6;
+}
+
+/* 下拉列表（menu-select）按弹窗的滚动区域裁切：窗口够高时让弹窗不裁切，列表可伸出弹窗完整显示 */
+@media (min-width: 641px) and (min-height: 480px) {
+  #publicAiDialog { overflow: visible; }
+}
+
+@media (min-width: 641px) and (min-height: 720px) {
+  #customModelDialog { overflow: visible; }
+}
+
+/* 手机端不展示个人模型配置，只保留公益 AI（与原来一样只有一个按钮） */
 @media (max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  #publicAiPersonal { display: none; }
+  #publicAiCancel { display: none; }
   .public-ai-dialog .api-key-actions { grid-template-columns: 1fr; }
 }
 

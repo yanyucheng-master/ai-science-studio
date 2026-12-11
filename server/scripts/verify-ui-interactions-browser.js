@@ -152,21 +152,21 @@ async function ui02(viewport,variant,options){
   await page.locator('#timeline').fill('50');
   await page.evaluate(()=>pauseExperiment());
   const before=await snapshot(page);
-  // 个人密钥弹窗：右键 AI 导师标识打开（.modal-backdrop.show）
+  // 模型弹窗（2026-12-11 起个人密钥并入）：右键 AI 导师标识打开（dialog[open]）
   await page.locator('.mentor-mark').first().dispatchEvent('contextmenu');
-  await page.waitForSelector('#apiKeyModal.show');await page.waitForTimeout(80);
+  await page.waitForSelector('#publicAiDialog[open]');await page.waitForTimeout(80);
   for(const focus of ['close-button','body']){
-    if(focus==='body')await blur(page);else await page.locator('#apiKeyModalClose').focus();
+    if(focus==='body')await blur(page);else await page.locator('#publicAiClose').focus();
     for(const key of GUARDED_KEYS){
       await page.keyboard.press(key);
       const now=await snapshot(page);
-      check(JSON.stringify(now)===JSON.stringify(before),`${variant} UI-02 个人密钥弹窗打开（焦点 ${focus}）时按 ${key}：实验状态不变、命令面板与快捷键一览不弹出`,{before,now});
+      check(JSON.stringify(now)===JSON.stringify(before),`${variant} UI-02 模型弹窗打开（焦点 ${focus}）时按 ${key}：实验状态不变、命令面板与快捷键一览不弹出`,{before,now});
     }
-    check(await page.locator('#apiKeyModal.show').count()===1,`${variant} UI-02 按键后个人密钥弹窗仍打开（焦点 ${focus}）`);
+    check(await page.locator('#publicAiDialog[open]').count()===1,`${variant} UI-02 按键后模型弹窗仍打开（焦点 ${focus}）`);
   }
   if(variant==='desktop')await shot(page,'ui-02-after-key-modal-shortcuts');
-  await page.locator('#apiKeyModalClose').click();
-  await page.waitForSelector('#apiKeyModal:not(.show)',{state:'attached'});
+  await page.locator('#publicAiClose').click();
+  await page.waitForSelector('#publicAiDialog:not([open])',{state:'attached'});
   await blur(page);
   await page.keyboard.press(']');
   check(await page.evaluate(()=>state.playbackRate)===1.5,`${variant} UI-02 关闭弹窗后 ] 恢复提速`);
@@ -406,8 +406,8 @@ async function viewports(){
     const {context,page,errors}=await fresh({width,height,mobile});
     await generate(page,await page.evaluate(()=>SUBJECTS['物理'].question));
     await page.locator('#playbackButton').click();
-    await page.locator('.mentor-mark').first().dispatchEvent('contextmenu');await page.waitForSelector('#apiKeyModal.show');
-    await page.keyboard.press('Escape');await page.waitForSelector('#apiKeyModal:not(.show)',{state:'attached'});
+    await page.locator('.mentor-mark').first().dispatchEvent('contextmenu');await page.waitForSelector('#publicAiDialog[open]');
+    await page.keyboard.press('Escape');await page.waitForSelector('#publicAiDialog:not([open])',{state:'attached'});
     await openPalette(page);await page.keyboard.press('Escape');
     const audit=await page.evaluate(()=>{
       const ids=[...document.querySelectorAll('[id]')].map(n=>n.id);const dup=[...new Set(ids.filter((id,i)=>ids.indexOf(id)!==i))];

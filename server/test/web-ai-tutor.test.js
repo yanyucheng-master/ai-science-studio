@@ -16,13 +16,19 @@ const answer = {
 const input = { responseLevel: 'steps' };
 const thinking = { thinking: true, timeoutMs: 1000, maxTokens: 16000 };
 
+// Personal-model settings live in a real in-memory store; the legacy DeepSeek key
+// (masterLab.deepseekApiKey = 'test-only' unless noKey) is migrated into it on first read.
+const MODEL_KEYS = new Set(['masterLab.customAiModels.v1', 'masterLab.activeAiModel.v1', 'masterLab.kimiApiKey', 'masterLab.personalAiModel']);
+
 function loadTutor(fetchImpl = () => { throw new Error('Unexpected network request'); }, options = {}) {
   const node = { addEventListener() {}, before() {} };
+  const models = new Map(Object.entries(options.models || {}));
   const sandbox = {
     document: { body: { append() {} }, querySelector: () => node, querySelectorAll: () => [], createComment: () => ({}), addEventListener() {} },
-    localStorage: { getItem: key => key === 'masterLab.deepseekApiKey' ? options.noKey ? null : 'test-only' : options.savedStore || null,
-      setItem: key => { if (key === 'masterLab.deepseekApiKey') options.noKey = false; },
-      removeItem: key => { if (key === 'masterLab.deepseekApiKey') options.noKey = true; } },
+    localStorage: { getItem: key => key === 'masterLab.deepseekApiKey' ? options.noKey ? null : 'test-only'
+      : MODEL_KEYS.has(key) ? models.get(key) ?? null : options.savedStore || null,
+      setItem: (key, value) => { if (key === 'masterLab.deepseekApiKey') options.noKey = false; else if (MODEL_KEYS.has(key)) models.set(key, String(value)); },
+      removeItem: key => { if (key === 'masterLab.deepseekApiKey') options.noKey = true; else models.delete(key); } },
     AbortController, TextDecoder, TextEncoder, Response, fetch: fetchImpl, setTimeout, clearTimeout,
     location: { hostname: options.hostname || 'localhost' }, addEventListener() {}
   };
@@ -403,7 +409,8 @@ test('web: personal key takes priority, then clearing it restores the default ro
   assert.equal(direct.model, 'deepseek-flash');
   assert.equal(direct.thinking.type, 'enabled');
   assert.equal(direct.reasoning_effort, 'high');
-  tutor.updatePersonalSettings([['masterLab.deepseekApiKey', null]]);
+  // Deleting the active personal model returns to the public gateway.
+  tutor.updatePersonalSettings([['masterLab.customAiModels.v1', null], ['masterLab.activeAiModel.v1', null]]);
   await tutor.apiRequest('/api/v1/tutor/chat', input, 1000);
   assert.equal(calls.length, 2);
   assert.match(calls[1].url, /masterlab-harmony-ai-2026/);

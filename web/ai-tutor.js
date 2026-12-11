@@ -9,23 +9,41 @@
   const DEEPSEEK_MODEL = "deepseek-flash";
   const DEEPSEEK_MODEL_LABEL = "DeepSeek V4.1 Flash";
   const PUBLIC_KIMI_MODEL = "kimi-k3.1-pro-highspeed";
-  const PERSONAL_MODEL_STORAGE = "masterLab.personalAiModel";
-  const PERSONAL_MODELS = Object.freeze({
-    [DEEPSEEK_MODEL]: Object.freeze({
-      id: DEEPSEEK_MODEL, label: DEEPSEEK_MODEL_LABEL, provider: "DeepSeek",
-      baseUrl: DEEPSEEK_BASE_URL, keyStorage: "masterLab.deepseekApiKey", source: "deepseek-browser"
-    }),
-    "kimi-k3.1-pro": Object.freeze({
-      id: "kimi-k3.1-pro", label: "Kimi K3.1 Pro", provider: "Kimi",
-      baseUrl: "https://api.moonshot.cn/v1", keyStorage: "masterLab.kimiApiKey", source: "kimi-browser"
-    }),
-    // 官方名称与 API 模型 ID：Kimi K3.1 Pro Highspeed / kimi-k3.1-pro-highspeed，与 K3.1 Pro 共用同一 Kimi 密钥
-    "kimi-k3.1-pro-highspeed": Object.freeze({
-      id: "kimi-k3.1-pro-highspeed", label: "Kimi K3.1 Pro Highspeed", provider: "Kimi",
-      baseUrl: "https://api.moonshot.cn/v1", keyStorage: "masterLab.kimiApiKey", source: "kimi-browser"
-    })
+  const PUBLIC_KIMI_LABEL = "Kimi K3.1 Pro Highspeed";
+  // 个人模型（2026-12-11 起）：用户自己添加的 OpenAI 兼容模型，可以添加多个。密钥只存在本机浏览器，
+  // 请求由浏览器直连平台，不经过网关。供应商只列 2026-12-11 从公网页面实测允许网页直接调用（跨域放行）的平台；
+  // 智谱、火山方舟、腾讯混元、OpenAI 官方接口当时不放行，用户仍可选“自定义”填地址自行测试。
+  const MODEL_PROVIDERS = Object.freeze([
+    { id: "deepseek", name: "DeepSeek", short: "DeepSeek", baseUrl: DEEPSEEK_BASE_URL, example: DEEPSEEK_MODEL },
+    { id: "kimi", name: "Kimi（月之暗面）", short: "Kimi", baseUrl: "https://api.moonshot.cn/v1", example: PUBLIC_KIMI_MODEL },
+    { id: "qwen", name: "通义千问（阿里云百炼）", short: "通义千问", baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1" },
+    { id: "siliconflow", name: "硅基流动", short: "硅基流动", baseUrl: "https://api.siliconflow.cn/v1" },
+    { id: "qianfan", name: "百度千帆", short: "百度千帆", baseUrl: "https://qianfan.baidubce.com/v2" },
+    { id: "minimax", name: "MiniMax", short: "MiniMax", baseUrl: "https://api.minimaxi.com/v1" },
+    { id: "stepfun", name: "阶跃星辰", short: "阶跃星辰", baseUrl: "https://api.stepfun.com/v1" },
+    { id: "openrouter", name: "OpenRouter", short: "OpenRouter", baseUrl: "https://openrouter.ai/api/v1" },
+    { id: "gemini", name: "Google Gemini", short: "Gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai" },
+    { id: "xai", name: "xAI", short: "xAI", baseUrl: "https://api.x.ai/v1" },
+    { id: "mistral", name: "Mistral", short: "Mistral", baseUrl: "https://api.mistral.ai/v1" },
+    { id: "groq", name: "Groq", short: "Groq", baseUrl: "https://api.groq.com/openai/v1" },
+    { id: "custom", name: "自定义（填写 Base URL）", short: "", baseUrl: "" }
+  ].map(item => Object.freeze(item)));
+  const CUSTOM_PROVIDER = "custom";
+  const CUSTOM_MODELS_STORAGE = "masterLab.customAiModels.v1";
+  const ACTIVE_MODEL_STORAGE = "masterLab.activeAiModel.v1";
+  const MAX_CUSTOM_MODELS = 20;
+  const ADD_MODEL_VALUE = "__add_model__";
+  // 2026-12-11 前的个人密钥（每个平台一把密钥 + 当前模型）：读取时迁移成个人模型后删除
+  const LEGACY_STORAGE = Object.freeze({
+    deepseekKey: "masterLab.deepseekApiKey", kimiKey: "masterLab.kimiApiKey", model: "masterLab.personalAiModel"
   });
-  const isKimiModel = model => model?.provider === "Kimi";
+  // 原来固定提供的三个个人模型：名称与请求参数保持不变
+  const KNOWN_MODELS = Object.freeze({
+    "deepseek/deepseek-flash": DEEPSEEK_MODEL_LABEL,
+    "kimi/kimi-k3.1-pro": "Kimi K3.1 Pro",
+    "kimi/kimi-k3.1-pro-highspeed": PUBLIC_KIMI_LABEL
+  });
+  const isKimiModel = model => model?.profile === "kimi";
   const CHAT_TIMEOUT_MS = 540000;
   const GENERATE_TIMEOUT_MS = 540000;
   const COLD_START_NOTICE_MS = 10000;
@@ -127,11 +145,17 @@
     followLatest: true,
     composing: false,
     viewReturnFocus: null,
-    apiKeyReturnFocus: null,
-    apiKeyEnterTutor: false,
     publicTutorModel: "",
     publicAiEnterTutor: false,
     publicAiAvailabilityRequest: null,
+    modelDialogPhone: false,
+    modelSelection: "",
+    modelDeleteArmed: "",
+    modelDeleteTimer: null,
+    customModelEditing: "",
+    customModelTest: null,
+    // 本页面内已确认只接受基础参数的个人模型（见 personalRequestBody）
+    compatModels: new Set(),
     followHost: true,
     responseMode: "auto",
     hintMode: false,
@@ -196,14 +220,24 @@
     publicAiOffer: document.querySelector("#publicAiOffer"),
     publicAiStatus: document.querySelector("#publicAiStatus"),
     publicAiApply: document.querySelector("#publicAiApply"),
-    apiKeyModal: document.querySelector("#apiKeyModal"),
-    apiKeyInput: document.querySelector("#apiKeyInput"),
-    apiKeyModelSelect: document.querySelector("#apiKeyModelSelect"),
-    apiKeyInputLabel: document.querySelector("#apiKeyInputLabel"),
-    apiKeyStatus: document.querySelector("#apiKeyStatus"),
-    apiKeySave: document.querySelector("#apiKeySaveButton"),
-    apiKeyClear: document.querySelector("#apiKeyClearButton"),
-    apiKeyClose: document.querySelector("#apiKeyModalClose")
+    publicAiTitle: document.querySelector("#publicAiTitle"),
+    publicAiHint: document.querySelector("#publicAiHint"),
+    publicAiCustomTools: document.querySelector("#publicAiCustomTools"),
+    publicAiCustomInfo: document.querySelector("#publicAiCustomInfo"),
+    publicAiCustomEdit: document.querySelector("#publicAiCustomEdit"),
+    publicAiCustomDelete: document.querySelector("#publicAiCustomDelete"),
+    customModelDialog: document.querySelector("#customModelDialog"),
+    customModelForm: document.querySelector("#customModelForm"),
+    customModelTitle: document.querySelector("#customModelTitle"),
+    customModelProvider: document.querySelector("#customModelProvider"),
+    customModelBaseUrlField: document.querySelector("#customModelBaseUrlField"),
+    customModelBaseUrl: document.querySelector("#customModelBaseUrl"),
+    customModelKey: document.querySelector("#customModelKey"),
+    customModelKeyToggle: document.querySelector("#customModelKeyToggle"),
+    customModelTest: document.querySelector("#customModelTest"),
+    customModelName: document.querySelector("#customModelName"),
+    customModelOptions: document.querySelector("#customModelOptions"),
+    customModelStatus: document.querySelector("#customModelStatus")
   };
 
   if (!elements.workspace || !elements.messages || !elements.form) {
@@ -587,8 +621,8 @@
   function errorMessage(error) {
     const code = error?.code || error?.message;
     const messages = {
-      AI_NOT_CONFIGURED: "公益 AI 暂不可用，可稍后重试，或在个人密钥中配置自己的 API Key。",
-      AI_AUTH_FAILED: "AI 密钥无效或无权使用模型；如已配置个人密钥，请核对模型与对应平台的密钥。",
+      AI_NOT_CONFIGURED: "公益 AI 暂不可用，可稍后重试，或在“AI 模型”里添加自己的模型。",
+      AI_AUTH_FAILED: "AI 密钥无效或无权使用模型；如已添加自己的模型，请在“AI 模型”里核对模型名称与密钥。",
       AI_RATE_LIMITED: "AI 请求较多，请稍后再试。",
       RATE_LIMITED: "AI 请求较多，请稍后再试。",
       BODY_TOO_LARGE: "题目或对话内容过长，请精简本次提问或清空对话后重试。",
@@ -611,24 +645,127 @@
       : message;
   }
 
-  function personalModel(id) {
-    return Object.hasOwn(PERSONAL_MODELS, id) ? PERSONAL_MODELS[id] : PERSONAL_MODELS[DEEPSEEK_MODEL];
-  }
+  // ---------- 个人模型：存储 ----------
+  const providerById = id => MODEL_PROVIDERS.find(item => item.id === id) || null;
+  const validApiKey = value => typeof value === "string" && /^[\x21-\x7e]{8,512}$/.test(value);
+  const validModelName = value => typeof value === "string" && /^[^\s"'<>`\\]{1,200}$/.test(value);
 
-  function readStoredModel() {
+  function normalizeBaseUrl(value) {
+    let url;
     try {
-      return personalModel(localStorage.getItem(PERSONAL_MODEL_STORAGE));
-    } catch {
-      return personalModel(DEEPSEEK_MODEL);
-    }
-  }
-
-  function readStoredApiKey(model = readStoredModel()) {
-    try {
-      return String(localStorage.getItem(model.keyStorage) || "").trim();
+      url = new URL(String(value || "").trim());
     } catch {
       return "";
     }
+    if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) return "";
+    // 允许粘贴完整接口地址：去掉末尾的 /chat/completions
+    const path = url.pathname.replace(/\/+$/, "").replace(/\/chat\/completions$/i, "").replace(/\/+$/, "");
+    return `${url.origin}${path}`;
+  }
+
+  function newModelId() {
+    return `m-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  function cleanModelEntry(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const provider = providerById(raw.provider);
+    if (!provider) return null;
+    const baseUrl = provider.id === CUSTOM_PROVIDER ? normalizeBaseUrl(raw.baseUrl) : provider.baseUrl;
+    const model = typeof raw.model === "string" ? raw.model.trim() : "";
+    const apiKey = typeof raw.apiKey === "string" ? raw.apiKey.trim() : "";
+    const id = typeof raw.id === "string" && /^m-[a-z0-9]{4,24}$/.test(raw.id) ? raw.id : "";
+    if (!id || !baseUrl || !validModelName(model) || !validApiKey(apiKey)) return null;
+    return { id, provider: provider.id, baseUrl, model, apiKey };
+  }
+
+  function readModelStore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CUSTOM_MODELS_STORAGE) || "null");
+      const list = Array.isArray(raw) ? raw.map(cleanModelEntry).filter(Boolean).slice(0, MAX_CUSTOM_MODELS) : [];
+      const active = String(localStorage.getItem(ACTIVE_MODEL_STORAGE) || "");
+      return { list, active: list.some(item => item.id === active) ? active : "" };
+    } catch {
+      return { list: [], active: "" };
+    }
+  }
+
+  function writeModelStore(store, extra = []) {
+    return updatePersonalSettings([
+      [CUSTOM_MODELS_STORAGE, store.list.length ? JSON.stringify(store.list) : null],
+      [ACTIVE_MODEL_STORAGE, store.active || null],
+      ...extra
+    ]);
+  }
+
+  // 旧版个人密钥 → 个人模型。保留原来的当前模型；迁移成功后删除旧键，避免删掉模型后密钥仍留在本机。
+  function migrateLegacyKeys(store) {
+    let deepseekKey = "";
+    let kimiKey = "";
+    let legacyModel = "";
+    try {
+      deepseekKey = String(localStorage.getItem(LEGACY_STORAGE.deepseekKey) || "").trim();
+      kimiKey = String(localStorage.getItem(LEGACY_STORAGE.kimiKey) || "").trim();
+      legacyModel = String(localStorage.getItem(LEGACY_STORAGE.model) || "");
+    } catch {
+      return store;
+    }
+    if (!deepseekKey && !kimiKey && !legacyModel) return store;
+    const next = { list: [...store.list], active: store.active };
+    const adopt = (providerId, model, apiKey, wasActive) => {
+      if (!validApiKey(apiKey)) return;
+      let entry = next.list.find(item => item.provider === providerId && item.model === model && item.apiKey === apiKey);
+      if (!entry && next.list.length < MAX_CUSTOM_MODELS) {
+        entry = { id: newModelId(), provider: providerId, baseUrl: providerById(providerId).baseUrl, model, apiKey };
+        next.list.push(entry);
+      }
+      if (entry && wasActive && !next.active) next.active = entry.id;
+    };
+    const legacyKimi = ["kimi-k3.1-pro", PUBLIC_KIMI_MODEL].includes(legacyModel) ? legacyModel : "";
+    adopt("deepseek", DEEPSEEK_MODEL, deepseekKey, !legacyKimi);
+    adopt("kimi", legacyKimi || PUBLIC_KIMI_MODEL, kimiKey, Boolean(legacyKimi));
+    // 写入失败（存储只读）时仍按旧密钥使用本次结果，旧键保留，下次读取再迁移
+    writeModelStore(next, Object.values(LEGACY_STORAGE).map(name => [name, null]));
+    return next;
+  }
+
+  function loadModelStore() {
+    return migrateLegacyKeys(readModelStore());
+  }
+
+  function providerLabel(entry) {
+    const provider = providerById(entry.provider);
+    if (provider?.short) return provider.short;
+    try {
+      return new URL(entry.baseUrl).host;
+    } catch {
+      return "自定义";
+    }
+  }
+
+  function modelConfig(entry) {
+    const known = Object.hasOwn(KNOWN_MODELS, `${entry.provider}/${entry.model}`);
+    // 请求参数：DeepSeek、Kimi K3 系列沿用原来的写法，其余平台只发 OpenAI 兼容的通用字段
+    const profile = entry.provider === "deepseek" ? "deepseek"
+      : entry.provider === "kimi" && /^kimi-k3/i.test(entry.model) ? "kimi" : "generic";
+    return Object.freeze({
+      id: entry.model,
+      entryId: entry.id,
+      provider: providerLabel(entry),
+      providerId: entry.provider,
+      baseUrl: entry.baseUrl,
+      label: known ? KNOWN_MODELS[`${entry.provider}/${entry.model}`] : entry.model,
+      profile,
+      known,
+      source: profile === "deepseek" ? "deepseek-browser" : profile === "kimi" ? "kimi-browser" : "custom-browser"
+    });
+  }
+
+  // 下拉里的名称不能与公益模型重名：原有三个模型标“个人密钥”，其余标平台
+  function modelOptionLabel(entry) {
+    const config = modelConfig(entry);
+    const name = config.known ? `${config.label}（个人密钥）` : `${config.label} · ${config.provider}`;
+    return name.length > 42 ? `${name.slice(0, 41)}…` : name;
   }
 
   function updatePersonalSettings(entries) {
@@ -652,9 +789,11 @@
     }
   }
 
+  // The active personal model (if any) and its key, read together for one request.
   function personalRequestConfig() {
-    const model = readStoredModel();
-    return { model, apiKey: readStoredApiKey(model) };
+    const store = loadModelStore();
+    const entry = store.list.find(item => item.id === store.active);
+    return entry ? { model: modelConfig(entry), apiKey: entry.apiKey } : { model: null, apiKey: "" };
   }
 
   function maskApiKey(key) {
@@ -664,7 +803,7 @@
   }
 
   function hasBrowserApiKey() {
-    return readStoredApiKey().length > 0;
+    return personalRequestConfig().apiKey.length > 0;
   }
 
   function notify(message) {
@@ -681,88 +820,104 @@
   }
 
   function syncApiKeyUi() {
-    const model = readStoredModel();
-    const key = readStoredApiKey(model);
+    const { model, apiKey } = personalRequestConfig();
     syncComposer();
     document.querySelectorAll(".mentor-card .online, .ai-tutor-identity .online").forEach((node) => {
       const usePublic = state.publicTutorModel && node.closest(".ai-tutor-identity");
-      const ready = !usePublic && key.length > 0;
+      const ready = !usePublic && apiKey.length > 0;
       const label = node.childNodes[node.childNodes.length - 1];
       if (label && label.nodeType === Node.TEXT_NODE) {
         label.textContent = ready ? " 个人 AI" : " 公益 AI";
       }
-      // 默认（公益）模式不显示状态行；配置个人密钥后显示“个人密钥模式”
+      // 默认（公益）模式不显示状态行；启用个人模型后显示
       node.hidden = !ready;
       node.title = ready
-        ? `个人密钥 · ${model.label}`
+        ? `个人模型 · ${model.label}`
         : "点击烧瓶图标可选择问答模型";
     });
-    syncApiKeyForm();
+    if (elements.publicAiDialog?.open) renderModelOptions();
   }
 
-  function syncApiKeyForm() {
-    const active = readStoredModel();
-    const model = personalModel(elements.apiKeyModelSelect?.value || active.id);
-    const saved = readStoredApiKey(model);
-    const ready = !state.publicTutorModel && hasBrowserApiKey();
-    if (elements.apiKeyInputLabel) elements.apiKeyInputLabel.textContent = `${model.provider} API Key`;
-    if (elements.apiKeyStatus) {
-      elements.apiKeyStatus.textContent = ready
-        ? `当前：${active.label} · 个人密钥${active.id !== model.id ? "；保存后切换" : ""}`
-        : `当前问答：公益 AI · ${state.publicTutorModel === PUBLIC_KIMI_MODEL ? "Kimi K3.1 Pro Highspeed" : "DeepSeek"}`;
-      elements.apiKeyStatus.classList.toggle("is-ready", ready);
-      elements.apiKeyStatus.classList.remove("is-error");
-    }
-    if (elements.apiKeyInput) {
-      elements.apiKeyInput.value = "";
-      elements.apiKeyInput.placeholder = saved ? `${maskApiKey(saved)}（留空沿用）` : `粘贴 ${model.provider} 密钥`;
-      elements.apiKeyInput.removeAttribute("aria-invalid");
-    }
-  }
-
-  function showApiKeyError(message) {
-    if (elements.apiKeyStatus) {
-      elements.apiKeyStatus.textContent = message;
-      elements.apiKeyStatus.classList.remove("is-ready");
-      elements.apiKeyStatus.classList.add("is-error");
-    }
-  }
-
-  // 手机端不提供个人密钥配置：所有入口（含长按烧瓶）都转到公益 AI 弹窗
+  // 手机端不提供个人模型配置：下拉只列公益模型
   // 与 app.js 的 phoneLabLayout() 同一条件：横屏手机也按手机处理
   const isPhoneLayout = () => Boolean(window.matchMedia?.("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)")?.matches);
 
-  function openApiKeyModal(enterTutor = false) {
-    if (isPhoneLayout() && elements.publicAiDialog) {
-      openPublicAiDialog(enterTutor);
-      return;
+  // ---------- 模型选择弹窗（烧瓶图标、“AI 模型”按钮、右键烧瓶） ----------
+  function renderModelOptions() {
+    const select = elements.publicAiModel;
+    if (!select) return;
+    const previous = select.value;
+    const kimiDisabled = select.querySelector(`option[value="${PUBLIC_KIMI_MODEL}"]`)?.disabled ?? true;
+    const deepseek = new Option(DEEPSEEK_MODEL_LABEL, DEEPSEEK_MODEL);
+    const kimi = new Option(PUBLIC_KIMI_LABEL, PUBLIC_KIMI_MODEL);
+    kimi.disabled = kimiDisabled;
+    if (state.modelDialogPhone) {
+      select.replaceChildren(deepseek, kimi);
+    } else {
+      const publicGroup = document.createElement("optgroup");
+      publicGroup.label = "公益 AI · 免费";
+      publicGroup.append(deepseek, kimi);
+      const mine = document.createElement("optgroup");
+      mine.label = "我的模型 · 个人 API Key";
+      loadModelStore().list.forEach(entry => mine.append(new Option(modelOptionLabel(entry), entry.id)));
+      mine.append(new Option("＋ 添加其他模型…", ADD_MODEL_VALUE));
+      select.replaceChildren(publicGroup, mine);
     }
-    if (!elements.apiKeyModal) return;
-    state.apiKeyReturnFocus = document.activeElement;
-    state.apiKeyEnterTutor = enterTutor;
-    hideSelectionAction();
-    if (elements.apiKeyModelSelect) elements.apiKeyModelSelect.value = readStoredModel().id;
-    syncApiKeyUi();
-    elements.apiKeyModal.classList.add("show");
-    elements.apiKeyModal.setAttribute("aria-hidden", "false");
-    window.setTimeout(() => elements.apiKeyInput?.focus(), 40);
+    const values = [...select.options].map(option => option.value);
+    select.value = values.includes(previous) && previous !== ADD_MODEL_VALUE ? previous : DEEPSEEK_MODEL;
+    if (select.selectedOptions[0]?.disabled) select.value = DEEPSEEK_MODEL;
+    state.modelSelection = select.value;
+    syncModelTools();
   }
 
-  function closeApiKeyModal() {
-    if (!elements.apiKeyModal) return;
-    elements.apiKeyModal.classList.remove("show");
-    elements.apiKeyModal.setAttribute("aria-hidden", "true");
-    if (elements.apiKeyInput) elements.apiKeyInput.value = "";
-    if (state.apiKeyReturnFocus?.isConnected) state.apiKeyReturnFocus.focus({ preventScroll: true });
+  function selectedCustomEntry() {
+    if (state.modelDialogPhone) return null;
+    const value = elements.publicAiModel?.value;
+    return loadModelStore().list.find(item => item.id === value) || null;
+  }
+
+  function resetModelDelete() {
+    window.clearTimeout(state.modelDeleteTimer);
+    state.modelDeleteTimer = null;
+    state.modelDeleteArmed = "";
+    if (elements.publicAiCustomDelete) elements.publicAiCustomDelete.textContent = "删除";
+  }
+
+  function syncModelTools() {
+    const entry = selectedCustomEntry();
+    resetModelDelete();
+    if (!elements.publicAiCustomTools) return;
+    elements.publicAiCustomTools.hidden = !entry;
+    if (entry && elements.publicAiCustomInfo) {
+      elements.publicAiCustomInfo.textContent = `${providerLabel(entry)} · ${entry.model} · 密钥 ${maskApiKey(entry.apiKey)}`;
+    }
+  }
+
+  function openApiKeyModal(enterTutor = false) {
+    openPublicAiDialog(enterTutor);
   }
 
   async function openPublicAiDialog(enterTutor = false) {
     const dialog = elements.publicAiDialog;
     if (!dialog || dialog.open) return;
+    const phone = isPhoneLayout();
+    state.modelDialogPhone = phone;
     const select = elements.publicAiModel;
-    const kimiOption = select.options[1];
-    kimiOption.disabled = true;
-    select.value = DEEPSEEK_MODEL;
+    const { model } = personalRequestConfig();
+    renderModelOptions();
+    select.querySelector(`option[value="${PUBLIC_KIMI_MODEL}"]`).disabled = true;
+    const initial = !phone && model && !state.publicTutorModel ? model.entryId : DEEPSEEK_MODEL;
+    select.value = initial;
+    state.modelSelection = initial;
+    syncModelTools();
+    if (elements.publicAiTitle?.firstChild?.nodeType === Node.TEXT_NODE) {
+      elements.publicAiTitle.firstChild.nodeValue = phone ? "公益 AI " : "AI 模型 ";
+    }
+    if (elements.publicAiHint) {
+      elements.publicAiHint.textContent = phone ? "无需配置个人密钥，可直接问导师。"
+        : "公益模型无需密钥，可直接问导师；有自己的 API Key 也可以添加其他模型。";
+    }
+    elements.publicAiOffer.textContent = phone ? "限时免费" : "Kimi 限时免费";
     elements.publicAiOffer.hidden = true;
     elements.publicAiStatus.textContent = "正在检查 Kimi 服务…";
     state.publicAiEnterTutor = enterTutor;
@@ -785,48 +940,331 @@
     } catch { /* DeepSeek remains selectable if the capability check fails. */ }
     finally { window.clearTimeout(timeout); }
     if (!dialog.open || state.publicAiAvailabilityRequest !== controller) return;
-    kimiOption.disabled = !available;
+    const kimiOption = select.querySelector(`option[value="${PUBLIC_KIMI_MODEL}"]`);
+    if (kimiOption) kimiOption.disabled = !available;
     elements.publicAiOffer.hidden = !available;
     elements.publicAiStatus.textContent = available ? "" : "公益 Kimi 暂未开放，可直接使用 DeepSeek。";
-    if (available && state.publicTutorModel === PUBLIC_KIMI_MODEL) select.value = PUBLIC_KIMI_MODEL;
+    // 检查期间用户自己改过选择就不再替他切换
+    if (available && state.publicTutorModel === PUBLIC_KIMI_MODEL && select.value === initial) {
+      select.value = PUBLIC_KIMI_MODEL;
+      state.modelSelection = PUBLIC_KIMI_MODEL;
+      syncModelTools();
+    }
   }
 
-  function saveApiKeyFromModal() {
-    const model = personalModel(elements.apiKeyModelSelect?.value);
-    const input = String(elements.apiKeyInput?.value || "").trim();
-    const next = input || readStoredApiKey(model);
-    if (!next) {
-      showApiKeyError(`请填写 ${model.provider} 平台的 API Key`);
-      elements.apiKeyInput?.setAttribute("aria-invalid", "true");
-      elements.apiKeyInput?.focus();
+  function applyModelSelection() {
+    const value = elements.publicAiModel.value;
+    const store = loadModelStore();
+    const entry = state.modelDialogPhone ? null : store.list.find(item => item.id === value);
+    if (entry) {
+      if (!writeModelStore({ ...store, active: entry.id })) {
+        elements.publicAiStatus.textContent = "无法保存，请允许此网站使用浏览器存储后重试";
+        return;
+      }
+      state.publicTutorModel = "";
+    } else {
+      const selected = elements.publicAiModel.selectedOptions[0];
+      state.publicTutorModel = selected?.value === PUBLIC_KIMI_MODEL && !selected.disabled
+        ? PUBLIC_KIMI_MODEL : DEEPSEEK_MODEL;
+      // 桌面端选公益模型即停用个人模型（模型仍保存在列表里）；手机端沿用原来的做法，只在本页生效
+      if (!state.modelDialogPhone && store.active && !writeModelStore({ ...store, active: "" })) {
+        elements.publicAiStatus.textContent = "无法保存，请允许此网站使用浏览器存储后重试";
+        return;
+      }
+    }
+    elements.publicAiDialog.close();
+    syncApiKeyUi();
+    if (entry) notify(`后续问答使用个人模型 · ${modelConfig(entry).label}`);
+    if (state.publicAiEnterTutor) openStandalone();
+  }
+
+  function deleteSelectedModel() {
+    const entry = selectedCustomEntry();
+    if (!entry) return;
+    if (state.modelDeleteArmed !== entry.id) {
+      resetModelDelete();
+      state.modelDeleteArmed = entry.id;
+      elements.publicAiCustomDelete.textContent = "确认删除";
+      state.modelDeleteTimer = window.setTimeout(resetModelDelete, 4000);
       return;
     }
-    if (input && !/^sk-[A-Za-z0-9._-]{10,}$/.test(input)) {
-      showApiKeyError("密钥格式不正确，请检查是否复制完整");
-      elements.apiKeyInput?.setAttribute("aria-invalid", "true");
-      elements.apiKeyInput?.focus();
+    const store = loadModelStore();
+    const wasActive = store.active === entry.id;
+    if (!writeModelStore({ list: store.list.filter(item => item.id !== entry.id), active: wasActive ? "" : store.active })) {
+      elements.publicAiStatus.textContent = "未能删除，请检查浏览器存储设置后重试";
       return;
     }
-    if (!updatePersonalSettings([[model.keyStorage, next], [PERSONAL_MODEL_STORAGE, model.id]])) {
-      showApiKeyError("无法保存，请允许此网站使用浏览器存储后重试");
+    state.compatModels.delete(entry.id);
+    elements.publicAiModel.value = DEEPSEEK_MODEL;
+    renderModelOptions();
+    syncApiKeyUi();
+    elements.publicAiModel.focus();
+    notify(`已删除 ${modelConfig(entry).label}${wasActive ? "，后续问答使用公益 AI" : ""}`);
+  }
+
+  // ---------- 添加 / 编辑模型弹窗 ----------
+  function ensureProviderOptions() {
+    const select = elements.customModelProvider;
+    if (!select || select.options.length > 1) return;
+    select.append(...MODEL_PROVIDERS.map(provider => new Option(provider.name, provider.id)));
+  }
+
+  function showCustomStatus(message, kind = "", field = null) {
+    const status = elements.customModelStatus;
+    if (status) {
+      status.textContent = message;
+      status.classList.toggle("is-ready", kind === "ok");
+      status.classList.toggle("is-warn", kind === "warn");
+      status.classList.toggle("is-error", kind === "error");
+    }
+    [elements.customModelProvider, elements.customModelBaseUrl, elements.customModelKey, elements.customModelName]
+      .forEach(node => node?.removeAttribute("aria-invalid"));
+    if (field) {
+      field.setAttribute("aria-invalid", "true");
+      field.focus();
+    }
+  }
+
+  function syncCustomProviderFields() {
+    const provider = providerById(elements.customModelProvider?.value);
+    if (elements.customModelBaseUrlField) elements.customModelBaseUrlField.hidden = provider?.id !== CUSTOM_PROVIDER;
+    elements.customModelProvider?.nextElementSibling?.classList?.toggle("is-placeholder", !provider);
+    if (elements.customModelName) {
+      elements.customModelName.placeholder = provider?.example
+        ? `输入模型参数值，例如 ${provider.example}`
+        : "输入模型参数值；点“测试连接”可列出可用模型";
+    }
+  }
+
+  function setModelSuggestions(models) {
+    if (!elements.customModelOptions) return;
+    elements.customModelOptions.replaceChildren(...models.map(id => new Option(id, id)));
+  }
+
+  function stopCustomModelTest() {
+    state.customModelTest?.abort();
+    state.customModelTest = null;
+    if (elements.customModelTest) {
+      elements.customModelTest.disabled = false;
+      elements.customModelTest.textContent = "测试连接";
+    }
+  }
+
+  function openCustomModelDialog(entryId = "") {
+    const dialog = elements.customModelDialog;
+    if (!dialog || dialog.open) return;
+    ensureProviderOptions();
+    const entry = entryId ? loadModelStore().list.find(item => item.id === entryId) : null;
+    state.customModelEditing = entry?.id || "";
+    elements.customModelTitle.textContent = entry ? "编辑模型" : "添加模型";
+    elements.customModelProvider.value = entry?.provider || "";
+    elements.customModelBaseUrl.value = entry?.provider === CUSTOM_PROVIDER ? entry.baseUrl : "";
+    elements.customModelKey.value = "";
+    elements.customModelKey.type = "password";
+    elements.customModelKeyToggle?.setAttribute("aria-pressed", "false");
+    elements.customModelKeyToggle?.setAttribute("aria-label", "显示密钥");
+    elements.customModelKey.placeholder = entry ? `${maskApiKey(entry.apiKey)}（留空沿用已保存的密钥）` : "输入你的 API Key";
+    elements.customModelName.value = entry?.model || "";
+    setModelSuggestions([]);
+    showCustomStatus("");
+    syncCustomProviderFields();
+    dialog.showModal();
+    hideSelectionAction();
+    window.setTimeout(() => (entry ? elements.customModelKey : elements.customModelProvider)?.focus(), 40);
+  }
+
+  // 读取弹窗内容并检查；编辑时密钥留空沿用原密钥（换了平台或地址则必须重填）
+  function customModelDraft({ requireModel }) {
+    const provider = providerById(elements.customModelProvider.value);
+    if (!provider) return { error: "请选择供应商", field: elements.customModelProvider };
+    const baseUrl = provider.id === CUSTOM_PROVIDER ? normalizeBaseUrl(elements.customModelBaseUrl.value) : provider.baseUrl;
+    if (!baseUrl) return { error: "请填写以 https:// 开头的 Base URL，例如 https://example.com/v1", field: elements.customModelBaseUrl };
+    const editing = state.customModelEditing ? loadModelStore().list.find(item => item.id === state.customModelEditing) : null;
+    const typedKey = elements.customModelKey.value.trim();
+    let apiKey = typedKey;
+    if (!apiKey && editing) {
+      if (editing.baseUrl !== baseUrl) return { error: "更换供应商或地址后，请重新填写 API Key", field: elements.customModelKey };
+      apiKey = editing.apiKey;
+    }
+    if (!apiKey) return { error: "请填写 API Key", field: elements.customModelKey };
+    if (!validApiKey(apiKey)) return { error: "API Key 格式不正确：不能含空格或中文，请检查是否复制完整", field: elements.customModelKey };
+    const model = elements.customModelName.value.trim();
+    if (model && !validModelName(model)) return { error: "模型名称不能含空格或引号，请填写平台文档里的模型 ID", field: elements.customModelName };
+    if (requireModel && !model) return { error: "请填写模型名称", field: elements.customModelName };
+    return { provider: provider.id, baseUrl, apiKey, model };
+  }
+
+  function saveCustomModel() {
+    const draft = customModelDraft({ requireModel: true });
+    if (draft.error) {
+      showCustomStatus(draft.error, "error", draft.field);
+      return;
+    }
+    const store = loadModelStore();
+    const fields = { provider: draft.provider, baseUrl: draft.baseUrl, model: draft.model, apiKey: draft.apiKey };
+    let list = [...store.list];
+    let id = list.some(item => item.id === state.customModelEditing) ? state.customModelEditing : "";
+    // 同一地址、同一模型只保留一条：更新已有的那条
+    const duplicate = list.find(item => item.id !== id && item.baseUrl === draft.baseUrl && item.model === draft.model);
+    if (duplicate) {
+      list = list.filter(item => item.id !== id);
+      id = duplicate.id;
+    }
+    if (id) {
+      list = list.map(item => (item.id === id ? { id, ...fields } : item));
+      state.compatModels.delete(id);
+    } else {
+      if (list.length >= MAX_CUSTOM_MODELS) {
+        showCustomStatus(`最多保存 ${MAX_CUSTOM_MODELS} 个模型，请先删除不用的模型`, "error");
+        return;
+      }
+      id = newModelId();
+      list.push({ id, ...fields });
+    }
+    if (!writeModelStore({ list, active: id })) {
+      showCustomStatus("无法保存，请允许此网站使用浏览器存储后重试", "error");
       return;
     }
     state.publicTutorModel = "";
+    elements.customModelDialog.close();
+    elements.publicAiDialog?.close();
     syncApiKeyUi();
-    closeApiKeyModal();
-    if (state.apiKeyEnterTutor) openStandalone();
-    notify(`已保存，后续问答使用 ${model.label}`);
+    notify(`已保存，后续问答使用 ${modelConfig({ id, ...fields }).label}`);
+    if (state.publicAiEnterTutor) openStandalone();
   }
 
-  function clearApiKeyFromModal() {
-    const entries = Object.values(PERSONAL_MODELS).map(model => [model.keyStorage, null]);
-    if (!updatePersonalSettings([...entries, [PERSONAL_MODEL_STORAGE, null]])) {
-      showApiKeyError("未能清除密钥，请检查浏览器存储设置后重试");
+  function platformMessage(payload) {
+    const raw = [payload?.error?.message, payload?.message, payload?.detail, payload?.error, payload?.[0]?.error?.message]
+      .find(value => typeof value === "string" && value.trim());
+    if (!raw) return "";
+    const clean = raw.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+    return `平台说明：${clean.length > 160 ? `${clean.slice(0, 159)}…` : clean}`;
+  }
+
+  async function timedFetch(url, init, timeoutMs, outer) {
+    const controller = new AbortController();
+    const stop = () => controller.abort("cancelled");
+    outer.addEventListener("abort", stop, { once: true });
+    const timer = window.setTimeout(() => controller.abort("timeout"), timeoutMs);
+    try {
+      return await fetch(url, { ...init, cache: "no-store", signal: controller.signal });
+    } catch (error) {
+      if (controller.signal.aborted) throw new TutorRequestError(controller.signal.reason === "timeout" ? "AI_TIMEOUT" : "ABORTED");
+      throw new TutorRequestError("NETWORK_ERROR");
+    } finally {
+      window.clearTimeout(timer);
+      outer.removeEventListener("abort", stop);
+    }
+  }
+
+  const CORS_HINT = "浏览器无法读取该平台的回应：可能是平台不允许网页直接调用（跨域限制），也可能是地址填错或网络不通。";
+
+  // 测试连接：先用 /models 核对密钥并列出可用模型；填了模型名称再发一条很短的消息，确认它能按要求只返回 JSON
+  async function probeCustomModel(draft, signal) {
+    const headers = { Authorization: `Bearer ${draft.apiKey}` };
+    let models = [];
+    let listReached = false;
+    try {
+      const response = await timedFetch(`${draft.baseUrl}/models`, { headers }, 15000, signal);
+      listReached = true;
+      if (response.status === 401 || response.status === 403) {
+        const payload = await response.json().catch(() => null);
+        return { kind: "error", message: `API Key 无效或没有权限（${response.status}）。${platformMessage(payload)}`, field: "key" };
+      }
+      if (response.ok) {
+        const payload = await response.json().catch(() => null);
+        const ids = (Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.models) ? payload.models : [])
+          .map(item => (typeof item === "string" ? item : item?.id)).filter(validModelName);
+        models = [...new Set(ids)].sort().slice(0, 500);
+      }
+    } catch (error) {
+      if (error?.code === "ABORTED") throw error;
+      if (!draft.model) return { kind: "error", message: error?.code === "AI_TIMEOUT" ? "连接超时，请检查网络后重试。" : CORS_HINT };
+    }
+    if (!draft.model) {
+      return models.length
+        ? { kind: "ok", message: `连接成功：这个密钥可用 ${models.length} 个模型，可在“模型名称”里直接选择。`, models }
+        : { kind: "warn", message: "已连通平台。请填写模型名称后再测试一次。", models };
+    }
+    const config = modelConfig({ id: state.customModelEditing || "m-probe", ...draft });
+    const messages = [
+      { role: "system", content: "这是连接测试。只输出一个 JSON 对象，不要输出其他文字。" },
+      { role: "user", content: "请只输出 JSON：{\"ok\":true}" }
+    ];
+    let compat = false;
+    for (;;) {
+      const startedAt = Date.now();
+      let response;
+      try {
+        response = await timedFetch(`${draft.baseUrl}/chat/completions`, {
+          method: "POST",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify(personalRequestBody(config, messages, { maxTokens: 1024 }, false, compat))
+        }, 60000, signal);
+      } catch (error) {
+        if (error?.code === "ABORTED") throw error;
+        return { kind: "error", message: error?.code === "AI_TIMEOUT" ? "模型 60 秒内没有回应，请稍后重试。" : CORS_HINT, models };
+      }
+      if (response.ok) {
+        const seconds = ((Date.now() - startedAt) / 1000).toFixed(1);
+        let content = "";
+        try {
+          content = (await readJsonChat(response)).content;
+        } catch {
+          return { kind: "warn", message: "已连通，但模型在测试长度内没有给出完整结果（推理模型较常见）。可以保存后直接试用。", models };
+        }
+        const parsed = extractJsonObject(content);
+        if (parsed?.ok !== true) {
+          return { kind: "warn", message: "已连通，但模型没有按要求只返回 JSON。导师回答可能经常被拦截，并自动转用公益 AI。", models };
+        }
+        if (compat) state.compatModels.add(config.entryId);
+        return {
+          kind: "ok",
+          message: `测试通过：${config.label} 能按要求返回结果，用时 ${seconds} 秒。${compat ? "该平台不接受部分可选参数，已改用基础参数。" : ""}`,
+          models
+        };
+      }
+      const payload = await response.json().catch(() => null);
+      if (!compat && !config.known && (response.status === 400 || response.status === 422)) {
+        compat = true;
+        continue;
+      }
+      const detail = platformMessage(payload);
+      const status = response.status;
+      if (status === 401 || status === 403) return { kind: "error", message: `API Key 无效或没有这个模型的权限（${status}）。${detail}`, field: "key", models };
+      if (status === 402) return { kind: "error", message: `账户余额不足（402）。${detail}`, models };
+      if (status === 404) {
+        const missing = models.length && !models.includes(draft.model) ? "这个密钥的模型列表里没有该名称。" : "";
+        return { kind: "error", message: `找不到该模型或接口（404）。请核对模型名称${draft.provider === CUSTOM_PROVIDER ? "和 Base URL" : ""}。${missing}${detail}`, field: "model", models };
+      }
+      if (status === 429) return { kind: "error", message: `请求受限或额度已用完（429）。${detail}`, models };
+      return { kind: "error", message: `平台返回错误（${status}）。${detail || (listReached ? "" : CORS_HINT)}`, field: status === 400 || status === 422 ? "model" : null, models };
+    }
+  }
+
+  async function testCustomModel() {
+    const draft = customModelDraft({ requireModel: false });
+    if (draft.error) {
+      showCustomStatus(draft.error, "error", draft.field);
       return;
     }
-    if (elements.apiKeyModelSelect) elements.apiKeyModelSelect.value = DEEPSEEK_MODEL;
-    syncApiKeyUi();
-    notify(`已清除个人密钥，后续问答使用公益 AI · ${state.publicTutorModel === PUBLIC_KIMI_MODEL ? "Kimi K3.1 Pro Highspeed" : "DeepSeek"}`);
+    stopCustomModelTest();
+    const controller = new AbortController();
+    state.customModelTest = controller;
+    elements.customModelTest.disabled = true;
+    elements.customModelTest.textContent = "测试中…";
+    showCustomStatus(draft.model ? "正在连接并发送一条很短的测试消息…" : "正在连接…");
+    try {
+      const result = await probeCustomModel(draft, controller.signal);
+      if (state.customModelTest !== controller) return;
+      if (result.models?.length) setModelSuggestions(result.models);
+      const field = { key: elements.customModelKey, model: elements.customModelName }[result.field] || null;
+      showCustomStatus(result.message.trim(), result.kind, field);
+    } catch (error) {
+      if (state.customModelTest === controller) showCustomStatus("测试未完成，请重试。", "error");
+    } finally {
+      if (state.customModelTest === controller) stopCustomModelTest();
+    }
   }
 
   function extractJsonObject(rawText) {
@@ -1099,7 +1537,8 @@
     const message = choice?.message || {};
     return {
       content: typeof message.content === "string" ? message.content : "",
-      reasoning: typeof message.reasoning_content === "string" ? message.reasoning_content : ""
+      reasoning: typeof message.reasoning_content === "string" ? message.reasoning_content
+        : typeof message.reasoning === "string" ? message.reasoning : ""
     };
   }
 
@@ -1132,8 +1571,10 @@
         if (finishReason !== "stop") throw new TutorRequestError("INVALID_AI_RESPONSE");
       }
       const delta = choice?.delta || {};
-      if (typeof delta.reasoning_content === "string" && delta.reasoning_content) {
-        reasoning += delta.reasoning_content;
+      const reasoningDelta = typeof delta.reasoning_content === "string" ? delta.reasoning_content
+        : typeof delta.reasoning === "string" ? delta.reasoning : "";
+      if (reasoningDelta) {
+        reasoning += reasoningDelta;
         onDelta?.({ reasoning, content, kind: "reasoning" });
       }
       if (typeof delta.content === "string" && delta.content) {
@@ -1181,6 +1622,29 @@
     }
   }
 
+  // Request body for a personal model. DeepSeek and Kimi K3 keep their original
+  // parameters; other OpenAI-compatible platforms get only standard fields. After a
+  // platform rejects optional fields (400/422) once, `compat` sends the bare minimum.
+  function personalRequestBody(model, messages, options, useStream, compat) {
+    const body = { model: model.id, messages, stream: useStream };
+    if (compat) return body;
+    if (model.profile === "kimi") {
+      // K3.1 Pro always reasons; temperature is fixed and its token budget includes reasoning.
+      // https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart
+      return { ...body, response_format: { type: "json_object" },
+        reasoning_effort: options.thinking ? "high" : "low",
+        max_completion_tokens: Math.max(options.maxTokens || 2200, 8192) };
+    }
+    if (model.profile === "deepseek") {
+      return { ...body, response_format: { type: "json_object" },
+        thinking: { type: options.thinking ? "enabled" : "disabled" },
+        max_tokens: options.maxTokens || 2200,
+        ...(options.thinking ? { reasoning_effort: "high" } : { temperature: 0.2 }) };
+    }
+    return { ...body, response_format: { type: "json_object" }, max_tokens: options.maxTokens || 2200,
+      ...(options.thinking ? {} : { temperature: 0.2 }) };
+  }
+
   async function callPersonalModel(messages, options = {}) {
     // Snapshot model + key together, including retries, if settings change mid-request.
     const { model, apiKey } = options.personalConfig || personalRequestConfig();
@@ -1191,41 +1655,35 @@
     state.controller = controller;
     const timeoutMs = Math.max(options.timeoutMs || CHAT_TIMEOUT_MS, isKimi ? GENERATE_TIMEOUT_MS : 0);
     const useStream = isKimi || Boolean(options.stream);
-    // K3.1 Pro always reasons; temperature is fixed and its token budget includes reasoning.
-    // https://platform.kimi.com/docs/guide/kimi-k3-1-pro-quickstart
-    const modelOptions = isKimi ? {
-      reasoning_effort: options.thinking ? "high" : "low",
-      max_completion_tokens: Math.max(options.maxTokens || 2200, 8192)
-    } : {
-      thinking: { type: options.thinking ? "enabled" : "disabled" },
-      max_tokens: options.maxTokens || 2200,
-      ...(options.thinking ? { reasoning_effort: "high" } : { temperature: 0.2 })
-    };
     const timeoutId = window.setTimeout(() => controller.abort("timeout"), timeoutMs);
     state.timeoutId = timeoutId;
     try {
       let response;
-      try {
-        response = await fetch(`${model.baseUrl}/chat/completions`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            model: model.id,
-            messages,
-            response_format: { type: "json_object" },
-            stream: useStream,
-            ...modelOptions
-          }),
-          signal: controller.signal
-        });
-      } catch (error) {
-        if (controller.signal.aborted) {
-          throw new TutorRequestError(controller.signal.reason === "timeout" ? "AI_TIMEOUT" : "ABORTED");
+      let compat = !model.known && state.compatModels.has(model.entryId);
+      for (;;) {
+        try {
+          response = await fetch(`${model.baseUrl}/chat/completions`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(personalRequestBody(model, messages, options, useStream, compat)),
+            signal: controller.signal
+          });
+        } catch (error) {
+          if (controller.signal.aborted) {
+            throw new TutorRequestError(controller.signal.reason === "timeout" ? "AI_TIMEOUT" : "ABORTED");
+          }
+          throw new TutorRequestError("NETWORK_ERROR");
         }
-        throw new TutorRequestError("NETWORK_ERROR");
+        // Models added by the user may reject optional fields: retry once with the minimum.
+        if (!response.ok && !compat && !model.known && (response.status === 400 || response.status === 422)) {
+          compat = true;
+          continue;
+        }
+        if (response.ok && compat && !model.known) state.compatModels.add(model.entryId);
+        break;
       }
       if (!response.ok) {
         let payload = {};
@@ -1599,7 +2057,7 @@
   function captureSelection() {
     if (state.drag) return;
     const selection = window.getSelection();
-    if (elements.apiKeyModal?.classList.contains("show") || document.querySelector(".modal-backdrop.show, dialog[open]") || !selection || selection.isCollapsed || !selection.rangeCount) {
+    if (document.querySelector(".modal-backdrop.show, dialog[open]") || !selection || selection.isCollapsed || !selection.rangeCount) {
       hideSelectionAction();
       return;
     }
@@ -3649,7 +4107,7 @@
         }
       }
       if (mapOnly) return response.source === "local_fallback"
-        ? { mode: "unavailable", message: "AI 模板识别暂不可用，原题与当前实验已保留；请稍后重试或配置个人密钥。", response }
+        ? { mode: "unavailable", message: "AI 模板识别暂不可用，原题与当前实验已保留；请稍后重试，或在“AI 模型”里添加自己的模型。", response }
         : { mode: "unmapped", response };
       adoptContext({
         mode: "question",
@@ -3859,54 +4317,59 @@
     openPublicAiDialog();
   });
   document.querySelector("#publicAiClose")?.addEventListener("click", () => elements.publicAiDialog.close());
-  document.querySelector("#publicAiPersonal")?.addEventListener("click", () => {
-    if (isPhoneLayout()) return;
-    elements.publicAiDialog.close();
-    openApiKeyModal(state.publicAiEnterTutor);
+  document.querySelector("#publicAiCancel")?.addEventListener("click", () => elements.publicAiDialog.close());
+  elements.publicAiModel?.addEventListener("change", () => {
+    if (elements.publicAiModel.value === ADD_MODEL_VALUE) {
+      // “添加其他模型”不是可用的选择：恢复原选择，再打开添加弹窗（叠在模型弹窗上）
+      elements.publicAiModel.value = state.modelSelection || DEEPSEEK_MODEL;
+      openCustomModelDialog();
+      return;
+    }
+    state.modelSelection = elements.publicAiModel.value;
+    syncModelTools();
   });
   elements.publicAiForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-    const selected = elements.publicAiModel.selectedOptions[0];
-    state.publicTutorModel = selected?.value === PUBLIC_KIMI_MODEL && !selected.disabled
-      ? PUBLIC_KIMI_MODEL : DEEPSEEK_MODEL;
-    elements.publicAiDialog.close();
-    syncApiKeyUi();
-    if (state.publicAiEnterTutor) openStandalone();
+    applyModelSelection();
   });
-  elements.apiKeySave?.addEventListener("click", saveApiKeyFromModal);
-  elements.apiKeyModelSelect?.addEventListener("change", syncApiKeyForm);
-  elements.apiKeyClear?.addEventListener("click", clearApiKeyFromModal);
-  elements.apiKeyClose?.addEventListener("click", closeApiKeyModal);
-  elements.apiKeyModal?.addEventListener("click", (event) => {
-    if (event.target === elements.apiKeyModal) closeApiKeyModal();
+  elements.publicAiDialog?.addEventListener("close", resetModelDelete);
+  elements.publicAiCustomEdit?.addEventListener("click", () => {
+    const entry = selectedCustomEntry();
+    if (entry) openCustomModelDialog(entry.id);
   });
-  elements.apiKeyInput?.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.isComposing) {
-      event.preventDefault();
-      saveApiKeyFromModal();
-    }
-    if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
-      closeApiKeyModal();
+  elements.publicAiCustomDelete?.addEventListener("click", deleteSelectedModel);
+  elements.customModelProvider?.addEventListener("change", () => {
+    syncCustomProviderFields();
+    setModelSuggestions([]);
+    showCustomStatus("");
+  });
+  elements.customModelKeyToggle?.addEventListener("click", () => {
+    const show = elements.customModelKey.type === "password";
+    elements.customModelKey.type = show ? "text" : "password";
+    elements.customModelKeyToggle.setAttribute("aria-pressed", String(show));
+    elements.customModelKeyToggle.setAttribute("aria-label", show ? "隐藏密钥" : "显示密钥");
+  });
+  elements.customModelTest?.addEventListener("click", testCustomModel);
+  elements.customModelForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    saveCustomModel();
+  });
+  document.querySelector("#customModelClose")?.addEventListener("click", () => elements.customModelDialog.close());
+  document.querySelector("#customModelCancel")?.addEventListener("click", () => elements.customModelDialog.close());
+  elements.customModelDialog?.addEventListener("close", () => {
+    stopCustomModelTest();
+    elements.customModelKey.value = "";
+    elements.customModelKey.type = "password";
+    state.customModelEditing = "";
+    // 取消时回到模型弹窗的下拉
+    if (elements.publicAiDialog?.open) {
+      renderModelOptions();
+      elements.publicAiModel.focus();
     }
   });
   document.addEventListener("keydown", (event) => {
-    if (elements.publicAiDialog?.open) return;
-    if (event.key === "Escape" && elements.apiKeyModal?.classList.contains("show")) {
-      event.preventDefault();
-      closeApiKeyModal();
-      return;
-    }
-    if (event.key === "Tab" && elements.apiKeyModal?.classList.contains("show")) {
-      const controls = [...elements.apiKeyModal.querySelectorAll("button:not(:disabled), input, select")];
-      const first = controls[0];
-      const last = controls.at(-1);
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-      return;
-    }
-    if (elements.apiKeyModal?.classList.contains("show") || document.querySelector("#questionConditionsDialog[open]")) return;
+    if (elements.publicAiDialog?.open || elements.customModelDialog?.open) return;
+    if (document.querySelector("#questionConditionsDialog[open]")) return;
     if (event.key === "Escape" && more?.open) {
       event.preventDefault();
       more.open = false;
@@ -3969,8 +4432,8 @@
       return { mode: tutorial ? "explanation" : "unavailable", tutorial };
     },
     get sceneServiceConfig() {
-      const model = readStoredModel();
-      return { gatewayBase: API_BASE_URL, browserBase: model.baseUrl, model: model.id };
+      const { model } = personalRequestConfig();
+      return { gatewayBase: API_BASE_URL, browserBase: model?.baseUrl || DEEPSEEK_BASE_URL, model: model?.id || DEEPSEEK_MODEL };
     },
     askQuickAction,
     openInline() {
@@ -3984,7 +4447,7 @@
     resolveUnmatchedQuestion,
     openApiKeySettings: openApiKeyModal,
     get apiBaseUrl() {
-      return hasBrowserApiKey() ? readStoredModel().baseUrl : API_BASE_URL;
+      return personalRequestConfig().model?.baseUrl || API_BASE_URL;
     },
     get hasLocalApiKey() {
       return hasBrowserApiKey();
