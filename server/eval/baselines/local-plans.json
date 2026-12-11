@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "939ff3938f0c9736",
+ "bankHash": "4546eedb969c1333",
  "total": 631,
- "local": 297,
+ "local": 298,
  "items": [
   {
    "index": 1,
@@ -678,12 +678,25 @@
    "index": 37,
    "q": "一只电炉接在 220V 电路中，电阻为 44Ω，通电 10 分钟产生多少热量？",
    "level": "",
-   "expect": "ai",
-   "ok": false,
-   "kind": "",
-   "templateId": "",
-   "message": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。",
-   "planHash": "96f71969ec686219"
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "jouleHeating",
+   "message": "",
+   "planHash": "e853cd7a85a12ae8",
+   "render": {
+    "subject": "物理",
+    "template": "jouleHeating",
+    "p1": 220,
+    "p2": 44,
+    "sliders": [
+     220,
+     44
+    ],
+    "textHash": "8431ad4b480b7205",
+    "reasoning": "解题路径 1 / 4 人教九年级 · 本地确定性计算 I = U R ；Q = U 2 t R 结果 热量 660000 J 1 当前步骤 核对对象与条件 只计算题给指定电阻。固定U=220V，t=600s；指定电阻R=44Ω。 2 待探索 统一时间单位 10min = 600s 3 待探索 选择并代入公式 t=10min=600s；I=5 A，R=44 Ω；Q=660000 J 4 待探索 回答所问 指定电阻在600s内产生热量660000 J。",
+    "errors": []
+   }
   },
   {
    "index": 38,
