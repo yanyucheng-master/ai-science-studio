@@ -328,7 +328,9 @@
  {
   "q": "一只电炉接在 220V 电路中，电阻为 44Ω，通电 10 分钟产生多少热量？",
   "expect": "local",
+  "kind": "extra",
   "templateId": "jouleHeating",
+  "show": ["660000 J", "5 A", "600s"],
   "note": "焦耳定律；5A、600s、660000J"
  },
  {

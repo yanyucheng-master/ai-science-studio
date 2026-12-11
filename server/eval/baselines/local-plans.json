@@ -1,7 +1,7 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "4546eedb969c1333",
+ "bankHash": "985308686516534e",
  "total": 631,
  "local": 298,
  "items": [
