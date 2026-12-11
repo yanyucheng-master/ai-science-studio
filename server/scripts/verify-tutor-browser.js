@@ -178,9 +178,13 @@ try {
     }, { gatewayBase, noKey });
     await page.goto(base);
     if (scenario === 'personal_cleared') {
+      // 2026-12-11 起个人密钥并入模型弹窗：改选公益 DeepSeek 即停用个人模型
       await page.evaluate(() => window.MasterLabAITutor.openApiKeySettings());
-      await page.locator('#apiKeyClearButton').click();
-      await page.locator('#apiKeyModalClose').click();
+      // 本脚本只加载白名单文件、没有 menu-select.js，下拉保持原生 select
+      await page.locator('#publicAiDialog[open]').waitFor();
+      await page.locator('#publicAiModel').selectOption('deepseek-flash');
+      await page.locator('#publicAiApply').click();
+      await page.waitForSelector('#publicAiDialog:not([open])', { state: 'attached' });
     }
     if (scenario === 'no_key_experiment') {
       await page.locator('#generateButton').click();

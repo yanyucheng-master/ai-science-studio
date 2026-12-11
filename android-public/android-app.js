@@ -12,10 +12,9 @@
       if (dialog) { dialog.close(); return true; }
       const library = document.querySelector("#phoneLibrary:not([hidden]) .pl-back");
       if (library) { library.click(); return true; }
-      const close = document.querySelector("#apiKeyModal.show #apiKeyModalClose, #physicsPresetDropdown.show");
-      if (close) {
-        if (close.id === "physicsPresetDropdown") document.querySelector("#physicsPresetToggle").click();
-        else close.click();
+      // 个人模型弹窗是 <dialog>，已由上面的 dialog[open] 处理
+      if (document.querySelector("#physicsPresetDropdown.show")) {
+        document.querySelector("#physicsPresetToggle").click();
         return true;
       }
       if (document.body.classList.contains("ai-tutor-route")) {

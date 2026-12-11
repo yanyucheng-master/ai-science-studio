@@ -97,6 +97,7 @@
 | 2026-12-10 晚 | **1.1 完成**：合并提交 `5e570df` 把公网分支并入 master，`web/`、`android-public/` 与公网逐字节一致，公网分支可直接快进。AGENTS.md、`docs/render-publish.md` 改为单一源码、快进发布；新增公告 `20261210-source-unification`（内部维护）。**1.0 完成**：新增 `npm run check:plans`（`server/scripts/snapshot-local-plans.js`），基线 `server/eval/baselines/local-plans.json`。单元测试 1358/1358。交付在 `Claude outputs\分支合并-20261210\`。 |
 | 2026-12-10 23:18 | Claude 用 Git GUI 在用户电脑上合入并推送：GitHub master = `148a92c`。用户确认后推送公网分支：`codex/public-demo-byo-key` = `148a92c`（快进，无强推），Render 已上线，`announcements.json` 首条为 `20261210-source-unification`。master 与公网分支此后指向同一提交。 |
 | 2026-12-11 | **1.2 完成（源码）**：合并提交 `f725b60` 把线上网关 `codex/harmony-flash-max`（`58e85ec`）并入 master。`server/src` 与线上网关逐字一致，`web/` 不变；“三份服务端”实际只剩两份（公网分支的旧服务端在 1.1 合并时已不再保留）。网页个人密钥直连与网关的核验差异 4 处（都在金属棒 a(v) 核验）登记在 `server/test/web-tutor-checks.test.js`，统一放到第二步。AGENTS.md、`docs/render-publish.md` 改为网关分支也只快进、Render 手动部署；新增公告 `20261211-gateway-unification`。单元测试 1440/1440。网关推送、部署和线上核验结果记在 Project 文档同名表格。 |
+| 2026-12-11 晚 | **新功能（用户提出，计划外）：个人模型。** 电脑端模型弹窗在两个公益模型后加“我的模型”和“添加其他模型”，可添加多个 OpenAI 兼容模型（供应商 + API Key + 测试连接 + 模型名称），原“个人密钥”弹窗并入，旧密钥自动迁移；仍由浏览器直连平台。供应商列表来自当天从公网页面的跨域实测。只改 `web/ai-tutor.js`、`index.html`、`styles.css`、`menu-select.*`，不动 `app.js`，与 1.3 拆分不冲突。说明见 `docs/custom-models.md`；单元测试 1449/1449，`check:plans` 与基线一致，新增浏览器回归 `verify-custom-models-browser.js` 全过，原有导师相关浏览器回归与改动前结果一致。公告并入当天 `20261211-gateway-unification`（revision 2），随下一次公网快进发布。 |
 
 ## 9. Claude 这边的排期（到 2026-12-14 周一）
 

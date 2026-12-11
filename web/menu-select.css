@@ -178,6 +178,17 @@ body.harmony-compat-mode .menu-select { display: none !important; }
 .menu-select-option[aria-selected="true"] { color: var(--menu-select-item-active-color); font-weight: 600; }
 .menu-select-option.is-active { color: var(--menu-select-item-active-color); background: var(--menu-select-item-active-bg); }
 .menu-select-option[aria-disabled="true"] { cursor: default; opacity: .5; }
+.menu-select-option[hidden] { display: none; }
+.menu-select-group {
+  padding: 8px 12px 2px;
+  color: #8796ad;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: default;
+}
+.menu-select-group:not(:first-child) { margin-top: 4px; border-top: 1px solid var(--menu-select-panel-border); padding-top: 10px; }
 @media (pointer: coarse) {
   .menu-select-option { min-height: 44px; font-size: 14px; }
 }

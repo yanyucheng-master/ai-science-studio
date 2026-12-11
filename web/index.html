@@ -1060,43 +1060,62 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
       <h2 id="publicAiTitle">公益 AI <span id="publicAiOffer" hidden>限时免费</span></h2>
-      <p class="api-key-hint">无需配置个人密钥，可直接问导师。</p>
+      <p class="api-key-hint" id="publicAiHint">无需配置个人密钥，可直接问导师。</p>
       <label class="api-key-label" for="publicAiModel">问答模型</label>
       <select id="publicAiModel" class="api-key-select" aria-describedby="publicAiStatus" data-menu-select>
         <option value="deepseek-flash">DeepSeek V4.1 Flash</option>
         <option value="kimi-k3.1-pro-highspeed" disabled>Kimi K3.1 Pro Highspeed</option>
       </select>
+      <div class="public-ai-custom" id="publicAiCustomTools" hidden>
+        <span id="publicAiCustomInfo"></span>
+        <button type="button" id="publicAiCustomEdit">编辑</button>
+        <button type="button" id="publicAiCustomDelete">删除</button>
+      </div>
       <p id="publicAiStatus" role="status"></p>
       <div class="api-key-actions">
-        <button type="button" id="publicAiPersonal">个人密钥（可选）</button>
+        <button type="button" id="publicAiCancel">取消</button>
         <button type="submit" class="modal-primary" id="publicAiApply">开始问答</button>
       </div>
     </form>
   </dialog>
 
-  <div class="modal-backdrop" id="apiKeyModal" aria-hidden="true">
-    <div class="ar-modal api-key-modal" role="dialog" aria-modal="true" aria-labelledby="apiKeyModalTitle">
-      <button class="modal-close" id="apiKeyModalClose" type="button" aria-label="关闭">
-        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  <dialog class="ar-modal api-key-modal public-ai-dialog custom-model-dialog" id="customModelDialog" aria-labelledby="customModelTitle">
+    <form id="customModelForm" novalidate>
+      <button class="modal-close" id="customModelClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
-      <h2 id="apiKeyModalTitle">个人密钥 <span>可选</span></h2>
-      <p class="api-key-hint">默认使用公益 AI · DeepSeek</p>
-      <label class="api-key-label" for="apiKeyModelSelect">个人模型</label>
-      <select id="apiKeyModelSelect" class="api-key-select" data-menu-select>
-        <option value="deepseek-flash">DeepSeek V4.1 Flash</option>
-        <option value="kimi-k3.1-pro">Kimi K3.1 Pro</option>
-        <option value="kimi-k3.1-pro-highspeed">Kimi K3.1 Pro Highspeed</option>
+      <h2 id="customModelTitle">添加模型</h2>
+      <label class="api-key-label" for="customModelProvider">供应商（仅支持 OpenAI 兼容协议 API）</label>
+      <select id="customModelProvider" class="api-key-select" data-menu-select>
+        <option value="" disabled selected hidden>请选择提供商</option>
       </select>
-      <label class="api-key-label" id="apiKeyInputLabel" for="apiKeyInput">DeepSeek API Key</label>
-      <input id="apiKeyInput" class="api-key-input" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="粘贴 DeepSeek 密钥" maxlength="512" aria-describedby="apiKeyPrivacy apiKeyStatus">
-      <p class="api-key-privacy" id="apiKeyPrivacy">密钥仅保存在此浏览器，直连所选平台。个人请求失败时自动转用公益 AI。</p>
-      <p class="api-key-status" id="apiKeyStatus" role="status">当前：公益 AI · DeepSeek</p>
-      <div class="api-key-actions">
-        <button type="button" id="apiKeyClearButton" title="清除本机保存的两种模型密钥，恢复公益 AI">清除全部密钥</button>
-        <button type="button" class="modal-primary" id="apiKeySaveButton">保存并启用</button>
+      <div class="custom-model-field" id="customModelBaseUrlField" hidden>
+        <label class="api-key-label" for="customModelBaseUrl">Base URL</label>
+        <input id="customModelBaseUrl" class="api-key-input" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="https://example.com/v1" aria-describedby="customModelBaseUrlHint">
+        <p class="custom-model-note" id="customModelBaseUrlHint">填到 /v1 这一级，会自动接上 /chat/completions。</p>
       </div>
-    </div>
-  </div>
+      <label class="api-key-label" for="customModelKey">API Key</label>
+      <div class="custom-model-key-row">
+        <span class="custom-model-key">
+          <input id="customModelKey" class="api-key-input" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="512" placeholder="输入你的 API Key">
+          <button type="button" class="custom-model-eye" id="customModelKeyToggle" aria-label="显示密钥" aria-pressed="false">
+            <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10c2.4 3 5.5 4.5 9 4.5s6.6-1.5 9-4.5M6.5 13.2 5 15.5M12 14.5V17M17.5 13.2l1.5 2.3"/></svg>
+            <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          </button>
+        </span>
+        <button type="button" class="custom-model-test" id="customModelTest" title="核对密钥并列出可用模型；填了模型名称时会发一条很短的测试消息">测试连接</button>
+      </div>
+      <label class="api-key-label" for="customModelName">模型名称</label>
+      <input id="customModelName" class="api-key-input" type="text" list="customModelOptions" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="输入模型参数值；点“测试连接”可列出可用模型">
+      <datalist id="customModelOptions"></datalist>
+      <p class="api-key-status" id="customModelStatus" role="status"></p>
+      <p class="api-key-privacy">密钥只保存在此浏览器，请求直接发往所选平台，不经过大师实验室的服务器。个人模型请求失败时会自动转用公益 AI。</p>
+      <div class="api-key-actions">
+        <button type="button" id="customModelCancel">取消</button>
+        <button type="submit" class="modal-primary" id="customModelSave">保存</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog class="announcements-dialog" id="announcementsDialog" aria-labelledby="announcementsTitle" aria-describedby="announcementsDescription">
     <header class="announcements-header">

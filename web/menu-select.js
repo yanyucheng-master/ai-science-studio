@@ -117,7 +117,18 @@
         text.append(sizer);
       }
       panel.replaceChildren();
+      // <optgroup> 显示为不可选的分组标题（不进 items，键盘与点击仍按 option 序号）
+      let group = null;
       items = options.map((option, index) => {
+        const parent = option.parentElement instanceof HTMLOptGroupElement ? option.parentElement : null;
+        if (parent && parent !== group && parent.label) {
+          const heading = doc.createElement("div");
+          heading.className = "menu-select-group";
+          heading.setAttribute("role", "presentation");
+          heading.textContent = parent.label;
+          panel.append(heading);
+        }
+        group = parent;
         const item = doc.createElement("div");
         item.className = "menu-select-option";
         item.id = `${panel.id}-option-${index}`;
@@ -125,6 +136,7 @@
         item.dataset.index = String(index);
         item.textContent = optionText(option);
         if (option.disabled) item.setAttribute("aria-disabled", "true");
+        if (option.hidden) item.hidden = true; // 占位项（如“请选择提供商”）只显示在按钮上
         panel.append(item);
         return item;
       });
