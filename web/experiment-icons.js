@@ -6,6 +6,7 @@
   "use strict";
 
   const ICONS = Object.freeze({
+    jouleHeating: "<path d='M4 17V6h16v11H4'/><path d='m7 11 2-3 2 6 2-6 2 6 2-3M9 20h6'/>",
     // ---------- 物理 ----------
     brake: "<path d='M3 16v-3l2.5-3.5h6l3 3.5h2.3a1.2 1.2 0 0 1 1.2 1.2V16'/><path d='M8.2 16h4.6'/><circle cx='6.5' cy='16.4' r='1.7'/><circle cx='14.5' cy='16.4' r='1.7'/><path d='M21 7v11'/>",
     solenoid: "<path d='M3 17.2h4.2M16.8 17.2H21'/><ellipse cx='7.2' cy='12' rx='1.6' ry='5.2'/><ellipse cx='10.4' cy='12' rx='1.6' ry='5.2'/><ellipse cx='13.6' cy='12' rx='1.6' ry='5.2'/><ellipse cx='16.8' cy='12' rx='1.6' ry='5.2'/>",

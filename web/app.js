@@ -1005,7 +1005,8 @@ function sanitizeFavoriteRecord(record) {
   const visual = FAVORITE_VISUALS.has(record?.visual) ? record.visual : subject === "化学" ? "flask" : subject === "数学" ? "math" : subject === "生物" ? "cell" : "physics";
   // 实验键（预设或模板 id）只用于显示该实验的图标；旧记录没有时按标题匹配，仍匹配不到就用学科图标
   const preset = typeof record?.preset === "string" && /^[A-Za-z][\w-]{0,47}$/.test(record.preset) ? record.preset : "";
-  return { id: favoriteRecordId(subject, question), subject, question, title, detail, visual, ...(preset ? { preset } : {}) };
+  const jouleComparison = subject === "物理" ? window.MasterLabJouleQuestions?.comparison(question, record?.jouleComparison) : null;
+  return { id: favoriteRecordId(subject, question), subject, question, title, detail, visual, ...(preset ? { preset } : {}), ...(jouleComparison ? { jouleComparison } : {}) };
 }
 
 function loadFavoriteRecords() {
@@ -1058,7 +1059,7 @@ function favoriteVisualForCurrentExperiment() {
 function currentFavoriteRecord() {
   const hasActiveExperiment = state.hasGenerated && !document.body.classList.contains("awaiting-generation");
   const question = normalizeFavoriteQuestion(hasActiveExperiment && activeGenericTemplate()?.resetToQuestion
-    ? buildGenericQuestionText() : state.generatedQuestion || (hasActiveExperiment ? $("#questionInput")?.value : ""));
+    ? activeGenericId() === "jouleHeating" ? state.generatedQuestion : buildGenericQuestionText() : state.generatedQuestion || (hasActiveExperiment ? $("#questionInput")?.value : ""));
   if (!hasActiveExperiment || !question) return null;
   const subject = state.subject;
   const title = String($("#experimentTitle")?.textContent || config()?.title || "实验记录").trim();
@@ -1069,7 +1070,8 @@ function currentFavoriteRecord() {
     title,
     detail: `${subject} · ${engine}`,
     visual: favoriteVisualForCurrentExperiment(),
-    preset: currentPresetKey(subject)
+    preset: currentPresetKey(subject),
+    ...(activeGenericId() === "jouleHeating" ? { jouleComparison: { params: [state.p1, state.p2], mode: jouleComparisonMode() } } : {})
   });
 }
 
@@ -3743,6 +3745,25 @@ function seekExperimentStep(index) {
   return true;
 }
 
+function jouleComparisonMode() {
+  const f = state.extraFixed?.jouleHeating || {};
+  return { constraint: f.constraint, time: f.time, unit: f.unit };
+}
+window.MasterLabJouleHost = Object.freeze({
+  active: () => state.hasGenerated && activeGenericId() === "jouleHeating",
+  seek: seekExperimentStep,
+  repaint: () => updateScene(),
+  generate(question) { $("#questionInput").value = question; $("#questionInput").dispatchEvent(new Event("input", { bubbles:true })); return generateExperiment({allowAiFallback:false}); },
+  apply(a, r, mode) {
+    if (!state.hasGenerated || activeGenericId() !== "jouleHeating") return "请先生成焦耳定律实验。";
+    const fixed = {...state.extraFixed.jouleHeating, ...mode};
+    const error = window.MasterLabJouleCore.issue(a, r, fixed); if (error) return error;
+    pauseExperiment(); state.p1=a; state.p2=r; state.extraFixed={...state.extraFixed,jouleHeating:fixed};
+    syncGenericContent("jouleHeating"); syncPhysicsControlsFromState(); refreshGeneratedSubjectSurface("物理");
+    seekExperimentStep(3); saveCurrentSubjectSnapshot(); syncFavoriteState(); dispatchAIContextChanged("parameters"); return "";
+  }
+});
+
 elements.genericPhysicsVisual?.addEventListener("change", event => {
   if (event.target.matches("[data-solution-jump]")) seekExperimentStep(Number(event.target.value));
 });
@@ -4901,6 +4922,8 @@ function planLocalExperiment(question, context = {}) {
   if (conditionIssue) return { ok: false, subject: "物理", parse: { ok: false, ...conditionIssue } };
   const geneticsPlan = window.MasterLabGeneticsQuestions?.plan(question);
   if (geneticsPlan?.owned) return geneticsPlan;
+  const joulePlan = window.MasterLabJouleQuestions?.plan(question);
+  if (joulePlan?.owned) return joulePlan;
   // 学段只用来给双学段实验选讲法（题目没写学段线索时），不影响能否本地生成
   const gradeLevel = normalizeGradeLevel(context.gradeLevel || state.gradeLevel);
   const subjectContext = context.subject ?? state.subject;
@@ -7295,10 +7318,11 @@ function buildMasterLabAIContext() {
   const currentExperimentIsActive = state.hasGenerated && generatedQuestion && inputQuestion === generatedQuestion;
   if (!currentExperimentIsActive) {
     const genetics = window.MasterLabGeneticsQuestions?.plan(inputQuestion);
-    const localGap = genetics?.owned && !genetics.ok ? genetics : null;
+    const joule = window.MasterLabJouleQuestions?.plan(inputQuestion);
+    const localGap = genetics?.owned && !genetics.ok ? genetics : joule?.owned && !joule.ok ? joule : null;
     return {
       mode: "question",
-      subject: localGap ? "生物" : state.subject,
+      subject: localGap?.subject || state.subject,
       originalQuestion: inputQuestion,
       templateId: "",
       parameters: {},
@@ -7603,6 +7627,7 @@ function pauseExperiment() {
 
 function resetExperiment({ restoreQuestion = true } = {}) {
   pauseExperiment();
+  if (activeGenericId() === "jouleHeating") window.MasterLabJoule?.clear();
   window.MasterLabGeneticsUI?.clear(elements.genericPhysicsVisual);
   state.time = 0;
   const resetTemplate = activeGenericTemplate();
@@ -8877,6 +8902,13 @@ async function buildLocalExperiment(plan, displayQuestion, options, phonePage) {
   } else if (plan.kind === "extra") {
     // 任一学科的通用模板：学科取自模板登记的 subject
     genericParse = plan.parse;
+    if (genericParse.templateId === "jouleHeating") {
+      window.MasterLabJoule?.clear();
+      const pending = state.joulePendingFavorite;
+      const comparison = pending?.question === displayQuestion ? window.MasterLabJouleQuestions.comparison(displayQuestion, pending.comparison) : null;
+      state.joulePendingFavorite = null;
+      if (comparison) genericParse = {...genericParse,p1:comparison.params[0],p2:comparison.params[1],fixed:{...genericParse.fixed,...comparison.mode}};
+    }
     if (window.MasterLabGeneticsData?.byId[genericParse.templateId]) window.MasterLabGeneticsUI?.clearAll();
     const genericSubject = GENERIC_TEMPLATES[genericParse.templateId].subject;
     state.subject = genericSubject;
@@ -9417,6 +9449,8 @@ $("#favoriteList")?.addEventListener("click", event => {
   if (!item) return;
   applyWaitingState(item.dataset.subject);
   $("#questionInput").value = item.dataset.question;
+  const favorite = favoriteRecords.find(record => record.id === item.dataset.favoriteId);
+  state.joulePendingFavorite = favorite?.jouleComparison ? { question: favorite.question, comparison: favorite.jouleComparison } : null;
   window.scrollTo({ top: 0, behavior: motionPreference.matches ? "auto" : "smooth" });
   showToast(`${item.dataset.subject}收藏实验已载入，点击生成实验开始建模`);
 });
