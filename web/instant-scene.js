@@ -419,12 +419,20 @@
       || /(?:只受|仅受)重力(?:和|与|及|、)斜面对(?:它|物块|木块|滑块)?的?接触力/.test(q);
     if (!noOther) return reject('OTHER_FORCES_UNSPECIFIED', '需要明确除重力和斜面接触力外没有其他施加力。');
     if (/推|拉|牵引|恒力|施加|外加|另有|另受|还受|受到[^。；，,]*\d+(?:\.\d+)?N|受到[^。；，,]*作用|磁|电场|风|浮力|水中|液体|斜面(?:可以|能够|可|向左|向右|正在)?移动|斜面运动/.test(q)) return reject('OTHER_FORCES_OR_MOVING_SURFACE', '题目含其他作用或移动斜面，超出当前绘图范围。');
-    if (/加速|减速|加速度|变速|释放|开始滑动|不再静止|不是静止|并非静止|不匀速|非匀速/.test(q)) return reject('UNSUPPORTED_MOTION', '加减速或其他运动状态暂不绘图。');
+    if (/加速|减速|加速度|变速|释放|开始滑动|不再静止|不是静止|并非静止|不匀速|非匀速/.test(q.replace(/重力加速度/g, 'g'))) return reject('UNSUPPORTED_MOTION', '加减速或其他运动状态暂不绘图。');
     const resting = /静止|保持不动|静置/.test(q);
     const uniformDown = /匀速(?:沿斜面)?(?:向下|下滑)|沿斜面向下做匀速(?:直线)?(?:运动|滑动)|沿斜面匀速(?:向下|下滑)/.test(q);
     const uniformUp = /匀速(?:沿斜面)?(?:向上|上滑)|沿斜面向上做匀速/.test(q);
     if (uniformUp || Number(resting) + Number(uniformDown) !== 1) return reject('UNSUPPORTED_MOTION', '仅支持明确静止或匀速下滑的状态。');
-    if (/(?:求|计算|算出|求出)[^。；;]*(?:大小|数值|质量|倾角|角度|系数|加速度)/.test(q)) return reject('UNSUPPORTED_ASK', '本次图示只分析受力及方向，数值问题保留文字解答。');
+    // A directional drawing alone cannot answer a second quantitative question.
+    const positiveAsk = q.replace(/(?:不需要|无需|不必|不用|不要|不)(?:求|计算|算出|求出|设定|给出)(?:(?!并|同时|但是|但)[^。；，,！？?])*/g, '')
+      .replace(/求(?:出)?(?:各力|三个力|静摩擦力|滑动摩擦力|摩擦力|支持力|重力)(?:的)?方向/g, '');
+    if (/(?<![要需])求|计算|算出|多[少大]|几(?:牛|度)|证明|推导/.test(positiveAsk)) {
+      return reject('UNSUPPORTED_ASK', '题目还要求求解或推导，本次用文字回答所有小问。');
+    }
+    if ((resting && /滑动摩擦力/.test(q)) || (uniformDown && /静摩擦力/.test(q))) {
+      return reject('CONFLICTING_FRICTION', '题目所写的摩擦力类型与运动状态不一致。');
+    }
     const data = inclineData(question);
     if (!data.ok) return data;
     return { ok: true, annotations: data.annotations, conditions: { scene: 'incline', rises: right ? 'right' : 'left', surface: 'rough', motion: resting ? 'static' : 'uniform_down',

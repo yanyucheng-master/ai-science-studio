@@ -42,19 +42,21 @@
     { requested: /子弹/, answered: /子弹/ },
     { requested: /弹簧/, answered: /弹簧|弹性势能/ },
     { requested: /\|x.{0,20}\|=a|绝对值/, answered: /绝对值|\|x/ },
-    { requested: /镁|Mg/i, answered: /镁|Mg/i },
-    { requested: /铝|Al/i, answered: /铝|Al/i },
+    { requested: /镁|(?<![a-z])Mg(?![a-z])/, answered: /镁|(?<![a-z])Mg(?![a-z])/ },
+    { requested: /铝|(?<![a-z])Al(?![a-z])/, answered: /铝|(?<![a-z])Al(?![a-z])/ },
     { requested: /DNA/i, answered: /DNA/i },
-    { requested: /15N/i, answered: /15N/i }
+    { requested: /¹⁵N|氮[-－]?15|15\s*N\s*(?:标记|培养基)|(?:同位素|重氮|氮源)(?:为|是)?\s*15\s*N/, answered: /15\s*N|¹⁵N|氮[-－]?15|重氮/ }
   ]);
 
+  // Tables and figure captions (presentation v2) count as shown answer text.
   function responseText(response) {
     return [
       response.summary,
       ...(response.steps || []),
       ...(response.formulas || []),
       response.finalAnswer,
-      ...(response.checks || [])
+      ...(response.tables || []).flatMap(table => [table.title, ...(table.headers || []), ...(table.rows || []).flat()]),
+      ...(response.figures || []).flatMap(figure => [figure.title, figure.note])
     ].filter(Boolean).join("\n");
   }
 
@@ -151,6 +153,7 @@
 
   function missingCoverage(request, response) {
     if (!request || !response || !["steps", "explain", "check"].includes(request.responseLevel)) return [];
+    if (["hint", "clarification", "refusal"].includes(response.mode)) return [];
     const targeted = isTargetedFollowUp(request);
     const latest = latestQuestion(request);
     const rawRequestText = request.responseLevel === "steps" && !targeted

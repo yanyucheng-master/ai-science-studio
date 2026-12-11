@@ -126,17 +126,34 @@
   }
 
   /* ---------- 生成实验：液面 = 进度 ---------- */
-  const loaderSvg = root => root && root.querySelector(".gen-core-flask svg");
+  const loaderSvg = root => root &&
+    (!root.classList.contains("mobile-generation") || root.classList.contains("svg-fallback")) &&
+    root.querySelector(".gen-core-flask:not(.use-video) svg");
   function setLevel(svg, p, instant) {
     if (instant) svg.classList.add("lv-instant");
     svg.style.setProperty("--lv", Math.max(0, Math.min(1, p)).toFixed(3));
     if (instant) { void svg.getBoundingClientRect(); svg.classList.remove("lv-instant"); }
   }
+  // 手机版返回“烧瓶视频已开播（或放弃等待）”的 Promise，app.js showGenerationOverlay 等它再开始阶段计时；
+  // 电脑版返回 null，计时立即开始。
   function loaderReset(root) {
-    const svg = loaderSvg(root); if (!svg) return;
-    svg.classList.remove("is-done");
-    setLevel(svg, 0, true);
-    rampRate(svg, 1, 1);
+    if (!root) return null;
+    const core = loaderCore(root);
+    if (!core) return null;
+    const run = ++loaderRun;
+    const mobile = mobileLoaderWanted();
+    const browserSvgFallback = mobile && !window.masterLabAndroid && !reducedMotion();
+    root.classList.toggle("mobile-generation", mobile);
+    root.classList.toggle("svg-fallback", browserSvgFallback);
+    core.classList.remove("use-video", "is-starting");
+    delete core.dataset.flaskMode;
+    const svg = loaderSvg(root);
+    if (svg) {
+      svg.classList.remove("is-done");
+      setLevel(svg, 0, true);
+      rampRate(svg, 1, 1);
+    }
+    return mobile ? playLoaderVideo(core, run) : null;
   }
   function loaderStage(root, index, progress) {
     const svg = loaderSvg(root); if (!svg) return;
@@ -149,6 +166,138 @@
     retrigger(svg, "is-done");
     // 完成后彗星和液面波动在 0.6 秒内缓停：随后生成实验页会占用主线程，静止的图标不会出现“卡住”的帧。
     rampRate(svg, 0, 600);
+  }
+
+  /* ---------- 生成实验：手机改播预渲染视频 ---------- */
+  // 手机录屏中生成卡片曾出现成块空白，烧瓶只剩半圈星环。预渲染的透明视频（VP9 + Alpha）可避开
+  // 手机实时绘制带遮罩的 SVG。视频按 app.js GENERATION_TIMING.full 录制：
+  // 0 / 640 / 1280ms 三个阶段，1900ms 完成，共 3.4 秒，停在最后一帧。
+  // 视频不可用时网页保留动态 SVG。Android 安装包和启用减少动态效果的手机使用静态烧瓶。
+  // 阶段计时等视频开播后再开始（最长等 LOADER_START_LIMIT_MS），短暂缓冲时保留视频画面。
+  const LOADER_VIDEO = "assets/motion/gen-flask-20261208.webm";
+  const LOADER_START_LIMIT_MS = 1000;
+  const LOADER_PRELOAD_LIMIT = 2;
+  let loaderRun = 0;
+  let loaderPreloads = 0;
+  const loaderCore = root => root && root.querySelector(".gen-core-flask");
+  function mobileLoaderWanted() {
+    return Boolean(window.masterLabAndroid || window.matchMedia?.("(hover: none), (max-width: 640px)").matches);
+  }
+  function loaderVideoWanted() {
+    return mobileLoaderWanted() && !reducedMotion() && typeof HTMLVideoElement === "function";
+  }
+  async function prepareLoaderVideo(root = document) {
+    const core = loaderCore(root);
+    // 先等烧瓶图标挂载：mount() 只给空容器填图标，提前插入视频会让图标不再挂载。
+    if (!core || !core.querySelector("svg") || core.querySelector(".gen-flask-video") ||
+        !loaderVideoWanted() || loaderPreloads >= LOADER_PRELOAD_LIMIT) return;
+    loaderPreloads++;
+    const video = document.createElement("video");
+    video.className = "gen-flask-video";
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    ["muted", "playsinline", "disablepictureinpicture", "disableremoteplayback"].forEach(name => video.setAttribute(name, ""));
+    video.setAttribute("aria-hidden", "true");
+    let objectUrl;
+    let settleReady;
+    // 预载结果：true = 能透明播放；false = 已放弃（元素已移除）。正在等待开播的那次生成也读这个结果。
+    video._mlReady = new Promise(resolve => { settleReady = resolve; });
+    const drop = reason => {
+      if (!video.isConnected) return;
+      const wasPlaying = core.dataset.flaskMode === "video" && core.closest(".generation-overlay.show");
+      core.classList.remove("use-video", "is-starting");
+      video.remove();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      core.dataset.flaskReason = reason;
+      settleReady(false);
+      if (wasPlaying) loaderNote(core, "static", reason);
+      // 加载或解码偶发失败时重新预载一次；内核不支持透明视频（alpha）时重试也没用。
+      if (reason === "alpha") loaderPreloads = LOADER_PRELOAD_LIMIT;
+      else if (loaderPreloads < LOADER_PRELOAD_LIMIT) setTimeout(() => prepareLoaderVideo(), 1500);
+    };
+    video.addEventListener("error", () => drop("error"), { once: true });
+    // 播完后（等待层已关）回到开头，下次生成直接从第一帧起播，显示时也不会先闪出上一次的末帧。
+    video.addEventListener("ended", () => {
+      if (!core.closest(".generation-overlay.show")) video.currentTime = 0;
+    });
+    video.addEventListener("loadeddata", () => {
+      try {
+        // 左上角在整段视频里都是透明的；读出不透明（黑底）说明这个内核不支持透明视频。
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth || 276;
+        canvas.height = video.videoHeight || 330;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0);
+        if (ctx.getImageData(2, 2, 1, 1).data[3] > 16) { drop("alpha"); return; }
+        video.dataset.alphaReady = "true";
+        settleReady(true);
+      } catch { drop("alpha"); }
+    }, { once: true });
+    core.append(video);
+    try {
+      // APK 的本地资源请求返回完整内容。用 Blob 播放，让视频重播直接在内存中定位。
+      if (window.masterLabAndroid) {
+        const response = await fetch(LOADER_VIDEO);
+        if (!response.ok) throw new Error("Could not load the bundled flask video");
+        objectUrl = URL.createObjectURL(await response.blob());
+      }
+      video.src = objectUrl || LOADER_VIDEO;
+    } catch { drop("load"); }
+  }
+  function loaderNote(core, mode, reason = "") {
+    const shownMode = mode === "static" && core.closest(".generation-overlay.svg-fallback") ? "svg" : mode;
+    core.dataset.flaskMode = shownMode;
+    core.dataset.flaskReason = reason;
+    window.dispatchEvent(new CustomEvent("masterlab:flask-mode", { detail: { mode: shownMode, reason } }));
+  }
+  // 返回 Promise：视频开播后（或超过 LOADER_START_LIMIT_MS、视频不可用时）兑现，app.js 这时才开始阶段计时。
+  function playLoaderVideo(core, run) {
+    const video = core.querySelector(".gen-flask-video");
+    if (!video || !video._mlReady || !loaderVideoWanted()) {
+      loaderNote(core, "static", !loaderVideoWanted() ? "off" : core.dataset.flaskReason || "missing");
+      return null;
+    }
+    // 视频停在第一帧时直接显示，起播前后画面连贯；否则（仍在预载、或停在别处）先留空，开播后再显示，不先闪静态标志。
+    const atStart = video.dataset.alphaReady === "true" && video.readyState >= 2 && !video.seeking && video.currentTime === 0;
+    core.classList.add(atStart ? "use-video" : "is-starting");
+    return new Promise(resolve => {
+      let settled = false;
+      let limit = 0;
+      const finish = (mode, reason = "") => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(limit);
+        video.removeEventListener("playing", onPlaying);
+        video.removeEventListener("error", onError);
+        if (run === loaderRun) {
+          core.classList.remove("is-starting");
+          core.classList.toggle("use-video", mode === "video");
+          loaderNote(core, mode, reason);
+        }
+        resolve(mode === "video");
+      };
+      const started = () => !video.paused && video.currentTime < .3;
+      const onPlaying = () => { if (started()) finish("video"); };
+      const onError = () => finish("static", "error");
+      video.addEventListener("playing", onPlaying);
+      video.addEventListener("error", onError, { once: true });
+      limit = setTimeout(() => {
+        finish("static", "timeout");
+        // 本次已按静态烧瓶推进，停下视频省电；下次生成重新起播。
+        if (run === loaderRun) video.pause();
+      }, LOADER_START_LIMIT_MS);
+      video._mlReady.then(async ready => {
+        if (settled) return;
+        if (run !== loaderRun) { finish("static"); return; }
+        if (!ready || !video.isConnected) { finish("static", core.dataset.flaskReason || "unavailable"); return; }
+        try {
+          if (video.currentTime !== 0) video.currentTime = 0;
+          await video.play();
+          if (started()) finish("video");
+        } catch { finish("static", "play"); }
+      });
+    });
   }
 
   /* ---------- 断网 ---------- */
@@ -229,6 +378,10 @@
     }));
   }
   const REST = 2100, EXIT_AT = 2300, EXIT_DUR = 620, MAX_WAIT = 6000, INTRO_FRAME_MS = 1000 / 60;
+  // 退场曲线：与 E.ioc（三次缓入缓出）、E.oc（三次缓出）一致，交给 Web Animations 在合成线程上播放。
+  const EASE_IOC = "cubic-bezier(.65, 0, .35, 1)", EASE_OC = "cubic-bezier(.33, 1, .68, 1)";
+  // 触屏设备上字标不做模糊渐显：文字模糊每帧都要重新栅格化整行大字，手机上会卡住描线动画。
+  const touchOnly = () => Boolean(window.matchMedia && window.matchMedia("(hover: none)").matches);
   function renderIntro(R, t) {
     const g = seg(t, 0, 900);
     R.glowOp = E.oc(g) * .78;
@@ -252,7 +405,7 @@
     const w1 = seg(t, 1250, 1780), w2 = seg(t, 1400, 1950);
     R.title.style.opacity = E.oc(w1).toFixed(3);
     R.title.style.transform = `translateY(${(16 * (1 - E.oc(w1))).toFixed(1)}px)`;
-    R.title.style.filter = w1 < 1 ? `blur(${(6 * (1 - w1)).toFixed(2)}px)` : "";
+    R.title.style.filter = w1 < 1 && !R.noBlur ? `blur(${(6 * (1 - w1)).toFixed(2)}px)` : "";
     R.kick.style.opacity = E.oc(w2).toFixed(3);
     // 字间距会改变居中容器的宽度并触发整页布局；只缩放固定尺寸的字标。
     R.kick.style.transform = `scaleX(${E.lerp(1.4, 1, E.oc(w2)).toFixed(3)})`;
@@ -275,18 +428,7 @@
   function runSplash() {
     if (!document.body || !splashWanted()) return;
     try { sessionStorage.setItem("masterLab.splashSeen.v1", "1"); } catch { /* 忽略 */ }
-    if (matchMedia("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)").matches &&
-        !document.body.matches(".demo-mode, .harmony-compat-mode")) {
-      const splash = document.createElement("button");
-      splash.type = "button";
-      splash.className = "ml-splash phone-splash";
-      splash.setAttribute("aria-label", "进入大师实验室");
-      splash.innerHTML = '<img src="assets/brand/orbit-flask-2026-10-04/icon-192.png" alt="" width="68" height="68"><strong>大师实验室</strong>';
-      document.body.append(splash);
-      const timer = setTimeout(() => splash.remove(), 300);
-      splash.addEventListener("click", () => { clearTimeout(timer); splash.remove(); }, { once: true });
-      return;
-    }
+    // 手机与电脑播放同一段开屏（2026-12-07 起手机不再用 0.3 秒的静态图标代替）
     const root = document.documentElement;
     const el = document.createElement("div");
     el.className = "ml-splash";
@@ -300,17 +442,21 @@
       tile: el.querySelector(".ml-splash-tile"), word: el.querySelector(".ml-splash-word"), title: el.querySelector(".ml-splash-word b"),
       kick: el.querySelector(".ml-splash-word span"), skip: el.querySelector(".ml-splash-skip"),
       halves: qa(".fx-half"), interior: q(".fx-interior"), lq: q(".fx-lq"), rv: q(".fx-rv"), liq: q(".fx-liq-wrap"),
-      b1: q(".fx-b1"), b2: q(".fx-b2"), comets: qa(".fx-comet").map(gp => PIECES.map(([c]) => gp.querySelector("." + c))), glint: q(".fx-glint"), glowOp: 0
+      b1: q(".fx-b1"), b2: q(".fx-b2"), comets: qa(".fx-comet").map(gp => PIECES.map(([c]) => gp.querySelector("." + c))), glint: q(".fx-glint"), glowOp: 0,
+      noBlur: touchOnly()
     };
     let ready = document.readyState !== "loading";
     let t0 = null, exitAt = null, flip = null, target = null, done = false, lastT = 0, lastPaint = null;
     let resting = false, skipRequested = false, revealAt = null, revealLast = null, revealStable = 0;
-    let raf = 0, prepareRaf = 0, fontTimer = 0, waitTimer = 0, safetyTimer = 0;
+    let raf = 0, prepareRaf = 0, fontTimer = 0, waitTimer = 0, safetyTimer = 0, exitTimer = 0, exitAnims = [];
     const finish = () => {
       if (done) return; done = true;
       cancelAnimationFrame(raf); cancelAnimationFrame(prepareRaf);
-      clearTimeout(fontTimer); clearTimeout(waitTimer); clearTimeout(safetyTimer);
+      clearTimeout(fontTimer); clearTimeout(waitTimer); clearTimeout(safetyTimer); clearTimeout(exitTimer);
       el.remove(); root.classList.remove("ml-splashing", "ml-splash-revealing");
+      // 先去掉隐藏页首 Logo 的类，再取消退场动画，页首 Logo 不会闪一下。
+      exitAnims.forEach(a => { try { a.cancel(); } catch { /* 忽略 */ } });
+      exitAnims = [];
       if (target) target.style.opacity = "";
       document.removeEventListener("DOMContentLoaded", prepare);
       reduceQuery?.removeEventListener?.("change", onReduceChange);
@@ -330,12 +476,37 @@
         R.tile.style.borderWidth = (1 / s).toFixed(2) + "px";
         R.tile.style.boxShadow = `0 ${(10 / s).toFixed(1)}px ${(22 / s).toFixed(1)}px rgba(31, 91, 236, .12)`;
       }
+      playExit();
     };
+    // 退场只动 transform / opacity，全部交给合成线程。原来每帧在主线程里改样式，真机上首页同时在初始化、
+    // 栅格化，Logo 会停在半路，最后一下跳到页首（2026-12-08 真机录屏）。
+    function playExit() {
+      if (!R.logo.animate) { finish(); return; }
+      const timing = { duration: EXIT_DUR, fill: "forwards" };
+      const play = (node, frames) => { if (node) exitAnims.push(node.animate(frames, timing)); };
+      const fade = (from, at, easing = "linear") => [{ opacity: from, offset: 0 }, { opacity: from, offset: at[0], easing }, { opacity: 0, offset: at[1] }, { opacity: 0, offset: 1 }];
+      if (flip) {
+        play(R.logo, [{ transform: "none", easing: EASE_IOC }, { transform: `translate(${flip.dx.toFixed(2)}px, ${flip.dy.toFixed(2)}px) scale(${flip.s.toFixed(4)})` }]);
+        play(R.logo, fade(1, [.86, 1]));
+        play(R.tile, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .3, easing: EASE_OC }, { opacity: 1, offset: .85 }, { opacity: 1, offset: 1 }]);
+        if (target) play(target, [{ opacity: 0, offset: 0 }, { opacity: 0, offset: .86 }, { opacity: 1, offset: 1 }]);
+      } else {
+        play(R.logo, [{ opacity: 1, transform: "none", easing: EASE_OC }, { opacity: 0, transform: "scale(.92)" }]);
+      }
+      play(R.glow, fade(R.glowOp, [0, .35]));
+      play(R.word, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px)", offset: .3 }, { opacity: 0, transform: "translateY(10px)" }]);
+      play(R.skip, fade(Number(R.skip.style.opacity || 1), [0, .2]));
+      play(R.bg, fade(Number(R.bg.style.opacity || 1), [.18, 1], EASE_OC));
+      Promise.all(exitAnims.map(a => a.finished)).then(finish, finish);
+      exitTimer = setTimeout(finish, EXIT_DUR + 400);
+    }
     function scheduleFrame() { if (!done && !raf) raf = requestAnimationFrame(frame); }
     function revealPage(now) {
       if (revealAt !== null) return;
       revealAt = revealLast = now;
       root.classList.add("ml-splash-revealing");
+      // 退场要淡出、移动的几层提前单独成层，在 Logo 定格时就栅格化好，退场第一帧不用再等。
+      el.classList.add("is-ready");
       // 极小透明度解除合成器的遮挡剔除，让背后的首页真正完成 GPU 预绘。
       R.bg.style.opacity = ".999";
     }
@@ -395,7 +566,7 @@
       try {
         if (exitAt === null) {
           // 描线/液体/遮罩按约 60 次/秒更新，避免高刷屏重复栅格化多层 SVG。
-          // 退场只改 transform/opacity，继续跟随屏幕刷新率。
+          // 退场由 playExit 交给合成线程，之后不再申请动画帧。
           if (t0 === null) t0 = now;
           lastT = now - t0;
           if (!resting) {
@@ -404,25 +575,7 @@
             renderIntro(R, Math.min(lastT, REST));
             if (lastT >= REST) { resting = true; revealPage(now); }
           }
-          if (resting && pagePaintReady(now) && (skipRequested || lastT >= EXIT_AT)) startExit(now);
-        } else {
-          const x = E.clamp((now - exitAt) / EXIT_DUR), e = E.ioc(x);
-          if (flip) {
-            R.logo.style.transform = `translate(${(flip.dx * e).toFixed(2)}px, ${(flip.dy * e).toFixed(2)}px) scale(${(1 + (flip.s - 1) * e).toFixed(4)})`;
-            R.tile.style.opacity = E.oc(seg(x, .3, .85)).toFixed(3);
-            const sw = seg(x, .86, 1);
-            R.logo.style.opacity = (1 - sw).toFixed(3);
-            if (target) target.style.opacity = sw.toFixed(3);
-          } else {
-            R.logo.style.opacity = (1 - E.oc(x)).toFixed(3);
-            R.logo.style.transform = `scale(${(1 - .08 * E.oc(x)).toFixed(4)})`;
-          }
-          R.glow.style.opacity = (R.glowOp * (1 - seg(x, 0, .35))).toFixed(3);
-          R.word.style.opacity = (1 - seg(x, 0, .3)).toFixed(3);
-          R.word.style.transform = `translateY(${(10 * seg(x, 0, .3)).toFixed(1)}px)`;
-          R.skip.style.opacity = (1 - seg(x, 0, .2)).toFixed(3);
-          R.bg.style.opacity = (1 - E.oc(seg(x, .18, 1))).toFixed(3);
-          if (x >= 1) { finish(); return; }
+          if (resting && pagePaintReady(now) && (skipRequested || lastT >= EXIT_AT)) { startExit(now); return; }
         }
       } catch { finish(); return; }
       scheduleFrame();
@@ -441,4 +594,18 @@
   try { runSplash(); } catch { document.querySelector(".ml-splash")?.remove(); document.documentElement.classList.remove("ml-splashing", "ml-splash-revealing"); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mount());
   else mount();
+  // 页面加载完再预载视频（约 380KB），不和首屏资源抢带宽；在烧瓶图标挂载之后进行。
+  // load 事件可能被挂住的外部字体请求拖住，所以首屏解析完 3 秒后无论如何开始预载（重复调用会直接返回）。
+  const loadLoaderVideo = () => setTimeout(() => prepareLoaderVideo(), 400);
+  if (document.readyState === "complete") loadLoaderVideo();
+  else {
+    window.addEventListener("load", loadLoaderVideo, { once: true });
+    setTimeout(() => prepareLoaderVideo(), 3000);
+    // 首屏脚本解析完（安装包里 android-app.js 也已执行）就在开屏期间预载，开屏结束时视频已就绪。
+    // 2026-12-09：国内打不开 Google 字体时 load 事件迟迟不来，原来网页要等 3 秒兜底；开屏一结束就点“生成实验”，
+    // 视频还没创建，会退回 SVG 动画（华为浏览器等新内核上正是会闪的那种）。
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => prepareLoaderVideo(), window.masterLabAndroid ? 200 : 0);
+    }, { once: true });
+  }
 })();

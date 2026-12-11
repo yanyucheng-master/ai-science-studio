@@ -68,3 +68,53 @@ test('acceptance bank: all supported numeric scenes keep original evidence; unsu
     assert.equal(result.forces.length, 3, row.id);
   }
 });
+
+test('presentation: step numbers never consume a decimal or a numeric ratio', () => {
+  const api = load();
+  const payload = { ...answer, steps: ['0.25 mol 参与反应。', '1:2 是物质的量之比。', '3. 核对单位。'], finalAnswer: null };
+  const copy = api.answerPlainText(payload, { responseLevel: 'steps' });
+  assert.match(copy, /1\. 0\.25 mol/);
+  assert.match(copy, /2\. 1:2/);
+  assert.match(copy, /3\. 核对单位/);
+  const saved = api.savedSession({ id: 'decimal', context: {}, messages: [{ role: 'assistant', level: 'steps', payload }] });
+  assert.match(saved.messages[0].content, /0\.25 mol/);
+});
+
+test('presentation: exact duplicates collapse without merging decimal, coordinate, or unit variants', () => {
+  const api = load();
+  const payload = { mode: 'explain', summary: 'x=12。\nx=1.2。\nx=12。\n(1,23)\n(12,3)\n取值为 \\(I=20\\)。',
+    steps: [], formulas: ['I=2', 'I=20', 'I=2', 'I=2A'], finalAnswer: 'x=1。', warnings: ['限于直流。', '限于直流。'] };
+  const shown = api.getAnswerPresentation(payload);
+  assert.deepEqual(Array.from(shown.paragraphs), ['x=12。', 'x=1.2。', '(1,23)', '(12,3)', '取值为 \\(I=20\\)。']);
+  assert.equal(shown.result, 'x=1。');
+  assert.deepEqual(Array.from(shown.formulas), ['I=2', 'I=2A']);
+  assert.deepEqual(Array.from(shown.warnings), ['限于直流。']);
+  const conclusion = api.getAnswerPresentation({ ...answer, steps: ['列出配子。', '汇总结论：显性表型的概率为 75%。'], finalAnswer: '显性表型的概率为 75%。' });
+  assert.equal(conclusion.result, '');
+});
+
+test('presentation: an incomplete problem cannot restore stale solution steps alongside a clarification', () => {
+  const api = load();
+  const payload = { ...answer, mode: 'clarification', summary: '请给出质量。', finalAnswer: '20 N', followUp: '请给出质量。' };
+  const row = api.savedSession({ id: 'clarify', context: {}, messages: [{ role: 'assistant', level: 'steps', payload }] }).messages[0];
+  assert.equal(row.content, '请给出质量。');
+  assert.deepEqual(Array.from(row.payload.formulas), []);
+  assert.equal(row.payload.finalAnswer, null);
+});
+
+test('diagrams: a direction-only drawing cannot complete a second calculation or assume an incompatible friction type', () => {
+  const q = '一个物块静止在左低右高的粗糙斜面上，不受其他外力。请画出物块的受力图';
+  for (const extra of ['并求支持力。', '，摩擦力是多少牛？', '，标注滑动摩擦力。']) {
+    assert.equal(Incline.createScene(q + extra).mode, 'explanation', extra);
+  }
+  assert.equal(Incline.createScene(q + '，不用计算力的大小。').mode, 'instant');
+});
+
+test('presentation: a copied conclusion at the end of a working step appears once', () => {
+  const api = load();
+  const last = '根据折叠关系得到 x = 3。最终，BP = 4 cm，AE = 3 cm。';
+  const shown = api.getAnswerPresentation({...answer,steps:['列式。',last],finalAnswer:'最终，BP = 4 cm，AE = 3 cm。'},{responseLevel:'steps'});
+  assert.equal(shown.result,'');
+  const distinct = api.getAnswerPresentation({...answer,steps:['列式。',last],finalAnswer:'BP = 4 cm，AE = 3.1 cm。'},{responseLevel:'steps'});
+  assert.match(distinct.result,/3\.1/);
+});

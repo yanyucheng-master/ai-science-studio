@@ -18,6 +18,12 @@ function observeFormulaContainer(element) {
   return window.ScienceFormula.observe(element);
 }
 
+// 参数说明只保留条件、范围或含义；以“调整”开头的说明只是复述参数名，不再显示（2026-12-06）
+function parameterNote(param) {
+  const text = String(param?.desc ?? "").trim();
+  return /^调整/.test(text) ? "" : text;
+}
+
 const params = new URLSearchParams(window.location.search);
 const isDemoMode = params.get("demo") === "1" || params.get("mode") === "demo";
 if (isDemoMode) {
@@ -116,8 +122,10 @@ const SUBJECTS = {
   }
 };
 
-// 专用实验的固定展示字段（引擎名、读数标签等）。同一学科切换回专用实验时恢复，避免沿用通用模板写入的内容。
+// 专用实验的固定展示字段（标题、引擎名、读数标签等）。同一学科切换回专用实验时恢复，避免沿用通用模板写入的内容。
+// 2026-12-09：标题原来不在其中，先开硝酸钾等化学模板、再开铁与硫酸铜时，大标题仍是“硝酸钾”。
 const SUBJECT_BASE_FIELDS = Object.freeze(Object.fromEntries(Object.entries(SUBJECTS).map(([subject, config]) => [subject, Object.freeze({
+  title: config.title,
   engine: config.engine,
   ar: config.ar,
   metrics: config.metrics,
@@ -128,6 +136,7 @@ function restoreSubjectBaseFields(subject) {
   const base = SUBJECT_BASE_FIELDS[subject];
   if (!base) return;
   const target = SUBJECTS[subject];
+  target.title = base.title;
   target.engine = base.engine;
   target.ar = base.ar;
   target.metrics = base.metrics;
@@ -994,7 +1003,9 @@ function sanitizeFavoriteRecord(record) {
   const title = String(record?.title || SUBJECTS[subject].title || "已收藏实验").trim().slice(0, 80);
   const detail = String(record?.detail || `${subject} · 典型题型模板`).trim().slice(0, 80);
   const visual = FAVORITE_VISUALS.has(record?.visual) ? record.visual : subject === "化学" ? "flask" : subject === "数学" ? "math" : subject === "生物" ? "cell" : "physics";
-  return { id: favoriteRecordId(subject, question), subject, question, title, detail, visual };
+  // 实验键（预设或模板 id）只用于显示该实验的图标；旧记录没有时按标题匹配，仍匹配不到就用学科图标
+  const preset = typeof record?.preset === "string" && /^[A-Za-z][\w-]{0,47}$/.test(record.preset) ? record.preset : "";
+  return { id: favoriteRecordId(subject, question), subject, question, title, detail, visual, ...(preset ? { preset } : {}) };
 }
 
 function loadFavoriteRecords() {
@@ -1057,8 +1068,28 @@ function currentFavoriteRecord() {
     question,
     title,
     detail: `${subject} · ${engine}`,
-    visual: favoriteVisualForCurrentExperiment()
+    visual: favoriteVisualForCurrentExperiment(),
+    preset: currentPresetKey(subject)
   });
+}
+
+// 旧收藏没有记录实验键：按实验名对照通用模板与预设菜单（专用模板的实验名与菜单文字相同）
+function favoritePresetFromTitle(record) {
+  const title = String(record.title || "").trim();
+  if (!title) return "";
+  try {
+    const template = Object.values(GENERIC_TEMPLATES).find(item => item?.subject === record.subject && item.title === title);
+    if (template?.id) return template.id;
+    const option = PRESET_OPTIONS.find(node => node.dataset.subject === record.subject
+      && node.querySelector(":scope > span")?.textContent.trim() === title);
+    if (option) return option.dataset.preset;
+    // 化学、数学、生物的专用模板按学段改写实验名，与菜单文字不同
+    const dedicated = [["化学", /铁与硫酸铜/, "feCuSO4"], ["数学", /动点与切线/, "tangent"], ["生物", /^植物细胞/, "cellPlant"], ["生物", /^动物细胞/, "cellAnimal"]]
+      .find(([subject, pattern]) => subject === record.subject && pattern.test(title));
+    return dedicated?.[2] || "";
+  } catch {
+    return ""; // 页面初始化完成前（预设菜单尚未登记）不匹配
+  }
 }
 
 function createFavoriteChevron() {
@@ -1095,6 +1126,8 @@ function renderFavoriteList() {
     const visual = document.createElement("span");
     visual.className = `history-visual ${record.visual}`;
     visual.setAttribute("aria-hidden", "true");
+    const iconKey = record.preset || favoritePresetFromTitle(record);
+    if (iconKey && window.MasterLabExperimentIcons?.has(iconKey)) window.MasterLabExperimentIcons.apply(visual, iconKey, record.subject);
 
     const copy = document.createElement("div");
     const title = document.createElement("strong");
@@ -1793,8 +1826,8 @@ function buildPhysicsBoardSliderContent(params = state.boardSliderParams) {
     ar: "网页端展示滑块与木板分别运动、摩擦力方向和相对位移判定。",
     metrics: [["滑块速度", "m/s"], ["木板速度", "m/s"], ["相对位移 Δx", "m"]],
     params: [
-      { label: "滑块初速度 v₀", desc: "调整滑块相对地面的初速度", unit: "m/s", min: BOARD_SLIDER_LIMITS.speedMin, max: BOARD_SLIDER_LIMITS.speedMax, step: 0.5, value: model.initialSpeed },
-      { label: "木板长度 L", desc: "调整可供滑块相对运动的有效长度", unit: "m", min: BOARD_SLIDER_LIMITS.boardLengthMin, max: BOARD_SLIDER_LIMITS.boardLengthMax, step: 0.25, value: model.boardLength }
+      { label: "滑块初速度 v₀", desc: "速度以地面为参考系", unit: "m/s", min: BOARD_SLIDER_LIMITS.speedMin, max: BOARD_SLIDER_LIMITS.speedMax, step: 0.5, value: model.initialSpeed },
+      { label: "木板长度 L", desc: "可供滑块相对运动的有效长度", unit: "m", min: BOARD_SLIDER_LIMITS.boardLengthMin, max: BOARD_SLIDER_LIMITS.boardLengthMax, step: 0.25, value: model.boardLength }
     ],
     steps: [
       ["提取条件", `m = ${m}kg，M = ${M}kg，L = ${L}m，v₀ = ${v0}m/s，μ = ${mu}，g 取 ${g}m/s²`, "光滑水平地面：木板只受滑块对它的摩擦力。"],
@@ -2131,10 +2164,10 @@ const CHEMISTRY_EXCESS_PARAM = Object.freeze({ unit: "", min: 0, max: 1, step: 1
 function chemistryParams(form, feMass, cuso4Value) {
   const f = chemistryForm(form);
   const fe = f.excess === "fe"
-    ? { ...CHEMISTRY_EXCESS_PARAM, label: "铁粉 Fe", desc: "题目写明铁粉足量：不限量，滑块锁定" }
+    ? { ...CHEMISTRY_EXCESS_PARAM, label: "铁粉 Fe", desc: "题目给定足量，不参与计算" }
     : { label: "铁粉质量 m(Fe)", desc: "调整投入铁粉质量", unit: "g", min: CHEMISTRY_CONSTANTS.feMassMin, max: CHEMISTRY_CONSTANTS.feMassMax, step: 2.8, value: feMass };
   const cuso4 = f.excess === "cuso4"
-    ? { ...CHEMISTRY_EXCESS_PARAM, label: "硫酸铜 CuSO₄", desc: "题目写明硫酸铜足量：不限量，滑块锁定" }
+    ? { ...CHEMISTRY_EXCESS_PARAM, label: "硫酸铜 CuSO₄", desc: "题目给定足量，不参与计算" }
     : f.level === "junior"
       ? { label: "硫酸铜质量 m(CuSO₄)", desc: "调整硫酸铜的质量", unit: "g", min: CHEMISTRY_CONSTANTS.cuso4MolMin * 160, max: CHEMISTRY_CONSTANTS.cuso4MolMax * 160, step: 8, value: cuso4Value }
       : { label: "硫酸铜 n(CuSO₄)", desc: "调整硫酸铜物质的量", unit: "mol", min: CHEMISTRY_CONSTANTS.cuso4MolMin, max: CHEMISTRY_CONSTANTS.cuso4MolMax, step: 0.05, value: cuso4Value };
@@ -2158,17 +2191,18 @@ function buildChemistryQuestionText(p1 = state.p1, p2 = state.p2, form = state.c
   return `将 ${feText}g 铁粉加入含有 ${molText}mol 硫酸铜的溶液中，充分反应。请计算最多生成多少 mol 铜？生成铜的质量是多少？并判断哪种反应物过量。`;
 }
 
-// 反应过程中的数量读数：初中只写质量；足量的一方不写剩余量
+// 反应过程中的剩余量：初中只写质量；足量的一方不写剩余量。
+// 投入量与生成的铜已在上方读数卡里，这一行只补“还剩多少”（2026-12-06 去重）
 function chemistryAmountsLine(r, form = state.chemForm) {
   const f = chemistryForm(form);
   if (f.level === "junior") {
-    const fe = f.excess === "fe" ? "铁粉足量（有剩余）" : `剩余 Fe ${formatGram(r.feLeftMol * CHEMISTRY_CONSTANTS.feMolarMass)} g`;
-    const cuso4 = f.excess === "cuso4" ? "硫酸铜足量（有剩余）" : `剩余 CuSO₄ ${formatGram(r.cuso4Left * 160)} g`;
-    return `已生成 Cu ${formatGram(r.producedMass)} g · ${fe} · ${cuso4}`;
+    const fe = f.excess === "fe" ? "铁粉有剩余" : `剩余 Fe ${formatGram(r.feLeftMol * CHEMISTRY_CONSTANTS.feMolarMass)} g`;
+    const cuso4 = f.excess === "cuso4" ? "硫酸铜有剩余" : `剩余 CuSO₄ ${formatGram(r.cuso4Left * 160)} g`;
+    return `${fe} · ${cuso4}`;
   }
-  const fe = f.excess === "fe" ? "Fe 足量" : `Fe 剩余 ${formatMol(r.feLeftMol)} mol`;
-  const cuso4 = f.excess === "cuso4" ? "CuSO₄ 足量" : `CuSO₄ 剩余 ${formatMol(r.cuso4Left)} mol`;
-  return `已生成 Cu ${formatMol(r.producedMol)} mol / ${formatGram(r.producedMass)} g · ${fe} · ${cuso4}`;
+  const fe = f.excess === "fe" ? "Fe 有剩余" : `Fe 剩余 ${formatMol(r.feLeftMol)} mol`;
+  const cuso4 = f.excess === "cuso4" ? "CuSO₄ 有剩余" : `CuSO₄ 剩余 ${formatMol(r.cuso4Left)} mol`;
+  return `${fe} · ${cuso4}`;
 }
 
 // 初中讲法（九年级上册“利用化学方程式的简单计算”）：按质量比 56∶160∶64 列比例式，不出现物质的量
@@ -2872,7 +2906,7 @@ function syncBiologyAngleControl() {
   SUBJECTS["生物"].params[0] = param;
   state.p1 = param.value;
   elements.paramLabels[0].textContent = param.label;
-  elements.paramDescriptions[0].textContent = param.desc;
+  elements.paramDescriptions[0].textContent = parameterNote(param);
   elements.paramUnits[0].textContent = param.unit;
   setRange(elements.ranges[0], param);
   elements.paramValues[0].textContent = formatParam(param, param.value);
@@ -2971,9 +3005,11 @@ function syncCellViewSurface() {
     status.textContent = cell3d.failed ? "立体模型暂时无法显示，当前使用平面图。刷新页面后可重试。" : "正在载入立体模型…";
   }
   const hint = $(".cell-interaction-hint");
+  // 触屏只提示手势，桌面只提示鼠标与键盘（2026-12-06）
+  const touchFirst = window.matchMedia?.("(hover: none) and (pointer: coarse)").matches;
   if (hint) hint.textContent = live
-    ? "拖动翻转 · 双指或 Ctrl + 滚轮缩放 · 点击结构查看功能"
-    : "拖动调整视角 · 点击模型或名称查看功能";
+    ? (touchFirst ? "拖动翻转 · 双指缩放 · 点按结构查看功能" : "拖动翻转 · Ctrl + 滚轮缩放 · 点击结构查看功能")
+    : (touchFirst ? "拖动调整视角 · 点按模型或名称查看功能" : "拖动调整视角 · 点击模型或名称查看功能");
   if (!live) return;
   const key = `${state.cellType}:${normalizeCellLevel(state.cellLevel)}:${state.cellCutaway}`;
   try {
@@ -3280,7 +3316,7 @@ function buildPhysicsProjectileContent(speed = state.p1, height = state.p2, grav
     metrics: [["水平速度 v₀", "m/s"], ["落地时间 t", "s"], ["水平位移 x", "m"]],
     params: [
       { label: "水平速度 v₀", desc: "调整小球抛出时的水平速度", unit: "m/s", min: PROJECTILE_LIMITS.speedMin, max: PROJECTILE_LIMITS.speedMax, step: 1, value: model.speed },
-      { label: "释放高度 h", desc: "调整平台到地面的高度", unit: "m", min: PROJECTILE_LIMITS.heightMin, max: PROJECTILE_LIMITS.heightMax, step: 1, value: model.height }
+      { label: "释放高度 h", desc: "释放点到地面的竖直距离", unit: "m", min: PROJECTILE_LIMITS.heightMin, max: PROJECTILE_LIMITS.heightMax, step: 1, value: model.height }
     ],
     steps: [
       ["提取条件", `v₀ = ${vText}m/s，h = ${hText}m，g 取 ${gText}m/s²`, "识别水平初速度、释放高度和不计空气阻力。"],
@@ -3632,13 +3668,22 @@ function renderDiagramVisual(content) {
   if (!content || !elements.genericPhysicsVisual) return;
   const html = content.visualHtml || "";
   const diagramId = html.includes('edu-diagram') ? activeGenericId() : "";
-  if (elements.genericPhysicsVisual.dataset.diagramId !== diagramId) {
+  const diagramChanged = elements.genericPhysicsVisual.dataset.diagramId !== diagramId;
+  if (diagramChanged) {
     elements.genericPhysicsVisual.classList.remove("diagram-zoomed");
     elements.genericPhysicsVisual.dataset.diagramId = diagramId;
   }
   if (elements.genericPhysicsVisual._visualHtml !== html) {
     const retained = extraPhysicsTemplate()?.updateVisual?.(elements.genericPhysicsVisual, html);
-    if (!retained) {
+    // 同一张教材图示只是参数变了：只换图，保留工具条和放大后的横向位置，拖参数时不再跳回最左（2026-12-06）
+    const pan = !retained && diagramId && !diagramChanged
+      ? elements.genericPhysicsVisual.querySelector(".diagram-pan-viewport")
+      : null;
+    if (pan) {
+      const scrollLeft = pan.scrollLeft;
+      pan.innerHTML = html;
+      pan.scrollLeft = scrollLeft;
+    } else if (!retained) {
       elements.genericPhysicsVisual.innerHTML = diagramId
         ? `<div class="diagram-mobile-toolbar"><span>放大后左右滑动看全图</span><button type="button" class="diagram-zoom-toggle" aria-pressed="false">放大图示</button></div>
            <div class="diagram-pan-viewport" role="region" aria-label="教材图示，放大后可左右滚动查看" tabindex="0">${html}</div>`
@@ -3654,12 +3699,36 @@ function renderDiagramVisual(content) {
   }
   if (elements.genericPhysicsMeta) elements.genericPhysicsMeta.textContent = `${content.stage} · ${content.block}`;
   setFormulaHtml(elements.genericPhysicsResult, content.resultTitle);
-  setFormulaHtml(elements.genericPhysicsDescription, content.resultDescription);
+  // 结论长句已在“解题思维链 / 实验解析”里，场景只留模板专门给的短标语（2026-12-06）
+  setFormulaHtml(elements.genericPhysicsDescription, content.resultDescription || "");
+  if (elements.genericPhysicsDescription) elements.genericPhysicsDescription.hidden = !content.resultDescription;
   if (elements.genericPhysicsFacts) {
-    elements.genericPhysicsFacts.innerHTML = content.facts
+    const facts = readoutFactsWithoutRepeats(content.facts, content.resultTitle);
+    elements.genericPhysicsFacts.innerHTML = facts
       .map(item => `<div><dt>${item.label}</dt><dd>${verticalizeFormulaHtml(item.value)}</dd></div>`)
       .join("");
+    elements.genericPhysicsFacts.hidden = !facts.length;
   }
+}
+
+// 读数表不再重复结果标题里已经写出的数值或结论（如标题“F浮 = 2.94N”与表中“浮力 2.94 N”）
+function readoutFactsWithoutRepeats(facts = [], title = "") {
+  const plain = value => String(value ?? "").replace(/<[^>]*>/g, "").replace(/[\s，,。；;：:（）()]/g, "");
+  const heading = plain(title);
+  const segments = String(title ?? "").replace(/<[^>]*>/g, "").split(/[·；;]/).map(plain).filter(Boolean);
+  const appears = needle => {
+    for (let at = heading.indexOf(needle); at >= 0; at = heading.indexOf(needle, at + 1)) {
+      if (!/[\d.+−-]/.test(heading[at - 1] || "") && !/[\d.]/.test(heading[at + needle.length] || "")) return true;
+    }
+    return false;
+  };
+  return facts.filter(item => {
+    if (item?.keepInReadout) return true;
+    const value = plain(item?.value).replace(/^[≈≐=约~]+/, "");
+    if (!value || !heading) return true;
+    const repeats = segments.includes(value) || ((/\d/.test(value) || value.length >= 4) && appears(value));
+    return !repeats;
+  });
 }
 
 function seekExperimentStep(index) {
@@ -3691,6 +3760,19 @@ elements.genericPhysicsVisual?.addEventListener("click", event => {
   if (!state.hasGenerated || !step) return;
   seekExperimentStep(Number(step.dataset.experimentStep));
 });
+
+// Genetics controls generate a fully checked local question through the normal
+// entry. They do not change the share schema or invoke a remote generator.
+function applyGeneticsAction(event) {
+  if (event.type === "click" && event.target.closest?.("select")) return;
+  const action = window.MasterLabGeneticsUI?.action(event, elements.genericPhysicsVisual);
+  if (!action) return;
+  $("#questionInput").value = window.MasterLabGeneticsQuestions.question(action.id, action.p1, action.p2, action.fixed);
+  $("#questionInput").dispatchEvent(new Event("input", { bubbles: true }));
+  generateExperiment({ allowAiFallback: false });
+}
+elements.genericPhysicsVisual?.addEventListener("click", applyGeneticsAction);
+elements.genericPhysicsVisual?.addEventListener("change", applyGeneticsAction);
 
 elements.genericPhysicsVisual?.addEventListener("click", event => {
   if (activeGenericId() === "population") {
@@ -4817,6 +4899,8 @@ function parseBiologyCellQuestion(text, context = {}) {
 function planLocalExperiment(question, context = {}) {
   const conditionIssue = window.MasterLabQuestionConditions?.inspect(question, { forExperiment: true });
   if (conditionIssue) return { ok: false, subject: "物理", parse: { ok: false, ...conditionIssue } };
+  const geneticsPlan = window.MasterLabGeneticsQuestions?.plan(question);
+  if (geneticsPlan?.owned) return geneticsPlan;
   // 学段只用来给双学段实验选讲法（题目没写学段线索时），不影响能否本地生成
   const gradeLevel = normalizeGradeLevel(context.gradeLevel || state.gradeLevel);
   const subjectContext = context.subject ?? state.subject;
@@ -5648,7 +5732,7 @@ function formatTimelineTime(seconds) {
   const template = activeGenericTemplate();
   if (template?.protocolSteps) {
     const step = template.protocolFrame(clamp(Number(seconds) / duration(), 0, 1)).step + 1;
-    return `第 ${step} / ${template.protocolSteps} 步`;
+    return `第 ${step} 步`;
   }
   if (activeGenericTemplate()?.motion) return `${Math.round(Math.max(0, Number(seconds) || 0) / duration() * 100)}%`;
   if (
@@ -6792,7 +6876,7 @@ function syncPhysicsControlsFromState() {
   const current = config();
   current.params.forEach((param, index) => {
     elements.paramLabels[index].textContent = param.label;
-    elements.paramDescriptions[index].textContent = param.desc;
+    elements.paramDescriptions[index].textContent = parameterNote(param);
     elements.paramUnits[index].textContent = param.unit;
     setRange(elements.ranges[index], param);
     syncParameterValue(param, index, index === 0 ? state.p1 : state.p2);
@@ -7210,15 +7294,17 @@ function buildMasterLabAIContext() {
   const generatedQuestion = state.generatedQuestion || "";
   const currentExperimentIsActive = state.hasGenerated && generatedQuestion && inputQuestion === generatedQuestion;
   if (!currentExperimentIsActive) {
+    const genetics = window.MasterLabGeneticsQuestions?.plan(inputQuestion);
+    const localGap = genetics?.owned && !genetics.ok ? genetics : null;
     return {
       mode: "question",
-      subject: state.subject,
+      subject: localGap ? "生物" : state.subject,
       originalQuestion: inputQuestion,
       templateId: "",
       parameters: {},
       deterministicResult: gradeLevelContext(),
       formula: "",
-      currentStep: ""
+      currentStep: localGap ? ("本地核对未通过：" + localGap.parse.message).slice(0, 600) : ""
     };
   }
   const metricText = elements.metricLabels.map((label, index) => {
@@ -7395,7 +7481,7 @@ function refreshGeneratedSubjectSurface(subject = state.subject, options = {}) {
   });
   current.params.forEach((param, index) => {
     elements.paramLabels[index].textContent = param.label;
-    elements.paramDescriptions[index].textContent = param.desc;
+    elements.paramDescriptions[index].textContent = parameterNote(param);
     elements.paramUnits[index].textContent = param.unit;
     setRange(elements.ranges[index], param);
     syncParameterValue(param, index, index === 0 ? state.p1 : state.p2);
@@ -7444,7 +7530,7 @@ function applySubject(subject, updateQuestion = true, options = {}) {
   });
   current.params.forEach((param, index) => {
     elements.paramLabels[index].textContent = param.label;
-    elements.paramDescriptions[index].textContent = param.desc;
+    elements.paramDescriptions[index].textContent = parameterNote(param);
     elements.paramUnits[index].textContent = param.unit;
     setRange(elements.ranges[index], param);
   });
@@ -7517,6 +7603,7 @@ function pauseExperiment() {
 
 function resetExperiment({ restoreQuestion = true } = {}) {
   pauseExperiment();
+  window.MasterLabGeneticsUI?.clear(elements.genericPhysicsVisual);
   state.time = 0;
   const resetTemplate = activeGenericTemplate();
   const baseline = state.genericQuestionBaseline;
@@ -7570,6 +7657,8 @@ function clearDemoTimers() {
 function clearGenerationTimers() {
   state.generationTimers.forEach(timer => clearTimeout(timer));
   state.generationTimers = [];
+  // 正在等烧瓶视频开播的那次生成也作废，不再补排阶段计时。
+  state.generationRun = (state.generationRun || 0) + 1;
 }
 
 const GENERATION_TIMING = Object.freeze({
@@ -7727,7 +7816,9 @@ function showGenerationOverlay(stages = null, options = {}) {
   }));
   state.generationStages = activeStages;
   overlay.classList.remove("is-leaving");
-  window.MasterLabBrandMotion?.loaderReset(overlay);
+  // 手机版烧瓶是预渲染视频：loaderReset 返回“视频已开播（或放弃等待，最长约 1 秒）”的 Promise，
+  // 阶段计时从那一刻开始，视频里的三个阶段和完成对勾与卡片步骤对齐。电脑版返回 null，计时立即开始。
+  const flaskStarted = window.MasterLabBrandMotion?.loaderReset(overlay);
   overlay.dataset.subject = GENERATION_SUBJECT_KEYS[options.subject] || "physics";
   elements.generationTitle.textContent = "正在把题目生成实验";
   elements.generationKicker.textContent = "SEMANTIC INPUT";
@@ -7747,12 +7838,18 @@ function showGenerationOverlay(stages = null, options = {}) {
   if (compat) return Promise.resolve();
 
   const timing = generationTiming();
+  const run = state.generationRun;
   return new Promise(resolve => {
-    state.generationTimers = [
-      ...timing.stageStarts.slice(1).map((delay, offset) => setTimeout(() => setGenerationStage(offset + 1), delay)),
-      setTimeout(completeGenerationOverlay, timing.complete),
-      setTimeout(resolve, timing.resolve)
-    ];
+    const startTimeline = () => {
+      if (run !== state.generationRun) return;
+      state.generationTimers = [
+        ...timing.stageStarts.slice(1).map((delay, offset) => setTimeout(() => setGenerationStage(offset + 1), delay)),
+        setTimeout(completeGenerationOverlay, timing.complete),
+        setTimeout(resolve, timing.resolve)
+      ];
+    };
+    if (typeof flaskStarted?.then === "function") flaskStarted.then(startTimeline, startTimeline);
+    else startTimeline();
   });
 }
 
@@ -8381,10 +8478,10 @@ $$(".subject-tab").forEach(button => {
     hidePhysicsPresetDropdown();
     const targetSubject = button.dataset.subject;
     if (phoneLabLayout() && !state.hasGenerated) {
-      // Browsing a different shelf must preserve a student's typed question.
-      const draft = $("#questionInput").value;
+      // 手机首页与电脑一样：切换学科后放入该学科的例题。已生成过的实验从实验库或例题重新打开，
+      // 不在首页直接跳进实验页（手机实验页需要经过返回历史）。
       applyWaitingState(targetSubject, { presetQuestion: true });
-      $("#questionInput").value = draft;
+      showToast(`已切换到${targetSubject}例题，点击生成实验`);
       return;
     }
     saveCurrentSubjectSnapshot();
@@ -8647,24 +8744,11 @@ async function handOffUnmatchedQuestion(parseResult, question, detected, allowAi
   }
 }
 
+// 手机版布局：竖屏 ≤640px，或横屏矮屏的触屏手机；平板（短边 ≥ 500px）与电脑使用宽屏版。
+// mobile-shell.js、ai-tutor.js 使用同一条件。
 function phoneLabLayout() {
   return !document.body.matches(".demo-mode, .harmony-compat-mode") &&
     matchMedia("(max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)").matches;
-}
-
-// Give the compositor an opportunity to present the flask before building the scene.
-// A backgrounded WebView can suspend animation frames, so the timer also releases the wait.
-function afterPhonePaint() {
-  return new Promise(resolve => {
-    let frame;
-    const timer = setTimeout(finish, 80);
-    function finish() {
-      clearTimeout(timer);
-      cancelAnimationFrame(frame);
-      resolve();
-    }
-    frame = requestAnimationFrame(() => setTimeout(finish, 0));
-  });
 }
 
 let experimentConditionsPending = false;
@@ -8725,32 +8809,20 @@ async function generateExperiment(options = {}) {
     }
     return;
   }
-  const compact = !options.shared && phoneLabLayout();
-  const started = performance.now();
+  // 手机与电脑播放同一套生成动画；手机版另外把实验页作为一页打开（可返回首页或实验库）
+  const phonePage = !options.shared && phoneLabLayout();
   button.classList.add("loading");
   $("span", button).textContent = "生成中";
   try {
-    if (compact) {
-      const overlay = elements.generationOverlay;
-      overlay.classList.remove("is-leaving");
-      overlay.classList.add("phone-loading", "show");
-      overlay.setAttribute("aria-hidden", "false");
-      await afterPhonePaint();
-    }
-    return await buildLocalExperiment(plan, displayQuestion, options, compact, started);
+    return await buildLocalExperiment(plan, displayQuestion, options, phonePage);
   } finally {
     button.classList.remove("loading");
     $("span", button).textContent = "生成实验";
-    if (compact) {
-      elements.generationOverlay.classList.remove("phone-loading", "show");
-      elements.generationOverlay.setAttribute("aria-hidden", "true");
-    } else {
-      hideGenerationOverlay();
-    }
+    hideGenerationOverlay();
   }
 }
 
-async function buildLocalExperiment(plan, displayQuestion, options, compact, started) {
+async function buildLocalExperiment(plan, displayQuestion, options, phonePage) {
   const detected = plan.subject;
   window.MasterLabPhotosynthesisLearning?.clear(elements.genericPhysicsVisual);
   // A prompt can switch subjects without clicking a subject tab. Save the
@@ -8805,6 +8877,7 @@ async function buildLocalExperiment(plan, displayQuestion, options, compact, sta
   } else if (plan.kind === "extra") {
     // 任一学科的通用模板：学科取自模板登记的 subject
     genericParse = plan.parse;
+    if (window.MasterLabGeneticsData?.byId[genericParse.templateId]) window.MasterLabGeneticsUI?.clearAll();
     const genericSubject = GENERIC_TEMPLATES[genericParse.templateId].subject;
     state.subject = genericSubject;
     setSubjectTemplate(genericSubject, genericParse.templateId);
@@ -8896,9 +8969,8 @@ async function buildLocalExperiment(plan, displayQuestion, options, compact, sta
         : templateRecognition
           ? SUBJECTS["生物"].generationStages
       : null;
-  if (!options.shared && !compact) await showGenerationOverlay(generationStages, { question: displayQuestion, subject: detected });
+  if (!options.shared) await showGenerationOverlay(generationStages, { question: displayQuestion, subject: detected });
   applySubject(detected, false);
-  if (compact) await afterPhonePaint();
   if (genericParse) {
     syncGenericContent(genericParse.templateId, genericParse.p1, genericParse.p2);
     syncPhysicsControlsFromState();
@@ -8927,24 +8999,19 @@ async function buildLocalExperiment(plan, displayQuestion, options, compact, sta
   setDemoStep(3, "点击播放或请求 AI 导师提示");
   // 实验页先在等待层后面完成样式、布局和首次绘制，再开始退场。原来退场和这些主线程工作挤在同一帧里，
   // 退场动画被跳过大半，看起来是“卡一下后突然消失”。
-  if (compact) {
-    if (!generationPrefersReducedMotion()) {
-      const remaining = 300 - (performance.now() - started);
-      if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
-    }
-    await afterPhonePaint();
-  } else if (!options.shared && generationTiming().exit > 0 && !document.body.classList.contains("harmony-compat-mode")) {
+  if (!options.shared && generationTiming().exit > 0 && !document.body.classList.contains("harmony-compat-mode")) {
     await waitForGenerationSettle();
   }
   if (!options.shared) {
-    if (compact) {
+    // 手机：实验页在生成动画后面翻到顶部，动画退场后直接看到实验页；电脑：滚到实验卡
+    if (phonePage) {
       window.dispatchEvent(new Event("masterlab:phone-experiment-open"));
       focusExperimentCard();
     }
     else setTimeout(focusExperimentCard, 80);
     scheduleReasoningAutoAdvance();
   }
-  if (!options.shared && !compact) showToast(boardSliderParse ? "木板—滑块实验已生成，点击播放观察相对运动" : solenoidParse ? "通电螺线管实验已生成，可反转电流或插入铁芯观察" : projectileParse ? "平抛实验已生成，点击播放观察轨迹" : circuitParse ? "欧姆定律电路已生成，可调电压和电阻观察电流" : genericParse?.templateId === "leafDisks" ? "高中光合作用教材流程已生成，可播放或回看六步操作": genericParse?.templateId === "photosynthesis" ? "教材光合作用实验已生成，可播放或回看六步操作" : genericParse ? `${GENERIC_TEMPLATES[genericParse.templateId].subject}典型题模板已生成，可拖动参数观察变化` : detected === "生物" ? "生物模型已生成，可拖动旋转或点击结构识别" : `${detected}实验已生成，点击播放开始观察`);
+  if (!options.shared && !phonePage) showToast(boardSliderParse ? "木板—滑块实验已生成，点击播放观察相对运动" : solenoidParse ? "通电螺线管实验已生成，可反转电流或插入铁芯观察" : projectileParse ? "平抛实验已生成，点击播放观察轨迹" : circuitParse ? "欧姆定律电路已生成，可调电压和电阻观察电流" : genericParse?.templateId === "leafDisks" ? "高中光合作用教材流程已生成，可播放或回看六步操作": genericParse?.templateId === "photosynthesis" ? "教材光合作用实验已生成，可播放或回看六步操作" : genericParse ? `${GENERIC_TEMPLATES[genericParse.templateId].subject}典型题模板已生成，可拖动参数观察变化` : detected === "生物" ? "生物模型已生成，可拖动旋转或点击结构识别" : `${detected}实验已生成，点击播放开始观察`);
   return true;
 }
 
@@ -9575,7 +9642,6 @@ syncFavoriteState();
 updateGreeting();
 syncGradeSwitches();
 applyWaitingState("物理", { presetQuestion: true });
-if (phoneLabLayout()) $("#questionInput").value = "";
 // 初中学段的默认题是杠杆：把它当作“尚未改动的示例题”，与高中的刹车示例同样对待
 $("#questionInput").defaultValue = $("#questionInput").value;
 updatePhysicsPresetOption();

@@ -378,7 +378,7 @@ try {
     check(/① \+ ②，消去 y：3x = 6，x = 2/.test(await visibleText(page)), `${width}：加减消元步骤`);
     await setSlider(page, '#accelRange', 4);
     const moved = await mathGraphGeometry(page);
-    check(/交点 \(3, −1\)/.test(moved.labels.join()) && moved.note === '两直线交于 (3, −1)', `${width}：c₂ = 4 时交点移到 (3, −1)`, moved);
+    check(/交点 \(3, −1\)/.test(moved.labels.join()) && moved.note === '', `${width}：c₂ = 4 时交点移到 (3, −1)（唯一解时交点只在图上标注，说明条不重复）`, moved);
     check((await page.locator('#questionInput').inputValue()).includes('x − y = 4'), `${width}：拖动滑块后题目同步`);
     await generate(page, '方程组 x + y = 3，2x + 2y = 8 有解吗？');
     await settle(page);

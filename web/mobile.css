@@ -2,8 +2,9 @@
    手机端与触屏（2026-10-25）
    1. 所有屏宽：题目输入框换成 textarea 后保持原来的单行外观
    2. 触屏设备：去掉点击高亮、补按下反馈、避免悬停效果粘住
-   3. ≤640px：手机竖屏布局（输入区、快速开始、实验卡、侧栏卡片、底部快捷条）
+   3. 手机（竖屏 ≤640px 与横屏矮屏触屏，2026-12-07 起横屏也用手机版）：输入区、实验卡、侧栏卡片、底部快捷条
    4. 横屏矮屏：全屏实验改为左画面、右控制
+   A3（文件末尾）：手机版首页、实验库页、实验页与横屏两栏（2026-12-07）
    ========================================================================== */
 
 /* ---------- 1. 输入框：宽屏仍是单行 ---------- */
@@ -25,7 +26,7 @@
   .prompt-input-wrap textarea#questionInput { height: 20px; line-height: 20px; }
 }
 .preset-picker-label { display: none; }
-.mobile-quickstart, .mobile-dock, .problem-toggle { display: none; }
+.mobile-dock, .problem-toggle, .phone-library-button { display: none; }
 
 /* 模态层打开时，手机快捷条退出显示和键盘焦点顺序。 */
 :root body:has(dialog[open], .modal-backdrop.show, #photoCamera:not([hidden]), #generationOverlay.show) .mobile-dock,
@@ -41,7 +42,7 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   /* 按下时给出反馈（替代被关掉的蓝色高亮） */
   button:not(:disabled):active, summary:active, a[href]:active { filter: brightness(.93); }
   :is(.play-button, .generate-button, .square-button, .icon-button, .mini-control, .ai-entry-button,
-      .number-control button, .subject-tab, .grade-seg button, .mq-item, .mobile-dock button,
+      .number-control button, .subject-tab, .grade-seg button, .pl-item, .mobile-dock button,
       .mentor-actions button, .preset-picker, .reason-step:not(:disabled), .cell-structure-tag):not(:disabled):active {
     transform: scale(.96);
     transition: transform 80ms ease, filter 80ms ease;
@@ -66,29 +67,83 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   .card, .metric-panel, .brake-model-indicator, .scene-tip, .scene-actions button, .scene-fullscreen-button,
   .projectile-readout, .circuit-readout, .circuit-standard-badge, .generic-physics-readout,
   .solenoid-rule-card, .solenoid-inspector, .chem-label, .math-label, .bio-label,
-  .board-slider-constants, .board-slider-live-card, .scene-empty-state, .ai-thinking-badge, .generation-overlay {
+  .board-slider-constants, .board-slider-live-card, .scene-empty-state, .ai-thinking-badge {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
   .card { background: rgba(255, 255, 255, .93); }
+}
 
-  /* 生成实验动画：去掉全屏模糊、旋转的渐变描边（遮罩每帧重绘）、标题与骨架条的背景位移、
-     圆球的圆角变形和文字模糊过渡，只保留位移、缩放、透明度这类可由 GPU 合成的动画 */
-  .generation-overlay { background: radial-gradient(120% 90% at 50% 42%, rgba(248, 251, 255, .97), rgba(231, 239, 253, .985)); }
-  .generation-stage,
-  .generation-overlay.show .generation-stage,
-  .generation-overlay.is-leaving .generation-stage { filter: none; }
-  .gen-edge { display: none; }
-  .generation-card { border-color: rgba(120, 160, 232, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 18px 40px rgba(34, 64, 128, .14); }
-  .generation-overlay.show:not([data-stage="complete"]) .gen-title { animation: none; background-position: 40% 0; }
-  .generation-overlay.show .gen-step-skeleton i { animation: gen-skeleton-pulse 1.1s ease-in-out infinite alternate; background-position: 50% 0; }
-  .generation-overlay.show .gen-core-orb { animation: none; }
-  .gen-step-text, .gen-step[data-state="active"] .gen-step-text, .gen-step[data-state="done"] .gen-step-text { filter: none; }
-  .gen-aurora-blob.blob-c { display: none; }
-  /* 背景光斑在手机上静止：每块都是超过整屏大小的半透明图层，持续移动会占满手机 GPU 的填充率和显存。 */
-  .gen-aurora-blob, .gen-halo-blob,
-  .generation-overlay.show :is(.gen-aurora-blob, .gen-halo-blob) { animation: none; will-change: auto; }
-  @keyframes gen-skeleton-pulse { from { opacity: .45; } to { opacity: 1; } }
+/* 手机生成实验：固定绘制卡片，保留步骤和进度条。网页可继续用 SVG，安装包使用静态标志兜底。 */
+.generation-overlay.mobile-generation {
+  background: radial-gradient(120% 90% at 50% 42%, #f8fbff, #e7effd);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: none;
+}
+.generation-overlay.mobile-generation .generation-stage {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+.generation-overlay.mobile-generation :is(.gen-aurora, .gen-halo, .gen-edge),
+.generation-overlay.mobile-generation:not(.svg-fallback) .gen-core-flask > svg,
+.generation-overlay.mobile-generation .gen-core-flask.is-starting > svg { display: none; }
+.generation-overlay.mobile-generation .generation-card {
+  background: linear-gradient(165deg, #fff, #f7faff);
+  border-color: rgba(120, 160, 232, .5);
+  box-shadow: 0 18px 40px rgba(34, 64, 128, .14);
+}
+/* is-starting：等视频起播的片刻（brand-motion.js playLoaderVideo）先留空，开播后直接显示视频第一帧，不先闪静态标志。 */
+.generation-overlay.mobile-generation:not(.svg-fallback) .gen-core-flask:not(.use-video):not(.is-starting) {
+  background: url("assets/brand/orbit-flask-2026-10-04/logo.svg") center / contain no-repeat;
+}
+.generation-overlay.mobile-generation:not(.show) .gen-flask-video { visibility: hidden; }
+.generation-overlay.mobile-generation:not(.svg-fallback)[data-stage="complete"] .gen-core-flask:not(.use-video):not(.is-starting)::after {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--gen-blue);
+  color: #fff;
+  content: "✓";
+}
+.generation-overlay.mobile-generation .generation-card :is(.gen-title, .gen-kicker i, .gen-token, .gen-step-skeleton i, .gen-step-icon, .gen-step-spinner),
+.generation-overlay.mobile-generation .generation-card .gen-question::after { animation: none; }
+.generation-overlay.mobile-generation .generation-card :is(.gen-kicker, .gen-steps-highlight, .gen-step-icon, .gen-step-icon svg, .gen-step-copy strong, .gen-step-skeleton, .gen-step-text),
+.generation-overlay.mobile-generation .generation-card :is(.gen-step, .gen-step-icon)::after { transition: none; }
+.generation-overlay.mobile-generation .generation-card .gen-step-text { filter: none; }
+.generation-overlay.mobile-generation .generation-card .gen-title {
+  color: var(--gen-ink);
+  background: none;
+}
+.generation-overlay.mobile-generation[data-stage="complete"] .gen-title { color: #1a56d6; }
+
+/* 竖屏手机上的数学动画（勾股定理拼图、单位圆等）画面高过一屏，播放栏在画面下方（2026-12-09 评测）：
+   播放栏贴在屏幕底部，往上看动画时仍能暂停、拖动进度；点播放时 mobile-shell.js 把画面顶部滚回屏幕内。
+   卡片改用 overflow: clip（裁切但不形成滚动容器），粘性定位才相对整页生效；不支持 clip 的旧内核保持原样。 */
+@media (max-width: 640px) and (orientation: portrait) {
+  :root body.phone-lab.subject-generic-template-active:not(.experiment-static-playback):not(.experiment-step-playback) .experiment-card:not(:fullscreen):not(.immersive-mode):has(.math-lab-scene) { overflow: clip; }
+  :root body.phone-lab.subject-generic-template-active:not(.experiment-static-playback):not(.experiment-step-playback) .experiment-card:not(:fullscreen):not(.immersive-mode):has(.math-lab-scene) .transport {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+  }
+  :root body.phone-lab.subject-generic-template-active:not(.experiment-static-playback):not(.experiment-step-playback) .experiment-card:not(:fullscreen):not(.immersive-mode):has(.math-lab-scene) .transport::before {
+    position: absolute;
+    z-index: -1;
+    inset: -6px -13px 0;
+    border-radius: 16px 16px 0 0;
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 -8px 18px rgba(34, 64, 128, .1);
+    content: "";
+  }
 }
 
 /* ---------- 2b. 全屏按钮放在收藏、分享那一排 ----------
@@ -117,8 +172,8 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 /* 场景右上角不再有按钮：收回细胞模型上方为它预留的空白 */
 :root body.fullscreen-in-header .subject-biology .biology-stage { padding-top: 16px; }
 
-/* ---------- 3. 手机竖屏 ---------- */
-@media (max-width: 640px) {
+/* ---------- 3. 手机（竖屏 ≤640px；横屏矮屏的触屏手机同样适用，与 app.js phoneLabLayout() 一致） ---------- */
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   /* 3.1 顶栏 */
   :root body .main { padding: 14px 12px calc(96px + env(safe-area-inset-bottom)); }
   :root body .topbar { margin-bottom: 14px; align-items: flex-start; }
@@ -245,78 +300,8 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   :root body .preset-option > span { font-size: 15px; }
   :root body .preset-option > small { font-size: 13px; }
 
-  /* 3.3 生成前：快速开始替代空白占位 */
-  :root body.awaiting-generation:not(.demo-mode):not(.ai-tutor-route) .mobile-quickstart:not([hidden]) { display: block; }
-  :root body .mobile-quickstart { margin-bottom: 14px; padding: 16px 14px 14px; }
-  :root body:has(#instantExperiment:not([hidden])) .mobile-quickstart { display: none; }
-  :root body .mq-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-  :root body .mq-kicker { display: block; color: #2d73f6; font-size: 12px; font-weight: 700; }
-  :root body .mq-title { margin: 2px 0 0; color: var(--ink); font-size: 17px; }
-  :root body .mq-library[hidden] { display: none; }
-  :root body .mq-library {
-    flex: none;
-    height: 36px;
-    padding: 0 12px;
-    color: #1a56d6;
-    font-size: 13px;
-    font-weight: 700;
-    border: 1px solid #c6dbfb;
-    border-radius: 11px;
-    background: #f2f7ff;
-  }
-  :root body .mq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  /* 用块级布局而不是 button 上的 flex：部分国产浏览器内核里按钮内的 flex 不生效，小字会溢出卡片 */
-  :root body .mq-item {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    min-height: 74px;
-    padding: 11px 12px;
-    overflow: hidden;
-    text-align: left;
-    vertical-align: top;
-    color: var(--ink);
-    border: 1px solid #dfe9f7;
-    border-radius: 14px;
-    background: linear-gradient(160deg, #ffffff, #f4f8ff);
-  }
-  :root body .mq-item strong {
-    display: -webkit-box;
-    max-width: 100%;
-    overflow: hidden;
-    font-size: 14px;
-    line-height: 1.4;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-  :root body .mq-item small {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    margin-top: 5px;
-    overflow: hidden;
-    color: #64748b;
-    font-size: 12px;
-    line-height: 1.4;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  :root body .mq-item small :is(.science-quantity, .science-scripted) { display: inline; white-space: nowrap; }
-  :root body .mq-note { margin: 12px 2px 0; color: #64748b; font-size: 12px; line-height: 1.6; }
-
-  /* 生成前不再显示整屏占位：实验卡收起（保留宽度以免场景测量出错），思维链与导师卡隐藏 */
-  :root body.awaiting-generation:not(.demo-mode):not(.ai-tutor-route) .content-grid > .experiment-card {
-    max-height: 0;
-    margin: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-top-width: 0;
-    border-bottom-width: 0;
-    box-shadow: none;
-    visibility: hidden;
-  }
+  /* 3.3 生成前：与电脑相同，实验卡只显示“等待生成实验”画面（高度见文件末尾 A3）；思维链与导师卡在生成后出现 */
   :root body.awaiting-generation:not(.demo-mode):not(.ai-tutor-route) .insight-column > :is(.reasoning-card, .mentor-card) { display: none; }
-  :root body.awaiting-generation:not(.demo-mode) .content-grid { gap: 0; }
   :root body .favorites-card:has(#favoriteEmpty:not([hidden])) { display: none; }
 
   /* 3.4 实验卡头部：标题独占一行，学段标签与收藏/分享同一行，题干默认三行 */
@@ -373,8 +358,8 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
     gap: 8px;
     align-items: center;
   }
-  :root body .experiment-card .transport .play-button { order: 0; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 13px; }
-  :root body .experiment-card .transport .play-button svg { width: 18px; }
+  :root body .experiment-card .transport .play-button { order: 0; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 2px 8px rgba(78, 143, 251, .24); }
+  :root body .experiment-card .transport .play-button svg { width: 20px; }
   :root body .experiment-card .transport .timeline { order: 1; flex: 1 1 auto; width: auto; min-width: 0; height: 28px; margin: 0; }
   :root body .experiment-card .transport #resetButton { order: 2; }
   :root body .experiment-card .transport #playbackButton { order: 3; }
@@ -406,7 +391,7 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   :root body .scene .metric-panel small { font-size: 12px; }
   :root body .scene .scene-tip { font-size: 13px; line-height: 1.55; }
   :root body .scene .ruler span, :root body .scene .distance-flag span { font-size: 11px; }
-  :root body .brake-model-indicator span { font-size: 12px; }
+  :root body .brake-model-indicator > span { font-size: 12px; }
   :root body .generic-physics-lab {
     padding: 0;
     border: 0;
@@ -772,9 +757,6 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   :root body :is(.grade-switch-inline .grade-seg button[aria-pressed="true"], .prompt-foot .subject-tab.active) { border-color: transparent; box-shadow: 0 1px 4px rgba(31, 69, 128, .12); }
   :root body .prompt-input-wrap .preset-picker { border-color: transparent; background: var(--m-tint); }
 
-  /* i. 快速开始：卡片改为浅底块，不描边 */
-  :root body .mq-item { border-color: transparent; background: var(--m-tint); }
-  :root body .mq-library { border-color: transparent; background: var(--m-tint); }
 
   /* j. 思维链与导师卡：内部块去掉描边、阴影和装饰圆 */
   :root body:not(.awaiting-generation) .reasoning-card .formula-spotlight { border-color: transparent; background: var(--m-tint); box-shadow: none; }
@@ -808,7 +790,7 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   .experiment-card:is(:fullscreen, .immersive-mode) .problem-toggle { display: none !important; }
   .experiment-card:is(:fullscreen, .immersive-mode) .title-row h2 { font-size: 15px; }
   .experiment-card:is(:fullscreen, .immersive-mode) .transport { position: relative; grid-area: transport; height: 58px; margin: 0; padding: 0 0 16px; gap: 6px; align-items: center; }
-  .experiment-card:is(:fullscreen, .immersive-mode) .transport .play-button { order: 0; flex: 0 0 40px; width: 40px; height: 40px; }
+  .experiment-card:is(:fullscreen, .immersive-mode) .transport .play-button { order: 0; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; }
   .experiment-card:is(:fullscreen, .immersive-mode) .transport .timeline { order: 1; flex: 1 1 auto; width: auto; min-width: 0; height: 26px; margin: 0; }
   .experiment-card:is(:fullscreen, .immersive-mode) .transport #resetButton { order: 2; }
   .experiment-card:is(:fullscreen, .immersive-mode) .transport #playbackButton { order: 3; }
@@ -822,93 +804,208 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 }
 
 .phone-only, .phone-loader { display: none; }
-.generation-overlay.phone-loading, .ml-splash.phone-splash {
-  background: #fff;
-  border: 0;
-  box-shadow: none;
-  transition: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+
+/* ==========================================================================
+   A3 手机版（2026-12-07，竖屏与横屏手机；平板、电脑不受影响）
+   - 首页与电脑同一套淡蓝底色与白色卡片：顶栏（标志 · 实验库 · AI · 公告）、题目框（预填例题、例题下拉、
+     拍照、相册、小号生成按钮）、学段与学科、“等待生成实验”画面
+   - 实验库是顶栏按钮打开的独立页面（mobile-shell.js 生成），图标见 experiment-icons.js
+   - 实验页是一页：返回 · 工具 / 标题 · 查看题目 / 画面 / 播放与参数；实验解析、AI 导师为可展开卡片
+   - 横屏手机：首页与实验库居中成一列；实验页左侧画面、右侧标题、参数、解析与 AI 导师（见本节末尾）
+   结构类规则沿用 12-04 的手机实验页（A1），只换外观。
+   ========================================================================== */
+:root body.phone-lab {
+  --phone-ink: #152445;
+  --phone-muted: #5f7090;
+  --phone-line: rgba(31, 69, 128, .1);
+  --phone-accent: #1a56d6;
+  --phone-card-line: #e3ecf8;
+  --phone-card-shadow: 0 10px 28px rgba(60, 89, 146, .08);
+  --phone-tint: #f3f7fd;
+  --phone-tint-strong: #e8f0fc;
+  background: #f3f7fe;
 }
-.ml-splash.phone-splash { width: 100%; height: 100%; align-content: center; justify-items: center; gap: 12px; color: #192433; font: 700 18px/1.4 system-ui, sans-serif; }
-.generation-overlay.phone-loading > :not(.phone-loader) { display: none; }
-.generation-overlay.phone-loading .phone-loader { display: grid; justify-items: center; gap: 12px; color: #33465a; font-size: 15px; }
-@media (prefers-reduced-motion: no-preference) {
-  .phone-loader img, .phone-splash img { animation: phone-flask-in 260ms ease-out both; }
-  @keyframes phone-flask-in { from { opacity: .35; transform: translateY(5px) scale(.92); } to { opacity: 1; transform: none; } }
+:root body.phone-lab .phone-only { display: inline-flex; }
+:root body.phone-lab :is(.greeting-text, .subheading, .topbar .eyebrow, .prompt-favorite-button, .grade-switch-header) { display: none; }
+:root body.phone-lab .prompt-label strong.phone-only { display: none; }
+:root body.phone-lab .main { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+/* 实验页底部留出“换题 / 问导师”快捷条的高度，最后一行按钮可以滚到快捷条上方 */
+:root body.phone-lab:not(.awaiting-generation):not(.ai-tutor-route) .main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+/* ---------- 顶栏 ---------- */
+:root body.phone-lab .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+:root body.phone-lab .topbar > div:first-child { min-width: 0; }
+:root body.phone-lab .greeting-row { gap: 10px; }
+:root body.phone-lab .topbar h1 { font-size: 19px; line-height: 1.3; letter-spacing: 0; white-space: nowrap; color: var(--phone-ink); }
+:root body.phone-lab .top-actions { flex: none; gap: 6px; padding: 0; }
+:root body.phone-lab .top-actions :is(.icon-button, .ai-entry-button) { width: 40px; height: 40px; min-width: 0; border-radius: 13px; }
+:root body.phone-lab .top-actions .ai-entry-button .ai-wordmark { width: 22px; }
+:root body.phone-lab .phone-library-button {
+  display: inline-flex;
+  height: 40px;
+  padding: 0 12px 0 10px;
+  gap: 6px;
+  align-items: center;
+  color: var(--phone-accent);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid #d6e4f8;
+  border-radius: 13px;
+  background: linear-gradient(160deg, #ffffff, #edf4ff);
+  box-shadow: 0 6px 16px rgba(31, 91, 236, .08);
+}
+:root body.phone-lab .phone-library-button svg { width: 18px; height: 18px; stroke-width: 1.9; }
+:root body.phone-lab:not(.awaiting-generation) .phone-library-button { display: none; }
+@media (max-width: 359px) {
+  :root body.phone-lab .phone-library-button { width: 40px; padding: 0; justify-content: center; }
+  :root body.phone-lab .phone-library-button span { display: none; }
+  :root body.phone-lab .topbar h1 { font-size: 17px; }
 }
 
-/* A1 phone home and workspace. The actual controls move with the responsive layout,
-   so reading order and keyboard order follow the visible order. */
-:root body.phone-lab { --phone-ink: #182638; --phone-muted: #586879; --phone-line: #e1e7ec; --phone-accent: #225d93; background: #fff; }
-:root body.phone-lab .phone-only { display: inline-flex; }
-:root body.phone-lab .ambient, :root body.phone-lab .greeting-text,
-:root body.phone-lab :is(.subheading, .wide-prompt-title, .prompt-favorite-button, .grade-switch-header, .prompt-foot, .topbar .eyebrow),
-:root body.phone-lab .prompt-input-wrap .preset-picker { display: none; }
-:root body.phone-lab .main { padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
-:root body.phone-lab .topbar { align-items: center; margin: 0 0 24px; }
-:root body.phone-lab .greeting-row { gap: 8px; }
-:root body.phone-lab .topbar h1 { font-size: 18px; letter-spacing: 0; color: var(--phone-ink); }
-:root body.phone-lab .top-actions { gap: 4px; padding: 0; }
-:root body.phone-lab .top-actions button { min-width: 44px; min-height: 44px; background: none; border: 0; box-shadow: none; }
-:root body.phone-lab .top-actions .ai-entry-button { display: inline-flex; width: auto; padding: 0 10px; align-items: center; color: var(--phone-accent); font-size: 14px; font-weight: 600; }
-:root body.phone-lab .top-actions .ai-entry-button .ai-wordmark { display: none; }
-:root body.phone-lab .ai-tutor-workspace.is-fullscreen .ai-tutor-heading-copy { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; }
-:root body.phone-lab .ai-tutor-heading-copy > :is(.online, p) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-:root body.phone-lab .ai-tutor-workspace.is-fullscreen .ai-tutor-header-actions > .ai-tutor-back,
-:root body.phone-lab .ai-tutor-workspace.is-fullscreen .ai-tutor-send { min-height: 44px; }
-:root body.phone-lab .ai-tutor-workspace:has(#aiTutorEmpty:not([hidden])) :is(.ai-tutor-footer, .ai-session-toolbar:not(:has(.is-error))),
-:root body.phone-lab .ai-tutor-workspace:not(.has-tutor-history):has(#aiTutorEmpty:not([hidden])) .ai-tutor-more,
-:root body.phone-lab .ai-tutor-workspace:has(#aiTutorEmpty:not([hidden])) .ai-tutor-more-panel > button:not(#aiTutorHistoryButton) { display: none; }
-:root body.phone-lab .topbar-logo { background: none; box-shadow: none; border: 0; }
-:root body.phone-lab :is(.prompt-panel, .mobile-quickstart, .experiment-card, .insight-column > .card) { border: 0; border-radius: 0; background: #fff; box-shadow: none; }
-:root body.phone-lab .prompt-panel { display: block; margin: 0 0 28px; padding: 0; overflow: visible; z-index: 3; }
-:root body.phone-lab .prompt-panel::after { content: none; }
-:root body.phone-lab .prompt-main { display: block; }
-:root body.phone-lab .prompt-label { margin: 0 0 14px; }
-:root body.phone-lab .prompt-label strong { font-size: clamp(23px, 6vw, 28px); letter-spacing: -.02em; line-height: 1.35; color: var(--phone-ink); }
-:root body.phone-lab .prompt-input-wrap { display: grid; position: relative; grid-template-columns: 1fr auto; grid-template-areas: "text text" "tools generate"; gap: 5px 12px; margin: 0; padding: 11px 12px 8px; border: 1px solid #cbd6df; border-radius: 15px; background: #fff; box-shadow: none; }
-:root body.phone-lab .prompt-input-wrap:focus-within { border-color: #6994b8; }
-:root body.phone-lab #questionInput { color: var(--phone-ink); background: transparent; }
-:root body.phone-lab .photo-tools { position: relative; justify-self: start; align-items: center; }
-:root body.phone-lab .generate-button { min-height: 44px; align-items: center; justify-content: center; }
-:root body.phone-lab .prompt-input-wrap .photo-tool { display: inline-flex; width: auto; min-width: 44px; min-height: 44px; padding: 0 4px; align-items: center; justify-content: center; gap: 4px; border: 0; color: var(--phone-muted); background: transparent; line-height: 1.3; font-family: inherit; font-size: 14px; font-weight: 600; }
-:root body.phone-lab .photo-tool svg { width: 17px; height: 17px; }
-:root body.phone-lab #photoCameraButton::after { content: "拍照"; white-space: nowrap; }
-:root body.phone-lab #photoFileButton::after { content: "相册"; white-space: nowrap; }
-:root body.phone-lab .prompt-input-wrap .generate-button { height: 44px; color: #204665; background: #e4f1fb; border: 0; border-radius: 11px; box-shadow: none; }
-:root body.phone-lab .generate-button :is(svg, span) { color: inherit; }
+/* ---------- 题目框：电脑同款，按钮收小 ---------- */
+:root body.phone-lab .prompt-panel { margin-bottom: 12px; padding: 14px 14px 12px; border-radius: 22px; }
+:root body.phone-lab .prompt-label span { font-size: 15px; }
+:root body.phone-lab .prompt-input-wrap {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "text text text text" "library tools . generate";
+  padding: 10px 8px 8px 12px;
+  gap: 8px 6px;
+}
+:root body.phone-lab .prompt-input-wrap .photo-tools { justify-self: start; gap: 0; }
+:root body.phone-lab .prompt-input-wrap .input-tool { width: 36px; height: 36px; border-radius: 11px; }
+:root body.phone-lab .prompt-input-wrap .input-tool svg { width: 18px; height: 18px; }
+:root body.phone-lab .prompt-input-wrap .preset-picker { height: 36px; padding: 0 9px 0 11px; gap: 6px; font-size: 13px; border-radius: 11px; }
+:root body.phone-lab .prompt-input-wrap .generate-button { height: 36px; padding: 0 10px 0 13px; gap: 3px; font-size: 14px; border-radius: 11px; }
+:root body.phone-lab .prompt-input-wrap .generate-button svg { width: 14px; }
+@media (max-width: 340px) {
+  :root body.phone-lab .prompt-input-wrap { grid-template-areas: "text text text text" "library tools tools tools" "generate generate generate generate"; }
+  :root body.phone-lab .prompt-input-wrap .generate-button { justify-content: center; }
+}
+:root body.phone-lab .prompt-main .preset-dropdown { max-height: min(420px, calc(100dvh - 180px)); }
 :root body.phone-lab .prompt-main .parse-feedback:empty { display: none; }
 
-:root body.phone-lab.awaiting-generation:not(.ai-tutor-route) .mobile-quickstart { display: block; margin: 0 0 20px; padding: 0; }
-:root body.phone-lab:not(.awaiting-generation) .mobile-quickstart,
-:root body.phone-lab:has(#instantExperiment:not([hidden])) .mobile-quickstart { display: none; }
-:root body.phone-lab .mq-head { align-items: center; margin-bottom: 2px; }
-:root body.phone-lab .mq-title { font-size: 21px; color: var(--phone-ink); }
-:root body.phone-lab .mq-library { min-height: 44px; padding: 0 2px 0 10px; background: none; color: var(--phone-accent); border: 0; }
-:root body.phone-lab .mq-filters { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--phone-line); }
-:root body.phone-lab .mq-filters select { width: auto; min-height: 44px; font: inherit; font-weight: 600; color: var(--phone-ink); background: #fff; border: 0; }
-:root body.phone-lab .mq-filters .subject-tabs { display: flex; flex: 1; gap: 0; min-width: 0; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
-:root body.phone-lab .mq-filters .subject-tab { flex: 1; min-width: 0; min-height: 44px; padding: 0; justify-content: center; font-size: 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--phone-muted); box-shadow: none; }
-:root body.phone-lab .mq-filters .subject-tab.active { color: var(--phone-accent); border-bottom-color: currentColor; }
-:root body.phone-lab .mq-filters :is(.subject-tab i,.um-tab-glider) { display: none; }
-:root body.phone-lab .mq-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-:root body.phone-lab .mq-item { position: relative; display: block; min-height: 72px; background: none; border: 0; border-bottom: 1px solid var(--phone-line); border-radius: 0; box-shadow: none; padding: 12px 27px 12px 0; }
-:root body.phone-lab .mq-item::after { content: "›"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: #728292; font: 24px/1 sans-serif; }
-:root body.phone-lab .mq-item { padding-left: 48px; }
-:root body.phone-lab .mq-item .history-visual { position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: #f3f7fa; filter: saturate(.55); }
-:root body.phone-lab .mq-item strong { color: var(--phone-ink); font-size: 16px; }
-:root body.phone-lab .mq-item small { color: var(--phone-muted); font-size: 13px; line-height: 1.5; }
+/* ---------- 等待生成实验：与电脑相同的空白画面 ---------- */
+:root body.phone-lab.awaiting-generation:not(.ai-tutor-route) .content-grid > .experiment-card { padding: 10px; border-radius: 22px; }
+:root body.phone-lab.awaiting-generation .experiment-card .scene { height: clamp(220px, 38svh, 340px); min-height: 0; border-radius: 16px; }
+:root body.phone-lab.awaiting-generation .scene-empty-state { gap: 12px; padding: 0 20px; text-align: center; }
+:root body.phone-lab.awaiting-generation .scene-empty-state .empty-logo { width: 62px; height: 62px; }
+:root body.phone-lab.awaiting-generation .scene-empty-state strong { font-size: 15px; line-height: 1.6; text-wrap: balance; }
+:root body.phone-lab.awaiting-generation .scene-empty-state::after { content: "或点右上角「实验库」直接打开实验"; color: var(--phone-muted); font-size: 13px; }
+:root body.phone-lab.awaiting-generation .content-grid { gap: 12px; }
+:root body.phone-lab.awaiting-generation .experiment-card > .card-header { display: none; }
 
+/* ---------- 实验库页面 ---------- */
+.phone-library {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #152445;
+  background: #f3f7fe;
+  -webkit-overflow-scrolling: touch;
+}
+.phone-library[hidden] { display: none; }
+:root body.library-open { overflow: hidden; }
+:root body.library-open :is(.mobile-dock, .toast) { display: none !important; }
+.pl-sheet { width: min(100%, 640px); margin: 0 auto; padding: 0 max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.pl-bar { position: sticky; top: 0; z-index: 2; margin: 0 -12px; padding: max(8px, env(safe-area-inset-top)) 12px 10px; background: rgba(243, 247, 254, .96); box-shadow: 0 1px 0 rgba(31, 69, 128, .06); }
+.pl-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 48px; gap: 8px; }
+.pl-back { display: inline-flex; justify-self: start; min-height: 44px; padding: 0 10px 0 0; gap: 2px; align-items: center; color: #1a56d6; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1; border: 0; background: none; }
+.pl-back svg { width: 22px; height: 22px; stroke-width: 2.2; }
+.pl-head h2 { margin: 0; font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+.pl-grade { display: inline-flex; justify-self: end; padding: 3px; gap: 2px; border: 1px solid #e3ecf8; border-radius: 12px; background: #fff; }
+.pl-grade button { min-width: 48px; height: 32px; padding: 0 8px; color: #5f7090; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; border: 0; border-radius: 9px; background: none; }
+.pl-grade button[aria-pressed="true"] { color: #1a56d6; background: linear-gradient(160deg, #f2f7ff, #e2edff); box-shadow: 0 1px 4px rgba(31, 69, 128, .12); }
+.pl-subjects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; padding: 4px; gap: 4px; border: 1px solid #e3ecf8; border-radius: 14px; background: #fff; }
+.pl-subjects button { display: inline-flex; min-width: 0; height: 38px; gap: 6px; align-items: center; justify-content: center; color: #5f7090; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; border: 0; border-radius: 10px; background: none; }
+.pl-subjects button::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .45; content: ""; }
+.pl-subjects button[aria-selected="true"] { color: #1a56d6; background: #edf4ff; box-shadow: inset 0 0 0 1px #d3e2fd; }
+.pl-subjects button[aria-selected="true"]::before { opacity: 1; box-shadow: 0 0 0 3px rgba(34, 98, 243, .12); }
+.pl-count { margin: 12px 4px 0; color: #5f7090; font-size: 12px; }
+.pl-count:empty { display: none; }
+.pl-list { display: grid; gap: 14px; margin-top: 10px; }
+.pl-group { overflow: hidden; border: 1px solid #e3ecf8; border-radius: 18px; background: #fff; box-shadow: 0 8px 22px rgba(60, 89, 146, .06); }
+.pl-group-title { margin: 0; padding: 12px 16px 2px; color: #7486a3; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.pl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 18px;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 12px 10px 14px;
+  gap: 12px;
+  align-items: center;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  border: 0;
+  background: none;
+}
+.pl-item + .pl-item::before { position: absolute; top: 0; right: 14px; left: 66px; height: 1px; background: rgba(31, 69, 128, .08); content: ""; }
+.pl-item:focus-visible { outline: 2px solid #2262f3; outline-offset: -4px; border-radius: 14px; }
+.pl-icon { position: relative; display: block; width: 40px; height: 40px; border-radius: 12px; background: #e8f0ff; }
+.pl-item[data-subject="化学"] .pl-icon { background: #e3f7f0; }
+.pl-item[data-subject="生物"] .pl-icon { background: #eefaf2; }
+.pl-item[data-subject="数学"] .pl-icon { background: #efedff; }
+.pl-icon::before { position: absolute; inset: 0; background: var(--fav-ink, #2f6fea); content: ""; -webkit-mask: var(--fav-icon) center / 22px 22px no-repeat; mask: var(--fav-icon) center / 22px 22px no-repeat; }
+.pl-text { display: grid; min-width: 0; gap: 3px; }
+.pl-text strong { overflow: hidden; color: #152445; font-size: 16px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.pl-text small { display: -webkit-box; overflow: hidden; color: #5f7090; font-size: 13px; line-height: 1.5; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pl-text small :is(.science-quantity, .science-scripted) { white-space: nowrap; }
+.pl-chevron { width: 18px; height: 18px; color: #9aa9c0; stroke-width: 2; }
+.pl-empty { margin: 0; padding: 28px 16px; color: #5f7090; font-size: 14px; text-align: center; border: 1px dashed #d6e2f3; border-radius: 18px; background: #fff; }
+.pl-note { margin: 16px 4px 0; color: #7486a3; font-size: 12px; line-height: 1.6; text-align: center; }
+@media (hover: none) {
+  .pl-item:active { background: #f3f7fd; transform: none; }
+}
+
+/* ---------- 已收藏的实验：与实验库同样的行高、图标与字号，列表不再单独滚动 ---------- */
+:root body.phone-lab .favorites-card { padding: 16px 12px 10px; }
+:root body.phone-lab .favorites-card .history-header { padding: 0 4px; }
+:root body.phone-lab .favorite-list { max-height: none; overflow: visible; margin: 6px 0 0; padding: 0; gap: 2px; }
+:root body.phone-lab .favorite-list .history-item { grid-template-columns: 40px minmax(0, 1fr) 18px; min-height: 60px; padding: 8px; gap: 12px; align-items: center; }
+:root body.phone-lab .favorite-list .history-visual { width: 40px; height: 40px; border-radius: 12px; }
+:root body.phone-lab .favorite-list .history-visual::before { -webkit-mask-size: 22px 22px; mask-size: 22px 22px; }
+:root body.phone-lab .favorite-list .history-item strong { color: var(--phone-ink); font-size: 15px; line-height: 1.4; }
+:root body.phone-lab .favorite-list .history-item small { margin-top: 2px; color: var(--phone-muted); font-size: 12px; line-height: 1.4; }
+:root body.phone-lab .favorite-list .history-item > svg { width: 18px; height: 18px; color: #9aa9c0; }
+
+/* ---------- 手机上的下拉选择（mobile-shell.js 增强为 menu-select 下拉列表） ---------- */
+.phone-menu-select { max-width: 100%; }
+.phone-menu-select .menu-select-trigger {
+  min-height: 40px;
+  padding: 0 10px 0 12px;
+  gap: 8px;
+  color: #1c2d4d;
+  font-size: 14px;
+  border: 1px solid #d5e0f1;
+  border-radius: 10px;
+  background: #fff;
+}
+.phone-menu-select .menu-select-trigger[aria-expanded="true"] { border-color: #7aa3f0; box-shadow: 0 0 0 3px rgba(32, 87, 217, .12); }
+.phone-menu-select .menu-select-panel { max-width: min(320px, calc(100vw - 24px)); }
+/* 参数里的选项（如温度、亲本）：原生 select 只在“选项”模式下显示，下拉按钮跟随 */
+.parameter-choice + .phone-menu-select { display: none; }
+:root body .experiment-card .parameter.is-choice-control .parameter-choice + .phone-menu-select { display: inline-flex; }
+:root body .experiment-card .parameter.is-choice-control .phone-menu-select .menu-select-trigger { min-height: 36px; padding: 4px 8px 4px 10px; color: var(--blue); font-size: 16px; border: 0; border-radius: 10px; background: #fff; }
+:root body.phone-lab .solution-phone-steps .phone-menu-select { display: flex; min-width: 0; }
+:root body.phone-lab .solution-phone-steps .phone-menu-select .menu-select-trigger { width: 100%; min-height: 44px; justify-content: center; color: var(--phone-accent); font-weight: 650; border-color: var(--phone-card-line); border-radius: 12px; }
+
+/* ---------- 实验页（结构同 12-04 手机实验页） ---------- */
 :root body.phone-lab:not(.awaiting-generation):not(.ai-tutor-route) :is(.main > .topbar, .main > .prompt-panel) { display: none; }
-:root body.phone-lab:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) { display: flex; flex-direction: column; gap: 0; padding: 0; }
-:root body.phone-lab .experiment-card .card-header { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "back tools" "title more" "text text"; gap: 4px 8px; align-items: center; margin: 0 0 12px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) { display: flex; flex-direction: column; gap: 0; padding: 4px 12px 12px; border-radius: 22px; }
+:root body.phone-lab .experiment-card .card-header { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "back tools" "title more" "text text"; gap: 2px 8px; align-items: center; margin: 0 0 10px; }
 :root body.phone-lab .experiment-card .grade-tag { display: none; }
 :root body.phone-lab .experiment-card .title-row h2 { font-size: clamp(20px,5.5vw,26px); color: var(--phone-ink); }
 :root body.phone-lab .experiment-card .card-header > .header-tools { grid-area: tools; margin: 0; gap: 0; }
 :root body.phone-lab .experiment-card .header-tools button { min-width: 44px; min-height: 44px; }
 :root body.phone-lab .phone-back, :root body.phone-lab .problem-toggle, :root body.phone-lab .phone-params { align-items: center; background: none; border: 0; border-radius: 0; min-height: 44px; padding: 0 3px; color: var(--phone-accent); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; }
-:root body.phone-lab .phone-back { grid-area: back; justify-self: start; font-size: 15px; }
+:root body.phone-lab .phone-back { grid-area: back; justify-self: start; gap: 1px; margin-left: -6px; font-size: 15px; }
+:root body.phone-lab .phone-back svg { width: 22px; height: 22px; stroke-width: 2.2; }
 :root body.phone-lab .experiment-card .problem-toggle:not([hidden]) { grid-area: more; justify-self: end; min-height: 44px; margin: 0; }
 :root body.phone-lab .experiment-card #experimentTitle { display: none; }
 :root body.phone-lab .experiment-card .phone-title { grid-area: title; margin: 0; }
@@ -931,7 +1028,7 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab .experiment-card #problemText.is-expanded { display: block; max-height: none; margin: 0; }
 :root body.phone-lab:not(.awaiting-generation) .experiment-card .subject-projectile .projectile-world { height: clamp(220px, 48svh, 460px); aspect-ratio: auto; background: #edf6fc; }
 :root body.phone-lab:not(.awaiting-generation) .experiment-card .subject-projectile .projectile-lab { display: block; }
-:root body.phone-lab .projectile-lab > #projectileResultText { display: block; padding: 7px 12px; color: var(--phone-ink); background: #eff6fc; font-size: 15px; font-variant-numeric: tabular-nums; }
+:root body.phone-lab .projectile-lab > #projectileResultText { display: block; padding: 7px 12px; color: var(--phone-ink); background: var(--phone-tint); border-radius: 0 0 16px 16px; font-size: 15px; font-variant-numeric: tabular-nums; }
 :root body.phone-lab .projectile-lab > #projectileResultText::before { content: "时间与水平位移"; margin-right: 10px; color: var(--phone-muted); font-size: 12px; font-weight: 500; }
 :root body.phone-lab .phone-readout { display: none; }
 :root body.phone-lab .experiment-card:has(.subject-projectile) .phone-readout { display: block; }
@@ -950,12 +1047,12 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab.subject-math-active:not(.subject-generic-template-active) .phone-params { display: none; }
 :root body.phone-lab.subject-math-active:not(.subject-generic-template-active) .parameters > .parameter:first-child > input[type="range"],
 :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) .parameters > .parameter:first-child:not(.is-choice-control):not(.is-number-control):not(.is-locked) > input[type="range"] { display: block; }
-:root body.phone-lab .experiment-card .transport .play-button { color: #225575; background: #e1f0fa; box-shadow: none; }
+:root body.phone-lab .experiment-card .transport .play-button { color: #fff; background: linear-gradient(160deg, #7cb5ff 0%, #4e8ffb 100%); box-shadow: 0 2px 8px rgba(78, 143, 251, .24); }
 :root.um-on body.phone-lab:not(.harmony-compat-mode) .experiment-card :is(#timeline, .parameter > input[type="range"])::-webkit-slider-runnable-track { height: 4px; }
 :root.um-on body.phone-lab:not(.harmony-compat-mode) .experiment-card :is(#timeline, .parameter > input[type="range"])::-webkit-slider-thumb { margin-top: calc((4px - var(--um-thumb)) / 2); }
 :root body.phone-lab .phone-steps { display: none; }
 :root body.phone-lab.experiment-step-playback .phone-steps { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 8px 0; }
-:root body.phone-lab .phone-steps button { min-height: 44px; padding: 0 14px; border: none; border-radius: 8px; background: #edf5fb; color: var(--phone-accent); }
+:root body.phone-lab .phone-steps button { min-height: 44px; padding: 0 14px; border: none; border-radius: 12px; background: var(--phone-tint); color: var(--phone-accent); font-weight: 600; }
 :root body.phone-lab .phone-steps button:disabled { opacity: .5; }
 .solution-phone-steps { display: none; }
 :root body.phone-lab .experiment-card:has(.chemistry-solution) > .phone-steps,
@@ -969,12 +1066,12 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   gap: 6px;
   margin: 8px 0;
 }
-:root body.phone-lab .solution-phone-steps :is(button, select) {
+:root body.phone-lab .solution-phone-steps :is(button, select, .menu-select-trigger) {
   min-width: 0;
   min-height: 44px;
   padding: 0 8px;
-  border: 1px solid var(--phone-line);
-  border-radius: 8px;
+  border: 1px solid var(--phone-card-line);
+  border-radius: 12px;
   background: white;
   color: var(--phone-accent);
   font: inherit;
@@ -990,8 +1087,8 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
   min-height: 126px;
   padding: 10px 12px;
   border: 0;
-  border-radius: 12px;
-  background: #f0f6fc;
+  border-radius: 14px;
+  background: var(--phone-tint);
 }
 :root body.phone-lab .chemistry-solution[data-step="0"] .solution-station:nth-child(1),
 :root body.phone-lab .chemistry-solution[data-step="1"] .solution-station:nth-child(2),
@@ -1056,10 +1153,39 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 :root body.phone-lab .phone-plant .phone-cell-toggle { display: block; grid-column: 2; grid-row: 1; }
 :root body.phone-lab .phone-plant .cell-detail-card :is(dl, .cell-structure-tags) { grid-column: 1 / -1; }
 :root body.phone-lab .phone-plant .cell-detail-card:has(.phone-cell-toggle[aria-expanded="false"]) .cell-structure-tags { display: none; }
+/* 实验解析、AI 导师：标题行是可展开卡片的头部，展开后与下面的卡片连成一张 */
 :root body.phone-lab .insight-column { gap: 0; }
-:root body.phone-lab .phone-disclosure { width: 100%; min-height: 48px; align-items: center; justify-content: space-between; padding: 8px 2px; border: 0; border-top: 1px solid var(--phone-line); background: none; color: var(--phone-ink); font-weight: 600; }
-:root body.phone-lab .phone-disclosure::after { content: "⌄"; }
-:root body.phone-lab .phone-disclosure[aria-expanded="true"]::after { content: "⌃"; }
+:root body.phone-lab .phone-disclosure {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 12px;
+  padding: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--phone-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  border: 1px solid var(--phone-card-line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: var(--phone-card-shadow);
+}
+:root body.phone-lab .phone-disclosure::after {
+  width: 18px;
+  height: 18px;
+  background: #8193b0;
+  content: "";
+  transition: transform 160ms ease;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root body.phone-lab .phone-disclosure[aria-expanded="true"] { border-bottom-color: transparent; border-radius: 20px 20px 0 0; box-shadow: none; }
+:root body.phone-lab .phone-disclosure[aria-expanded="true"]::after { transform: rotate(180deg); }
+:root body.phone-lab .phone-disclosure[aria-expanded="true"] + .card { margin-top: -1px; padding-top: 4px; border-top: 0; border-radius: 0 0 20px 20px; }
+:root body.phone-lab .insight-column > .favorites-card { margin-top: 12px; }
 :root body.phone-lab .phone-disclosure[aria-expanded="false"] + .card,
 :root body.phone-lab.awaiting-generation .phone-disclosure,
 :root body.phone-lab .experiment-card:is(:fullscreen,.immersive-mode) :is(.phone-back,.phone-params,.phone-readout) { display: none; }
@@ -1116,3 +1242,102 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
     grid-column: 2;
   }
 }
+
+/* ==========================================================================
+   A2 实验区字号统一（2026-12-06，手机竖屏）
+   层级：实验名 20 · 小节标题 16 · 结果 17 · 读数数值 18 · 正文 14 · 说明 12–13。
+   原先结果行 21–26px、孟德尔棋盘 22px、并联电路/平面镜示意图约 23px，明显大于其他实验。
+   ========================================================================== */
+:root body.phone-lab .experiment-card .title-row h2,
+:root body.phone-lab .experiment-card .phone-title { font-size: 20px; line-height: 1.35; }
+:root body.phone-lab .scene .metric-panel strong { font-size: 18px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card #scene h3 { font-size: 16px; line-height: 1.4; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card #scene h4 { font-size: 15px; line-height: 1.45; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .generic-physics-readout > strong { font-size: 17px; line-height: 1.4; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .generic-physics-readout > p { font-size: 13px; line-height: 1.55; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .generic-physics-readout .stage-facts dt { font-size: 12px; line-height: 1.5; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card .generic-physics-readout .stage-facts dd { font-size: 14px; line-height: 1.5; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card :is(.circuit-readout, .projectile-readout) > strong { font-size: 16px; }
+:root body.phone-lab .experiment-card .mendel-punnett td { font-size: 16px; }
+:root body.phone-lab .experiment-card .population-answer strong { font-size: 18px; }
+:root body.phone-lab .experiment-card .microscope-results dd { font-size: 15px; }
+:root body.phone-lab .experiment-card .cell-detail-title strong { font-size: 17px; }
+:root body.phone-lab .experiment-card .chemistry-solution .solution-station > strong { font-size: 18px; }
+/* 并联电路、平面镜：手机精简示意图文字与其他教材图同级；参数与其他实验同一行排列 */
+:root body.phone-lab .week1-scene .edu-diagram.compact-diagram text { font-size: 14px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .parameters .parameter { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 4px 12px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .parameters .number-control { grid-column: 2; grid-row: 1; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .parameters .parameter > input[type="range"] { grid-column: 1 / -1; grid-row: 2; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .parameter-label strong { font-size: 14px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .number-control strong { font-size: 16px; }
+:root body.phone-lab:not(.awaiting-generation) .experiment-card:has(.week1-scene) .number-control small { font-size: 12px; }
+/* 遗传实验卡片内已有“上一步 / 第 n 步 / 下一步”，不再在卡片底部重复一条步骤栏 */
+:root body.phone-lab .experiment-card:has(.genetics-lab) > .phone-steps { display: none; }
+/* 全屏按钮的“已开启”状态与新播放键同一色系（原为深蓝实底） */
+:root body.fullscreen-in-header .experiment-card .header-tools :is(#fullscreenButton, #sceneFullscreenButton).fullscreen-active { color: #fff; border-color: transparent; background: linear-gradient(160deg, #7cb5ff 0%, #4e8ffb 100%); }
+
+/* ==========================================================================
+   A3 横屏手机（2026-12-07）：手机横屏也用手机版（body.phone-landscape 由 mobile-shell.js 按
+   “横屏、高 ≤500px、宽高比 ≥4:3、触屏”设置）。平板与电脑不受影响。
+   - 首页、实验库：居中一列
+   - 实验页：左侧实验画面固定在屏幕内，右侧依次是标题、播放、参数、实验解析与 AI 导师
+   - 生成动画：卡片改为左右两栏，整张放进矮屏
+   ========================================================================== */
+:root body.phone-lab.phone-landscape.awaiting-generation .main,
+:root body.phone-lab.phone-landscape.ai-tutor-route .main { width: 100%; max-width: 760px; justify-self: center; }
+:root body.phone-lab.phone-landscape.awaiting-generation .experiment-card .scene { height: clamp(200px, calc(100dvh - 96px), 300px); }
+:root body.phone-lab.phone-landscape .pl-sheet { width: min(100%, 720px); }
+
+:root body.phone-lab.phone-landscape:not(.awaiting-generation) .main { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+:root body.phone-lab.phone-landscape:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(296px, 40%);
+  grid-template-rows: auto auto auto auto auto 1fr;
+  grid-template-areas: "scene header" "scene steps" "scene transport" "scene params" "scene readout" "scene insight";
+  column-gap: 16px;
+  align-items: start;
+  overflow: visible;
+  padding: 10px 12px 12px;
+}
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) > .card-header { grid-area: header; margin-bottom: 4px; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) > .phone-steps { grid-area: steps; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) > .transport { grid-area: transport; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) > .parameters { grid-area: params; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) > .phone-readout { grid-area: readout; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) > .insight-column { grid-area: insight; display: flex; flex-direction: column; min-width: 0; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card:not(.immersive-mode):not(:fullscreen) > #scene {
+  grid-area: scene;
+  position: sticky;
+  top: max(8px, env(safe-area-inset-top));
+  align-self: start;
+  height: calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  min-height: 0 !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 右栏较窄：参数按“名称 / 数值 / 滑块”排，解析卡片去掉多余外边距 */
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card > .insight-column .phone-disclosure:first-child { margin-top: 10px; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card > .insight-column > .card { box-shadow: none; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card > .insight-column .phone-disclosure { box-shadow: none; background: var(--phone-tint); border-color: transparent; }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card > .insight-column .phone-disclosure[aria-expanded="true"] + .card { border: 0; background: var(--phone-tint); }
+:root body.phone-landscape:not(.awaiting-generation) .experiment-card > .insight-column .ai-tutor-workspace { margin-top: 10px; }
+:root body.phone-landscape .mobile-dock { right: max(16px, env(safe-area-inset-right)); left: auto; transform: none; }
+
+/* 生成动画 */
+:root body.phone-landscape .generation-stage { width: min(760px, calc(100vw - 32px)); }
+:root body.phone-landscape .generation-card {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas: "core steps" "kicker steps" "title steps" "question steps";
+  max-height: calc(100dvh - 24px);
+  padding: 16px 22px 20px;
+  column-gap: 24px;
+  align-items: start;
+}
+:root body.phone-landscape .gen-core { grid-area: core; width: 84px; height: 84px; margin: 0 auto 4px; }
+:root body.phone-landscape .gen-kicker { grid-area: kicker; justify-self: center; }
+:root body.phone-landscape .gen-title { grid-area: title; margin: 8px 0 10px; font-size: 22px; }
+:root body.phone-landscape .gen-question { grid-area: question; margin: 0; -webkit-line-clamp: 3; }
+:root body.phone-landscape .gen-steps-wrap { grid-area: steps; align-self: center; max-width: none; margin: 0; }

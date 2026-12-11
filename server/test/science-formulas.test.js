@@ -46,7 +46,15 @@ const cases = [
   ['\\left(\\frac{1}{x}\\right)^2', '\\left(\\frac{1}{x}\\right)^2'],
   ['\\left(W有/W总\\right)', '\\left(\\frac{W_{\\text{有}}}{W_{\\text{总}}}\\right)'],
   ['\\begin{aligned}η&=W有/W总\\\\x&=1/2\\end{aligned}', '\\begin{aligned}η&=\\frac{W_{\\text{有}}}{W_{\\text{总}}}\\\\x&=\\frac{1}{2}\\end{aligned}'],
-  ['\\mathrm{m}/\\mathrm{s}^{2}', '\\mathrm{m}/\\mathrm{s}^{2}']
+  ['\\mathrm{m}/\\mathrm{s}^{2}', '\\mathrm{m}/\\mathrm{s}^{2}'],
+  ['ρ = m/V', 'ρ = \\frac{m}{V}'],
+  ['w = m(溶质) / m(溶液) × 100%', 'w = \\frac{m(溶质)}{m(溶液)} × 100%'],
+  ['c(NaCl) = n/V', 'c(NaCl) = \\frac{n}{V}'],
+  ['m(v−v₀)/t', '\\frac{m(v−v_{0})}{t}'],
+  ['用 `F = ma` 求 `v₀`', '用 F = ma 求 v_{0}'],
+  ['(\\frac{原物镜倍数}{新物镜倍数})²', '(\\frac{原物镜倍数}{新物镜倍数})^{2}'],
+  ['t = sqrt(2h/g)', 't = \\sqrt{\\frac{2h}{g}}'],
+  ['x >= 0, a != b', 'x ≥ 0, a ≠ b']
 ];
 for (const [input, expected] of cases) test(`display notation: ${input}`, () => {
   assert.equal(formula.normalizeTex(input), expected);

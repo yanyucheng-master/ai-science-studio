@@ -42,11 +42,11 @@
     }
     const m=C.compareObjectives({...f,targetObjective:p1,initialCount:p2});
     const diameterText=fraction(f.initialObjective,p1),areaText=fraction(f.initialObjective,p1,2);
-    const answers={diameter:`新/原视野直径比 = ${diameterText}`,area:`新/原视野面积比 = ${areaText}`,count:`新视野细胞数 ≈ ${number(m.approximateCount)} 个`};
+    const answers={diameter:`视野直径比（新∶原）= ${diameterText}`,area:`视野面积比（新∶原）= ${areaText}`,count:`新视野细胞数 ≈ ${number(m.approximateCount)} 个`};
     return {...common,...m,diameterText,areaText,metrics:[p1,p2,m.approximateCount],metricUnit:'个',
-      facts:[fact('近似细胞数',`≈ ${number(m.approximateCount)} 个`),fact('新/原直径比',diameterText),fact('新/原面积比',areaText)],
-      formula:'新视野细胞数 ≈ 原细胞数 × (原物镜倍数 / 新物镜倍数)²',
-      formulaDetail:`新/原直径比 = ${f.initialObjective} / ${p1} = ${diameterText}；面积比 = ${areaText}。由原视野 ${p2} 个估计，新视野约 ${number(m.approximateCount)} 个。`,
+      facts:[fact('近似细胞数',`≈ ${number(m.approximateCount)} 个`),fact('直径比（新∶原）',diameterText),fact('面积比（新∶原）',areaText)],
+      formula:'新视野细胞数 ≈ 原细胞数 × (\\frac{原物镜倍数}{新物镜倍数})²',
+      formulaDetail:`直径比（新∶原）= ${f.initialObjective}/${p1} = ${diameterText}；面积比（新∶原）= ${areaText}。由原视野 ${p2} 个估计，新视野约 ${number(m.approximateCount)} 个。`,
       conclusion:f.asks.split(',').map(k=>answers[k]).join('；')+'。',readout:`物镜 ${f.initialObjective} → ${p1} 倍 · 约 ${number(m.approximateCount)} 个`,
       contextParameters:`目镜${f.eyepiece}倍，原物镜${f.initialObjective}倍，新物镜${p1}倍，原视野${p2}个。目镜、视场数、中间倍率、样本不变且分布均匀。仅求相对比例和近似数量；中间倍率未知，不报告绝对总倍数。`};
   }
@@ -57,7 +57,7 @@
     if(m.mode==='magnification')body=`<div class="microscope-product"><div><span>目镜</span><strong>${m.eyepiece} 倍</strong></div><b>×</b><div><span>物镜</span><strong>${m.objective} 倍</strong></div><b>=</b><div><span>总放大倍数</span><strong data-microscope-total>${number(m.totalMagnification)} 倍</strong></div></div><p>调节两个倍数，观察乘积。此模式未给出视场条件，因此不计算细胞数量。</p>`;
     else if(m.mode==='field'){
       const originalRadius=90/Math.max(1,m.diameterRatio),targetRadius=originalRadius*m.diameterRatio;
-      body=`<p>目镜 ${m.eyepiece} 倍、原物镜 ${m.initialObjective} 倍固定。只更换物镜，比较同一样本上的可见范围。</p><div class="microscope-panels">${fieldFigure(`原视野 · 物镜 ${m.initialObjective} 倍`,originalRadius,'original')}${fieldFigure(`新视野 · 物镜 ${m.targetObjective} 倍`,targetRadius,'target')}</div><p class="microscope-note">两圆按同一比例绘制；网格只表示视野范围，不表示实际细胞。极端倍数比下，小圆会很小，可结合下方精确比例查看。</p><dl class="microscope-results"><div><dt>新/原直径比</dt><dd>${m.diameterText}</dd></div><div><dt>新/原面积比</dt><dd>${m.areaText}</dd></div><div><dt>新视野近似细胞数</dt><dd data-microscope-count>≈ ${number(m.approximateCount)} 个</dd></div></dl><p>这是均匀样本的面积估计，包含视野边缘的不完整细胞。非整数结果保留为近似量，不取整为精确计数。</p>`;
+      body=`<p>目镜 ${m.eyepiece} 倍、原物镜 ${m.initialObjective} 倍固定。只更换物镜，比较同一样本上的可见范围。</p><div class="microscope-panels">${fieldFigure(`原视野 · 物镜 ${m.initialObjective} 倍`,originalRadius,'original')}${fieldFigure(`新视野 · 物镜 ${m.targetObjective} 倍`,targetRadius,'target')}</div><p class="microscope-note">两圆按同一比例绘制，网格只表示视野范围。</p><dl class="microscope-results"><div><dt>直径比（新∶原）</dt><dd>${m.diameterText}</dd></div><div><dt>面积比（新∶原）</dt><dd>${m.areaText}</dd></div><div><dt>新视野近似细胞数</dt><dd data-microscope-count>≈ ${number(m.approximateCount)} 个</dd></div></dl><p class="microscope-note">按均匀样本的面积估计，含视野边缘的不完整细胞，结果保留小数。</p>`;
     }else body=`<div class="microscope-move-controls" aria-label="移动玻片"><button type="button" data-microscope-move="left">向左移</button><button type="button" data-microscope-move="right">向右移</button><button type="button" data-microscope-move="up">向上移</button><button type="button" data-microscope-move="down">向下移</button></div><div class="microscope-panels">${directionFigure('玻片上的物体',m.horizontal,m.vertical,false)}${directionFigure('显微镜中的倒像',m.image.x,m.image.y,true)}</div><p class="microscope-direction-result" data-microscope-direction>${m.conclusion}</p><p class="microscope-note">十字标记为原位置。这里只比较倒像和移动方向，示意刻度没有长度单位，不能读出实际移动距离。</p>`;
     return `<section class="biology-microscope-scene" data-mode="${m.mode}" aria-label="显微镜探究"><h3>${m.heading}</h3><nav class="microscope-examples" aria-label="打开另一种显微镜示例"><span>打开示例</span>${Object.entries(titles).filter(([k])=>k!==m.mode).map(([k,v])=>`<button type="button" data-microscope-example="${k}">${v}</button>`).join('')}</nav>${body}<details><summary>适用条件与教材依据</summary><p>${m.contextParameters}</p><p>人教七上2024体系正文第14–16页：显微镜操作与总倍数。Nikon MicroscopyU 的视野关系包含视场数、物镜和中间倍率；细胞数按面积估计是本实验的课堂近似。</p><p>常见教学显微镜在照明、光阑等条件保持不变时，高倍视野通常较暗；本实验只作定性说明，不计算亮度百分比。</p></details></section>`;
   }

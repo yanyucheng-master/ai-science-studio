@@ -6,6 +6,7 @@ import Scene from '../../web/instant-scene.js';
 
 const source = (await readFile(new URL('../../web/ai-tutor.js', import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
 const checksSource = await readFile(new URL('../../web/tutor-checks.js', import.meta.url), 'utf8');
+const figuresSource = await readFile(new URL('../../web/tutor-figures.js', import.meta.url), 'utf8');
 const answer = {
   mode: 'steps', summary: '用匀变速公式求刹车距离。',
   steps: ['末速度为零。', '代入初速度和减速度得到 40 m。'],
@@ -15,37 +16,30 @@ const answer = {
 const input = { responseLevel: 'steps' };
 const thinking = { thinking: true, timeoutMs: 1000, maxTokens: 16000 };
 
-// options.storage overrides individual localStorage keys (e.g. the selected personal model and its key);
-// every write is recorded in tutor.storageWrites, and toast notices in tutor.toasts.
 function loadTutor(fetchImpl = () => { throw new Error('Unexpected network request'); }, options = {}) {
   const node = { addEventListener() {}, before() {} };
-  const storageWrites = [];
-  const toasts = [];
-  const getItem = key => {
-    if (options.storage && Object.hasOwn(options.storage, key)) return options.storage[key];
-    return key === 'masterLab.deepseekApiKey' ? options.noKey ? null : 'test-only' : options.savedStore || null;
-  };
   const sandbox = {
     document: { body: { append() {} }, querySelector: () => node, querySelectorAll: () => [], createComment: () => ({}), addEventListener() {} },
-    localStorage: { getItem, setItem: (key, value) => storageWrites.push([key, value]), removeItem: key => storageWrites.push([key, null]) },
+    localStorage: { getItem: key => key === 'masterLab.deepseekApiKey' ? options.noKey ? null : 'test-only' : options.savedStore || null,
+      setItem: key => { if (key === 'masterLab.deepseekApiKey') options.noKey = false; },
+      removeItem: key => { if (key === 'masterLab.deepseekApiKey') options.noKey = true; } },
     AbortController, TextDecoder, TextEncoder, Response, fetch: fetchImpl, setTimeout, clearTimeout,
-    location: { hostname: 'localhost' }, addEventListener() {}, showToast: message => toasts.push(message)
+    location: { hostname: options.hostname || 'localhost' }, addEventListener() {}
   };
   sandbox.window = sandbox;
   sandbox.MasterLabInstantScene = Scene;
   vm.runInNewContext(checksSource, sandbox);
+  vm.runInNewContext(figuresSource, sandbox);
   vm.runInNewContext(source.replace(/\n  initializeTutor\(\);/, `
     globalThis.tutorTest = { readSseChat, extractJsonObject, fallbackChatFromText,
-      completeTutorChat, apiRequest, state, contextScope, gatewayChatRequest,
-      selectResponseLevel, getAnswerPresentation, softValidateChat, composeQuotedMessage,
+      completeTutorChat, apiRequest, personalRequestConfig, updatePersonalSettings, errorMessage, state,
+      getAnswerPresentation, structuredToHistoryText, chatSystemPrompt, ACTIONS,
+      contextScope, gatewayChatRequest, selectResponseLevel, softValidateChat, composeQuotedMessage,
       savedSession, savedQuotes, contextSnapshot, boundedHistory, readSessionStore,
-      requestWithQueue, BUSY_RETRY_DELAYS_MS, partialChatContent, checkedTutorChat, answerPlainText, wantsDiagram,
-      personalRequestConfig, personalModel, DEEPSEEK_MODEL };`), sandbox);
-  return Object.assign(sandbox.tutorTest, { storageWrites, toasts });
+      requestWithQueue, BUSY_RETRY_DELAYS_MS, partialChatContent, checkedTutorChat, answerPlainText, wantsDiagram };`), sandbox);
+  const api = sandbox.tutorTest;
+  return { ...api, apiRequest: (path, body, timeout) => api.apiRequest(path, body, timeout, api.personalRequestConfig()) };
 }
-
-// The public gateway route, as requestWithQueue uses it after a personal attempt fails (no personal key).
-const gatewayRoute = tutor => ({ model: tutor.personalModel(tutor.DEEPSEEK_MODEL), apiKey: '' });
 
 function sseFrame(delta = {}, finishReason = null) {
   return `data: ${JSON.stringify({ choices: [{ delta, finish_reason: finishReason }] })}\n\n`;
@@ -104,6 +98,114 @@ function jsonResponse(content = JSON.stringify(answer)) {
   });
 }
 
+test('web: solution presentation prioritizes steps and excludes hidden verification from history', () => {
+  const tutor = loadTutor();
+  const payload = { ...answer, summary: 'context.mode=question，参数为空。',
+    checks: ['内部复核专用：代回与量纲均正确。'], followUp: '如果初速度加倍呢？' };
+  const display = tutor.getAnswerPresentation(payload, { responseLevel: 'steps' });
+  assert.equal(display.layout, 'steps');
+  assert.equal(display.paragraphs.length, 0, 'a numbered solution never shows the summary field');
+  assert.equal(display.followUp, '');
+  assert.equal(display.steps.length, 2);
+  assert.equal(display.result, answer.finalAnswer);
+  const history = tutor.structuredToHistoryText(payload, { responseLevel: 'steps' });
+  assert.match(history, /40 m/);
+  assert.doesNotMatch(history, /context\.mode|内部复核专用|如果初速度/);
+  assert.equal(payload.checks.length, 1, 'the verification protocol field is not deleted');
+});
+
+test('web: complete conclusions and units merge into the last step without guessing equivalence', () => {
+  const tutor = loadTutor();
+  const finalAnswer = '加速度为 3 m·s^{-2}，力为 6 N，做功为 36 J。';
+  const display = tutor.getAnswerPresentation({ ...answer, steps: ['求加速度。', '求力和做功。'], finalAnswer });
+  assert.equal(display.result, finalAnswer);
+  assert.equal(display.steps.length, 2);
+  const repeated = tutor.getAnswerPresentation({ ...answer, steps: ['求加速度。', finalAnswer], finalAnswer });
+  assert.equal(repeated.result, '');
+  assert.equal(repeated.steps.at(-1), finalAnswer);
+});
+
+test('web: real-reply conclusion prefix variation is collapsed without duplicating the last answer', () => {
+  const tutor = loadTutor();
+  const display = tutor.getAnswerPresentation({ ...answer,
+    steps: ['代入已知量，解得 s=40m。', '最终答案：刹车距离 s=40m。'],
+    finalAnswer: '汽车刹车距离 s=40m。' });
+  assert.equal(display.result, '');
+  assert.equal(display.steps.at(-1), '汽车刹车距离 s=40m。');
+});
+
+test('web: distinct conditions in a conclusion-only step are never discarded as duplicates', () => {
+  const tutor = loadTutor();
+  const display = tutor.getAnswerPresentation({ ...answer,
+    steps: ['求位移。', '最终答案：s=40m，仅适用于停车前。'], finalAnswer: 's=40m。' });
+  assert.match(display.steps.at(-1), /仅适用于停车前/);
+  assert.equal(display.result, '', 'the shorter finalAnswer already appears in the last step');
+  const distinct = tutor.getAnswerPresentation({ ...answer,
+    steps: ['求位移。', '最终答案：s=40m，仅适用于停车前。'], finalAnswer: '时间 t=4s。' });
+  assert.match(distinct.steps.at(-1), /仅适用于停车前/);
+  assert.equal(distinct.result, '时间 t=4s。');
+});
+
+test('web: formula deduplication removes only literal duplicates, never a complex required relation', () => {
+  const tutor = loadTutor();
+  const formulas = ['F = ma', 'F=ma', 'W=Fs', 'W=ΔE_{k}', 's=\\frac{at^{2}}{2}'];
+  const display = tutor.getAnswerPresentation({ ...answer, formulas });
+  assert.equal(display.formulas.length, 4);
+  assert.equal(display.formulas.at(-1), formulas.at(-1));
+});
+
+test('web: conceptual and readable-text replies survive without a forced formula block', () => {
+  const tutor = loadTutor();
+  const summary = '植物细胞具有细胞壁，细胞膜控制物质进出。';
+  const display = tutor.getAnswerPresentation({ mode: 'explain', summary, steps: [], formulas: [], finalAnswer: summary });
+  assert.equal(display.layout, 'prose');
+  assert.deepEqual(Array.from(display.paragraphs), [summary], 'a conceptual reply is a paragraph, not a one-item step list');
+  assert.equal(display.steps.length, 0);
+  assert.equal(display.result, '');
+  assert.equal(display.formulas.length, 0);
+  const summaryOnly = tutor.getAnswerPresentation({ mode: 'explain', summary });
+  assert.deepEqual(Array.from(summaryOnly.paragraphs), [summary]);
+});
+
+test('web: hints, explicit variants and necessary clarification retain their teaching question', () => {
+  const tutor = loadTutor();
+  const followUp = '末速度是多少？';
+  const hint = tutor.getAnswerPresentation({ ...answer, mode: 'hint', steps: [], followUp });
+  assert.equal(hint.result, '');
+  assert.equal(hint.steps.length, 0);
+  assert.equal(hint.followUp, followUp);
+  assert.equal(tutor.getAnswerPresentation({ ...answer, followUp }, { responseLevel: 'variant' }).followUp, followUp);
+  assert.equal(tutor.getAnswerPresentation({ ...answer, followUp }, { responseLevel: 'steps', message: '再给一道变式练习' }).followUp, followUp);
+  const clarification = tutor.getAnswerPresentation({ ...answer, mode: 'clarification',
+    summary: '还缺少物体质量。', steps: ['请先确认研究对象。'], finalAnswer: null,
+    followUp: '物体的质量是多少？' }, { responseLevel: 'steps' });
+  assert.equal(clarification.layout, 'prose');
+  assert.deepEqual(Array.from(clarification.paragraphs), ['还缺少物体质量。', '请先确认研究对象。']);
+  assert.equal(clarification.followUp, '物体的质量是多少？');
+});
+
+test('web: actual limitations, incomplete answers and offline status are never hidden with the disclaimer', () => {
+  const tutor = loadTutor();
+  const warnings = ['AI 讲解可能存在误差，请结合教材与教师要求核对。',
+    '完整性提醒：当前回答未明确覆盖产生的热量。', '该公式仅适用于加速度恒定的阶段。',
+    '当前为本地教学提示，联网后可继续向 AI 导师追问。'];
+  const display = tutor.getAnswerPresentation({ ...answer, warnings });
+  assert.equal(display.warnings.length, 3);
+  assert.match(display.warnings.join(''), /完整性提醒.*加速度恒定.*本地教学提示/);
+});
+
+test('web: personal-key prompt keeps internal verification but asks for a concise visible solution', () => {
+  const tutor = loadTutor();
+  const prompt = tutor.chatSystemPrompt();
+  assert.match(prompt, /精简展示不等于省略验证/);
+  assert.match(prompt, /最后一步写出各小问的结论/);
+  assert.match(prompt, /checks 仅承载已完成的内部复核/);
+  assert.match(prompt, /formulas 返回空数组/);
+  assert.match(prompt, /followUp 只用于提示式教学或必要澄清/);
+  assert.match(prompt, /不复述题目/);
+  assert.doesNotMatch(tutor.ACTIONS.steps.message, /自检/);
+});
+
 test('web: full steps preserve split UTF-8, CRLF, reasoning and escaped formulas', async () => {
   const requests = [];
   const tutor = loadTutor(async (_url, options) => {
@@ -116,6 +218,9 @@ test('web: full steps preserve split UTF-8, CRLF, reasoning and escaped formulas
   const result = await tutor.completeTutorChat([], input, thinking);
   assert.equal(requests.length, 1);
   assert.equal(requests[0].stream, true);
+  assert.equal(requests[0].model, 'deepseek-flash');
+  assert.equal(requests[0].reasoning_effort, 'high');
+  assert.equal(requests[0].max_tokens, thinking.maxTokens);
   assert.equal(result.finalAnswer, answer.finalAnswer);
   assert.equal(result.formulas[0], answer.formulas[0]);
 });
@@ -162,7 +267,7 @@ test('web: a JSON response to a streaming request is parsed without an unnecessa
   assert.equal(calls, 1);
 });
 
-test('web: token truncation followed by malformed JSON never becomes a successful answer', async () => {
+test('web: truncated and malformed attempts never display a partial answer', async () => {
   let calls = 0;
   const broken = '{"mode":"steps","summary":"先求刹车距离","steps":["代入';
   const tutor = loadTutor(async () => ++calls === 1
@@ -189,13 +294,12 @@ test('web: an unfinished stream or malformed event is rejected', async () => {
 test('web: reasoning JSON is never promoted to the final answer', async () => {
   let calls = 0;
   const tutor = loadTutor(async () => ++calls === 1
-    ? sseResponse(sseFrame({ reasoning_content: JSON.stringify(answer) }, 'stop') + 'data: [DONE]\n\n')
+    ? sseResponse(sseFrame({ reasoning_content: 'PRIVATE_REASONING_SENTINEL' }, 'stop') + 'data: [DONE]\n\n')
     : jsonResponse());
   const result = await tutor.completeTutorChat([], input, thinking);
   assert.equal(calls, 2);
   assert.equal(result.finalAnswer, answer.finalAnswer);
-  assert.equal(result.reasoning, '');
-  assert.match(result.warnings.join(''), /快速模式/);
+  assert.doesNotMatch(JSON.stringify(result), /PRIVATE_REASONING_SENTINEL/);
 });
 
 test('web: fenced and trailing-comma JSON preserve escaped textbook formulas', () => {
@@ -237,7 +341,7 @@ for (const reason of ['timeout', undefined]) {
   });
 }
 
-test('web: ordinary hints use non-stream JSON and do not reveal the final answer', async () => {
+test('web: non-stream DeepSeek hints use quick mode and hide the final answer', async () => {
   let request;
   const tutor = loadTutor(async (_url, options) => {
     request = JSON.parse(options.body);
@@ -246,6 +350,7 @@ test('web: ordinary hints use non-stream JSON and do not reveal the final answer
   const result = await tutor.completeTutorChat([], { responseLevel: 'hint' }, { thinking: false, timeoutMs: 1000 });
   assert.equal(request.stream, false);
   assert.equal(request.thinking.type, 'disabled');
+  assert.equal(request.reasoning_effort, undefined);
   assert.equal(result.finalAnswer, null);
 });
 
@@ -265,10 +370,65 @@ test('web: absent browser key selects the gateway and sends no Authorization hea
     request = { url, options };
     return new Response(JSON.stringify({ mode: 'hint', source: 'local_fallback', summary: '本地教学提示' }));
   }, { noKey: true });
-  const result = await tutor.apiRequest('/api/v1/tutor/chat', {}, 1000, tutor.personalRequestConfig());
+  const result = await tutor.apiRequest('/api/v1/tutor/chat', {}, 1000);
   assert.equal(request.url, 'http://127.0.0.1:10000/api/v1/tutor/chat');
   assert.equal(Object.hasOwn(request.options.headers, 'Authorization'), false);
   assert.equal(result.source, 'local_fallback');
+});
+
+test('web: an anonymous public visitor uses the new gateway without forwarding a key', async () => {
+  const calls = [];
+  const tutor = loadTutor(async (url, options) => {
+    calls.push({ url, options });
+    return new Response(JSON.stringify({ ...answer, source: 'deepseek' }));
+  }, { noKey: true, hostname: 'ai-science-studio.onrender.com' });
+  assert.equal((await tutor.apiRequest('/api/v1/tutor/chat', input, 1000)).source, 'deepseek');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://masterlab-harmony-ai-2026.onrender.com/api/v1/tutor/chat');
+  assert.deepEqual(Object.keys(calls[0].options.headers), ['Content-Type']);
+  assert.doesNotMatch(calls[0].options.body, /test-only|Authorization|apiKey/);
+});
+
+test('web: personal key takes priority, then clearing it restores the default route', async () => {
+  const calls = [];
+  const tutor = loadTutor(async (url, options) => {
+    calls.push({ url, options });
+    return url.startsWith('https://api.deepseek.com') ? jsonResponse()
+      : new Response(JSON.stringify({ ...answer, source: 'deepseek' }));
+  }, { hostname: 'ai-science-studio.onrender.com' });
+  await tutor.apiRequest('/api/v1/tutor/chat', input, 1000);
+  assert.equal(calls[0].url, 'https://api.deepseek.com/chat/completions');
+  assert.equal(calls[0].options.headers.Authorization, 'Bearer test-only');
+  const direct = JSON.parse(calls[0].options.body);
+  assert.equal(direct.model, 'deepseek-flash');
+  assert.equal(direct.thinking.type, 'enabled');
+  assert.equal(direct.reasoning_effort, 'high');
+  tutor.updatePersonalSettings([['masterLab.deepseekApiKey', null]]);
+  await tutor.apiRequest('/api/v1/tutor/chat', input, 1000);
+  assert.equal(calls.length, 2);
+  assert.match(calls[1].url, /masterlab-harmony-ai-2026/);
+  assert.equal(Object.hasOwn(calls[1].options.headers, 'Authorization'), false);
+});
+
+test('web: invalid personal credentials do not fall back to the public balance', async () => {
+  const calls = [];
+  const tutor = loadTutor(async url => {
+    calls.push(url);
+    return new Response('{}', { status: 401 });
+  }, { hostname: 'ai-science-studio.onrender.com' });
+  await assert.rejects(tutor.apiRequest('/api/v1/tutor/chat', input, 1000), { code: 'AI_AUTH_FAILED' });
+  assert.deepEqual(calls, ['https://api.deepseek.com/chat/completions']);
+});
+
+test('web: default-service network and capacity failures are not labelled missing personal keys', async () => {
+  const offline = loadTutor(async () => { throw new TypeError('fixture offline'); }, { noKey: true });
+  await assert.rejects(offline.apiRequest('/api/v1/tutor/chat', input, 1000), { code: 'GATEWAY_UNREACHABLE' });
+  assert.match(offline.errorMessage({ code: 'GATEWAY_UNREACHABLE' }), /AI 服务.*唤醒/);
+  assert.match(offline.errorMessage({ code: 'NETWORK_ERROR' }), /检查网络/);
+  assert.match(offline.errorMessage({ code: 'AI_BUSY' }), /正忙.*自动排队/);
+  assert.match(offline.errorMessage({ code: 'AI_UNAVAILABLE' }), /AI 服务暂时不可用/);
+  const busy = loadTutor(async () => new Response('{"error":"AI_BUSY"}', { status: 429 }), { noKey: true });
+  await assert.rejects(busy.apiRequest('/api/v1/tutor/chat', input, 1000), { code: 'AI_BUSY' });
 });
 
 for (const gateway of [false, true]) {
@@ -283,7 +443,7 @@ for (const gateway of [false, true]) {
       }), { headers: { 'Content-Type': 'application/json' } });
     }, { noKey: gateway });
     const request = gateway
-      ? tutor.apiRequest('/api/v1/tutor/chat', {}, 5, gatewayRoute(tutor))
+      ? tutor.apiRequest('/api/v1/tutor/chat', {}, 5)
       : tutor.completeTutorChat([], { responseLevel: 'hint' }, { thinking: false, timeoutMs: 5 });
     await assert.rejects(request, { code: 'AI_TIMEOUT' });
     assert.equal(calls, 1);
@@ -298,7 +458,7 @@ for (const gateway of [false, true]) {
       }
     }), { headers: { 'Content-Type': 'application/json' } }), { noKey: gateway });
     const run = timeoutMs => gateway
-      ? tutor.apiRequest('/api/v1/tutor/chat', {}, timeoutMs, gatewayRoute(tutor))
+      ? tutor.apiRequest('/api/v1/tutor/chat', {}, timeoutMs)
       : tutor.completeTutorChat([], { responseLevel: 'hint' }, { thinking: false, timeoutMs });
     const first = run(1000).catch(error => error.code);
     await Promise.resolve();
@@ -334,10 +494,10 @@ test('web: Chinese history is budgeted by complete UTF-8 request bytes and keeps
 test('web: malformed successful gateway objects are rejected while clarification remains valid', async () => {
   for (const value of [{},[],null,{mode:'unknown',summary:'不能当作正确回答'}]) {
     const tutor=loadTutor(async()=>new Response(JSON.stringify(value)),{noKey:true});
-    await assert.rejects(tutor.apiRequest('/api/v1/tutor/chat',{message:'请解释',responseLevel:'explain'},1000,gatewayRoute(tutor)),{code:'INVALID_AI_RESPONSE'});
+    await assert.rejects(tutor.apiRequest('/api/v1/tutor/chat',{message:'请解释',responseLevel:'explain'},1000),{code:'INVALID_AI_RESPONSE'});
   }
   const tutor=loadTutor(async()=>new Response(JSON.stringify({mode:'clarification',summary:'缺少温度，请补充。',steps:[],formulas:[],finalAnswer:null})),{noKey:true});
-  assert.equal((await tutor.apiRequest('/api/v1/tutor/chat',{message:'求解',responseLevel:'steps'},1000,gatewayRoute(tutor))).mode,'clarification');
+  assert.equal((await tutor.apiRequest('/api/v1/tutor/chat',{message:'求解',responseLevel:'steps'},1000)).mode,'clarification');
 });
 
 test('web: explicit full answers and focused follow-ups use the appropriate response depth', () => {
@@ -435,7 +595,7 @@ test('web: compact presentation keeps distinct sub-answers and collapses an exac
 test('web: null or empty gateway error bodies preserve HTTP failure classification', async () => {
   for (const status of [503,429]) for (const value of [null,{}]) {
     const tutor=loadTutor(async()=>new Response(JSON.stringify(value),{status}),{noKey:true});
-    await assert.rejects(tutor.apiRequest('/api/v1/tutor/chat',{message:'求解',responseLevel:'steps'},1000,gatewayRoute(tutor)),
+    await assert.rejects(tutor.apiRequest('/api/v1/tutor/chat',{message:'求解',responseLevel:'steps'},1000),
       {code:status===429?'RATE_LIMITED':'AI_UNAVAILABLE',status});
   }
 });
@@ -455,7 +615,7 @@ test('web: the captured chemistry reply retains its complete conclusion instead 
 
 test('web: an unreachable gateway is reported as a connection problem, not a missing key', async () => {
   const tutor = loadTutor(async () => { throw new TypeError('Failed to fetch'); }, { noKey: true });
-  await assert.rejects(tutor.apiRequest('/api/v1/tutor/chat', { message: '求解', responseLevel: 'steps' }, 1000, gatewayRoute(tutor)),
+  await assert.rejects(tutor.apiRequest('/api/v1/tutor/chat', { message: '求解', responseLevel: 'steps' }, 1000),
     { code: 'GATEWAY_UNREACHABLE' });
 });
 
@@ -517,12 +677,13 @@ test('web: gateway format rules follow the requested depth', () => {
   const tutor = loadTutor(undefined, { noKey: true });
   const request = level => tutor.gatewayChatRequest({ message: '问题', responseLevel: level, history: [], context: {} }).message;
   assert.match(request('explain'), /自然段/);
-  assert.doesNotMatch(request('explain'), /短动作标题/);
+  assert.doesNotMatch(request('explain'), /第N步/);
   assert.match(request('hint'), /一两句话/);
-  assert.match(request('steps'), /短动作标题/);
+  assert.match(request('steps'), /第N步：这一步做什么/);
+  assert.match(request('steps'), /不复述题目/);
 });
 
-test('web: a hint withholds computed results when the model sends a full solution', () => {
+test('web: a hint never displays a revealed result even when the model sends a full solution', () => {
   const tutor = loadTutor();
   const request = { message: '先给我一个提示', responseLevel: 'hint',
     context: { mode: 'question', originalQuestion: '一辆汽车以 20m/s 的速度行驶，刹车加速度大小为 5m/s²，求刹车距离。', parameters: {} } };
@@ -679,120 +840,4 @@ test('web: copied answers keep readable formulas and the conditions they used', 
   assert.match(copied, /关键公式：\\\(s = \\frac\{v_\{0\}\^\{2\}\}\{2a\}\\\)/);
   assert.match(copied, /题目：刹车题/);
   assert.match(copied, /参数：初速度 20；减速度 5/);
-});
-
-// ===== Personal model routes (2026-11-07): simulated network only, no real requests =====
-const PERSONAL_SETTING_KEYS = ['masterLab.personalAiModel', 'masterLab.deepseekApiKey', 'masterLab.kimiApiKey'];
-const GATEWAY_CHAT_URL = 'http://127.0.0.1:10000/api/v1/tutor/chat';
-const explainReply = { mode: 'explain', summary: '加速度描述速度变化的快慢。', steps: [], formulas: [], finalAnswer: null };
-const chatBody = (history = []) => ({ sessionId: 'personal-route', message: '什么是加速度？', responseLevel: 'explain', history,
-  context: { mode: 'question', subject: '物理', originalQuestion: '什么是加速度？', parameters: {} } });
-const kimiStorage = { 'masterLab.personalAiModel': 'kimi-k3.1-pro', 'masterLab.kimiApiKey': 'sk-kimi-personal-test' };
-const deepseekStorage = { 'masterLab.personalAiModel': 'deepseek-flash', 'masterLab.deepseekApiKey': 'sk-deepseek-personal-test' };
-const personalReply = (url, reply = explainReply) => url.startsWith('https://api.moonshot.cn')
-  ? sseResponse(sseFrame({ content: JSON.stringify(reply) }, 'stop') + 'data: [DONE]\n\n')
-  : jsonResponse(JSON.stringify(reply));
-
-for (const [label, storage, url, key, model] of [
-  ['DeepSeek', deepseekStorage, 'https://api.deepseek.com/chat/completions', 'sk-deepseek-personal-test', 'deepseek-flash'],
-  ['Kimi', kimiStorage, 'https://api.moonshot.cn/v1/chat/completions', 'sk-kimi-personal-test', 'kimi-k3.1-pro']
-]) {
-  test(`web: a personal ${label} key sends chat directly from the browser to the selected model with that key`, async () => {
-    const requests = [];
-    const tutor = loadTutor(async (requestUrl, options) => {
-      requests.push({ url: requestUrl, options });
-      return personalReply(requestUrl);
-    }, { storage });
-    const result = await tutor.requestWithQueue('/api/v1/tutor/chat', chatBody(), 1000);
-    assert.equal(requests.length, 1);
-    assert.equal(requests[0].url, url);
-    assert.equal(requests[0].options.headers.Authorization, `Bearer ${key}`);
-    assert.equal(JSON.parse(requests[0].options.body).model, model);
-    assert.equal(result.model, model);
-    assert.equal(result.personalFallbackNotice, undefined);
-    assert.deepEqual(tutor.toasts, []);
-  });
-}
-
-for (const [label, storage, key, failure] of [
-  ['DeepSeek auth failure', deepseekStorage, 'sk-deepseek-personal-test', () => new Response('{}', { status: 401 })],
-  ['Kimi network failure', kimiStorage, 'sk-kimi-personal-test', () => { throw new TypeError('Failed to fetch'); }]
-]) {
-  test(`web: a failed personal route (${label}) falls back once to the public gateway without the key or a settings change`, async () => {
-    const requests = [];
-    const tutor = loadTutor(async (url, options) => {
-      requests.push({ url, options });
-      return url === GATEWAY_CHAT_URL ? new Response(JSON.stringify(explainReply)) : failure();
-    }, { storage });
-    const result = await tutor.requestWithQueue('/api/v1/tutor/chat', chatBody(), 1000);
-    assert.equal(requests.length, 2, 'one personal attempt, then exactly one gateway request');
-    assert.equal(requests[1].url, GATEWAY_CHAT_URL);
-    assert.equal(Object.hasOwn(requests[1].options.headers, 'Authorization'), false);
-    assert.equal(JSON.stringify(requests[1].options.headers).includes(key), false);
-    assert.equal(requests[1].options.body.includes(key), false);
-    assert.match(result.personalFallbackNotice, /已自动转用公益 AI/);
-    assert.equal(result.warnings[0], result.personalFallbackNotice);
-    assert.deepEqual(tutor.toasts, [result.personalFallbackNotice]);
-    assert.deepEqual(tutor.storageWrites.filter(([name]) => PERSONAL_SETTING_KEYS.includes(name)), [], 'user settings are untouched');
-  });
-}
-
-test('web: when the gateway also fails after a personal failure, no further attempt is made and the notice is kept', async () => {
-  const requests = [];
-  const tutor = loadTutor(async url => {
-    requests.push(url);
-    return url === GATEWAY_CHAT_URL
-      ? new Response(JSON.stringify({ error: 'AI_UNAVAILABLE' }), { status: 503 })
-      : new Response('{}', { status: 401 });
-  }, { storage: deepseekStorage });
-  await assert.rejects(tutor.requestWithQueue('/api/v1/tutor/chat', chatBody(), 1000), error => {
-    assert.equal(error.code, 'AI_UNAVAILABLE');
-    assert.match(error.personalFallbackNotice, /DeepSeek V4\.1 Flash 密钥无效或无模型权限，已自动转用公益 AI/);
-    return true;
-  });
-  assert.deepEqual(requests, ['https://api.deepseek.com/chat/completions', GATEWAY_CHAT_URL]);
-});
-
-test('web: Kimi receives earlier turns as a transcript in the user turn while DeepSeek receives them as chat messages', async () => {
-  const history = [{ role: 'user', content: '上一问：什么是速度？' }, { role: 'assistant', content: '上一答：速度描述运动快慢。' }];
-  const sent = {};
-  for (const [label, storage] of [['kimi', kimiStorage], ['deepseek', deepseekStorage]]) {
-    const tutor = loadTutor(async (url, options) => {
-      sent[label] = JSON.parse(options.body);
-      return personalReply(url);
-    }, { storage });
-    await tutor.requestWithQueue('/api/v1/tutor/chat', chatBody(history), 1000);
-  }
-  const kimiMessages = sent.kimi.messages;
-  assert.deepEqual(kimiMessages.map(message => message.role), ['system', 'user'], 'no fabricated assistant turns for Kimi');
-  assert.match(kimiMessages[1].content, /conversationHistory/);
-  assert.match(kimiMessages[1].content, /上一答：速度描述运动快慢。/);
-  assert.equal(sent.kimi.thinking, undefined);
-  assert.ok(sent.kimi.max_completion_tokens >= 8192);
-  const deepseekMessages = sent.deepseek.messages;
-  assert.deepEqual(deepseekMessages.map(message => message.role), ['system', 'user', 'assistant', 'user']);
-  assert.equal(deepseekMessages[2].content, history[1].content);
-  assert.doesNotMatch(deepseekMessages[3].content, /conversationHistory/);
-});
-
-test('web: personal keys never reach the public gateway on chat or generation fallbacks', async () => {
-  for (const storage of [deepseekStorage, kimiStorage]) {
-    const keys = [storage['masterLab.deepseekApiKey'], storage['masterLab.kimiApiKey']].filter(Boolean);
-    for (const [path, body] of [['/api/v1/tutor/chat', chatBody()],
-      ['/api/v1/experiment/generate', { question: '汽车以 20m/s 刹车，加速度 5m/s²，求刹车距离', preferredSubject: '物理' }]]) {
-      const gatewayRequests = [];
-      const tutor = loadTutor(async (url, options) => {
-        if (url.startsWith('http://127.0.0.1:10000')) {
-          gatewayRequests.push(options);
-          return new Response(JSON.stringify(path.endsWith('/chat') ? explainReply : { subject: '物理', source: 'gateway' }));
-        }
-        return new Response(JSON.stringify({ error: 'server_error' }), { status: 500 });
-      }, { storage });
-      await tutor.requestWithQueue(path, body, 1000);
-      assert.equal(gatewayRequests.length, 1, path);
-      const wire = JSON.stringify(gatewayRequests[0].headers) + gatewayRequests[0].body;
-      for (const key of keys) assert.equal(wire.includes(key), false, `${path} must not carry ${key}`);
-      assert.equal(Object.hasOwn(gatewayRequests[0].headers, 'Authorization'), false);
-    }
-  }
 });

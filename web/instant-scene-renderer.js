@@ -63,7 +63,7 @@
     observers.get(host)?.disconnect();
     const prefix = `incline-${++serial}`, svg = svgNode('svg', { role: 'img', 'aria-labelledby': `${prefix}-title ${prefix}-desc`, class: 'instant-svg', 'data-scene-layout': 'incline' });
     svg.append(svgNode('title', { id: `${prefix}-title` }, scene.title), svgNode('desc', { id: `${prefix}-desc` },
-      `${scene.explanation.join(' ')} 重力 G，支持力 F_N，摩擦力 f。字母紧邻箭头端点，三个箭头等长只表示方向。${program.annotations.map(a => a.text).join("，")} 角度标签为题给值，图形不按比例。`));
+      `${scene.explanation.join(' ')} ${program.annotations.map(a => a.text).join("，")}`));
     const defs = svgNode('defs'), content = svgNode('g', { class: 'instant-content' }); svg.append(defs, content);
     for (const name of ['orange', 'blue', 'teal']) {
       const marker = svgNode('marker', { id: `${prefix}-${name}`, viewBox: '0 0 10 10', refX: 10, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', orient: 'auto' });

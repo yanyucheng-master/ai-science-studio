@@ -97,7 +97,7 @@ body.harmony-compat-mode .menu-select { display: none !important; }
 @media (max-width: 760px) {
   .ai-tutor-workspace .ai-response-mode .menu-select-trigger { padding-left: 5px; padding-right: 5px; }
 }
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   :root body .ai-tutor-workspace .ai-response-mode .menu-select-trigger { min-height: 36px; font-size: 14px; }
 }
 

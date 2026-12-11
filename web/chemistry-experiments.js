@@ -181,7 +181,7 @@
         <text x="314" y="116" text-anchor="middle">CO₂↑</text>
       </svg>
       <div class="chemistry-live-readouts"><div><span>当前 CO₂</span><strong data-chem-gas>0 g</strong></div><div><span>当前 CaCO₃ 剩余</span><strong data-chem-ca>${m.excess==="caco3"?"足量 · 未定量":grams(m.p1)}</strong></div><div><span>当前 HCl 剩余</span><strong data-chem-hcl>${m.excess==="hcl"?"足量 · 未定量":grams(m.p2)}</strong></div></div>
-      <p class="chemistry-model-note">化学计量示意进度 <b data-chem-progress>0%</b> · 非真实动力学。器具、液面与固体大小仅作示意。开放容器中仅在 CO₂ 理想完全逸出时，质量相对初始减少对应 CO₂ 质量；不计其溶解及溶剂损失。</p>
+      <p class="chemistry-model-note">示意进度 <b data-chem-progress>0%</b> · 非真实反应速率；按 CO₂ 完全逸出计算，不计溶解与溶剂损失。</p>
     </section>`;
   }
   function renderCa(root,m,p,{reducedMotion=false}={}) {
@@ -281,7 +281,7 @@
     const labels = [m.w === 0 ? '无需称盐' : '称盐', '称水', '加入', '混匀'];
     const steps = labels.map((label, index) => `<li><button type="button" data-experiment-step="${index}" aria-label="查看第${index + 1}步：${label}">${index + 1} ${label}</button></li>`).join('');
     const options = labels.map((label, index) =>
-      `<option value="${index}">第 ${index + 1}/${labels.length} 步 · ${label}</option>`).join('');
+      `<option value="${index}">第 ${index + 1} 步 · ${label}</option>`).join('');
     return `<section class="chemistry-lab-scene chemistry-solution" aria-label="称盐、称水、加入与混匀步骤示意">
       <div class="chemistry-scene-heading"><strong>${m.w===0?'纯水（0%）':'氯化钠溶液配制'}</strong><span data-solution-stage>准备配料</span></div>
       <nav class="solution-steps" aria-label="溶液配制四步">
@@ -308,7 +308,7 @@
         </svg><strong data-solution-mixture-readout>0 g</strong></div>
       </div>
       <div class="chemistry-live-readouts"><div><span>目标溶液总质量</span><strong>${grams(m.mass)}</strong></div><div><span>混匀后质量分数</span><strong>${fmt(m.w)}%</strong></div><div><span>已称配料总质量</span><strong data-solution-weighed>0 g</strong></div></div>
-      <p class="chemistry-model-note">当前查看 <b data-solution-progress>第1步</b>。点击上方步骤查看对应操作完成后的示意。固定20°C，完全溶解、不计转移损失。盐水无色；液面和盐粒仅作示意，不代表精确体积、密度或粒子数。${m.w===0?'0%无需称盐，直接称水。':''}</p>
+      <p class="chemistry-model-note">当前 <b data-solution-progress>第1步</b> · 固定 20°C，完全溶解、不计转移损失；液面和盐粒仅作示意。${m.w===0?'0% 无需称盐，直接称水。':''}</p>
     </section>`;
   }
   function renderSolution(root,m,p){
@@ -334,7 +334,7 @@
     scene.querySelectorAll('.solution-step-list li').forEach((el,i)=>{el.classList.toggle('is-current',i===f.step);if(i===f.step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');el.querySelector('button').setAttribute('aria-current',i===f.step?'step':'false');});
   }
   const naclSolution={id:'naclSolution',subject:'化学',level:'both',menuTitle:'氯化钠溶液配制',menuMeta:'质量分数 · 称量与混匀',stage:'溶液配制',block:'化学计算',title:'配制一定质量分数的氯化钠溶液',defaults:[100,10],keywords:/氯化钠|NaCl|盐水|食盐/i,
-    params:[{label:'溶液总质量 M',desc:'盐和水的总质量，不是水的质量',unit:'g',min:20,max:500,step:10,value:100},{label:'质量分数 w',desc:'盐质量÷溶液总质量×100%；0%为纯水',unit:'%',min:0,max:20,step:.5,value:10}],
+    params:[{label:'溶液总质量 M',desc:'盐和水的总质量，不是水的质量',unit:'g',min:20,max:500,step:10,value:100},{label:'质量分数 w',desc:'盐占溶液总质量的百分比；0% 为纯水',unit:'%',min:0,max:20,step:.5,value:10}],
     strict:{sameConditions:true,intent:{require:[/配制|配|制备|配置/,/氯化钠|NaCl|盐水|食盐/i,/溶液|盐水/]},caps:[[20,500],[0,20]],preciseParams:true,fixedDefaults:{level:'senior',levelLocked:false,temperature:20,asks:'salt,steps,water'},values:parseSolution,
       checkFixed:(f,m,w)=>!preciseParam(m)||!preciseParam(w)||m<20||m>500||w<0||w>20?'参数超出演示范围或超过四位小数。':f.temperature!==20||!['junior','senior'].includes(f.level)||typeof f.levelLocked!=='boolean'||typeof f.asks!=='string'||f.asks.split(',').some(k=>!Object.hasOwn(solutionAskText,k))?'配制模型固定条件无效。':'',
       used:(m,w)=>[{cls:'mass',value:m/1000},{cls:'percent',value:w},{cls:'temperature',value:20}],asks:{supported:/质量|氯化钠|NaCl|食盐|盐|水|步骤|方法|配制|多少/,unsupported:/体积|密度|溶解度|浓度.*变化/}},

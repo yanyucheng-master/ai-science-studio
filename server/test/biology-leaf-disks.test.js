@@ -111,7 +111,7 @@ test('restoration whitelist rejects parameters, extra modes and unsupported asks
 test('scene and tutor retain no measured data and distinguish mechanism from group results', () => {
   const m = T.model(1, 1), html = T.visual(m), context = T.stepContext(1);
   assert.equal((html.match(/data-observed-count/g) || []).length, 3);
-  assert.match(html, /待观察/); assert.match(html, /动画不预测各组浮起数/);
+  assert.match(html, /待观察/); assert.match(html, /示意图不预测各组浮起数/);
   assert.match(html, /5 W是灯功率/); assert.match(html, /零片上浮也不等于光合作用为零/);
   assert.match(context, /尚未提供.*实际观察记录/); assert.doesNotMatch(html, /<script|onclick=|setInterval|requestAnimationFrame/);
 });

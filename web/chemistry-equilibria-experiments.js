@@ -45,7 +45,7 @@
     const m=core.cooling({...f,waterMass:w,finalTemperature:t});
     const answers={crystals:`析出晶体 ${mass(m.crystals)}`,dissolved:`终态溶解 KNO₃ ${mass(m.dissolved)}`,mother:`母液 ${mass(m.motherLiquor)}`};
     return {...m,level:f.level,asks:f.asks,metrics:[w,t,m.crystals],metricUnit:'g',
-      facts:[fact('目标析晶质量',mass(m.crystals)),fact('目标仍溶解',mass(m.dissolved)),fact('目标母液质量',mass(m.motherLiquor))],
+      facts:[fact('目标析晶质量',mass(m.crystals)),{...fact('目标仍溶解',mass(m.dissolved)),keepInReadout:true},fact('目标母液质量',mass(m.motherLiquor))],
       contextParameters:`纯KNO₃和水，60°C饱和液已备好；水${number(w)}g，目标终温${t}°C，不蒸发、不失水并达到平衡。当前比较参数与原题重置基准分开。`,
       conclusion:f.asks.split(',').map(k=>answers[k]).join('；')+'。',formula:'m(晶体) = W × [S(60) − S(T)] / 100',
       formulaDetail:`初始溶质 ${mass(m.initialSolute)}；终态溶解 ${mass(m.dissolved)}；晶体 ${mass(m.crystals)} + 母液 ${mass(m.motherLiquor)} = 总质量 ${mass(m.totalMass)}。`,
@@ -70,11 +70,11 @@
     const direction=reverse?'本场景同为向碱液中加酸，但不加指示剂、不判实际终点，也不完整复刻教材操作。':'本场景方向不同，不判实际终点，也不完整复刻教材操作。';
     return `<section class="chemistry-lab-scene chemistry-v2-scene eq-neutral" data-eq-direction="${m.direction}" aria-label="${reverse?'氢氧化钠溶液中累计加入盐酸':'盐酸中累计加入氢氧化钠'}的理论中和实验">
       <div class="chemistry-scene-heading"><strong>理论中和 · ${reverse?'碱液中加酸':'盐酸中加碱'}</strong><span data-eq-phase>演示初态</span></div>
-      <p>${temperature}；两液均为 0.100 mol/L。初始${reverse?' NaOH 溶液':'盐酸'} ${number(m.initialVolume)} mL；目标累计${w.adding} ${number(m.addedVolume)} mL。</p>
-      <div class="eq-panels"><figure><figcaption>无指示剂 · 原液无色</figcaption>${vessel(false)}<p>${reverse?'盐酸累计加入量':'NaOH 累计加入量'}，不是滴定管一次读数。</p></figure>
+      ${m.temperatureAssumed?`<p class="chemistry-model-note">${temperature}。</p>`:''}
+      <div class="eq-panels"><figure><figcaption>无指示剂 · 原液无色</figcaption>${vessel(false)}</figure>
       <figure><figcaption>pH 随累计${w.adding}量变化</figcaption><svg viewBox="0 0 450 290" class="eq-graph" role="img" aria-label="固定初始${reverse?'NaOH溶液':'盐酸'}体积下的理论pH曲线">${axes('pH',`累计加入 ${w.addedFormula}（mL）`)}${[0,7,14].map(v=>`<text x="36" y="${238-v*14}" text-anchor="end">${v}</text><path d="M48 ${232-v*14}H420" class="eq-grid"/>`).join('')}${[0,50,100].map(v=>`<text x="${48+3.72*v}" y="254" text-anchor="middle">${v}</text>`).join('')}<path d="${neutralCurve(m.initialVolume,m.direction)}" class="eq-curve"/><line x1="${48+3.72*m.initialVolume}" x2="${48+3.72*m.initialVolume}" y1="28" y2="232" class="eq-grid"/><circle data-eq-point r="5" class="eq-point"/></svg><p>虚线对应理论等量；实际指示剂终点另按实验判断。</p></figure></div>
       <div class="eq-current" aria-live="off"><strong data-eq-current></strong><span data-eq-current-nature></span></div>
-      <div class="eq-ph-scale"><span>酸性</span><span>中性</span><span>碱性</span></div><p class="chemistry-model-note">颜色仅为 pH 标尺，原液不会因 pH 改变自动变色。播放展示加液比较过程，下方结果对应目标题目参数；进度不代表真实滴定时间。</p>
+      <div class="eq-ph-scale"><span>酸性</span><span>中性</span><span>碱性</span></div><p class="chemistry-model-note">颜色仅为 pH 标尺，溶液本身不会变色；进度不代表真实滴定时间。</p>
       <details class="eq-reference"><summary>模型条件与教材操作参照</summary><p>完全电离、混合体积可加、忽略活度；采用常温课堂近似 Kw ≈ 1×10⁻¹⁴。pH 是理论读数，不是试纸实测值。</p><p>初中人教实验10-10：5mL稀NaOH中滴入酚酞，再慢慢滴入盐酸并不断搅拌，红色恰好褪去。教材使用烧杯、滴管、玻璃棒；取样测pH用洁净干燥玻璃棒点到试纸，不将试纸浸入原液。</p><p>高中实验活动2：检漏、分别润洗滴定管、排气泡并准确读数；用已知酸滴定20.00mL待测NaOH，滴入酚酞，边滴边摇动；近终点细滴至褪色持续半分钟，记录并重复测定。${direction}</p></details>
     </section>`;
   }

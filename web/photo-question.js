@@ -234,13 +234,17 @@
     return "UNAVAILABLE";
   }
 
-  async function requestRecognition(blob) {
+  async function requestRecognition(blob, externalSignal) {
     const image = await blobToDataUrl(blob);
     const controller = new AbortController();
-    state.controller = controller;
+    const abort = () => controller.abort("user");
+    if (externalSignal) {
+      if (externalSignal.aborted) abort();
+      else externalSignal.addEventListener("abort", abort, { once:true });
+    } else state.controller = controller;
     const timeoutId = window.setTimeout(() => controller.abort("timeout"), REQUEST_TIMEOUT_MS);
     const noticeId = window.setTimeout(() => {
-      showStatus("AI 服务可能正在唤醒，约需 30–60 秒，请稍候…", "busy", { cancel: true });
+      if (!externalSignal) showStatus("AI 服务可能正在唤醒，约需 30–60 秒，请稍候…", "busy", { cancel: true });
     }, COLD_START_NOTICE_MS);
     try {
       let response;
@@ -271,9 +275,14 @@
     } finally {
       window.clearTimeout(timeoutId);
       window.clearTimeout(noticeId);
+      externalSignal?.removeEventListener("abort", abort);
       if (state.controller === controller) state.controller = null;
     }
   }
+
+  window.MasterLabPhotoQuestion = Object.freeze({
+    async read(file, signal) { return requestRecognition(await blobFromFile(file), signal); }
+  });
 
   function fillQuestion(text) {
     const input = els.input;
@@ -347,7 +356,7 @@
 
   els.cameraButton.addEventListener("click", () => {
     if (state.busy) return;
-    if (prefersSystemCamera() && els.cameraInput) {
+    if ((window.masterLabAndroid || prefersSystemCamera()) && els.cameraInput) {
       els.cameraInput.click();
       return;
     }

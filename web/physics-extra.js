@@ -389,7 +389,7 @@
     ["代入计算", titles[2], "用当前参数计算关键物理量。"],
     ["现象验证", model.explanation ? `${titles[3]} ${model.explanation}` : titles[3], "通过模型变化检验计算结论。"]
   ];
-  const fact = (label, value) => ({ label, value });
+  const fact = (label, value, options = {}) => ({ label, value, ...options });
 
   /* ---------- Textbook-style SVG diagrams (viewBox 760 × 400) ---------- */
   const n2 = value => Number(Number(value).toFixed(2));
@@ -787,7 +787,7 @@
       <g class="dg-table" transform="translate(574 110)">
         <rect width="178" height="230" rx="10"/>
         <text x="12" y="28">W有 = Gh</text>
-        <text x="12" y="66">W总 = Fs = F·3h</text>
+        <text x="12" y="66">W总 = Fs = 3Fh</text>
         <text x="12" y="112">η = W有 / W总</text>
         <text x="12" y="166">&#8195;= G / (3F)</text>
         <text class="dg-value-text" x="12" y="216">${invalid ? "= 读数异常" : `${eq(eta)} ${fmt(eta, 1)}%`}</text>
@@ -1177,7 +1177,6 @@
           formula: "U₁ = U₂ = U；I = I₁ + I₂；1/R并 = 1/R₁ + 1/R₂",
           formulaDetail: `I₁ = U/R₁ = ${fmt(voltage, 6)}/${fmt(r1, 6)} ${eq(i1)} ${fmt(i1, 6)} A；I₂ = U/R₂ = ${fmt(voltage, 6)}/${fmt(r2, 6)} ${eq(i2)} ${fmt(i2, 6)} A；I = I₁ + I₂ ${eq(current)} ${fmt(current, 6)} A；R并 = R₁R₂/(R₁ + R₂) ${eq(equivalentResistance)} ${fmt(equivalentResistance, 6)} Ω`,
           conclusion: `两支路电压均为 ${fmt(voltage, 6)}V；干路电流${about(current)}${fmt(current, 6)}A。电源电压不变时，改变一个支路的阻值，另一支路电流不变；总电阻小于任一支路电阻。`,
-          sceneConclusion: "同压 · 分流 · 汇合",
           explanation: "模型忽略电源内阻、导线和电流表的电阻。箭头粗细比较两支路电流，光点只示意电流方向，不代表电荷的实际漂移速度。总电阻由并联电压规律、电流规律和欧姆定律推导得出。",
           readout: `I ${eq(current)} ${fmt(current, 6)}A`,
           badge: "并联电路"
@@ -1283,7 +1282,7 @@
           facts: [
             fact("像距", distanceKnown ? `${fmt(u, 6)} cm` : "未给出物距"),
             fact("物像距离", distanceKnown ? `${fmt(2 * u, 6)} cm` : "未给出物距"),
-            fact("像高", heightKnown ? `${fmt(h, 6)} cm` : "与物等高，数值未知")
+            fact("像高", heightKnown ? `${fmt(h, 6)} cm` : "与物等高，数值未知", { keepInReadout: distanceKnown })
           ],
           formula: "v = u；d = 2u；h′ = h",
           formulaDetail: `${distance}；${height}。`,
@@ -1314,7 +1313,7 @@
       keywords: /杠杆|力臂|钩码|支点|平衡条件/,
       params: [
         { label: "左侧拉力 F₁", desc: "调整左侧钩码或拉力", unit: "N", min: 1, max: 10, step: 1, value: 4 },
-        { label: "左侧力臂 l₁", desc: "调整拉力到支点的距离", unit: "cm", min: 10, max: 50, step: 5, value: 30 }
+        { label: "左侧力臂 l₁", desc: "支点到拉力作用线的垂直距离", unit: "cm", min: 10, max: 50, step: 5, value: 30 }
       ],
       strict: {
         intent: { require: [/杠杆/], forbid: [/滑轮|轮轴|斜面|机械效率|功率|做功|钩码重|每个钩码/, /斜向|斜拉|斜着|与杠杆成|与水平方向成|与竖直方向成|夹角|成\s*\d+(?:\.\d+)?\s*°/] },
@@ -1381,7 +1380,7 @@
       defaults: [30, 10],
       keywords: /凸透镜|成像|物距|像距|焦距|光屏|实像|虚像/,
       params: [
-        { label: "物距 u", desc: "调整物体到透镜的距离", unit: "cm", min: 6, max: 60, step: 1, value: 30 },
+        { label: "物距 u", desc: "物体到透镜光心的距离", unit: "cm", min: 6, max: 60, step: 1, value: 30 },
         { label: "焦距 f", desc: "调整凸透镜焦距", unit: "cm", min: 5, max: 25, step: 1, value: 10 }
       ],
       strict: {
@@ -1488,8 +1487,8 @@
           metricUnit: "N",
           objectWeight,
           facts: fixed.weightSource === "assumed"
-            ? [fact("浮力 F浮", `${mark(force)}${fmt(force, 2)} N`), fact("排开液体重 G排", `${mark(force)}${fmt(force, 2)} N`), fact("验证", "F浮 = G排")]
-            : [fact("浮力 F浮", `${mark(force)}${fmt(force, 2)} N`), fact("测力计示数 F示", `${mark(apparent)}${fmt(apparent, 2)} N`), fact("验证", "F浮 = G排")],
+            ? [fact("浮力 F浮", `${mark(force)}${fmt(force, 2)} N`), fact("排开液体重 G排", `${mark(force)}${fmt(force, 2)} N`, { keepInReadout: true }), fact("验证", "F浮 = G排")]
+            : [fact("浮力 F浮", `${mark(force)}${fmt(force, 2)} N`), fact("测力计示数 F示", `${mark(apparent)}${fmt(apparent, 2)} N`, { keepInReadout: true }), fact("验证", "F浮 = G排")],
           weightSource: fixed.weightSource || "assumed",
           conclusion: `${fixed.weightSource === "material"
             ? `${fixed.material}块重 G = ρ${fixed.material}gV ${eq(objectWeight)} ${fmt(objectWeight, 2)}N（查密度表 ρ${fixed.material} = ${sci(fixed.materialDensity)}kg/m³）`
@@ -1564,7 +1563,7 @@
           visual: "visual-friction",
           metrics: [normal, mu, friction],
           metricUnit: "N",
-          facts: [fact("滑动摩擦力 f", `${mark(friction)}${fmt(friction, 2)} N`), fact("测量方法", "匀速拉动时 F = f"), fact("控制变量", "压力 / 接触面粗糙程度")],
+          facts: [fact("滑动摩擦力 f", `${mark(friction)}${fmt(friction, 2)} N`), fact("测量方法", "匀速拉动时 F = f"), fact("控制变量", "压力、接触面粗糙程度")],
           conclusion: `匀速直线拉动时，拉力与滑动摩擦力是一对平衡力，弹簧测力计示数等于滑动摩擦力，${about(friction) ? "约为" : "为"} ${fmt(friction, 2)}N。`,
           formula: "f = μF压",
           formulaDetail: `f = μF压 = ${fmtInput(mu)} × ${fmtInput(normal)} N ${eq(friction)} ${fmt(friction, 2)} N`,
@@ -1969,7 +1968,7 @@
       defaults: [30, 1000],
       keywords: /液体压强|压强计|压强|深度|p=ρgh|rho|盐水|水银/,
       params: [
-        { label: "探头深度 h", desc: "调整探头到液面的深度", unit: "cm", min: 5, max: 100, step: 5, value: 30 },
+        { label: "探头深度 h", desc: "探头到液面的竖直距离", unit: "cm", min: 5, max: 100, step: 5, value: 30 },
         { label: "液体密度 ρ", desc: "调整液体种类或密度", unit: "kg/m³", min: 700, max: 1300, step: 50, value: 1000 }
       ],
       strict: {
@@ -2216,7 +2215,7 @@
         visualHtml: template.visual ? template.visual(model) : "",
         graph: template.graph ? template.graph(model, full) : null,
         resultTitle: model.readout,
-        resultDescription: model.sceneConclusion || model.conclusion
+        resultDescription: model.sceneConclusion || ""
       };
       // 非物理模板可替换步骤、追问等文案（例如数学不说“物理量”）；数值仍只来自 model
       return template.copy ? { ...content, ...template.copy(model, Number(p1), Number(p2), full, content) } : content;

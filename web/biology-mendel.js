@@ -54,7 +54,7 @@
     <div><h4>理论概率始终不变</h4>${C.GENOTYPES.map(g=>`<div class="mendel-prob-row"><span>${g}</span><div class="mendel-track"><i style="width:${m.probabilities[g]*100}%"></i></div><strong>${percent(m.probabilities[g])}</strong></div>`).join('')}<p>显性 ${percent(m.dominant)}；隐性 ${percent(m.recessive)}。调整后代数会改变期望数量，不改变理论比例。</p></div></div>
     <table class="mendel-results"><caption>目标 N = ${m.n}；种子 ${m.seed}。完整模拟结果与期望分别列出；可复现抽样，非实测</caption><thead><tr><th scope="col">基因型</th><th scope="col">期望个数</th><th scope="col">本次模拟</th></tr></thead><tbody>${C.GENOTYPES.map(g=>`<tr><th scope="row">${g}</th><td>${m.expected[g]}</td><td>${m.counts[g]}</td></tr>`).join('')}</tbody></table>
     <div class="mendel-playback"><strong data-mendel-progress></strong><p data-mendel-last></p><div class="mendel-current-counts" data-mendel-counts></div></div>
-    <p class="mendel-note">播放按进度展示已确定的模拟序列，不代表真实生长时间。每次抽取后放回；改变种子可比较不同样本。样本不保证精确符合理论比例，也不保证每次增加数量都更接近理论。</p>
+    <p class="mendel-note">每次抽取后放回；模拟样本会偏离理论比例，改变种子可换一组样本。</p>
     <details><summary>模型边界与教材依据</summary><p>仅限一对常染色体等位基因、完全显性、等概率配子、随机受精、后代独立、无选择差异。排除伴性、致死、不完全显性及未知亲本反推。修改亲本请编辑题目后重新生成。</p><p>人教高中必修2《遗传与进化》第一章第一节，正文第5–7页：分离、随机结合与放回抽样。这里使用A/a与原创棋盘示意；伪随机模拟用于比较，不是实验实测，也不构成遗传规律的证明。</p></details>
   </section>`;}
   function renderFrame(root,m,p){const el=root.querySelector('.biology-mendel-scene');if(!el)return;const f=C.frame(m,p);el.dataset.shown=String(f.shown);el.querySelector('[data-mendel-progress]').textContent=`播放当前：已展示 ${f.shown} 个，共 ${m.n} 个`;el.querySelector('[data-mendel-last]').textContent=f.last?`最近一次：${f.last.a} 与 ${f.last.b} 结合为 ${f.last.genotype}`:'从两个亲本分别取一个配子，准备开始。';el.querySelector('[data-mendel-counts]').textContent=C.GENOTYPES.map(g=>`${g}：${f.counts[g]}`).join('　');}

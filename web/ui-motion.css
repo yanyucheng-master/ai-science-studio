@@ -83,11 +83,7 @@
 @property --um-dot-rest { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --um-chain-on { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --um-p { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --um-o { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --um-pf { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --um-of { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --um-tick-h { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --um-tick-c { syntax: "<color>"; inherits: false; initial-value: #1a56d6; }
 @property --um-mx { syntax: "<length>"; inherits: false; initial-value: -400px; }
 @property --um-my { syntax: "<length>"; inherits: false; initial-value: -400px; }
 @property --um-bx { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -290,14 +286,12 @@
 }
 
 /* ==========================================================================
-   A7 实验参数滑块 / B3 时间轴：渐变已滑过段、原题值刻度、拖动时滑块放大发光
+   A7 实验参数滑块 / B3 时间轴：渐变已滑过段、拖动时滑块放大发光（2026-12-06 去掉原题值刻度）
    滑块的盒子高度用负外边距抵消，参数行高度与原先一致
    ========================================================================== */
 :root.um-on body:not(.harmony-compat-mode) .experiment-card .parameter > input[type="range"],
 :root.um-on body:not(.harmony-compat-mode) .experiment-card #timeline {
   --um-thumb: 16px;
-  --um-tick-h: 0px;
-  --um-tick-c: var(--fx-ink-blue);
   height: 16px;
   margin-block: -4.5px; /* 与原生滑块盒子一致：3px 高 + 浏览器默认上下各 2px 外边距 */
   padding: 0;
@@ -306,15 +300,12 @@
   border-radius: 8px;
   background-color: transparent;
   background-image:
-    linear-gradient(var(--um-tick-c), var(--um-tick-c)),
     linear-gradient(90deg, var(--fx-blue), var(--fx-liquid)),
     linear-gradient(var(--fx-track), var(--fx-track));
   background-size:
-    2px var(--um-tick-h),
     calc(var(--um-thumb) / 2 + (var(--um-p, 0) + var(--um-pf, 0)) * (100% - var(--um-thumb))) 4px,
     100% 4px;
   background-position:
-    calc(var(--um-thumb) / 2 + (var(--um-o, 0) + var(--um-of, 0)) * (100% - var(--um-thumb)) - 1px) 50%,
     0 50%,
     0 50%;
   background-repeat: no-repeat;
@@ -322,7 +313,7 @@
   appearance: none;
   touch-action: manipulation;
 }
-/* 填充比例（um-p）与原题刻度位置（um-o）：脚本按 0.1% 精度写成“整百分位 + 千分位”两个类名，不写行内样式。
+/* 填充比例（um-p）：脚本按 0.1% 精度写成“整百分位 + 千分位”两个类名，不写行内样式。
    带行内样式的元素每次样式重算都不能复用已算好的样式，拖动参数时现有代码每次输入会重算约 6 遍，
    滑块的多层渐变背景因此被反复计算；改用类名后同一组数值的样式可以直接复用。 */
 .um-p-0{--um-p:0}.um-p-1{--um-p:.01}.um-p-2{--um-p:.02}.um-p-3{--um-p:.03}.um-p-4{--um-p:.04}.um-p-5{--um-p:.05}.um-p-6{--um-p:.06}.um-p-7{--um-p:.07}.um-p-8{--um-p:.08}.um-p-9{--um-p:.09}
@@ -337,22 +328,6 @@
 .um-p-90{--um-p:.9}.um-p-91{--um-p:.91}.um-p-92{--um-p:.92}.um-p-93{--um-p:.93}.um-p-94{--um-p:.94}.um-p-95{--um-p:.95}.um-p-96{--um-p:.96}.um-p-97{--um-p:.97}.um-p-98{--um-p:.98}.um-p-99{--um-p:.99}
 .um-p-100{--um-p:1}
 .um-pf-0{--um-pf:0}.um-pf-1{--um-pf:.001}.um-pf-2{--um-pf:.002}.um-pf-3{--um-pf:.003}.um-pf-4{--um-pf:.004}.um-pf-5{--um-pf:.005}.um-pf-6{--um-pf:.006}.um-pf-7{--um-pf:.007}.um-pf-8{--um-pf:.008}.um-pf-9{--um-pf:.009}
-.um-o-0{--um-o:0}.um-o-1{--um-o:.01}.um-o-2{--um-o:.02}.um-o-3{--um-o:.03}.um-o-4{--um-o:.04}.um-o-5{--um-o:.05}.um-o-6{--um-o:.06}.um-o-7{--um-o:.07}.um-o-8{--um-o:.08}.um-o-9{--um-o:.09}
-.um-o-10{--um-o:.1}.um-o-11{--um-o:.11}.um-o-12{--um-o:.12}.um-o-13{--um-o:.13}.um-o-14{--um-o:.14}.um-o-15{--um-o:.15}.um-o-16{--um-o:.16}.um-o-17{--um-o:.17}.um-o-18{--um-o:.18}.um-o-19{--um-o:.19}
-.um-o-20{--um-o:.2}.um-o-21{--um-o:.21}.um-o-22{--um-o:.22}.um-o-23{--um-o:.23}.um-o-24{--um-o:.24}.um-o-25{--um-o:.25}.um-o-26{--um-o:.26}.um-o-27{--um-o:.27}.um-o-28{--um-o:.28}.um-o-29{--um-o:.29}
-.um-o-30{--um-o:.3}.um-o-31{--um-o:.31}.um-o-32{--um-o:.32}.um-o-33{--um-o:.33}.um-o-34{--um-o:.34}.um-o-35{--um-o:.35}.um-o-36{--um-o:.36}.um-o-37{--um-o:.37}.um-o-38{--um-o:.38}.um-o-39{--um-o:.39}
-.um-o-40{--um-o:.4}.um-o-41{--um-o:.41}.um-o-42{--um-o:.42}.um-o-43{--um-o:.43}.um-o-44{--um-o:.44}.um-o-45{--um-o:.45}.um-o-46{--um-o:.46}.um-o-47{--um-o:.47}.um-o-48{--um-o:.48}.um-o-49{--um-o:.49}
-.um-o-50{--um-o:.5}.um-o-51{--um-o:.51}.um-o-52{--um-o:.52}.um-o-53{--um-o:.53}.um-o-54{--um-o:.54}.um-o-55{--um-o:.55}.um-o-56{--um-o:.56}.um-o-57{--um-o:.57}.um-o-58{--um-o:.58}.um-o-59{--um-o:.59}
-.um-o-60{--um-o:.6}.um-o-61{--um-o:.61}.um-o-62{--um-o:.62}.um-o-63{--um-o:.63}.um-o-64{--um-o:.64}.um-o-65{--um-o:.65}.um-o-66{--um-o:.66}.um-o-67{--um-o:.67}.um-o-68{--um-o:.68}.um-o-69{--um-o:.69}
-.um-o-70{--um-o:.7}.um-o-71{--um-o:.71}.um-o-72{--um-o:.72}.um-o-73{--um-o:.73}.um-o-74{--um-o:.74}.um-o-75{--um-o:.75}.um-o-76{--um-o:.76}.um-o-77{--um-o:.77}.um-o-78{--um-o:.78}.um-o-79{--um-o:.79}
-.um-o-80{--um-o:.8}.um-o-81{--um-o:.81}.um-o-82{--um-o:.82}.um-o-83{--um-o:.83}.um-o-84{--um-o:.84}.um-o-85{--um-o:.85}.um-o-86{--um-o:.86}.um-o-87{--um-o:.87}.um-o-88{--um-o:.88}.um-o-89{--um-o:.89}
-.um-o-90{--um-o:.9}.um-o-91{--um-o:.91}.um-o-92{--um-o:.92}.um-o-93{--um-o:.93}.um-o-94{--um-o:.94}.um-o-95{--um-o:.95}.um-o-96{--um-o:.96}.um-o-97{--um-o:.97}.um-o-98{--um-o:.98}.um-o-99{--um-o:.99}
-.um-o-100{--um-o:1}
-.um-of-0{--um-of:0}.um-of-1{--um-of:.001}.um-of-2{--um-of:.002}.um-of-3{--um-of:.003}.um-of-4{--um-of:.004}.um-of-5{--um-of:.005}.um-of-6{--um-of:.006}.um-of-7{--um-of:.007}.um-of-8{--um-of:.008}.um-of-9{--um-of:.009}
-:root.um-on body:not(.harmony-compat-mode) .experiment-card .parameter > input[type="range"].um-has-orig,
-:root.um-on body:not(.harmony-compat-mode) .experiment-card #timeline.um-has-orig { --um-tick-h: 12px; }
-:root.um-on body:not(.harmony-compat-mode) .experiment-card .parameter > input[type="range"].um-snap,
-:root.um-on body:not(.harmony-compat-mode) .experiment-card #timeline.um-snap { --um-tick-c: var(--fx-liquid); --um-tick-h: 16px; }
 :root.um-on body:not(.harmony-compat-mode) .experiment-card .parameter > input[type="range"]:disabled,
 :root.um-on body:not(.harmony-compat-mode) .experiment-card #timeline:disabled { cursor: not-allowed; }
 :root.um-on body:not(.harmony-compat-mode) .experiment-card .parameter > input[type="range"]::-webkit-slider-runnable-track,
@@ -417,7 +392,7 @@
 }
 /* 各处原有的滑块高度保持不变：演示模式时间轴 5px；手机参数与时间轴 28px；横屏全屏时间轴 26px */
 :root.um-on body.demo-mode:not(.harmony-compat-mode) .experiment-card #timeline { margin-block: -3.5px; }
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   :root.um-on body:not(.harmony-compat-mode) .experiment-card .parameter > input[type="range"],
   :root.um-on body:not(.harmony-compat-mode) .experiment-card #timeline { height: 28px; margin-block: 0; }
 }
@@ -428,17 +403,14 @@
 :root.um-on body:not(.harmony-compat-mode) .experiment-card #timeline { --um-thumb: 14px; }
 :root.um-on.um-prop body.um-playing:not(.harmony-compat-mode) .experiment-card #timeline {
   background-image:
-    linear-gradient(var(--um-tick-c), var(--um-tick-c)),
     linear-gradient(90deg, rgba(255, 255, 255, 0) calc(var(--um-sheen) - 26px), var(--fx-sheen) var(--um-sheen), rgba(255, 255, 255, 0) calc(var(--um-sheen) + 1px)),
     linear-gradient(90deg, var(--fx-blue), var(--fx-liquid)),
     linear-gradient(var(--fx-track), var(--fx-track));
   background-size:
-    2px var(--um-tick-h),
     calc(var(--um-thumb) / 2 + (var(--um-p, 0) + var(--um-pf, 0)) * (100% - var(--um-thumb))) 4px,
     calc(var(--um-thumb) / 2 + (var(--um-p, 0) + var(--um-pf, 0)) * (100% - var(--um-thumb))) 4px,
     100% 4px;
   background-position:
-    calc(var(--um-thumb) / 2 + (var(--um-o, 0) + var(--um-of, 0)) * (100% - var(--um-thumb)) - 1px) 50%,
     0 50%, 0 50%, 0 50%;
   animation: um-timeline-sheen 1.3s linear infinite;
 }

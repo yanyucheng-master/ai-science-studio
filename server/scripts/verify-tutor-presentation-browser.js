@@ -74,6 +74,11 @@ async function run(name, width, action, { personal = true, search = '' } = {}) {
   } catch (error) { row.pass = false; row.failure = error.stack; process.exitCode = 1; console.error('FAIL ' + name + ': ' + error.message); }
   finally { row.calls = calls; await page.screenshot({ path: resolve(output, name + '.png'), fullPage: true }); report.cases.push(row); await context.close(); }
 }
+async function chooseFullAnswer(page) {
+  // The phone's empty conversation accepts the requested depth in the question itself.
+  const control = page.locator('#aiTutorResponseMode');
+  if (await control.isVisible()) await control.selectOption('steps');
+}
 async function send(page, q) {
   await page.locator('#aiTutorInput').fill(q); await page.locator('#aiTutorSendButton').click();
   await page.waitForFunction(() => document.querySelector('#aiTutorWorkspace').getAttribute('aria-busy') === 'false');
@@ -121,7 +126,7 @@ try {
       await page.locator('.ai-diagram').screenshot({ path: resolve(output,row.id+'-'+width+'-figure.png') });
     });
     await run('full-answer-'+width,width,async(page,result)=>{
-      await page.locator('#aiTutorResponseMode').selectOption('steps');
+      await chooseFullAnswer(page);
       await send(page,'一个质量为2 kg的物块静止在倾角30°的粗糙斜面上，不受其他外力，取g=10 N/kg。请完整解答三个力的大小与方向。');
       result.ui=await measure(page); assert.equal(result.ui.traces,0); assert.doesNotMatch(result.ui.text,new RegExp(sentinel+'|已思考|思维链|内部核验'));
       assert.equal(result.ui.bubbleBorder,'1px'); assert.equal(result.ui.scrollBorder,'0px'); assert.equal(result.ui.overflow,false); assert.deepEqual(result.ui.overflows,[]);
@@ -138,8 +143,8 @@ try {
     });
   }
   await run('stop-retry',390,async(page,row)=>{
-    fixtureMode='stop'; await page.locator('#aiTutorResponseMode').selectOption('steps');
-    await page.locator('#aiTutorInput').fill('请完整解释这道题的计算。'); await page.locator('#aiTutorSendButton').click();
+    fixtureMode='stop'; await chooseFullAnswer(page);
+    await page.locator('#aiTutorInput').fill('请给出计算支持力的完整步骤。'); await page.locator('#aiTutorSendButton').click();
     await page.waitForFunction(()=>document.querySelector('.ai-thinking-stage'));
     row.pending=await page.evaluate(()=>({ traces:document.querySelectorAll('.ai-thinking-trace-text,.ai-reasoning-toggle').length,text:document.querySelector('#aiTutorMessages').innerText }));
     assert.equal(row.pending.traces,0); assert.doesNotMatch(row.pending.text,new RegExp(sentinel));
@@ -160,18 +165,18 @@ try {
     assert.equal(await page.locator('.ai-hint-card').count(),1); assert.equal(await page.locator('.ai-reasoning-toggle,.ai-thinking-trace-text').count(),0);
   });
   await run('diagram-switch',390,async(page,row)=>{
-    await page.locator('#aiTutorResponseMode').selectOption('steps'); await send(page,bank[0].q);
+    await chooseFullAnswer(page); await send(page,bank[0].q);
     assert.equal(await page.locator('.ai-diagram').count(),0); assert.equal(calls.length,1); assert.match(await page.locator('#aiTutorMessages').innerText(),/17.3/);
   },{search:'?diagram=0'});
   for (const width of [1366,820,390]) await run('additional-formula-'+width,width,async(page,row)=>{
     activeReply={...reply,steps:['分析：质量和倾角确定后，根据垂直斜面的平衡条件求支持力。','结论：支持力垂直于斜面，指向斜面外侧。'],formulas:[String.raw`N=mg\cos\theta`],finalAnswer:'支持力垂直于斜面，指向斜面外侧。',suggestedQuestions:[]};
-    await page.locator('#aiTutorResponseMode').selectOption('steps'); await send(page,'请完整说明斜面支持力的一般关系，不代入数值。');
+    await chooseFullAnswer(page); await send(page,'请完整说明斜面支持力的一般关系，不代入数值。');
     row.ui=await measure(page); assert.equal(row.ui.formulas.length,1); assert(row.ui.formulas.every(f=>f.border==='1px'&&f.background==='rgb(246, 249, 255)'));
     assert.equal(row.ui.overflow,false); assert.deepEqual(row.ui.overflows,[]);
   });
   }
   for(const fixture of liveFixtures)for(const width of [1366,820,390])await run('live-replay-'+fixture.id+'-'+width,width,async(page,row)=>{
-    activeReply=fixture.response; await page.locator('#aiTutorResponseMode').selectOption('steps'); await send(page,fixture.q);
+    activeReply=fixture.response; await chooseFullAnswer(page); await send(page,fixture.q);
     row.realAiReplay=fixture.id;row.ui=await measure(page);assert.equal(row.ui.traces,0);assert.equal(row.ui.overflow,false);assert.deepEqual(row.ui.overflows,[]);
     assert.doesNotMatch(row.ui.text,/PRIVATE_REASONING|已思考|思维链/);
     assert(row.ui.formulas.every(f=>f.border==='1px'&&f.background==='rgb(246, 249, 255)'));
