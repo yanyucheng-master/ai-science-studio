@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import { createServer as createHttpServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { config, DEEPSEEK_OFFICIAL_MODEL } from './config.js';
-import { DeepSeekClient } from './deepseek-client.js';
+import { config, DEEPSEEK_OFFICIAL_MODEL, KIMI_PUBLIC_MODEL } from './config.js';
+import { DeepSeekClient, KimiClient } from './deepseek-client.js';
 import { InstantSceneService } from './instant-scene-service.js';
 import { MAX_IMAGE_BYTES, MAX_RECOGNIZE_BODY_BYTES, QuestionRecognizer, sanitizeRecognizeRequest } from './question-recognizer.js';
 import { localGenerateFallback, localTutorChatFallback, localTutorFallback } from './local-fallback.js';
@@ -27,6 +27,7 @@ export class RateLimiter {
   }
 
   allow(key, now = Date.now()) {
+    if (this.limit === 0) return true;
     const current = this.entries.get(key);
     if (!current) {
       if (this.entries.size >= MAX_RATE_LIMIT_KEYS) {
@@ -97,9 +98,24 @@ function sendJson(response, status, payload, requestId) {
   response.end(body);
 }
 
+// Failure codes for logs and error bodies: no request, answer or provider text.
+function aiFailureOf(error) {
+  return {
+    code: typeof error?.code === 'string' ? error.code : 'AI_ERROR',
+    ...(typeof error?.reason === 'string' ? { reason: error.reason } : {}),
+    ...(Number.isInteger(error?.attempts) ? { attempts: error.attempts } : {})
+  };
+}
+
 function aiErrorStatus(error) {
   if (error?.code === 'AI_AUTH_FAILED') return { status: 503, error: 'AI_NOT_CONFIGURED' };
+  // The model answered but the answer was unusable (empty, unparseable or cut
+  // off): this is not an outage or an exhausted balance.
+  // Provider overload is a temporary capacity limit, not a malformed answer.
+  if (error?.reason === 'UPSTREAM_OVERLOADED') return { status: 429, error: 'AI_BUSY' };
+  if (error?.code === 'INVALID_AI_RESPONSE') return { status: 502, error: 'INVALID_AI_RESPONSE' };
   if (error?.code === 'AI_RATE_LIMITED') return { status: 429, error: 'AI_RATE_LIMITED' };
+  if (error?.code === 'AI_BUSY') return { status: 429, error: 'AI_BUSY' };
   if (error?.code === 'AI_TIMEOUT') return { status: 504, error: 'AI_TIMEOUT' };
   return { status: 503, error: 'AI_UNAVAILABLE' };
 }
@@ -126,6 +142,8 @@ async function readJsonBody(request, maxBytes = MAX_BODY_BYTES) {
 
 export function createMasterLabServer(options = {}) {
   const deepSeek = options.deepSeekClient || new DeepSeekClient();
+  const kimi = options.kimiClient || new KimiClient();
+  const kimiLimiter = new RateLimiter(config.publicKimiHourlyLimit, 60 * 60 * 1000);
   const instantScenes = options.instantSceneService || new InstantSceneService();
   const allowedOrigins = options.allowedOrigins || config.allowedOrigins;
   const limiter = options.rateLimiter || new RateLimiter(config.rateLimitMax, config.rateLimitWindowMs);
@@ -139,6 +157,14 @@ export function createMasterLabServer(options = {}) {
     const method = request.method || 'GET';
     const url = new URL(request.url || '/', 'http://localhost');
     let status = 500;
+    let aiFailure = null;
+    // Once the browser has gone away the upstream call is abandoned and no
+    // retry starts: no answer nobody will read holds one of the two AI slots.
+    const clientGone = new AbortController();
+    response.on('close', () => {
+      if (!response.writableEnded) clientGone.abort();
+    });
+    const aiOptions = { signal: clientGone.signal };
 
     try {
       if (!applyCors(request, response, allowedOrigins)) {
@@ -164,7 +190,12 @@ export function createMasterLabServer(options = {}) {
           model: DEEPSEEK_OFFICIAL_MODEL.id,
           modelVersion: DEEPSEEK_OFFICIAL_MODEL.version,
           modelLabel: DEEPSEEK_OFFICIAL_MODEL.label,
+          thinking: 'enabled',
+          reasoningEffort: DEEPSEEK_OFFICIAL_MODEL.reasoningEffort,
           aiConfigured: deepSeek.configured,
+          publicKimiModel: kimi.configured ? KIMI_PUBLIC_MODEL.id : null,
+          perAddressRateLimitEnabled: limiter.limit > 0,
+          maxConcurrentAiRequests: config.maxConcurrentAiRequests,
           photoRecognition: {
             configured: recognizer.configured,
             model: config.deepSeekModel,
@@ -216,8 +247,8 @@ export function createMasterLabServer(options = {}) {
           if (response.destroyed) {
             status = 499;
           } else {
-            const mapped = error?.code === 'INVALID_AI_RESPONSE' ? { status: 502, error: 'INVALID_AI_RESPONSE' }
-              : error?.code === 'AI_BUSY' ? { status: 429, error: 'AI_BUSY' } : aiErrorStatus(error);
+            aiFailure = aiFailureOf(error);
+            const mapped = aiErrorStatus(error);
             status = mapped.status;
             sendJson(response, status, { error: mapped.error }, requestId);
           }
@@ -228,7 +259,9 @@ export function createMasterLabServer(options = {}) {
       if (url.pathname === '/api/v1/scene/generate') {
         const body = await readJsonBody(request);
         if (typeof body?.question !== 'string' || !body.question.trim() || body.question.length > 2000) {
-          status = 400; sendJson(response, status, { error: 'INVALID_QUESTION' }, requestId); return;
+          status = 400;
+          sendJson(response, status, { error: 'INVALID_QUESTION' }, requestId);
+          return;
         }
         const controller = new AbortController();
         const cancel = () => { if (!response.writableEnded) controller.abort(); };
@@ -251,15 +284,17 @@ export function createMasterLabServer(options = {}) {
         }
         if (deepSeek.configured) {
           try {
-            const raw = await deepSeek.generate(input.question, input.preferredSubject);
+            const raw = await deepSeek.generate(input.question, input.preferredSubject, aiOptions);
             const validated = validateModelResponse(raw);
             if (validated) {
               status = 200;
               sendJson(response, status, { ...validated, source: 'deepseek', requestId }, requestId);
               return;
             }
-          } catch {
-            // Fall through to deterministic local matching. Request bodies and model errors are not logged.
+            aiFailure = { code: 'INVALID_AI_RESPONSE', reason: 'UNUSABLE_ANSWER' };
+          } catch (error) {
+            // Fall through to deterministic local matching. Only the failure code is logged, never request or answer text.
+            aiFailure = aiFailureOf(error);
           }
         }
         const fallback = localGenerateFallback(input.question);
@@ -279,15 +314,17 @@ export function createMasterLabServer(options = {}) {
         }
         if (deepSeek.configured) {
           try {
-            const raw = await deepSeek.tutor(plan, message);
+            const raw = await deepSeek.tutor(plan, message, aiOptions);
             const validated = validateTutorResponse(raw, plan);
             if (validated) {
               status = 200;
               sendJson(response, status, { ...validated, source: 'deepseek', requestId }, requestId);
               return;
             }
-          } catch {
-            // Use local teaching guidance after the single automatic retry fails.
+            aiFailure = { code: 'INVALID_AI_RESPONSE', reason: 'UNUSABLE_ANSWER' };
+          } catch (error) {
+            // Use local teaching guidance after the automatic retries fail.
+            aiFailure = aiFailureOf(error);
           }
         }
         const fallback = localTutorFallback(plan);
@@ -304,7 +341,25 @@ export function createMasterLabServer(options = {}) {
           sendJson(response, status, { error: 'INVALID_TUTOR_CHAT_REQUEST' }, requestId);
           return;
         }
-        if (!deepSeek.configured) {
+        const requestedModel = body.publicModel ?? DEEPSEEK_OFFICIAL_MODEL.id;
+        if (requestedModel !== KIMI_PUBLIC_MODEL.id && requestedModel !== DEEPSEEK_OFFICIAL_MODEL.id) {
+          status = 400;
+          sendJson(response, status, { error: 'INVALID_PUBLIC_MODEL' }, requestId);
+          return;
+        }
+        const useKimi = requestedModel === KIMI_PUBLIC_MODEL.id;
+        if (useKimi && !kimi.configured) {
+          status = 503;
+          sendJson(response, status, { error: 'PUBLIC_KIMI_UNAVAILABLE' }, requestId);
+          return;
+        }
+        if (useKimi && !kimiLimiter.allow('public-kimi')) {
+          status = 429;
+          sendJson(response, status, { error: 'PUBLIC_KIMI_LIMIT' }, requestId);
+          return;
+        }
+        const client = useKimi ? kimi : deepSeek;
+        if (!client.configured) {
           const fallback = localTutorChatFallback(input);
           if (fallback) {
             status = 200;
@@ -316,18 +371,25 @@ export function createMasterLabServer(options = {}) {
           return;
         }
         try {
-          const raw = await deepSeek.chat(input);
+          const raw = await client.chat(input, aiOptions);
           const validated = validateTutorChatResponse(raw, input);
           if (!validated) {
             status = 502;
-            sendJson(response, status, { error: 'INVALID_AI_RESPONSE' }, requestId);
+            aiFailure = { code: 'INVALID_AI_RESPONSE', reason: 'UNUSABLE_ANSWER' };
+            sendJson(response, status, { error: 'INVALID_AI_RESPONSE', reason: aiFailure.reason }, requestId);
             return;
           }
           status = 200;
-          sendJson(response, status, { ...validated, source: 'deepseek', requestId }, requestId);
+          sendJson(response, status, {
+            ...validated,
+            source: useKimi ? 'kimi' : 'deepseek',
+            ...(useKimi ? { model: KIMI_PUBLIC_MODEL.id } : {}),
+            requestId
+          }, requestId);
           return;
         } catch (error) {
-          const fallback = localTutorChatFallback(input);
+          aiFailure = aiFailureOf(error);
+          const fallback = useKimi ? null : localTutorChatFallback(input);
           if (fallback) {
             status = 200;
             sendJson(response, status, { ...fallback, source: 'local_fallback', requestId }, requestId);
@@ -335,7 +397,7 @@ export function createMasterLabServer(options = {}) {
           }
           const mapped = aiErrorStatus(error);
           status = mapped.status;
-          sendJson(response, status, { error: mapped.error }, requestId);
+          sendJson(response, status, { error: mapped.error, ...(aiFailure.reason ? { reason: aiFailure.reason } : {}) }, requestId);
           return;
         }
       }
@@ -347,7 +409,7 @@ export function createMasterLabServer(options = {}) {
       status = code === 'BODY_TOO_LARGE' ? 413 : code === 'INVALID_JSON' || code === 'EMPTY_BODY' ? 400 : 500;
       sendJson(response, status, { error: status === 500 ? 'INTERNAL_ERROR' : code }, requestId);
     } finally {
-      console.info(JSON.stringify({ requestId, method, path: url.pathname, status, durationMs: Date.now() - startedAt }));
+      console.info(JSON.stringify({ requestId, method, path: url.pathname, status, durationMs: Date.now() - startedAt, ...(aiFailure ? { aiError: aiFailure } : {}) }));
     }
   });
 }

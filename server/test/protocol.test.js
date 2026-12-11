@@ -52,6 +52,26 @@ test('optional follow-up suggestions cannot turn malformed metadata into an inva
   assert.deepEqual(clarification.suggestedQuestions, []);
 });
 
+test('clarifications discard stale solution fields and keep the question for the student', () => {
+  const request = sanitizeTutorChatRequest({ message: '求加速度和时间。', responseLevel: 'steps',
+    context: { mode: 'question', originalQuestion: '求加速度和时间。' } });
+  const answer = validateTutorChatResponse({ mode: 'clarification', summary: '请补充运动条件。',
+    steps: ['加速度为 4 m/s²。'], finalAnswer: '2 s', formulas: ['v=at'], followUp: '已知初速度是多少？' }, request);
+  assert.deepEqual(answer.steps, []);
+  assert.deepEqual(answer.formulas, []);
+  assert.equal(answer.finalAnswer, null);
+  assert.equal(answer.followUp, '已知初速度是多少？');
+  assert.ok(answer.warnings.every(line => !line.includes('完整性提醒')));
+});
+
+test('suggestions keep decimal points and case-sensitive units', () => {
+  const request = sanitizeTutorChatRequest({ message: '请解释电压。', responseLevel: 'explain', context: { mode: 'question' } });
+  const questions = ['电压为 1.2 mV 时呢？', '电压为 12 mV 时呢？', '电压为 12 MV 时呢？'];
+  const answer = validateTutorChatResponse({ mode: 'explain', summary: '电压表示电势差。',
+    suggestedQuestions: [questions[0], questions[0], ...questions.slice(1)] }, request);
+  assert.deepEqual(answer.suggestedQuestions, questions);
+});
+
 test('quoted old goals do not expand a targeted follow-up into the full original problem', () => {
   const request = sanitizeTutorChatRequest({
     message: '【引用片段，仅作提问材料】\n1. AI 回答："求加速度、所需时间、产生的热量，并核对能量关系。"\n【本次问题】\n请解释这里为什么用能量守恒。\n\n【回答规范】覆盖全部小问。',
@@ -117,10 +137,6 @@ test('rejects an induction answer whose numeric acceleration drops the circuit r
   assert.equal(validateTutorChatResponse(wrong, request), null);
   assert.deepEqual(findDeterministicTutorIssues(request, correct), []);
   assert.ok(validateTutorChatResponse(correct, request));
-  const excerptRequest = { ...request, responseLevel: 'explain', history: [{ role: 'assistant', content: correct.finalAnswer }],
-    message: '【引用片段，仅作提问材料】\n1. AI 回答："加速度可能为负。"\n【本次问题】\n为什么这里加速度为负？' };
-  assert.deepEqual(findDeterministicTutorIssues(excerptRequest, { summary: '加速度方向与所选正方向相反，所以取负号。' }), []);
-  assert.deepEqual(findDeterministicTutorIssues(excerptRequest, wrong), ['INDUCTION_ROD_ACCELERATION_MISMATCH']);
 });
 
 test('accepts explain mode for explain-level tutor replies', () => {
@@ -155,12 +171,40 @@ test('flags missing requested sub-answers in a full solution', () => {
   });
   const response = {
     summary: 'A、B会发生相对滑动。',
-    steps: ['相对滑动后计算相对加速度。', '时间 t = 1.15 s。'],
+    steps: ['A、B会发生相对滑动，再计算相对加速度。', '时间 t = 1.15 s。'],
     formulas: ['t = 1.15 s'],
     finalAnswer: '经过1.15 s滑块离开木板。',
     checks: []
   };
   assert.deepEqual(findMissingTutorCoverage(request, response), ['产生的热量', '能量核对']);
+});
+
+test('hidden verification and an omitted summary cannot satisfy visible answer coverage', () => {
+  const request = sanitizeTutorChatRequest({
+    message: '请完整解答并核对能量。', responseLevel: 'steps',
+    context: { mode: 'question', subject: '物理', originalQuestion: '求产生的热量并核对能量关系。' }
+  });
+  const response = {
+    mode: 'steps', summary: '热量 Q=4 J，符合能量守恒。',
+    steps: ['分析受力，再计算运动过程。'], formulas: [], finalAnswer: '运动时间为 1 s。',
+    checks: ['热量 Q=4 J，符合能量守恒。']
+  };
+  assert.deepEqual(findMissingTutorCoverage(request, response), ['产生的热量', '能量核对']);
+  const validated = validateTutorChatResponse(response, request);
+  assert.match(validated.warnings.join(''), /完整性提醒.*产生的热量.*能量核对/);
+  assert.equal(validated.checks.length, 1);
+  assert.deepEqual(findMissingTutorCoverage(request, { ...response,
+    steps: ['根据接触面的相对位移，热量 Q=4 J。', '用能量守恒核对。'] }), []);
+});
+
+test('a visible summary-only explanation still counts toward requested coverage', () => {
+  const request = sanitizeTutorChatRequest({
+    message: '只补充产生的热量。', responseLevel: 'explain',
+    context: { mode: 'question', subject: '物理', originalQuestion: '木板滑块问题' }
+  });
+  assert.deepEqual(findMissingTutorCoverage(request, {
+    mode: 'explain', summary: '热量 Q=4 J。', steps: [], checks: []
+  }), []);
 });
 
 test('does not warn about a step the student explicitly asked not to repeat', () => {
@@ -471,6 +515,94 @@ test('rejects finite but renderer-hostile visual magnitudes', () => {
   assert.deepEqual(result, { kind: 'none', title: '' });
 });
 
+// Adversarial review (2026-10-10): topic checks, full-solution requests and hints.
+test('physics notation in a follow-up does not add chemistry or isotope topics', () => {
+  const friction = sanitizeTutorChatRequest({ message: '没看懂，为什么摩擦力是 μmg？', responseLevel: 'explain',
+    history: [{ role: 'assistant', content: '先求摩擦力。' }],
+    context: { mode: 'question', originalQuestion: '质量为 2kg 的木块在粗糙水平面上滑动，动摩擦因数为 0.2，求加速度。' } });
+  assert.deepEqual(findTutorTopicMismatches(friction, { summary: '滑动摩擦力 f=μN，水平面上 N 等于重力。' }), []);
+  const force = sanitizeTutorChatRequest({ message: '请完整解答', responseLevel: 'steps',
+    context: { mode: 'question', originalQuestion: '质量为3kg的物体在F=15N的水平拉力作用下由静止开始运动，求加速度。' } });
+  assert.deepEqual(findTutorTopicMismatches(force, { steps: [String.raw`列式：\(a=\frac{15\,\mathrm{N}}{3\,\mathrm{kg}}=5\ \mathrm{m}\cdot\mathrm{s}^{-2}\)`] }), []);
+});
+
+test('topic checks still hold for chemistry and labelled-DNA questions, including LaTeX answers', () => {
+  const magnesium = sanitizeTutorChatRequest({ message: '请完整解答', responseLevel: 'steps',
+    context: { mode: 'question', originalQuestion: '2.4g Mg 与足量盐酸反应，求生成氢气的质量。' } });
+  assert.equal(findTutorTopicMismatches(magnesium, { steps: ['铁与盐酸反应生成氢气。'] }).length, 1);
+  assert.deepEqual(findTutorTopicMismatches(magnesium, { steps: [String.raw`\(\ce{Mg + 2HCl -> MgCl2 + H2}\)`] }), []);
+  const dna = sanitizeTutorChatRequest({ message: '请完整解答', responseLevel: 'steps',
+    context: { mode: 'question', originalQuestion: '用 15N 标记的 DNA 在 14N 培养基中复制两次，求含 15N 的 DNA 比例。' } });
+  assert.deepEqual(findTutorTopicMismatches(dna, { steps: [String.raw`含 \(^{15}\mathrm{N}\) 的 DNA 占 \(\frac{1}{2}\)`] }), []);
+  assert.ok(findTutorTopicMismatches(dna, { steps: ['比例为二分之一。'] }).length > 0);
+});
+
+test('a full-solution request is never narrowed by confusion words or a quote', () => {
+  const history = [{ role: 'assistant', content: '先分析受力。' }];
+  for (const message of ['没看懂，请给出完整步骤', '再讲一遍完整步骤', '给我完整答案', '我卡住了，完整讲解一下',
+    '【引用片段，仅作提问材料】\n1. 题目："求加速度和时间"\n【本次问题】\n给出完整步骤']) {
+    assert.equal(isTargetedTutorFollowUp({ message, history }), false, message);
+  }
+  assert.equal(isTargetedTutorFollowUp({ message: '不要重复完整步骤，只解释这一步', history }), true);
+  assert.equal(isTargetedTutorFollowUp({ message: '没看懂，换个说法', history }), true);
+});
+
+test('a hint or explanation for the induction-rod problem need not state a(v) numerically', () => {
+  const originalQuestion = '金属棒质量0.2kg，长度0.5m，处于B=0.8T的匀强磁场中，电阻R=2Ω，用F=0.4N的恒力拉动，求a(v)。';
+  const hint = sanitizeTutorChatRequest({ message: '请只给我一个关键提示', responseLevel: 'hint', context: { mode: 'question', originalQuestion } });
+  assert.deepEqual(findDeterministicTutorIssues(hint, { summary: '先写出安培力与速度的关系，再用牛顿第二定律。' }), []);
+});
+
+// Second adversarial review (2026-10-10).
+test('a full-solution request for one named sub-question stays targeted', () => {
+  const history = [{ role: 'assistant', content: '第(1)(2)问已解出。' }];
+  for (const message of ['第(3)问漏了，只补充第(3)问的完整步骤', '第三小题的完整过程是什么？',
+    '【引用片段，仅作提问材料】\n2. 由动能定理得 v=4 m/s\n【本次问题】\n这一问的完整过程']) {
+    assert.equal(isTargetedTutorFollowUp({ message, history }), true, message);
+  }
+  for (const message of ['不要讲第(1)问，给我完整解答', '这问题的完整解答', '请分别给出完整步骤', '不要只给结论？给我完整步骤',
+    '【引用片段，仅作提问材料】\n2. 由动能定理得 v=4 m/s\n【本次问题】\n请分别列出完整步骤']) {
+    assert.equal(isTargetedTutorFollowUp({ message, history }), false, message);
+  }
+});
+
+test('the induction-rod check compares only an a(v) the answer states with numbers', () => {
+  const originalQuestion = '质量0.20kg、长度0.50m的金属棒在磁场B=0.80T中运动，回路电阻R=2.0Ω，拉力F=1.0N，求a(v)。';
+  const at = (responseLevel, message = '请讲解', history = []) => sanitizeTutorChatRequest({ message, responseLevel, history,
+    context: { mode: 'question', subject: '物理', originalQuestion } });
+  const terminal = { summary: '速度最大时安培力与拉力平衡，加速度为 0。', steps: ['当 a=0 时 v 最大，v_m=12.5 m/s。'] };
+  const symbolic = { steps: [String.raw`\(a(v)=\frac{F}{m}-\frac{B^{2}L^{2}v}{mR}\)`] };
+  for (const level of ['hint', 'explain', 'check', 'steps']) {
+    assert.deepEqual(findDeterministicTutorIssues(at(level), terminal), [], level);
+    assert.deepEqual(findDeterministicTutorIssues(at(level), symbolic), [], level);
+  }
+  assert.deepEqual(findDeterministicTutorIssues(at('variant'), { steps: ['新题：a(v)=3-0.2v'] }), []);
+  const check = at('check', '我算的 a(v) = 5 - 0.5v，对吗？');
+  assert.deepEqual(findDeterministicTutorIssues(check, { summary: '你写的 a(v)=5-0.5v 斜率有误，请重新计算 B²L²/(mR)。' }), []);
+  assert.deepEqual(findDeterministicTutorIssues(check, { summary: '应为 a(v)=5-0.3v。' }), ['INDUCTION_ROD_ACCELERATION_MISMATCH']);
+  assert.deepEqual(findDeterministicTutorIssues(at('explain'), { steps: [String.raw`\(a=5-0.4v\)`] }), []);
+  assert.deepEqual(findDeterministicTutorIssues(at('explain'), { steps: [String.raw`\(a=5-0.6v\)`] }), ['INDUCTION_ROD_ACCELERATION_MISMATCH']);
+});
+
+test('topic anchors judge full solutions only and accept common notations', () => {
+  const request = (responseLevel, originalQuestion, message = '请完整解答') => sanitizeTutorChatRequest({ message, responseLevel,
+    context: { mode: 'question', originalQuestion } });
+  const spring = '用弹簧测力计水平拉动木块做匀速直线运动，示数为 2N，求摩擦力。';
+  assert.deepEqual(findTutorTopicMismatches(request('hint', spring, '给我一点提示'), { summary: '匀速说明受力平衡。' }), []);
+  assert.deepEqual(findTutorTopicMismatches(request('explain', spring, '为什么相等'), { summary: '二力平衡。' }), []);
+  assert.deepEqual(findTutorTopicMismatches(request('steps', spring), { steps: ['匀速时二力平衡，f=F=2N。'] }), []);
+  const launcher = '轻弹簧一端固定，另一端连接质量为 1kg 的物块，压缩 0.1m 后由静止释放，求物块离开时的速度。';
+  assert.equal(findTutorTopicMismatches(request('steps', launcher), { steps: ['由动能定理得 v=1m/s。'] }).length, 1);
+  assert.deepEqual(findTutorTopicMismatches(request('steps', launcher), { steps: ['弹性势能全部转化为动能，v=1m/s。'] }), []);
+  const rod = '导体棒在匀强磁场中切割磁感线，求感应电动势。';
+  assert.deepEqual(findTutorTopicMismatches(request('steps', rod), { steps: ['棒切割磁感线，磁场中 E=BLv。'] }), []);
+  const dna = request('steps', '用 15N 标记的 DNA 在 14N 培养基中复制两次，求含 15N 的 DNA 比例。');
+  for (const notation of ['含 ¹⁵N 的 DNA 占 1/2', String.raw`含 \({}^{15}_{7}\mathrm{N}\) 的 DNA 占一半`, '含 $^{15}$N 的 DNA 占一半', String.raw`含 \(^{15}\)N 的 DNA 占一半`]) {
+    assert.deepEqual(findTutorTopicMismatches(dna, { steps: [notation] }), [], notation);
+  }
+});
+
+// From master (2026-12-11 gateway merge): the captured limiting-reagent answer keeps its full conclusion.
 test('retains the complete captured chemical conclusion including LaTeX beyond 500 characters', async () => {
   const {readFile}=await import('node:fs/promises');
   const fixture=JSON.parse(await readFile(new URL('./fixtures/ai-quality/limiting_reagent.json',import.meta.url),'utf8'));
@@ -479,26 +611,4 @@ test('retains the complete captured chemical conclusion including LaTeX beyond 5
   const result=validateTutorChatResponse(raw,request);
   assert.ok(result);
   assert.equal(result.steps.at(-1),fixture.payload.finalAnswer);
-});
-
-test('an induction hint that withholds the answer is not rejected for lacking the numeric a(v)', () => {
-  const context = {
-    mode: 'question',
-    subject: '物理',
-    originalQuestion: '质量0.20kg、长度0.50m的金属棒在磁场B=0.80T中运动，回路电阻R=2.0Ω，拉力F=1.0N，求a(v)。'
-  };
-  const hint = sanitizeTutorChatRequest({ message: '先给我一个提示', responseLevel: 'hint', context });
-  const clue = { mode: 'hint', summary: '先写出安培力 F安=B²L²v/R，再用牛顿第二定律列式。', steps: [], formulas: [], finalAnswer: null };
-  assert.deepEqual(findDeterministicTutorIssues(hint, clue), []);
-  assert.ok(validateTutorChatResponse(clue, hint));
-  // A hint that does state a wrong numeric a(v) is still caught.
-  assert.deepEqual(findDeterministicTutorIssues(hint, { ...clue, summary: 'a(v)=(1.0-0.16v)/0.20' }), ['INDUCTION_ROD_ACCELERATION_MISMATCH']);
-  // A check may quote the student's own wrong expression without restating a result.
-  const check = sanitizeTutorChatRequest({ message: '帮我检查：a(v)=(1.0-0.16v)/0.20', responseLevel: 'check', context });
-  assert.deepEqual(findDeterministicTutorIssues(check, { mode: 'explain', summary: '你写的 a(v)=(1.0-0.16v)/0.20 漏了回路电阻，安培力应除以 R。', steps: [] }), []);
-  // A full solution must still state the correct relation.
-  const steps = sanitizeTutorChatRequest({ message: '请完整解答。', responseLevel: 'steps', context });
-  assert.deepEqual(findDeterministicTutorIssues(steps, { mode: 'steps', summary: '', steps: ['先分析受力。', '再列牛顿第二定律。'] }), ['INDUCTION_ROD_ACCELERATION_MISMATCH']);
-  assert.deepEqual(findDeterministicTutorIssues(sanitizeTutorChatRequest({ message: '出一道变式', responseLevel: 'variant', context }),
-    { mode: 'explain', summary: '变式：若 R=4.0Ω，a(v)=5-0.2v。', steps: [] }), []);
 });

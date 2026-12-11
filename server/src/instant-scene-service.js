@@ -23,7 +23,7 @@ export class DeepSeekSceneProvider {
   constructor(options = {}) {
     this.apiKey = options.apiKey ?? config.deepSeekApiKey;
     this.baseUrl = options.baseUrl ?? config.deepSeekBaseUrl;
-    this.model = options.model ?? Scene.DEFAULT_MODEL;
+    this.model = options.model ?? config.deepSeekModel ?? Scene.DEFAULT_MODEL;
     this.fetch = options.fetch ?? globalThis.fetch;
   }
   get configured() { return typeof this.apiKey === 'string' && this.apiKey.length > 0; }

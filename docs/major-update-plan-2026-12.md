@@ -68,6 +68,7 @@
 - **多参数模板。** 参数从“两个滑块 + 固定值”扩展成任意多个，先改力学（杠杆、浮力、刹车等）。例如杠杆模板现在右侧固定为 6N、20cm，课本上换个数就接不住。
 - **用评测集量化。** 指标：本地覆盖率（基线 297/631）、计算正确率、误匹配率。每批改动出一张对比表。
 - **实验来源标识。** 每个实验标明“本地模板 · 程序计算”或“AI 生成”；新增“关于 AI”说明：用了哪些模型，AI 负责什么、不负责什么。评委那两个问题界面自己就能回答。
+- **导师两条路线统一。** 公益网关和个人密钥直连目前用两套提示词和略有不同的答案核验（1.2 时登记了差异）。服务端改为直接引用 `web/tutor-checks.js` 一份核验代码，顺带修掉网关在“复述学生错误 a(v)”时的漏判；提示词统一为一套。改提示词会改变线上回答，先用导师验收题库在真实 API 上对比两套的正确率再上线。
 - **（可选）AI 导师质量评测。** 用导师验收题库自动出一份正确率报告。
 
 ## 5. 第三步：按比赛补功能（待定）
@@ -93,7 +94,9 @@
 | 日期 | 状态 |
 |---|---|
 | 2026-12-10 | 计划定稿。 |
-| 2026-12-10 晚 | **1.1 完成**：合并提交 `5e570df` 把公网分支并入 master，`web/`、`android-public/` 与公网逐字节一致，公网分支可直接快进。AGENTS.md、`docs/render-publish.md` 改为单一源码、快进发布；新增公告 `20261210-source-unification`（内部维护）。**1.0 完成**：新增 `npm run check:plans`（`server/scripts/snapshot-local-plans.js`），基线 `server/eval/baselines/local-plans.json`。单元测试 1358/1358。交付在 `Claude outputs\分支合并-20261210\`，待 GPT 或用户合入推送。 |
+| 2026-12-10 晚 | **1.1 完成**：合并提交 `5e570df` 把公网分支并入 master，`web/`、`android-public/` 与公网逐字节一致，公网分支可直接快进。AGENTS.md、`docs/render-publish.md` 改为单一源码、快进发布；新增公告 `20261210-source-unification`（内部维护）。**1.0 完成**：新增 `npm run check:plans`（`server/scripts/snapshot-local-plans.js`），基线 `server/eval/baselines/local-plans.json`。单元测试 1358/1358。交付在 `Claude outputs\分支合并-20261210\`。 |
+| 2026-12-10 23:18 | Claude 用 Git GUI 在用户电脑上合入并推送：GitHub master = `148a92c`。用户确认后推送公网分支：`codex/public-demo-byo-key` = `148a92c`（快进，无强推），Render 已上线，`announcements.json` 首条为 `20261210-source-unification`。master 与公网分支此后指向同一提交。 |
+| 2026-12-11 | **1.2 完成（源码）**：合并提交 `f725b60` 把线上网关 `codex/harmony-flash-max`（`58e85ec`）并入 master。`server/src` 与线上网关逐字一致，`web/` 不变；“三份服务端”实际只剩两份（公网分支的旧服务端在 1.1 合并时已不再保留）。网页个人密钥直连与网关的核验差异 4 处（都在金属棒 a(v) 核验）登记在 `server/test/web-tutor-checks.test.js`，统一放到第二步。AGENTS.md、`docs/render-publish.md` 改为网关分支也只快进、Render 手动部署；新增公告 `20261211-gateway-unification`。单元测试 1440/1440。网关推送、部署和线上核验结果记在 Project 文档同名表格。 |
 
 ## 9. Claude 这边的排期（到 2026-12-14 周一）
 
