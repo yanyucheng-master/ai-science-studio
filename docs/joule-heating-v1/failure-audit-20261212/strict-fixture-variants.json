@@ -1,0 +1,195 @@
+{
+  "originalFailuresStillRetained": true,
+  "acceptanceOfOriginalScripts": false,
+  "scope": "Native visible parameter controls; wait for real scheduled focus; one current phone viewport wait. All assert lines byte-identical. Source fixture, derived fixture and assert hashes recorded. No hidden clicks, state assignment, mocked visibility or changed model response.",
+  "helperPath": "docs/joule-heating-v1/checks/replay-legacy-current-ui.cjs",
+  "helperSHA256": "677d6c3a5873bda8698476d4c455f01cfcc6fde468dca94411dfe3a0efb8c4af",
+  "runs": [
+    {
+      "side": "candidate",
+      "run": {
+        "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "command": "node docs/joule-heating-v1/checks/replay-legacy-current-ui.cjs population-background <source-root> <local>/joule-failure-audit-20261212/final2/population-verified-candidate 007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "channel": "msedge",
+        "started": "2026-12-12T04:04:05.746Z",
+        "finished": "2026-12-12T04:04:14.575Z",
+        "exitCode": 0,
+        "timeout": false,
+        "outerDeadlineMs": 1800000
+      },
+      "fixture": {
+        "kind": "population-background",
+        "productSourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "servedIndexSHA256": "30d05d191e1af8241e016962def15e9a3b697f56a38f772b662bcbcef1c79d6d",
+        "originalScript": "server/scripts/verify-population-background-browser.js",
+        "originalSHA256": "12e3c369e77420883991499dd8ebf1e4d24bcba0bebb2d526163cf16a5b76a0c",
+        "derivedSHA256": "561b9c19cac6b2a75cf93acb9f3904cac921244dfef3a8284ecf878f44915126",
+        "assertionLineSHA256": "90cb6626b33b0006c8b5ba249c0f75bd90399797391de8293c9d4b61f7af83a8",
+        "allAssertLinesIdentical": true,
+        "changes": [
+          "Use the currently visible number field (commit with Tab) or original range for the selected mode; retain every original RAF, state and real background/foreground assertion."
+        ],
+        "started": "2026-12-12T04:04:05.795Z",
+        "finished": "2026-12-12T04:04:14.559Z",
+        "exitCode": 0,
+        "originalRegressionCountedAsPassed": false
+      },
+      "stdout": "PASS actual background, foreground, no ongoing RAF: discrete\nPASS actual background, foreground, no ongoing RAF: logistic\nPASS no errors or AI calls\n"
+    },
+    {
+      "side": "baseline",
+      "run": {
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node docs/joule-heating-v1/checks/replay-legacy-current-ui.cjs population-background <baseline-root> <local>/joule-failure-audit-20261212/final2/population-verified-baseline f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "channel": "msedge",
+        "started": "2026-12-12T04:04:07.397Z",
+        "finished": "2026-12-12T04:04:16.408Z",
+        "exitCode": 0,
+        "timeout": false,
+        "outerDeadlineMs": 1800000
+      },
+      "fixture": {
+        "kind": "population-background",
+        "productSourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "servedIndexSHA256": "ab555b4593455ed65396be91060438735b275aae061bae610bdad8cdd2bc97a4",
+        "originalScript": "server/scripts/verify-population-background-browser.js",
+        "originalSHA256": "12e3c369e77420883991499dd8ebf1e4d24bcba0bebb2d526163cf16a5b76a0c",
+        "derivedSHA256": "71a7901775b54fd8e024120b1d11395d4d5783b55b35549db2c24ef0795dcd10",
+        "assertionLineSHA256": "90cb6626b33b0006c8b5ba249c0f75bd90399797391de8293c9d4b61f7af83a8",
+        "allAssertLinesIdentical": true,
+        "changes": [
+          "Use the currently visible number field (commit with Tab) or original range for the selected mode; retain every original RAF, state and real background/foreground assertion."
+        ],
+        "started": "2026-12-12T04:04:07.452Z",
+        "finished": "2026-12-12T04:04:16.399Z",
+        "exitCode": 0,
+        "originalRegressionCountedAsPassed": false
+      },
+      "stdout": "PASS actual background, foreground, no ongoing RAF: discrete\nPASS actual background, foreground, no ongoing RAF: logistic\nPASS no errors or AI calls\n"
+    },
+    {
+      "side": "candidate",
+      "run": {
+        "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "command": "node docs/joule-heating-v1/checks/replay-legacy-current-ui.cjs share <source-root> <local>/joule-failure-audit-20261212/final2/verified-share-candidate 007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "channel": "msedge",
+        "started": "2026-12-12T04:05:14.644Z",
+        "finished": "2026-12-12T04:05:57.443Z",
+        "exitCode": 0,
+        "timeout": false,
+        "outerDeadlineMs": 1800000
+      },
+      "fixture": {
+        "kind": "share",
+        "productSourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "servedIndexSHA256": "30d05d191e1af8241e016962def15e9a3b697f56a38f772b662bcbcef1c79d6d",
+        "originalScript": "server/scripts/verify-share-browser.js",
+        "originalSHA256": "21c6d4fd3a22d64a2271496afbd4dfab559f6da2f46b800f55cee72ea5fe9b14",
+        "derivedSHA256": "3a5e9dd5e5d584595f9dd84a3bc5e44c43ffdbfb5c211661734ae215ba974974",
+        "assertionLineSHA256": "4685fba6e6731beb988cf7487729cae44ff424e888f699a98c7d080a15d50c8b",
+        "allAssertLinesIdentical": true,
+        "changes": [
+          "Replace the single old scrollY>0 wait with visible phone experiment/return control inside viewport; retain science, payload, reload, BFCache and rejection assertions."
+        ],
+        "started": "2026-12-12T04:05:14.702Z",
+        "finished": "2026-12-12T04:05:57.436Z",
+        "exitCode": 0,
+        "originalRegressionCountedAsPassed": false
+      },
+      "stdout": "PASS waiting page hides sharing and uncreated experiment cannot be shared\nPASS UI share restores braking result 40m; URL query stripped and receiver storage unchanged\nPASS current parameters restore 62.5m instead of original-question defaults\nPASS 298 accepted question-bank cases round trip across all local templates\nPASS 52 template/grade combinations also round trip after real slider input events\nPASS solenoid view, current direction and core controls restore exactly and start paused\nPASS independently locked cell explanation level survives a different global grade\nPASS AI round trip and reordered equivalent data preserve edits; A→B→A and waiting→A reimport\nPASS real refresh reimports initial shared parameters\nPASS 27 malformed, type, version, template, range and length cases fail without replacing experiment\nPASS clipboard denial and generation-in-progress never report copied\nPASS four old subject routes and similar non-share route remain distinct\nPASS real BFCache keeps active edits and reimports after leaving the share context\nPASS fresh compact share opens without a fragment, reloads and scrolls to the experiment; plain fallback restores\nPASS fresh mobile deep link and desktop layout render without horizontal overflow\n{\"passed\":true,\"checks\":15,\"roundTrips\":298,\"output\":\"<user>\\\\Documents\\\\ChatGPT\\\\ai实验室\\\\.handoff\\\\joule-failure-audit-20261212\\\\final2\\\\verified-share-candidate\"}\n"
+    },
+    {
+      "side": "baseline",
+      "run": {
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node docs/joule-heating-v1/checks/replay-legacy-current-ui.cjs share <baseline-root> <local>/joule-failure-audit-20261212/final2/verified-share-baseline f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "channel": "msedge",
+        "started": "2026-12-12T04:05:14.909Z",
+        "finished": "2026-12-12T04:05:57.286Z",
+        "exitCode": 0,
+        "timeout": false,
+        "outerDeadlineMs": 1800000
+      },
+      "fixture": {
+        "kind": "share",
+        "productSourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "servedIndexSHA256": "ab555b4593455ed65396be91060438735b275aae061bae610bdad8cdd2bc97a4",
+        "originalScript": "server/scripts/verify-share-browser.js",
+        "originalSHA256": "21c6d4fd3a22d64a2271496afbd4dfab559f6da2f46b800f55cee72ea5fe9b14",
+        "derivedSHA256": "0e94a1fd6e1aaeda887bd4c9f8523062dbbd33e675b00994b750a45590f5419d",
+        "assertionLineSHA256": "4685fba6e6731beb988cf7487729cae44ff424e888f699a98c7d080a15d50c8b",
+        "allAssertLinesIdentical": true,
+        "changes": [
+          "Replace the single old scrollY>0 wait with visible phone experiment/return control inside viewport; retain science, payload, reload, BFCache and rejection assertions."
+        ],
+        "started": "2026-12-12T04:05:14.966Z",
+        "finished": "2026-12-12T04:05:57.264Z",
+        "exitCode": 0,
+        "originalRegressionCountedAsPassed": false
+      },
+      "stdout": "PASS waiting page hides sharing and uncreated experiment cannot be shared\nPASS UI share restores braking result 40m; URL query stripped and receiver storage unchanged\nPASS current parameters restore 62.5m instead of original-question defaults\nPASS 297 accepted question-bank cases round trip across all local templates\nPASS 51 template/grade combinations also round trip after real slider input events\nPASS solenoid view, current direction and core controls restore exactly and start paused\nPASS independently locked cell explanation level survives a different global grade\nPASS AI round trip and reordered equivalent data preserve edits; A→B→A and waiting→A reimport\nPASS real refresh reimports initial shared parameters\nPASS 27 malformed, type, version, template, range and length cases fail without replacing experiment\nPASS clipboard denial and generation-in-progress never report copied\nPASS four old subject routes and similar non-share route remain distinct\nPASS real BFCache keeps active edits and reimports after leaving the share context\nPASS fresh compact share opens without a fragment, reloads and scrolls to the experiment; plain fallback restores\nPASS fresh mobile deep link and desktop layout render without horizontal overflow\n{\"passed\":true,\"checks\":15,\"roundTrips\":297,\"output\":\"<user>\\\\Documents\\\\ChatGPT\\\\ai实验室\\\\.handoff\\\\joule-failure-audit-20261212\\\\final2\\\\verified-share-baseline\"}\n"
+    },
+    {
+      "side": "candidate",
+      "run": {
+        "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "command": "node docs/joule-heating-v1/checks/replay-legacy-current-ui.cjs custom-models <source-root> <local>/joule-failure-audit-20261212/final2/verified-custom-models-candidate 007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "channel": "msedge",
+        "started": "2026-12-12T04:05:13.296Z",
+        "finished": "2026-12-12T04:05:20.575Z",
+        "exitCode": 0,
+        "timeout": false,
+        "outerDeadlineMs": 1800000
+      },
+      "fixture": {
+        "kind": "custom-models",
+        "productSourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+        "servedIndexSHA256": "30d05d191e1af8241e016962def15e9a3b697f56a38f772b662bcbcef1c79d6d",
+        "originalScript": "server/scripts/verify-custom-models-browser.js",
+        "originalSHA256": "e0f0ef0867bf7ce3b49c42ee0712b4e9e54451a996bc0ad5e32bc719bc349f6b",
+        "derivedSHA256": "085bcc366ce977bea1c30945af925936de87986317fe90e343640cc71589a16a",
+        "assertionLineSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "allAssertLinesIdentical": true,
+        "changes": [
+          "Wait for the product-scheduled edit-dialog focus before opening the provider list; no fixed sleep, assertion, model setting or response change."
+        ],
+        "started": "2026-12-12T04:05:13.347Z",
+        "finished": "2026-12-12T04:05:20.552Z",
+        "exitCode": 0,
+        "originalRegressionCountedAsPassed": false
+      },
+      "stdout": "PASS 模型下拉：默认两个公益模型之后是“添加其他模型”\nPASS 模型下拉分为公益与我的模型两组\nPASS 桌面端标题为“AI 模型”\nPASS 桌面端有“取消”按钮\nPASS 展开的列表显示两个分组标题\nPASS 添加弹窗叠在模型弹窗上\nPASS “添加其他模型”不会成为当前选择\nPASS 未选供应商时保存给出提示\nPASS 供应商列表含占位、12 个平台与自定义\nPASS 供应商列表完整显示到“自定义”\nPASS 占位项不出现在展开的列表里\nPASS 预设平台不显示 Base URL\nPASS 密钥默认隐藏\nPASS 眼睛按钮可显示密钥\nPASS 测试连接后模型名称可从列表选择\nPASS 测试连接带着密钥请求 /models\nPASS 填了模型名称后测试通过\nPASS 保存后两个弹窗都关闭\nPASS 保存并启用了新模型\nPASS 导师卡片显示“个人 AI”\nPASS 问答直连所选平台和模型\nPASS 自定义模型只发通用字段\nPASS 回答正常显示\nPASS 再次打开时选中当前个人模型\nPASS 当前选择显示模型与平台\nPASS 显示平台与密钥尾号（不显示完整密钥）\nPASS 编辑弹窗标题\nPASS 编辑时带出模型名称，密钥输入框留空\nPASS 密钥留空沿用已保存的密钥\nPASS 自定义平台显示 Base URL\nPASS 拒绝非 https 地址\nPASS 换了地址必须重填密钥\nPASS 平台拦截网页调用时提示跨域或网络问题\nPASS 取消编辑回到模型弹窗\nPASS 取消不改动已保存的模型\nPASS 删除需要再点一次确认\nPASS 删除后列表与当前模型都清空\nPASS 删除后回到公益 DeepSeek\nPASS 回到公益 AI 后不再显示“个人 AI”\nPASS 桌面流程无控制台错误\nPASS 旧 DeepSeek 密钥迁移为当前个人模型，旧键删除\nPASS 迁移来的模型与公益 DeepSeek 名称可区分\nPASS 改选公益模型即停用个人模型，模型仍保留在列表\nPASS 刷新后仍是公益模型\nPASS 迁移流程无控制台错误\nPASS 手机端下拉只有两个公益模型、不分组\nPASS 手机端标题仍为“公益 AI”\nPASS 手机端仍只有一个按钮\nPASS 手机端无控制台错误\nall checks passed\n"
+    },
+    {
+      "side": "baseline",
+      "run": {
+        "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "command": "node docs/joule-heating-v1/checks/replay-legacy-current-ui.cjs custom-models <baseline-root> <local>/joule-failure-audit-20261212/final2/verified-custom-models-baseline f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "channel": "msedge",
+        "started": "2026-12-12T04:05:14.816Z",
+        "finished": "2026-12-12T04:05:22.315Z",
+        "exitCode": 0,
+        "timeout": false,
+        "outerDeadlineMs": 1800000
+      },
+      "fixture": {
+        "kind": "custom-models",
+        "productSourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+        "servedIndexSHA256": "ab555b4593455ed65396be91060438735b275aae061bae610bdad8cdd2bc97a4",
+        "originalScript": "server/scripts/verify-custom-models-browser.js",
+        "originalSHA256": "e0f0ef0867bf7ce3b49c42ee0712b4e9e54451a996bc0ad5e32bc719bc349f6b",
+        "derivedSHA256": "0a51d900f04f57eb0e466ec6fa4cf710db3548038cc065abdfdb4711db8cd0f1",
+        "assertionLineSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "allAssertLinesIdentical": true,
+        "changes": [
+          "Wait for the product-scheduled edit-dialog focus before opening the provider list; no fixed sleep, assertion, model setting or response change."
+        ],
+        "started": "2026-12-12T04:05:14.873Z",
+        "finished": "2026-12-12T04:05:22.306Z",
+        "exitCode": 0,
+        "originalRegressionCountedAsPassed": false
+      },
+      "stdout": "PASS 模型下拉：默认两个公益模型之后是“添加其他模型”\nPASS 模型下拉分为公益与我的模型两组\nPASS 桌面端标题为“AI 模型”\nPASS 桌面端有“取消”按钮\nPASS 展开的列表显示两个分组标题\nPASS 添加弹窗叠在模型弹窗上\nPASS “添加其他模型”不会成为当前选择\nPASS 未选供应商时保存给出提示\nPASS 供应商列表含占位、12 个平台与自定义\nPASS 供应商列表完整显示到“自定义”\nPASS 占位项不出现在展开的列表里\nPASS 预设平台不显示 Base URL\nPASS 密钥默认隐藏\nPASS 眼睛按钮可显示密钥\nPASS 测试连接后模型名称可从列表选择\nPASS 测试连接带着密钥请求 /models\nPASS 填了模型名称后测试通过\nPASS 保存后两个弹窗都关闭\nPASS 保存并启用了新模型\nPASS 导师卡片显示“个人 AI”\nPASS 问答直连所选平台和模型\nPASS 自定义模型只发通用字段\nPASS 回答正常显示\nPASS 再次打开时选中当前个人模型\nPASS 当前选择显示模型与平台\nPASS 显示平台与密钥尾号（不显示完整密钥）\nPASS 编辑弹窗标题\nPASS 编辑时带出模型名称，密钥输入框留空\nPASS 密钥留空沿用已保存的密钥\nPASS 自定义平台显示 Base URL\nPASS 拒绝非 https 地址\nPASS 换了地址必须重填密钥\nPASS 平台拦截网页调用时提示跨域或网络问题\nPASS 取消编辑回到模型弹窗\nPASS 取消不改动已保存的模型\nPASS 删除需要再点一次确认\nPASS 删除后列表与当前模型都清空\nPASS 删除后回到公益 DeepSeek\nPASS 回到公益 AI 后不再显示“个人 AI”\nPASS 桌面流程无控制台错误\nPASS 旧 DeepSeek 密钥迁移为当前个人模型，旧键删除\nPASS 迁移来的模型与公益 DeepSeek 名称可区分\nPASS 改选公益模型即停用个人模型，模型仍保留在列表\nPASS 刷新后仍是公益模型\nPASS 迁移流程无控制台错误\nPASS 手机端下拉只有两个公益模型、不分组\nPASS 手机端标题仍为“公益 AI”\nPASS 手机端仍只有一个按钮\nPASS 手机端无控制台错误\nall checks passed\n"
+    }
+  ]
+}

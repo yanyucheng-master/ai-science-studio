@@ -1,0 +1,445 @@
+{
+  "scope": "Normal-button local mock probes on their actual source SHA. Exploratory filenames remain diagnostic, not full-suite acceptance.",
+  "initialTwoGaps": {
+    "sourceSHA": "c179d2e63e294857895fcc7c2f1c02e8e83477a5",
+    "cases": [
+      {
+        "name": "current-graph-reference",
+        "width": 1366,
+        "checks": [
+          "one local mock chat request"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "",
+          "title": "",
+          "originalQuestion": "请解释当前图中的保持量和结果。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "passed": false,
+        "error": "current reference keeps original Joule question",
+        "stack": "AssertionError [ERR_ASSERTION]: current reference keeps original Joule question\n    at check (<local>\\probe-joule-tutor.cjs:9:133)\n    at <local>\\probe-joule-tutor.cjs:16:8"
+      },
+      {
+        "name": "pending-parameter-change",
+        "width": 1366,
+        "checks": [
+          "one local mock chat request",
+          "current reference keeps original Joule question",
+          "unchanged question protocol",
+          "request includes independent1200J result"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "物理",
+          "title": "焦耳定律：控制变量与热量",
+          "originalQuestion": "恒定电流2A通过阻值不变的5Ω纯电阻，通电60s，求该电阻产生的热量。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "指定电阻在60s内产生热量1200 J。",
+            "metrics": "固定I=2A，t=60s；指定电阻R=5Ω。原题是重置基准，当前比较可不同；装置相同、等量空气和初始条件相同，液柱只作定性比较，不标定J/温度，不表示真实速率。｜指定电阻热量：1200 J｜通过该电阻的电流：2 A",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。",
+            "contentLevel": "初中内容"
+          },
+          "formula": "Q = I²Rt",
+          "currentStep": "第1步；核对条件与预测"
+        },
+        "afterChangeBusy": "true",
+        "passed": false,
+        "error": "changed comparison does not insert stale pending answer",
+        "stack": "AssertionError [ERR_ASSERTION]: changed comparison does not insert stale pending answer\n    at check (<local>\\probe-joule-tutor.cjs:9:133)\n    at <local>\\probe-joule-tutor.cjs:19:92"
+      },
+      {
+        "name": "step-keeps-request",
+        "width": 1366,
+        "checks": [
+          "one local mock chat request",
+          "current reference keeps original Joule question",
+          "unchanged question protocol",
+          "request includes independent1200J result",
+          "step alone does not cancel request",
+          "same comparison response remains valid"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "物理",
+          "title": "焦耳定律：控制变量与热量",
+          "originalQuestion": "恒定电流2A通过阻值不变的5Ω纯电阻，通电60s，求该电阻产生的热量。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "指定电阻在60s内产生热量1200 J。",
+            "metrics": "固定I=2A，t=60s；指定电阻R=5Ω。原题是重置基准，当前比较可不同；装置相同、等量空气和初始条件相同，液柱只作定性比较，不标定J/温度，不表示真实速率。｜指定电阻热量：1200 J｜通过该电阻的电流：2 A",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。",
+            "contentLevel": "初中内容"
+          },
+          "formula": "Q = I²Rt",
+          "currentStep": "第1步；核对条件与预测"
+        },
+        "passed": true
+      },
+      {
+        "name": "independent-topic",
+        "width": 1366,
+        "checks": [
+          "one local mock chat request",
+          "independent question does not inherit Joule result"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "数学",
+          "title": "",
+          "originalQuestion": "另一道题：袋中3个红球2个蓝球，随机取一个，求取到红球的概率。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "passed": true
+      },
+      {
+        "name": "current-graph-reference",
+        "width": 390,
+        "checks": [
+          "one local mock chat request"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "",
+          "title": "",
+          "originalQuestion": "请解释当前图中的保持量和结果。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "passed": false,
+        "error": "current reference keeps original Joule question",
+        "stack": "AssertionError [ERR_ASSERTION]: current reference keeps original Joule question\n    at check (<local>\\probe-joule-tutor.cjs:9:133)\n    at <local>\\probe-joule-tutor.cjs:16:8"
+      },
+      {
+        "name": "pending-parameter-change",
+        "width": 390,
+        "checks": [
+          "one local mock chat request",
+          "current reference keeps original Joule question",
+          "unchanged question protocol",
+          "request includes independent1200J result"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "物理",
+          "title": "焦耳定律：控制变量与热量",
+          "originalQuestion": "恒定电流2A通过阻值不变的5Ω纯电阻，通电60s，求该电阻产生的热量。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "指定电阻在60s内产生热量1200 J。",
+            "metrics": "固定I=2A，t=60s；指定电阻R=5Ω。原题是重置基准，当前比较可不同；装置相同、等量空气和初始条件相同，液柱只作定性比较，不标定J/温度，不表示真实速率。｜指定电阻热量：1200 J｜通过该电阻的电流：2 A",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。",
+            "contentLevel": "初中内容"
+          },
+          "formula": "Q = I²Rt",
+          "currentStep": "第1步；核对条件与预测"
+        },
+        "afterChangeBusy": "true",
+        "passed": false,
+        "error": "changed comparison does not insert stale pending answer",
+        "stack": "AssertionError [ERR_ASSERTION]: changed comparison does not insert stale pending answer\n    at check (<local>\\probe-joule-tutor.cjs:9:133)\n    at <local>\\probe-joule-tutor.cjs:19:92"
+      },
+      {
+        "name": "step-keeps-request",
+        "width": 390,
+        "checks": [
+          "one local mock chat request",
+          "current reference keeps original Joule question",
+          "unchanged question protocol",
+          "request includes independent1200J result",
+          "step alone does not cancel request",
+          "same comparison response remains valid"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "物理",
+          "title": "焦耳定律：控制变量与热量",
+          "originalQuestion": "恒定电流2A通过阻值不变的5Ω纯电阻，通电60s，求该电阻产生的热量。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "指定电阻在60s内产生热量1200 J。",
+            "metrics": "固定I=2A，t=60s；指定电阻R=5Ω。原题是重置基准，当前比较可不同；装置相同、等量空气和初始条件相同，液柱只作定性比较，不标定J/温度，不表示真实速率。｜指定电阻热量：1200 J｜通过该电阻的电流：2 A",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。",
+            "contentLevel": "初中内容"
+          },
+          "formula": "Q = I²Rt",
+          "currentStep": "第1步；核对条件与预测"
+        },
+        "passed": true
+      },
+      {
+        "name": "independent-topic",
+        "width": 390,
+        "checks": [
+          "one local mock chat request",
+          "independent question does not inherit Joule result"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "数学",
+          "title": "",
+          "originalQuestion": "另一道题：袋中3个红球2个蓝球，随机取一个，求取到红球的概率。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "passed": true
+      }
+    ],
+    "requests": [
+      {
+        "case": "current-graph-reference",
+        "context": {
+          "mode": "question",
+          "subject": "",
+          "title": "",
+          "originalQuestion": "请解释当前图中的保持量和结果。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "message": "请解释当前图中的保持量和结果。\n\n【回答规范】只解释本次指定的概念或子问题；遇到没懂或换个说法，换用直观解释，卡点不明只问一个具体问题，不重讲整题。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      },
+      {
+        "case": "pending-parameter-change",
+        "context": {
+          "mode": "question",
+          "subject": "物理",
+          "title": "焦耳定律：控制变量与热量",
+          "originalQuestion": "恒定电流2A通过阻值不变的5Ω纯电阻，通电60s，求该电阻产生的热量。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "指定电阻在60s内产生热量1200 J。",
+            "metrics": "固定I=2A，t=60s；指定电阻R=5Ω。原题是重置基准，当前比较可不同；装置相同、等量空气和初始条件相同，液柱只作定性比较，不标定J/温度，不表示真实速率。｜指定电阻热量：1200 J｜通过该电阻的电流：2 A",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。",
+            "contentLevel": "初中内容"
+          },
+          "formula": "Q = I²Rt",
+          "currentStep": "第1步；核对条件与预测"
+        },
+        "message": "请解释这道题当前的控制量和结果。\n\n【回答规范】只解释本次指定的概念或子问题；遇到没懂或换个说法，换用直观解释，卡点不明只问一个具体问题，不重讲整题。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      },
+      {
+        "case": "step-keeps-request",
+        "context": {
+          "mode": "question",
+          "subject": "物理",
+          "title": "焦耳定律：控制变量与热量",
+          "originalQuestion": "恒定电流2A通过阻值不变的5Ω纯电阻，通电60s，求该电阻产生的热量。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "指定电阻在60s内产生热量1200 J。",
+            "metrics": "固定I=2A，t=60s；指定电阻R=5Ω。原题是重置基准，当前比较可不同；装置相同、等量空气和初始条件相同，液柱只作定性比较，不标定J/温度，不表示真实速率。｜指定电阻热量：1200 J｜通过该电阻的电流：2 A",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。",
+            "contentLevel": "初中内容"
+          },
+          "formula": "Q = I²Rt",
+          "currentStep": "第1步；核对条件与预测"
+        },
+        "message": "请解释这道题当前的控制量和结果。\n\n【回答规范】只解释本次指定的概念或子问题；遇到没懂或换个说法，换用直观解释，卡点不明只问一个具体问题，不重讲整题。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      },
+      {
+        "case": "independent-topic",
+        "context": {
+          "mode": "question",
+          "subject": "数学",
+          "title": "",
+          "originalQuestion": "另一道题：袋中3个红球2个蓝球，随机取一个，求取到红球的概率。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "message": "另一道题：袋中3个红球2个蓝球，随机取一个，求取到红球的概率。\n\n【回答规范】覆盖本次要求的全部小问；条件充分即解答，条件不足则指出缺失条件，勿补造数值。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式：像老师板书解题，直接进入解答，不复述题目、不写开场白；每步第一行写“第N步：这一步做什么”，换行后写一两句正文，关键算式单独成行用 \\[ \\]；简单题 2 至 3 步，最后一步写各小问结论并加粗关键结论，有物理量时写单位；finalAnswer 逐字复制该结论；formulas 为空数组。本次只是概念或原理问题、无需求解时，改为在 summary 中讲解，steps 为空数组、finalAnswer 为 null。followUp 除变式或必要澄清外留空。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      },
+      {
+        "case": "current-graph-reference",
+        "context": {
+          "mode": "question",
+          "subject": "",
+          "title": "",
+          "originalQuestion": "请解释当前图中的保持量和结果。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "message": "请解释当前图中的保持量和结果。\n\n【回答规范】只解释本次指定的概念或子问题；遇到没懂或换个说法，换用直观解释，卡点不明只问一个具体问题，不重讲整题。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      },
+      {
+        "case": "pending-parameter-change",
+        "context": {
+          "mode": "question",
+          "subject": "物理",
+          "title": "焦耳定律：控制变量与热量",
+          "originalQuestion": "恒定电流2A通过阻值不变的5Ω纯电阻，通电60s，求该电阻产生的热量。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "指定电阻在60s内产生热量1200 J。",
+            "metrics": "固定I=2A，t=60s；指定电阻R=5Ω。原题是重置基准，当前比较可不同；装置相同、等量空气和初始条件相同，液柱只作定性比较，不标定J/温度，不表示真实速率。｜指定电阻热量：1200 J｜通过该电阻的电流：2 A",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。",
+            "contentLevel": "初中内容"
+          },
+          "formula": "Q = I²Rt",
+          "currentStep": "第1步；核对条件与预测"
+        },
+        "message": "请解释这道题当前的控制量和结果。\n\n【回答规范】只解释本次指定的概念或子问题；遇到没懂或换个说法，换用直观解释，卡点不明只问一个具体问题，不重讲整题。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      },
+      {
+        "case": "step-keeps-request",
+        "context": {
+          "mode": "question",
+          "subject": "物理",
+          "title": "焦耳定律：控制变量与热量",
+          "originalQuestion": "恒定电流2A通过阻值不变的5Ω纯电阻，通电60s，求该电阻产生的热量。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {
+            "resultText": "指定电阻在60s内产生热量1200 J。",
+            "metrics": "固定I=2A，t=60s；指定电阻R=5Ω。原题是重置基准，当前比较可不同；装置相同、等量空气和初始条件相同，液柱只作定性比较，不标定J/温度，不表示真实速率。｜指定电阻热量：1200 J｜通过该电阻的电流：2 A",
+            "gradeLevel": "高中",
+            "levelGuide": "学生选择高中学段：按高中教材讲解，可以使用物质的量、导数等高中方法。",
+            "contentLevel": "初中内容"
+          },
+          "formula": "Q = I²Rt",
+          "currentStep": "第1步；核对条件与预测"
+        },
+        "message": "请解释这道题当前的控制量和结果。\n\n【回答规范】只解释本次指定的概念或子问题；遇到没懂或换个说法，换用直观解释，卡点不明只问一个具体问题，不重讲整题。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      },
+      {
+        "case": "independent-topic",
+        "context": {
+          "mode": "question",
+          "subject": "数学",
+          "title": "",
+          "originalQuestion": "另一道题：袋中3个红球2个蓝球，随机取一个，求取到红球的概率。",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "message": "另一道题：袋中3个红球2个蓝球，随机取一个，求取到红球的概率。\n\n【回答规范】覆盖本次要求的全部小问；条件充分即解答，条件不足则指出缺失条件，勿补造数值。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式：像老师板书解题，直接进入解答，不复述题目、不写开场白；每步第一行写“第N步：这一步做什么”，换行后写一两句正文，关键算式单独成行用 \\[ \\]；简单题 2 至 3 步，最后一步写各小问结论并加粗关键结论，有物理量时写单位；finalAnswer 逐字复制该结论；formulas 为空数组。本次只是概念或原理问题、无需求解时，改为在 summary 中讲解，steps 为空数组、finalAnswer 为 null。followUp 除变式或必要澄清外留空。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      }
+    ],
+    "errors": [],
+    "browser": "158.0.4370.61",
+    "complete": true
+  },
+  "thirdGap": {
+    "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+    "cases": [
+      {
+        "name": "rejected-question-keeps-gap",
+        "width": 1366,
+        "checks": [
+          "one local mock chat request"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "",
+          "title": "",
+          "originalQuestion": "请解释这道待确认题，不能使用旧实验答案",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "passed": false,
+        "error": "clarification reference keeps rejected new question",
+        "stack": "AssertionError [ERR_ASSERTION]: clarification reference keeps rejected new question\n    at check (file:///<diagnostic>/probe-joule-gap.mjs:12:133)\n    at file:///<diagnostic>/probe-joule-gap.mjs:19:61"
+      },
+      {
+        "name": "rejected-question-keeps-gap",
+        "width": 390,
+        "checks": [
+          "one local mock chat request"
+        ],
+        "firstContext": {
+          "mode": "question",
+          "subject": "",
+          "title": "",
+          "originalQuestion": "请解释这道待确认题，不能使用旧实验答案",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "passed": false,
+        "error": "clarification reference keeps rejected new question",
+        "stack": "AssertionError [ERR_ASSERTION]: clarification reference keeps rejected new question\n    at check (file:///<diagnostic>/probe-joule-gap.mjs:12:133)\n    at file:///<diagnostic>/probe-joule-gap.mjs:19:61"
+      }
+    ],
+    "requests": [
+      {
+        "case": "rejected-question-keeps-gap",
+        "width": 1366,
+        "context": {
+          "mode": "question",
+          "subject": "",
+          "title": "",
+          "originalQuestion": "请解释这道待确认题，不能使用旧实验答案",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "message": "请解释这道待确认题，不能使用旧实验答案\n\n【回答规范】只解释本次指定的概念或子问题；遇到没懂或换个说法，换用直观解释，卡点不明只问一个具体问题，不重讲整题。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      },
+      {
+        "case": "rejected-question-keeps-gap",
+        "width": 390,
+        "context": {
+          "mode": "question",
+          "subject": "",
+          "title": "",
+          "originalQuestion": "请解释这道待确认题，不能使用旧实验答案",
+          "templateId": "",
+          "parameters": {},
+          "deterministicResult": {},
+          "formula": "",
+          "currentStep": ""
+        },
+        "message": "请解释这道待确认题，不能使用旧实验答案\n\n【回答规范】只解释本次指定的概念或子问题；遇到没懂或换个说法，换用直观解释，卡点不明只问一个具体问题，不重讲整题。数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。"
+      }
+    ],
+    "errors": [],
+    "browser": "159.0.4402.55",
+    "complete": true
+  }
+}

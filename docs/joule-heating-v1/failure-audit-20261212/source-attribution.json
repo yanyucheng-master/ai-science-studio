@@ -1,0 +1,377 @@
+{
+  "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+  "runtimeTree": "e9609eae745da5615e0f68efb8c1f1a4a3e5986f",
+  "baselineSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "beforeAuditSHA": "c179d2e63e294857895fcc7c2f1c02e8e83477a5",
+  "rootFiles": [
+    {
+      "path": "web/mobile.css",
+      "beforeFeatureFixBlob": "19c5d765391ab2c224580c438005afad6447d593",
+      "baselineBlob": "19c5d765391ab2c224580c438005afad6447d593",
+      "identicalBeforeThisAudit": true
+    },
+    {
+      "path": "web/styles.css",
+      "beforeFeatureFixBlob": "c26b99b7ee96c94db70c259d2562dc5e9855855b",
+      "baselineBlob": "c26b99b7ee96c94db70c259d2562dc5e9855855b",
+      "identicalBeforeThisAudit": true
+    },
+    {
+      "path": "web/mobile-shell.js",
+      "beforeFeatureFixBlob": "74ceb87f6c54d2f2703c913bbb1a098792879356",
+      "baselineBlob": "74ceb87f6c54d2f2703c913bbb1a098792879356",
+      "identicalBeforeThisAudit": true
+    },
+    {
+      "path": "web/science-formulas.js",
+      "beforeFeatureFixBlob": "f9c46b9a6e91f15399f0d2f61831ee099857bda6",
+      "baselineBlob": "f9c46b9a6e91f15399f0d2f61831ee099857bda6",
+      "identicalBeforeThisAudit": true
+    },
+    {
+      "path": "web/chemistry-experiments.js",
+      "beforeFeatureFixBlob": "9ad306f7686476f56e2727003a636989e0be291d",
+      "baselineBlob": "9ad306f7686476f56e2727003a636989e0be291d",
+      "identicalBeforeThisAudit": true
+    },
+    {
+      "path": "web/chemistry-equilibria.js",
+      "beforeFeatureFixBlob": "aa4a83989c0bb0e9350bbaa86c52b7bdcbb8f9fe",
+      "baselineBlob": "aa4a83989c0bb0e9350bbaa86c52b7bdcbb8f9fe",
+      "identicalBeforeThisAudit": true
+    },
+    {
+      "path": "web/menu-select.js",
+      "beforeFeatureFixBlob": "15c8f59ab2b54e6de372350077f28f194de1c3af",
+      "baselineBlob": "15c8f59ab2b54e6de372350077f28f194de1c3af",
+      "identicalBeforeThisAudit": true
+    },
+    {
+      "path": "web/ai-tutor.js",
+      "beforeFeatureFixBlob": "dc79c23a1b938382f29b703224aa9794008f31d2",
+      "baselineBlob": "dc79c23a1b938382f29b703224aa9794008f31d2",
+      "identicalBeforeThisAudit": true
+    },
+    {
+      "path": "web/tutor-figures.js",
+      "beforeFeatureFixBlob": "52e634ccb058a826779552d82110eaceff7a4c2c",
+      "baselineBlob": "52e634ccb058a826779552d82110eaceff7a4c2c",
+      "identicalBeforeThisAudit": true
+    }
+  ],
+  "unchangedOriginalRuns": [
+    {
+      "group": "ai-quality",
+      "path": "server/scripts/verify-ai-quality-browser.js",
+      "gitBlob": "2156b6540f47ff82fe3af1dc070ae0f0c4e3d3b2",
+      "unchanged": true
+    },
+    {
+      "group": "acceptance-fixes",
+      "path": "server/scripts/verify-acceptance-fixes-browser.js",
+      "gitBlob": "897e0032c306e6402fce28a4acb78e6f33c8ae89",
+      "unchanged": true
+    },
+    {
+      "group": "announcements",
+      "path": "server/scripts/verify-announcements-browser.js",
+      "gitBlob": "350d25e986c2846ba4338376a7ee05f79b1e96b3",
+      "unchanged": true
+    },
+    {
+      "group": "animation",
+      "path": "server/scripts/verify-animation-browser.js",
+      "gitBlob": "432132a256c4639934f71495624f43169768a545",
+      "unchanged": true
+    },
+    {
+      "group": "chemistry",
+      "path": "server/scripts/verify-chemistry-browser.js",
+      "gitBlob": "279a99b1e57f04ecb6158e66b45c1e677691af6e",
+      "unchanged": true
+    },
+    {
+      "group": "chemistry-equilibria",
+      "path": "server/scripts/verify-chemistry-equilibria-browser.js",
+      "gitBlob": "a2de968b9500188517a590629e92e877999ed144",
+      "unchanged": true
+    },
+    {
+      "group": "custom-models",
+      "path": "server/scripts/verify-custom-models-browser.js",
+      "gitBlob": "81114de427abf94b895a550797e32b2189d1c54d",
+      "unchanged": true
+    },
+    {
+      "group": "formula",
+      "path": "server/scripts/verify-formula-browser.js",
+      "gitBlob": "436237729464347a58be5e6133267fb717c30353",
+      "unchanged": true
+    },
+    {
+      "group": "experiment-layout",
+      "path": "server/scripts/verify-experiment-layout-browser.js",
+      "gitBlob": "b8a1b4c09a5a1b540a47f83f73353ca20ac6b17d",
+      "unchanged": true
+    },
+    {
+      "group": "genetics-context",
+      "path": "server/scripts/verify-genetics-context-browser.js",
+      "gitBlob": "dfa61af01ac59d0dcf217936e916c70ca6161488",
+      "unchanged": true
+    },
+    {
+      "group": "genetics-semantics",
+      "path": "server/scripts/verify-genetics-semantics-browser.js",
+      "gitBlob": "08a51eb97ff7ab269fbb394a52827acc51f435bb",
+      "unchanged": true
+    },
+    {
+      "group": "incline-diagram",
+      "path": "server/scripts/verify-incline-diagram-browser.js",
+      "gitBlob": "e699d4a82cbdbb99a2e32eb9e401580e9914bef4",
+      "unchanged": true
+    },
+    {
+      "group": "genetics",
+      "path": "server/scripts/verify-genetics-browser.js",
+      "gitBlob": "d0335ebe226677ba4421430af39375e66958c7e9",
+      "unchanged": true
+    },
+    {
+      "group": "instant-routing",
+      "path": "server/scripts/verify-instant-routing-browser.js",
+      "gitBlob": "ee4a535637df8569f03e6b73053b2ea82f559b6c",
+      "unchanged": true
+    },
+    {
+      "group": "leaf-disks",
+      "path": "server/scripts/verify-leaf-disks-browser.js",
+      "gitBlob": "bca722ef31dd691ca3b22f9d1604ab49eee2bada",
+      "unchanged": true
+    },
+    {
+      "group": "math-experiments",
+      "path": "server/scripts/verify-math-experiments-browser.js",
+      "gitBlob": "e051725ed9d8451fba0f8497783988b908c5fc94",
+      "unchanged": true
+    },
+    {
+      "group": "mendel",
+      "path": "server/scripts/verify-mendel-browser.js",
+      "gitBlob": "9d7b32a05698973313d0d60a79c1424bc4f0f8f9",
+      "unchanged": true
+    },
+    {
+      "group": "instant",
+      "path": "server/scripts/verify-instant-browser.js",
+      "gitBlob": "cc7205974cef3cbbe6574efb9f8dacf7aa89a6bb",
+      "unchanged": true
+    },
+    {
+      "group": "photosynthesis",
+      "path": "server/scripts/verify-photosynthesis-browser.js",
+      "gitBlob": "810e7b928af09377db91bddf0e5cf26707fb31f0",
+      "unchanged": true
+    },
+    {
+      "group": "photosynthesis-integration",
+      "path": "server/scripts/verify-photosynthesis-integration-browser.js",
+      "gitBlob": "0a2b8a3304d96e59708770b679de8d0ea4724b2f",
+      "unchanged": true
+    },
+    {
+      "group": "photosynthesis-learning",
+      "path": "server/scripts/verify-photosynthesis-learning-browser.js",
+      "gitBlob": "8d178b75951e5ec662f97760f349d822c3f3571e",
+      "unchanged": true
+    },
+    {
+      "group": "microscope",
+      "path": "server/scripts/verify-microscope-browser.js",
+      "gitBlob": "d5d62420d3006915558c9c945040a230deb1d4e7",
+      "unchanged": true
+    },
+    {
+      "group": "photosynthesis-review",
+      "path": "server/scripts/verify-photosynthesis-review-browser.js",
+      "gitBlob": "5149b807ce1860f93b5ba3fd06028e90d7185919",
+      "unchanged": true
+    },
+    {
+      "group": "photosynthesis-separators",
+      "path": "server/scripts/verify-photosynthesis-separators-browser.js",
+      "gitBlob": "7b3da670009716cefac482705eb947f88d37fcd7",
+      "unchanged": true
+    },
+    {
+      "group": "photosynthesis-routing",
+      "path": "server/scripts/verify-photosynthesis-routing-browser.js",
+      "gitBlob": "2f63f5fedf58357eea10d2568a6fcddb9e771998",
+      "unchanged": true
+    },
+    {
+      "group": "population-background",
+      "path": "server/scripts/verify-population-background-browser.js",
+      "gitBlob": "b8e03c179e33c8ff972f0772adf14a27310abedf",
+      "unchanged": true
+    },
+    {
+      "group": "population",
+      "path": "server/scripts/verify-population-browser.js",
+      "gitBlob": "9dbe88ced6c764dd5b77a04bb5e88762a1b587a1",
+      "unchanged": true
+    },
+    {
+      "group": "share",
+      "path": "server/scripts/verify-share-browser.js",
+      "gitBlob": "59df30a4b5979469b08e9001622eaa5c3b159b1b",
+      "unchanged": true
+    },
+    {
+      "group": "tutor",
+      "path": "server/scripts/verify-tutor-browser.js",
+      "gitBlob": "43baf9ed66389203ec0f1cdbeabf2f9494e943d2",
+      "unchanged": true
+    },
+    {
+      "group": "tutor-diagram",
+      "path": "server/scripts/verify-tutor-diagram-browser.js",
+      "gitBlob": "fcecee5eea2b8d97959a42f0afd04be9de1be436",
+      "unchanged": true
+    },
+    {
+      "group": "tutor-presentation",
+      "path": "server/scripts/verify-tutor-presentation-browser.js",
+      "gitBlob": "5358d141c84246b7100a3d2ee3dfa2894e749bbb",
+      "unchanged": true
+    },
+    {
+      "group": "ui-interactions",
+      "path": "server/scripts/verify-ui-interactions-browser.js",
+      "gitBlob": "4bb33e1a70ba1f1346d78eecdb8d765188712d6f",
+      "unchanged": true
+    },
+    {
+      "group": "unit-circle",
+      "path": "server/scripts/verify-unit-circle-browser.js",
+      "gitBlob": "f265b60bd075dbe7248cf84927892619bbdb3ab8",
+      "unchanged": true
+    },
+    {
+      "group": "week1",
+      "path": "server/scripts/verify-week1-browser.js",
+      "gitBlob": "254d48a2586a50d634a3487e3a123486610fa469",
+      "unchanged": true
+    },
+    {
+      "group": "week2",
+      "path": "server/scripts/verify-week2-browser.js",
+      "gitBlob": "205bb2d91bd0989033129e1a9aaaf8271d7734b2",
+      "unchanged": true
+    },
+    {
+      "group": "incline--guard-only",
+      "path": "server/scripts/verify-incline-diagram-browser.js",
+      "gitBlob": "e699d4a82cbdbb99a2e32eb9e401580e9914bef4",
+      "unchanged": true
+    },
+    {
+      "group": "incline--render",
+      "path": "server/scripts/verify-incline-diagram-browser.js",
+      "gitBlob": "e699d4a82cbdbb99a2e32eb9e401580e9914bef4",
+      "unchanged": true
+    },
+    {
+      "group": "incline--competition",
+      "path": "server/scripts/verify-incline-diagram-browser.js",
+      "gitBlob": "e699d4a82cbdbb99a2e32eb9e401580e9914bef4",
+      "unchanged": true
+    },
+    {
+      "group": "incline--data",
+      "path": "server/scripts/verify-incline-diagram-browser.js",
+      "gitBlob": "e699d4a82cbdbb99a2e32eb9e401580e9914bef4",
+      "unchanged": true
+    },
+    {
+      "group": "question-bank",
+      "path": "server/scripts/verify-question-bank-browser.js",
+      "gitBlob": "ea1ba8047e73cfafb53dfdb64499756915a12142",
+      "unchanged": true
+    },
+    {
+      "group": "photosynthesis-intent",
+      "path": "server/scripts/verify-photosynthesis-routing-browser.js",
+      "gitBlob": "2f63f5fedf58357eea10d2568a6fcddb9e771998",
+      "unchanged": true
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "web/ai-tutor.js",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "f9207a092aada88d81c929bb12299f047b9d40c1",
+      "sha256": "8207057ec06b48863cfa07022867b43f57c93535da4c71135cc4bdb404cafe66",
+      "executedFileSHA256": "a5bc8893a619d729a2878157a7c6d2bfbec44d9dc53e7b389c2b4979646099b0"
+    },
+    {
+      "path": "web/index.html",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "28dc49c339793fec6920696940c0ff30c12be114",
+      "sha256": "c24b42c0e55ffeea33437d9c2e7e17c720a0e4e9795ce21b46bd2782a23f2fb6",
+      "executedFileSHA256": "30d05d191e1af8241e016962def15e9a3b697f56a38f772b662bcbcef1c79d6d"
+    },
+    {
+      "path": "web/app.js",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "c7dcecc6ac81a82c039b50debea7df355daf4bc0",
+      "sha256": "74c9a58b680e5a96789a0e3ccd1f44ed274657d30783a2136ce09b2b98a96b5f",
+      "executedFileSHA256": "ea7c33a11a2a9b68a70b7d32bcdf84d57ef214972e10e5e522d92e4be3bd3b6a"
+    },
+    {
+      "path": "web/joule-heating-core.js",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "7fbf3a62e4cfb73aa11bd1ddeac4fbf312ab3492",
+      "sha256": "0c512b222bca693e46a12c2f9cfc9567732c592e266c81532aaa8f6966dc3ea1",
+      "executedFileSHA256": "0c512b222bca693e46a12c2f9cfc9567732c592e266c81532aaa8f6966dc3ea1"
+    },
+    {
+      "path": "web/joule-heating-questions.js",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "a428dd756b481f579748a557d4a0d86ce1aac4c2",
+      "sha256": "f59ae8cf8e7d9e8e8f91ab2c0694e8643f506a9392920647d195f9aedc676f61",
+      "executedFileSHA256": "f59ae8cf8e7d9e8e8f91ab2c0694e8643f506a9392920647d195f9aedc676f61"
+    },
+    {
+      "path": "web/joule-heating.js",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "13d54f150591b4e6e97dc2b3a0f80d39ff413361",
+      "sha256": "3702b1d56b27dd8eaaf7b1079c7726616728170c5420f737c6751fa988186822",
+      "executedFileSHA256": "3702b1d56b27dd8eaaf7b1079c7726616728170c5420f737c6751fa988186822"
+    },
+    {
+      "path": "web/experiment-share.js",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "df0144272aa3fc5d7b8661323de634302024df24",
+      "sha256": "d7f82a7e75eb1cdba3248a54893101bbf7feed2eea16b46f69149a0e55e8657e",
+      "executedFileSHA256": "f85561dffea92d06e91b5e0064ac6744e01577285436d89c0cecf7747a8a7f5a"
+    },
+    {
+      "path": "server/scripts/verify-joule-context-browser.js",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "194d2221a4ac2b590db17a0f2581bad44e1d1a05",
+      "sha256": "bbdab390298473a53ce5d4d53cc5be2400b5a5cfa6080bc1efbdc4ffa8bd21f7",
+      "executedFileSHA256": "bbdab390298473a53ce5d4d53cc5be2400b5a5cfa6080bc1efbdc4ffa8bd21f7"
+    },
+    {
+      "path": "docs/joule-heating-v1/checks/verify-legacy-compat.cjs",
+      "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+      "gitBlob": "e8675fb2d90e8336fdb06b707e2948fa2f5361fc",
+      "sha256": "c318965db7977e0106dfbaebf1a4dd428d697a3a1148d32b564d39ca91f43d2b",
+      "executedFileSHA256": "c318965db7977e0106dfbaebf1a4dd428d697a3a1148d32b564d39ca91f43d2b"
+    }
+  ],
+  "backendTreeIdenticalToMaster": true,
+  "doNotInferRootCauseFromSignatureAlone": true
+}

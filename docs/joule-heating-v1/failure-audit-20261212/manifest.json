@@ -1,0 +1,156 @@
+{
+  "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+  "runtimeTree": "e9609eae745da5615e0f68efb8c1f1a4a3e5986f",
+  "baselineSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "finalCommitSHA": "Reported in PR/Issue after commit; this file cannot hash itself.",
+  "files": [
+    {
+      "path": "before-fix-reproduction.json",
+      "sha256": "8a024c28286ac3a3dd97a5f9cf3266c88b33241879b2a062c0af2f3e702dafd7",
+      "bytes": 33249,
+      "executedLocalSHA256": "3ec587adfb3f03e4ddb0d7545b7170ef09aa49c6abdeb183274e44dd83ea6660",
+      "executedLocalBytes": 33694
+    },
+    {
+      "path": "continuation-frontiers.json",
+      "sha256": "788ef3d1a16d575fefa9efbe09879d65adc6006ca4610f091e7df697d5e1b533",
+      "bytes": 679188,
+      "executedLocalSHA256": "033ddaf797c4b5f106eac909344f51a86c40bd5eac98684a15b039c670dd9fb9",
+      "executedLocalBytes": 688880
+    },
+    {
+      "path": "current-graph-reference-1366.png",
+      "sha256": "042e869edc68843378a3aeee186940c7c1b70bddff00a8519d168348072298b9",
+      "bytes": 78947,
+      "executedLocalSHA256": "042e869edc68843378a3aeee186940c7c1b70bddff00a8519d168348072298b9",
+      "executedLocalBytes": 78947
+    },
+    {
+      "path": "current-graph-reference-390.png",
+      "sha256": "95ce8f6dcf4169f534d4c68b98b5c49509e5cc8d82c887c9ff9a83434f47d4b6",
+      "bytes": 62128,
+      "executedLocalSHA256": "95ce8f6dcf4169f534d4c68b98b5c49509e5cc8d82c887c9ff9a83434f47d4b6",
+      "executedLocalBytes": 62128
+    },
+    {
+      "path": "failures.md",
+      "sha256": "1e5ba9c19f2ff55d8a39ef007ed5812580fdc0ff20e8bf3b77398945884127ea",
+      "bytes": 13815,
+      "executedLocalSHA256": "212ae5cc90121feba601535afa23e7f2b127c2a8a4e733d571a93fb167cdf709",
+      "executedLocalBytes": 13872
+    },
+    {
+      "path": "final-announcement-check.json",
+      "sha256": "b9ad5ab1e7b561324d054ffabdc30c4c5280f30ec0dd5b2f7c782451bd7856b1",
+      "bytes": 718,
+      "executedLocalSHA256": "156aa003846731facaef8a18ae4593dc157e650dabbc4f91895cefb82125cd65",
+      "executedLocalBytes": 734
+    },
+    {
+      "path": "history.json",
+      "sha256": "0597f3eccb5abf736ca277486de6e8e1df6da8c143e1a8c4f036108d03ebc734",
+      "bytes": 33198,
+      "executedLocalSHA256": "543881c8fe73cbdfd2a1952130f65f4c3dfa8a68fe2bd58dae98585b5367c732",
+      "executedLocalBytes": 34079
+    },
+    {
+      "path": "legacyBaseline.json",
+      "sha256": "ed2691097ded83278c788ffe61e365ca61aaeb6c3cc52ac7276657deaab76d11",
+      "bytes": 627614,
+      "executedLocalSHA256": "4333ca884d2b4b01a18a7e59053a62f56083a795e53b9ea1494c2f0413ab2aed",
+      "executedLocalBytes": 637979
+    },
+    {
+      "path": "legacyCandidate.json",
+      "sha256": "8e3a585084d694fa5db33c0041b1563f0af1e0ae4549c40051c89fb1c56e8c58",
+      "bytes": 627614,
+      "executedLocalSHA256": "e9c5d9d9ba8e7157de7924733919541f6b787b69ce297a2da6f6d5f1c937f213",
+      "executedLocalBytes": 637979
+    },
+    {
+      "path": "media.json",
+      "sha256": "e914d6e3596a4226223d9e575eef3344c57850054dba793c6bc118d16fe21bd1",
+      "bytes": 2135,
+      "executedLocalSHA256": "5ffc4c628c1f18787d2109b8d5d87e08573be61267ec639ee4bcbcd68f4c6f05",
+      "executedLocalBytes": 2197
+    },
+    {
+      "path": "pending-parameter-change-1366.png",
+      "sha256": "f5be124b380c8a23ca640cb513ddf9b95de61affd4f722dcfc832c80fcbecae1",
+      "bytes": 80324,
+      "executedLocalSHA256": "f5be124b380c8a23ca640cb513ddf9b95de61affd4f722dcfc832c80fcbecae1",
+      "executedLocalBytes": 80324
+    },
+    {
+      "path": "pending-parameter-change-390.png",
+      "sha256": "c4d2aa63fb35e8a87c63b0565890c0234e3058e55e8a568e0567f7e7b80ed421",
+      "bytes": 67350,
+      "executedLocalSHA256": "c4d2aa63fb35e8a87c63b0565890c0234e3058e55e8a568e0567f7e7b80ed421",
+      "executedLocalBytes": 67350
+    },
+    {
+      "path": "plans-and-routes.json",
+      "sha256": "f05e96ff2a513a8e37608449fbd02df8ffcf3e83e818363d8c6a365b51e8b7f1",
+      "bytes": 1700,
+      "executedLocalSHA256": "009cbd03ff6491cc863a9c738a0b336f3dbff85a21b37f04af6292987e2e3a9a",
+      "executedLocalBytes": 1757
+    },
+    {
+      "path": "positive-runs.json",
+      "sha256": "9d4a9608747f5dcb55c98e7366134e9cc807ed5f9e817b829dff98ff9fb8be3f",
+      "bytes": 186008,
+      "executedLocalSHA256": "3f7eed2d30301b7cc514942d5f21028883afa3a0e15f9f3271c1cada0069b706",
+      "executedLocalBytes": 188356
+    },
+    {
+      "path": "README.md",
+      "sha256": "9466b0d3be8f71094c885d4b2da7d7b88200f72816c15087ed57ca6acb3dcf08",
+      "bytes": 7031,
+      "executedLocalSHA256": "9466b0d3be8f71094c885d4b2da7d7b88200f72816c15087ed57ca6acb3dcf08",
+      "executedLocalBytes": 7031
+    },
+    {
+      "path": "regression-matrix.json",
+      "sha256": "a580187340bbb49931c0d0f88d9532c33f6490afb42e8a0913033751ec41cc49",
+      "bytes": 186790,
+      "executedLocalSHA256": "2cde575d14e03106957258752cc9f3d5cc2ecb2bd572f682053a9cfa35ea0c13",
+      "executedLocalBytes": 189262
+    },
+    {
+      "path": "rejected-question-keeps-gap-1366.png",
+      "sha256": "f40fdae7eb09b91fbb6977ca6acb05ffb5b21b0f3bab9010c72c0860534518f6",
+      "bytes": 69765,
+      "executedLocalSHA256": "f40fdae7eb09b91fbb6977ca6acb05ffb5b21b0f3bab9010c72c0860534518f6",
+      "executedLocalBytes": 69765
+    },
+    {
+      "path": "rejected-question-keeps-gap-390.png",
+      "sha256": "1e4596315a732b81cf1db9a0d8204366c5f91ccf372ac805ee47cf27590f5e88",
+      "bytes": 58467,
+      "executedLocalSHA256": "1e4596315a732b81cf1db9a0d8204366c5f91ccf372ac805ee47cf27590f5e88",
+      "executedLocalBytes": 58467
+    },
+    {
+      "path": "source-attribution.json",
+      "sha256": "933b04faf0ce3fb7deb4432a5706a6784854a406adb0c87f4bf84960c7c65bb9",
+      "bytes": 13757,
+      "executedLocalSHA256": "0f00695e2cd8a640d2762162537c1604cbd56b7db0291c2a66ff4c8ead83304b",
+      "executedLocalBytes": 14134
+    },
+    {
+      "path": "strict-fixture-variants.json",
+      "sha256": "8d77631bbbb8f7b04960740bfb3908ebe1fffb3790e8dc3f360afce674adf19c",
+      "bytes": 17683,
+      "executedLocalSHA256": "3e1b0873a1cbfdf7acc97a70f26b49e06187ef334d61dc2e360e665f7eec365f",
+      "executedLocalBytes": 17878
+    }
+  ],
+  "helper": {
+    "path": "docs/joule-heating-v1/checks/replay-legacy-current-ui.cjs",
+    "sha256": "677d6c3a5873bda8698476d4c455f01cfcc6fde468dca94411dfe3a0efb8c4af",
+    "executedLocalSHA256": "677d6c3a5873bda8698476d4c455f01cfcc6fde468dca94411dfe3a0efb8c4af"
+  },
+  "announcementSHA256": "da0659c49f03070640e43e5214e7a1121a1d75ebfe9b5e942e3db58aba016086",
+  "hashConvention": "sha256/bytes = Git repository bytes (LF); executedLocalSHA256/Bytes = actual local files (may be CRLF). Binary media is identical.",
+  "executedAnnouncementSHA256": "f0ab991916f1b88f939235123f22b3aaa62b5adebb947f3da6823d4864c228e4"
+}

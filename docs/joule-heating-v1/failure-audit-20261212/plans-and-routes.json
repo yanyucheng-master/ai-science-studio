@@ -1,0 +1,57 @@
+{
+  "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+  "snapshotRun": {
+    "sourceSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+    "mode": "plans",
+    "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+    "started": "2026-12-12T03:52:35.485Z",
+    "finished": "2026-12-12T03:54:55.577Z",
+    "exitCode": 1,
+    "timeout": false,
+    "tapSummary": []
+  },
+  "checked": 631,
+  "matchingStored": 630,
+  "mismatchIndices": [
+    267
+  ],
+  "notReached": 0,
+  "status": "FAIL; retained existing stored snapshot mismatch, not rewritten",
+  "routeAuditSourceSHA": "c179d2e63e294857895fcc7c2f1c02e8e83477a5",
+  "routeAuditBaselineSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "surface": [
+    "ok",
+    "kind",
+    "templateId",
+    "subject",
+    "localOnly"
+  ],
+  "routeCount": 631,
+  "changedIndices": [
+    37
+  ],
+  "changedPlans": [
+    {
+      "candidate": {
+        "index": 37,
+        "question": "一只电炉接在 220V 电路中，电阻为 44Ω，通电 10 分钟产生多少热量？",
+        "ok": true,
+        "kind": "extra",
+        "templateId": "jouleHeating",
+        "subject": "物理",
+        "localOnly": true,
+        "jouleOwned": true
+      },
+      "baseline": {
+        "index": 37,
+        "question": "一只电炉接在 220V 电路中，电阻为 44Ω，通电 10 分钟产生多少热量？",
+        "ok": false,
+        "templateId": "",
+        "subject": "物理",
+        "localOnly": false,
+        "jouleOwned": false
+      }
+    }
+  ],
+  "laterRuntimeChange": "Only Joule-scoped tutor reference/snapshot/cancellation; no planner or route changes after route audit."
+}

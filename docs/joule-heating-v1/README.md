@@ -14,3 +14,5 @@
 - 阶段一的[预览模型专项](checks/model.test.cjs)、[独立有理数手算](checks/hand-calculation.py)、[预览控件检查](checks/verify-preview.cjs)留作历史；正式入口证据使用[产品浏览器专项](../../server/scripts/verify-joule-heating-browser.js)和[正式模型/解析专项](../../server/test/joule-heating.test.js)。
 
 原电炉题文字保留，现由新本地模板计算，题库仅修改该题预期。教材精确版次/印次仍待可核对的版权信息；已实际核对2024审核封面及正文p120–124，未混用旧页码。早期预览记录保留其当时的完成边界。
+
+本轮后续：[2026-12-12：32组失败追查、3项导师修复与最终运行证据](failure-audit-20261212/README.md)。原32组失败不改计通过；焦耳当前图追问、改参取消待答、缺题主动追问已在受检上下文内补齐。
