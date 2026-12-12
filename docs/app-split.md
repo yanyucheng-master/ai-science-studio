@@ -11,6 +11,7 @@
 | `app-format.js` | 数值与公式的显示格式：`smartNumber`、`exactPlaces`、`exactNumber`、`formatNumber`、`clamp`、`fractionHtml` 等 14 个函数 | 2026-12-13 |
 | `app-question-checks.js` | 题目条件解析：题目文字规范化与数值提取（`normalizeQuestionText`、`firstNumberByPatterns`）、条件核验入口 `questionGuard`、专用模板严格条件检查 `QUESTION_SPECS` 与 `*StrictCheck`、按题目判断学科 `detectSubjectStrict` / `detectSubject`。各专用实验自己的解析器仍在 `app.js` | 2026-12-13 |
 | `app-template-dispatch.js` | 通用模板调度：模板登记表 `GENERIC_TEMPLATES` / `EXTRA_PHYSICS_TEMPLATES`、当前学科的当前通用模板（`activeGenericTemplate` 等）、通用模板的识别 / 解析 / 内容生成，以及本地方案规划 `planLocalExperiment`、`planStandardExperiment`、`planFitsQuestion`、`mappedPlanFitsOriginal` | 2026-12-13 |
+| `app-favorites.js` | 收藏：存储键与上限、旧版默认收藏清理、本机读写、当前实验的收藏记录、收藏列表与收藏按钮。`let favoriteRecords = loadFavoriteRecords();` 和事件绑定留在 `app.js` 原位 | 2026-12-13 |
 
 ## 加载规则（继续拆分时必须遵守）
 
