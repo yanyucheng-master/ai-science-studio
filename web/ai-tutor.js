@@ -2454,12 +2454,23 @@
     controller.abort("user");
   }
 
+  function isJouleComparisonContext(context) {
+    return context?.mode === "question" && context.subject === "物理" && !context.templateId &&
+      Boolean(text(context.deterministicResult?.metrics) && text(context.deterministicResult?.resultText)) &&
+      Boolean(window.MasterLabJouleQuestions?.plan(context.originalQuestion)?.ok);
+  }
+
   function contextScope(context) {
     if (!context || typeof context !== "object") return "";
     const parameters = Object.entries(context.parameters || {}).sort(([a], [b]) => a.localeCompare(b));
     // Animation time and teaching step changes do not change the problem.
-    return JSON.stringify([context.mode, context.subject, context.templateId,
-      text(context.originalQuestion), parameters]);
+    const scope = [context.mode, context.subject, context.templateId, text(context.originalQuestion), parameters];
+    // Local Joule comparisons use the existing question protocol (no parameter
+    // keys). Their deterministic snapshot still distinguishes pending answers.
+    if (isJouleComparisonContext(context)) scope.push([
+      text(context.deterministicResult?.metrics), text(context.deterministicResult?.resultText)
+    ]);
+    return JSON.stringify(scope);
   }
 
   function resetConversation(statusMessage = "对话已清空，可以从当前题目重新开始") {
@@ -2490,13 +2501,16 @@
     const previousScope = contextScope(state.context);
     const nextScope = contextScope(next);
     if (previousScope && previousScope !== nextScope) {
-      const parameterChange = options.reason === "parameters" && next.mode === "experiment" &&
-        state.context.mode === "experiment" && next.subject === state.context.subject && next.templateId === state.context.templateId;
+      const jouleComparison = options.reason === "parameters" && isJouleComparisonContext(next) &&
+        isJouleComparisonContext(state.context) && next.originalQuestion === state.context.originalQuestion;
+      const parameterChange = jouleComparison || (options.reason === "parameters" && next.mode === "experiment" &&
+        state.context.mode === "experiment" && next.subject === state.context.subject && next.templateId === state.context.templateId);
       if (parameterChange) {
         const previous = state.context;
         cancelConversationRequest();
         state.context = next;
-        if (state.messages.length) addContextChange(previous, next);
+        if (state.messages.length) addContextChange(previous, next, jouleComparison
+          ? "当前比较：" + text(next.deterministicResult?.metrics) : "");
         renderQuotes();
         elements.status.textContent = "参数已更新，旧回答保留；下一问使用新条件";
       } else {
@@ -3438,7 +3452,9 @@
     const parameters = Object.entries(context?.parameters || {})
       .map(([key, value]) => `${PARAMETER_NAMES[key] || key} ${value}`).join("；");
     return [context?.originalQuestion ? `题目：${context.originalQuestion}` : "",
-      parameters ? `参数：${parameters}` : ""].filter(Boolean).join("\n");
+      parameters ? `参数：${parameters}` : "",
+      isJouleComparisonContext(context) ? `当前比较：${text(context.deterministicResult?.metrics)}\n程序结果：${text(context.deterministicResult?.resultText)}` : ""
+    ].filter(Boolean).join("\n");
   }
 
   // Plain text for copying: paragraphs, numbered steps and LaTeX kept readable.
@@ -3649,6 +3665,8 @@
     if (/^(?:换(?:一|个|道)?题|下一题|新题|另(?:一|有)道题)/.test(message)) return false;
     // A complete set of givens beats a reference embedded in a later sub-question.
     if (/^(?:已知|一个|一辆|一只|一份|某|关于|长方形|矩形|如图|设[点函数实数]|在.{1,20}中[，,])/.test(message)) return false;
+    if (state.followHost && isJouleComparisonContext(state.context) &&
+        /^(?:请|请帮我|帮我)?(?:解释|说明|分析)(?:一下)?(?:当前|现在)(?:图中|图里|图|实验|这组比较)(?:的)?(?:保持量|控制量|变化量|比较条件|电流|电压|电阻|通电时间|时间|热量|计算结果|结果|关系)(?:[、，和与及](?:保持量|控制量|变化量|比较条件|电流|电压|电阻|通电时间|时间|热量|计算结果|结果|关系))*[。！？?！]?$/.test(message.replace(/\s+/g, ""))) return true;
     if (/^(?:如果把|若把|若改|如果改|改为|取此时|请?再|能否再|请?(?:解释|说明)?(?:这|那|上|前|第)[一二三四五六七八九十\d步题问]|为[什何]|怎么得到|怎么算出来|这里|它|因此呢|所以呢|然后呢|继续|不懂|没看懂)/.test(message)) return true;
     if (/本题|这题|这道题|上(?:一|道|次|面)|刚才|原题|该(?:点|题|图)|刚刚|这一步|这两|补充条件|请用另|换.{0,3}(?:方法|说法)|重新(?:画|解|算)|我(?:认为|觉得|算得)|(?:改成|改为)|单独解释/.test(message)) return true;
     if (/^(?:请|帮我|给我|能否|可以|只|完整|用文字|按步骤|详细|直接|再|继续|画出|画|绘制|算出|给出|讲解|解释|检[查验]|解答|说说|做|回答|步骤|提示|答案|示意图|受力图|[，。！？\s])+$/.test(message)) return true;
