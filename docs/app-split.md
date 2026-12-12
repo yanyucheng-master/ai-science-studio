@@ -8,6 +8,7 @@
 
 | 文件 | 内容 | 拆出时间 |
 |---|---|---|
+| `app-format.js` | 数值与公式的显示格式：`smartNumber`、`exactPlaces`、`exactNumber`、`formatNumber`、`clamp`、`fractionHtml` 等 14 个函数 | 2026-12-13 |
 
 ## 加载规则（继续拆分时必须遵守）
 

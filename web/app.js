@@ -1,23 +1,6 @@
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-function fractionHtml(numerator, denominator) {
-  return `<span class="vfrac"><span class="vfrac-num">${numerator}</span><span class="vfrac-den">${denominator}</span></span>`;
-}
-
-function verticalizeFormulaHtml(value) {
-  return window.ScienceFormula.html(value);
-}
-
-function setFormulaHtml(element, html) {
-  if (!element) return;
-  window.ScienceFormula.setHtml(element, html);
-}
-
-function observeFormulaContainer(element) {
-  return window.ScienceFormula.observe(element);
-}
-
 // 参数说明只保留条件、范围或含义；以“调整”开头的说明只是复述参数名，不再显示（2026-12-06）
 function parameterNote(param) {
   const text = String(param?.desc ?? "").trim();
@@ -1315,42 +1298,6 @@ function restoreSubjectSnapshot(subject) {
     syncMathContent(state.p1, state.mathModel);
   }
   return true;
-}
-
-// 能用 maxPlaces 位以内小数精确写出的数返回小数位数（31.25 → 2），除不尽的返回 null
-function exactPlaces(value, maxPlaces = 4) {
-  const number = Number(value);
-  if (!Number.isFinite(number)) return null;
-  for (let places = 0; places <= maxPlaces; places += 1) {
-    if (Math.abs(number - Number(number.toFixed(places))) <= 1e-9 * Math.max(1, Math.abs(number))) return places;
-  }
-  return null;
-}
-
-// 结果被近似时写“≈ / 约”，能精确写出时写“=”
-function eqSign(value, maxPlaces = 4) {
-  return exactPlaces(value, maxPlaces) === null ? "≈" : "=";
-}
-
-function aboutText(value, maxPlaces = 4) {
-  return exactPlaces(value, maxPlaces) === null ? "约 " : "";
-}
-
-// 显示数值：能精确写出的（≤3 位小数，如 31.25、0.125）不四舍五入；除不尽的保留 decimals 位
-function smartNumber(value, decimals = 1) {
-  const number = Number(value);
-  const places = exactPlaces(number, 4);
-  const digits = places !== null && places > decimals ? places : decimals;
-  const rounded = Number(number.toFixed(digits));
-  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(digits);
-}
-
-function plainNumber(value, decimals = 2) {
-  return String(Number(smartNumber(value, decimals)));
-}
-
-function clamp(value, min = 0, max = 1) {
-  return Math.max(min, Math.min(max, value));
 }
 
 function linearDragKBounds(mass = state.brakeMass || 1000) {
@@ -4667,13 +4614,6 @@ function questionGuard() {
   return window.MasterLabQuestionGuard || null;
 }
 
-// 精确显示题目给出的数值（最多 4 位小数），避免 12.25 被显示成 12.3
-function exactNumber(value, maxDecimals = 4) {
-  const number = Number(value);
-  if (!Number.isFinite(number)) return "--";
-  return String(Number(number.toFixed(maxDecimals)));
-}
-
 const QUESTION_SPECS = {
   brake: {
     name: "刹车",
@@ -5200,10 +5140,6 @@ function valuesAt(time) {
   return { progress, metrics: [currentCellOrganelles().length, currentCellAngle(), t] };
 }
 
-function formatNumber(value) {
-  return Number(value).toFixed(1);
-}
-
 function formatMetricValue(value, index) {
   if (typeof value === "string") return value;
   const generic = activeGenericTemplate();
@@ -5721,11 +5657,6 @@ function renderTemplateGraph(content = buildGenericContent()) {
   pruneMathTickLabels(svg, ".math-point, .math-point-label, .math-function-label, .math-guide-label, .math-line-label");
   svg.setAttribute("aria-label", spec.ariaLabel || "函数图像");
   setMathStageLabel(spec.badge?.title || "", spec.badge?.value || "");
-}
-
-function formatTime(seconds) {
-  const rounded = Math.max(0, Math.round(seconds));
-  return `${String(Math.floor(rounded / 60)).padStart(2, "0")}:${String(rounded % 60).padStart(2, "0")}`;
 }
 
 function formatTimelineTime(seconds) {
@@ -6685,12 +6616,6 @@ function scheduleAutoDemo() {
     state.autoDemoStarted = true;
     $("#generateButton")?.click();
   }, 3000);
-}
-
-function decimalPlaces(value) {
-  const text = String(Number(value));
-  if (/e-/i.test(text)) return Number(text.split(/e-/i)[1]) || 0;
-  return text.includes(".") ? text.split(".")[1].length : 0;
 }
 
 // 滑块步长要能精确表示题目给出的数值，否则浏览器会把 12.5 吸附成 13，实验就和题目不一致了
