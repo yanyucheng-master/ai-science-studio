@@ -1,0 +1,28 @@
+{
+  "note": "This record existed only on an unpublished Draft feature branch, not on master. Its exact content and ID remain here and in Git history; public archivedAnnouncements is reserved for records known on the release baseline.",
+  "originalDraft": {
+    "id": "20261211-joule-preview",
+    "revision": 8,
+    "date": "2026-12-11",
+    "title": "焦耳定律：本地实验与控制变量比较（待审）",
+    "summary": "焦耳定律已接入初中物理入口，可作预测、比较两组装置，并由题给条件计算指定电阻的热量。原电炉题由本地程序计算，当前版本待验收，尚未发布。",
+    "details": [
+      "两组空气膨胀装置分别保持电流与时间、保持电阻与时间，液面高度差只作定性比较，不反推焦耳数或温度。",
+      "计算区分固定电流与固定电压，明确分钟换秒；原题文字保留，比较后可重置回原题条件。",
+      "收藏与分享保存原题及当次比较参数、时间和固定约束，导师上下文区分原题与当前结果；缺条件或不支持的热量题先在本地澄清。",
+      "装置采用自然高度布局，手机上可完整查看；解析核对前置问句、分隔符、数量角色和联合所问，并在数值转换前校验精度；背景里的热量词不代替实际所问。",
+      "修正收藏载入后换题的比较残留；待载入比较只用于当次生成，不会意外应用到以后同题。"
+    ]
+  },
+  "masterOriginal": {
+    "id": "20261211-gateway-unification",
+    "revision": 1,
+    "date": "2026-12-11",
+    "title": "内部维护：AI 网关源码并入主分支",
+    "summary": "公益 AI 网关的源码并入主分支，此后网页和 AI 网关从同一份源码维护。问答、拍照识题和鸿蒙版的使用方式不变。",
+    "details": [
+      "AI 网关用合并后的源码重新部署，网关自身的代码与 12 月 8 日上线的版本相同。",
+      "网页本次没有改动。"
+    ]
+  }
+}

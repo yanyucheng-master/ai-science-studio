@@ -1,0 +1,62 @@
+[
+  {
+    "path": "current-graph-reference-1366.png",
+    "sha256": "042e869edc68843378a3aeee186940c7c1b70bddff00a8519d168348072298b9",
+    "dimensions": [
+      930,
+      718
+    ],
+    "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+    "content": "Local simulated tutor answer and actual normal-button UI; not real AI quality evidence."
+  },
+  {
+    "path": "current-graph-reference-390.png",
+    "sha256": "95ce8f6dcf4169f534d4c68b98b5c49509e5cc8d82c887c9ff9a83434f47d4b6",
+    "dimensions": [
+      366,
+      739
+    ],
+    "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+    "content": "Local simulated tutor answer and actual normal-button UI; not real AI quality evidence."
+  },
+  {
+    "path": "pending-parameter-change-1366.png",
+    "sha256": "f5be124b380c8a23ca640cb513ddf9b95de61affd4f722dcfc832c80fcbecae1",
+    "dimensions": [
+      930,
+      721
+    ],
+    "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+    "content": "Local simulated tutor answer and actual normal-button UI; not real AI quality evidence."
+  },
+  {
+    "path": "pending-parameter-change-390.png",
+    "sha256": "c4d2aa63fb35e8a87c63b0565890c0234e3058e55e8a568e0567f7e7b80ed421",
+    "dimensions": [
+      366,
+      739
+    ],
+    "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+    "content": "Local simulated tutor answer and actual normal-button UI; not real AI quality evidence."
+  },
+  {
+    "path": "rejected-question-keeps-gap-1366.png",
+    "sha256": "f40fdae7eb09b91fbb6977ca6acb05ffb5b21b0f3bab9010c72c0860534518f6",
+    "dimensions": [
+      930,
+      674
+    ],
+    "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+    "content": "Local simulated tutor answer and actual normal-button UI; not real AI quality evidence."
+  },
+  {
+    "path": "rejected-question-keeps-gap-390.png",
+    "sha256": "1e4596315a732b81cf1db9a0d8204366c5f91ccf372ac805ee47cf27590f5e88",
+    "dimensions": [
+      390,
+      1000
+    ],
+    "runtimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+    "content": "Local simulated tutor answer and actual normal-button UI; not real AI quality evidence."
+  }
+]

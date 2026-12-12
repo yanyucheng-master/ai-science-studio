@@ -1,0 +1,26 @@
+{
+  "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "baselineSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "total": 631,
+  "questionTextAndOrderIdentical": true,
+  "changedEntryIndices": [
+    37
+  ],
+  "oldEntry": {
+    "q": "一只电炉接在 220V 电路中，电阻为 44Ω，通电 10 分钟产生多少热量？",
+    "expect": "ai",
+    "note": "电热"
+  },
+  "newEntry": {
+    "q": "一只电炉接在 220V 电路中，电阻为 44Ω，通电 10 分钟产生多少热量？",
+    "expect": "local",
+    "kind": "extra",
+    "templateId": "jouleHeating",
+    "show": [
+      "660000 J",
+      "5 A",
+      "600s"
+    ],
+    "note": "焦耳定律；5A、600s、660000J"
+  }
+}

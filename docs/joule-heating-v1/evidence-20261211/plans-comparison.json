@@ -1,0 +1,44 @@
+{
+  "candidateRun": {
+    "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76",
+    "mode": "plans",
+    "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+    "started": "2026-12-11T02:52:11.623Z",
+    "finished": "2026-12-11T02:53:44.320Z",
+    "exitCode": 1,
+    "timeout": false,
+    "tapSummary": []
+  },
+  "cleanMasterRunReused": {
+    "sourceSHA": "148a92c6cca6ebcd56748a60a16aeaa3f811d617",
+    "mode": "plans",
+    "command": "node scripts/snapshot-local-plans.js --out <local snapshot> (same check:plans script; npm CLI unavailable)",
+    "started": "2026-12-11T02:18:22.919Z",
+    "finished": "2026-12-11T02:20:02.718Z",
+    "exitCode": 1,
+    "timeout": false,
+    "tapSummary": []
+  },
+  "candidateEqualsCleanMaster": true,
+  "total": 631,
+  "local": 297,
+  "nonLocal": 334,
+  "completedComparison": 631,
+  "matchingStoredItems": 630,
+  "mismatchingStoredItems": 1,
+  "unreached": 0,
+  "differences": [
+    {
+      "index": 267,
+      "question": "解方程组 0.5x + y = 2，x − y = 1。",
+      "planHash": "ebb0d4d4eb430f4e",
+      "storedPlanHash": "ebb0d4d4eb430f4e",
+      "textHash": "94a491f04b14ec25",
+      "storedTextHash": "9218c1d5e5978d75"
+    }
+  ],
+  "storedSnapshotSHA256": "8aeba7ad2ec0899b521499fc7f83eb7a8c196f13d5b496dd4c5e9f05b0ec800f",
+  "candidateSnapshotSHA256": "5f5f81039a6a3fb85b3c7c826d18b344cdfb5c7e406a53b2fc63cd623b12b248",
+  "masterSnapshotSHA256": "5f5f81039a6a3fb85b3c7c826d18b344cdfb5c7e406a53b2fc63cd623b12b248",
+  "note": "Same-day clean master run at exactly 148a92c reused; candidate snapshot equality checked in full. Original check:plans script, including its retry, still exits 1. No --write and no assertion weakening."
+}

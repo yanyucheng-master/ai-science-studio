@@ -1,0 +1,62 @@
+{
+  "change": {
+    "stagedAnnouncementExitCode": 0,
+    "diffCheckExitCode": 0,
+    "description": "Only experiment-icons cache query and announcement revision/detail; runtime JS/CSS/test data unchanged",
+    "sourceSHA": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+    "tree": "3a9cd698f79b0c37fe3f1a3ead3b01a864324456",
+    "changedPaths": [
+      "web/announcements.json",
+      "web/index.html"
+    ]
+  },
+  "node": {
+    "sourceSHA": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+    "mode": "node",
+    "command": "node --test",
+    "started": "2026-12-11T13:43:04.245Z",
+    "finished": "2026-12-11T13:43:05.962Z",
+    "exitCode": 0,
+    "timeout": false,
+    "tapSummary": [
+      "ℹ tests 1462",
+      "ℹ suites 0",
+      "ℹ pass 1462",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 1657.7552"
+    ]
+  },
+  "announcements": {
+    "sourceSHA": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+    "command": "node scripts/verify-announcements-browser.js",
+    "channel": "msedge",
+    "started": "2026-12-11T13:43:34.804Z",
+    "finished": "2026-12-11T13:43:39.456Z",
+    "exitCode": 0,
+    "timeout": false
+  },
+  "jouleEdge": {
+    "sourceSHA": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+    "command": "node scripts/verify-joule-heating-browser.js",
+    "channel": "msedge",
+    "started": "2026-12-11T13:43:09.345Z",
+    "finished": "2026-12-11T13:43:44.144Z",
+    "exitCode": 0,
+    "timeout": false
+  },
+  "jouleChromium": {
+    "sourceSHA": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+    "command": "node scripts/verify-joule-heating-browser.js",
+    "channel": "chromium",
+    "started": "2026-12-11T13:43:22.206Z",
+    "finished": "2026-12-11T13:43:56.676Z",
+    "exitCode": 0,
+    "timeout": false
+  },
+  "fullRegressionSourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "screenshotSourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "note": "Only experiment-icons cache query and corresponding announcement metadata changed. No Javascript, CSS, parser, model or test data changed. Corresponding Node, menu/state and announcement checks rerun; earlier full41 and screenshots retained at their actual sourceSHA."
+}

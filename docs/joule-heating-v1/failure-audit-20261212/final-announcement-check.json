@@ -1,0 +1,16 @@
+{
+  "run": {
+    "sourceSHA": "007464a+staged-announcement-r4",
+    "command": "node scripts/verify-announcements-browser.js",
+    "channel": "msedge",
+    "started": "2026-12-12T04:14:03.350Z",
+    "finished": "2026-12-12T04:14:07.565Z",
+    "exitCode": 0,
+    "timeout": false
+  },
+  "parentRuntimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+  "announcementId": "20261212-joule-context-audit",
+  "revision": 4,
+  "executedAnnouncementSHA256": "f0ab991916f1b88f939235123f22b3aaa62b5adebb947f3da6823d4864c228e4",
+  "scope": "Exact final JSON plus evidence/helper-only changes. No production JS/CSS changed after final full run. Git staged/committed guards executed separately; final head reported externally."
+}

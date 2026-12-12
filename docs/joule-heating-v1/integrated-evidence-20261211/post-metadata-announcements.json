@@ -1,0 +1,9 @@
+{
+  "sourceSHA": "22f43a1401bdad57bd86331fe96bfa29ffdabd89",
+  "command": "node scripts/verify-announcements-browser.js",
+  "channel": "msedge",
+  "started": "2026-12-11T12:50:05.146Z",
+  "finished": "2026-12-11T12:50:12.402Z",
+  "exitCode": 0,
+  "timeout": false
+}

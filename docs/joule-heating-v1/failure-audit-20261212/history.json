@@ -1,0 +1,881 @@
+{
+  "originalDeliveredSHA": "c179d2e63e294857895fcc7c2f1c02e8e83477a5",
+  "firstFixSHA": "9e88aa369a92ebb48204e8b5fe1abadb7532a5dc",
+  "mockEvidenceAndCompatSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+  "finalRuntimeSHA": "007464a725368f715c62ca1bd6f3f7ed3d54c5ba",
+  "earlierFullRun": {
+    "candidate": {
+      "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+      "totalGroups": 42,
+      "runs": [
+        {
+          "id": "ai-quality",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-ai-quality-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:28:49.366Z",
+          "finished": "2026-12-12T03:29:15.373Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "acceptance-fixes",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-acceptance-fixes-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:28:49.362Z",
+          "finished": "2026-12-12T03:29:27.274Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "announcements",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-announcements-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:27.363Z",
+          "finished": "2026-12-12T03:29:34.679Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "animation",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-animation-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:15.457Z",
+          "finished": "2026-12-12T03:29:45.456Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "chemistry",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-chemistry-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:34.761Z",
+          "finished": "2026-12-12T03:30:00.464Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "chemistry-equilibria",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-chemistry-equilibria-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:45.541Z",
+          "finished": "2026-12-12T03:30:22.710Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "custom-models",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-custom-models-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:30:00.575Z",
+          "finished": "2026-12-12T03:30:36.014Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "formula",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-formula-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:30:36.144Z",
+          "finished": "2026-12-12T03:31:11.606Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "experiment-layout",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-experiment-layout-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:30:22.822Z",
+          "finished": "2026-12-12T03:31:47.719Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "genetics-context",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-genetics-context-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:31:47.830Z",
+          "finished": "2026-12-12T03:32:21.059Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "genetics-semantics",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-genetics-semantics-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:32:21.164Z",
+          "finished": "2026-12-12T03:32:54.899Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "incline-diagram",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-incline-diagram-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:32:54.962Z",
+          "finished": "2026-12-12T03:33:01.986Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "genetics",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-genetics-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:31:11.719Z",
+          "finished": "2026-12-12T03:33:10.749Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "instant-routing",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-instant-routing-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:10.816Z",
+          "finished": "2026-12-12T03:33:17.649Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "instant",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-instant-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:02.048Z",
+          "finished": "2026-12-12T03:33:29.358Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "leaf-disks",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-leaf-disks-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:29.426Z",
+          "finished": "2026-12-12T03:33:32.761Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "math-experiments",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-math-experiments-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:32.829Z",
+          "finished": "2026-12-12T03:33:35.991Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "mendel",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-mendel-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:36.066Z",
+          "finished": "2026-12-12T03:33:38.978Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "joule-context",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-joule-context-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:17.739Z",
+          "finished": "2026-12-12T03:33:43.817Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-photosynthesis-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:43.870Z",
+          "finished": "2026-12-12T03:33:46.863Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-integration",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-photosynthesis-integration-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:46.917Z",
+          "finished": "2026-12-12T03:33:49.673Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-learning",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-photosynthesis-learning-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:49.723Z",
+          "finished": "2026-12-12T03:33:52.491Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "microscope",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-microscope-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:39.046Z",
+          "finished": "2026-12-12T03:34:12.021Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-review",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-photosynthesis-review-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:52.543Z",
+          "finished": "2026-12-12T03:34:44.260Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-separators",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-photosynthesis-separators-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:34:44.312Z",
+          "finished": "2026-12-12T03:35:17.045Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-routing",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-photosynthesis-routing-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:34:12.085Z",
+          "finished": "2026-12-12T03:35:34.227Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "population-background",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-population-background-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:35:17.100Z",
+          "finished": "2026-12-12T03:35:51.750Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "population",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-population-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:35:34.286Z",
+          "finished": "2026-12-12T03:36:07.072Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "share",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-share-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:36:07.149Z",
+          "finished": "2026-12-12T03:37:25.320Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "tutor",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-tutor-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:37:25.401Z",
+          "finished": "2026-12-12T03:37:43.708Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "tutor-diagram",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-tutor-diagram-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:37:43.797Z",
+          "finished": "2026-12-12T03:38:02.218Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "tutor-presentation",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-tutor-presentation-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:38:02.305Z",
+          "finished": "2026-12-12T03:38:22.638Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "ui-interactions",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-ui-interactions-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:38:22.714Z",
+          "finished": "2026-12-12T03:39:17.783Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "unit-circle",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-unit-circle-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:39:17.862Z",
+          "finished": "2026-12-12T03:39:20.752Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "week1",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-week1-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:39:20.825Z",
+          "finished": "2026-12-12T03:39:55.501Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "week2",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-week2-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:39:55.563Z",
+          "finished": "2026-12-12T03:40:29.833Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "incline--guard-only",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-incline-diagram-browser.js --guard-only",
+          "channel": "msedge",
+          "started": "2026-12-12T03:40:29.956Z",
+          "finished": "2026-12-12T03:40:39.371Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "incline--render",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-incline-diagram-browser.js --render",
+          "channel": "msedge",
+          "started": "2026-12-12T03:40:39.500Z",
+          "finished": "2026-12-12T03:40:51.790Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "incline--competition",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-incline-diagram-browser.js --competition",
+          "channel": "msedge",
+          "started": "2026-12-12T03:40:51.887Z",
+          "finished": "2026-12-12T03:41:09.298Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "incline--data",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-incline-diagram-browser.js --data",
+          "channel": "msedge",
+          "started": "2026-12-12T03:41:09.363Z",
+          "finished": "2026-12-12T03:41:32.295Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-intent",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-photosynthesis-routing-browser.js --intent",
+          "channel": "msedge",
+          "started": "2026-12-12T03:41:32.351Z",
+          "finished": "2026-12-12T03:43:01.659Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "question-bank",
+          "sourceSHA": "387b1689d470c2a6d94604a8abdf8668a0d364d3",
+          "command": "node scripts/verify-question-bank-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:35:51.806Z",
+          "finished": "2026-12-12T03:43:04.859Z",
+          "exitCode": 0,
+          "timeout": false,
+          "outerDeadlineMs": 1800000
+        }
+      ],
+      "started": "2026-12-12T03:28:49.204Z",
+      "finished": "2026-12-12T03:43:04.866Z"
+    },
+    "baseline": {
+      "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+      "totalGroups": 41,
+      "runs": [
+        {
+          "id": "ai-quality",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-ai-quality-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:28:49.110Z",
+          "finished": "2026-12-12T03:29:14.887Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "acceptance-fixes",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-acceptance-fixes-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:28:49.107Z",
+          "finished": "2026-12-12T03:29:26.716Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "announcements",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-announcements-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:26.812Z",
+          "finished": "2026-12-12T03:29:33.913Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "animation",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-animation-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:14.961Z",
+          "finished": "2026-12-12T03:29:45.050Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "chemistry",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-chemistry-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:34.038Z",
+          "finished": "2026-12-12T03:29:59.755Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "chemistry-equilibria",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-chemistry-equilibria-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:45.138Z",
+          "finished": "2026-12-12T03:30:21.417Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "custom-models",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-custom-models-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:29:59.815Z",
+          "finished": "2026-12-12T03:30:35.274Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "formula",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-formula-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:30:35.376Z",
+          "finished": "2026-12-12T03:31:10.678Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "experiment-layout",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-experiment-layout-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:30:21.495Z",
+          "finished": "2026-12-12T03:31:46.542Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "genetics-context",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-genetics-context-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:31:46.605Z",
+          "finished": "2026-12-12T03:32:19.758Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "genetics-semantics",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-genetics-semantics-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:32:19.837Z",
+          "finished": "2026-12-12T03:32:53.540Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "incline-diagram",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-incline-diagram-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:32:53.593Z",
+          "finished": "2026-12-12T03:33:00.105Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "genetics",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-genetics-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:31:10.768Z",
+          "finished": "2026-12-12T03:33:09.594Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "instant-routing",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-instant-routing-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:09.652Z",
+          "finished": "2026-12-12T03:33:15.969Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "leaf-disks",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-leaf-disks-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:16.056Z",
+          "finished": "2026-12-12T03:33:19.923Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "math-experiments",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-math-experiments-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:20.001Z",
+          "finished": "2026-12-12T03:33:23.464Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "mendel",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-mendel-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:23.537Z",
+          "finished": "2026-12-12T03:33:26.066Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "instant",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-instant-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:00.172Z",
+          "finished": "2026-12-12T03:33:27.847Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-photosynthesis-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:27.907Z",
+          "finished": "2026-12-12T03:33:31.224Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-integration",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-photosynthesis-integration-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:31.295Z",
+          "finished": "2026-12-12T03:33:34.497Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-learning",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-photosynthesis-learning-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:34.554Z",
+          "finished": "2026-12-12T03:33:37.204Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "microscope",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-microscope-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:26.134Z",
+          "finished": "2026-12-12T03:33:58.930Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-review",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-photosynthesis-review-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:37.298Z",
+          "finished": "2026-12-12T03:34:29.664Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-separators",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-photosynthesis-separators-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:34:29.717Z",
+          "finished": "2026-12-12T03:35:02.524Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "photosynthesis-routing",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-photosynthesis-routing-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:33:58.983Z",
+          "finished": "2026-12-12T03:35:21.206Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "population-background",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-population-background-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:35:02.575Z",
+          "finished": "2026-12-12T03:35:37.226Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "population",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-population-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:35:21.269Z",
+          "finished": "2026-12-12T03:35:54.076Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "share",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-share-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:35:54.129Z",
+          "finished": "2026-12-12T03:37:11.443Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "tutor",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-tutor-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:37:11.503Z",
+          "finished": "2026-12-12T03:37:27.694Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "tutor-diagram",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-tutor-diagram-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:37:27.755Z",
+          "finished": "2026-12-12T03:37:44.507Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "tutor-presentation",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-tutor-presentation-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:37:44.615Z",
+          "finished": "2026-12-12T03:38:06.473Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "ui-interactions",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-ui-interactions-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:38:06.551Z",
+          "finished": "2026-12-12T03:39:03.001Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "unit-circle",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-unit-circle-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:39:03.065Z",
+          "finished": "2026-12-12T03:39:05.891Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "week1",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-week1-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:39:05.945Z",
+          "finished": "2026-12-12T03:39:40.563Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "week2",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-week2-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:39:40.620Z",
+          "finished": "2026-12-12T03:40:15.025Z",
+          "exitCode": 1,
+          "timeout": false
+        },
+        {
+          "id": "incline--guard-only",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-incline-diagram-browser.js --guard-only",
+          "channel": "msedge",
+          "started": "2026-12-12T03:40:15.079Z",
+          "finished": "2026-12-12T03:40:20.264Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "incline--render",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-incline-diagram-browser.js --render",
+          "channel": "msedge",
+          "started": "2026-12-12T03:40:20.325Z",
+          "finished": "2026-12-12T03:40:32.402Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "incline--competition",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-incline-diagram-browser.js --competition",
+          "channel": "msedge",
+          "started": "2026-12-12T03:40:32.478Z",
+          "finished": "2026-12-12T03:40:53.535Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "incline--data",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-incline-diagram-browser.js --data",
+          "channel": "msedge",
+          "started": "2026-12-12T03:40:53.630Z",
+          "finished": "2026-12-12T03:41:19.768Z",
+          "exitCode": 0,
+          "timeout": false
+        },
+        {
+          "id": "question-bank",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-question-bank-browser.js",
+          "channel": "msedge",
+          "started": "2026-12-12T03:35:37.285Z",
+          "finished": "2026-12-12T03:42:49.426Z",
+          "exitCode": 0,
+          "timeout": false,
+          "outerDeadlineMs": 1800000
+        },
+        {
+          "id": "photosynthesis-intent",
+          "sourceSHA": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+          "command": "node scripts/verify-photosynthesis-routing-browser.js --intent",
+          "channel": "msedge",
+          "started": "2026-12-12T03:41:19.847Z",
+          "finished": "2026-12-12T03:42:49.457Z",
+          "exitCode": 1,
+          "timeout": false
+        }
+      ],
+      "started": "2026-12-12T03:28:49.057Z",
+      "finished": "2026-12-12T03:42:49.465Z"
+    },
+    "countedAsFinalCandidate": false
+  },
+  "diagnosticContinuation": "All 32 groups per side; catches assertions only for investigation. Never counted as acceptance.",
+  "toolCorrections": [
+    {
+      "tool": "legacy compat v1",
+      "result": "52 failures caused by applying Joule reset/original rule to historical templates; not product regressions"
+    },
+    {
+      "tool": "legacy compat v2",
+      "result": "102 ReferenceErrors: helper accessed currentShareTemplateId inside IIFE; helper corrected before final unfiltered 102 checks"
+    },
+    {
+      "tool": "legacy compat v3",
+      "result": "12 filtered smoke scenarios; final 102 unfiltered scenarios per side reported separately"
+    },
+    {
+      "tool": "population fixture v1",
+      "result": "Incorrect root binding caused HTTP404 before assertions; raw logs retained locally"
+    },
+    {
+      "tool": "population fixture v2",
+      "result": "D passed; helper incorrectly forced number input in S mode; corrected to actual visible number or original range before final dual-mode strict run"
+    }
+  ],
+  "rawLogs": "Local only; published summaries preserve failures, stops and counters. No earlier failed harness counted as final product failure or pass."
+}

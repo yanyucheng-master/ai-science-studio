@@ -1,0 +1,11 @@
+{
+  "reason": "Move an unpublished draft-only record to explicit review history; public archive must match release baseline",
+  "headCheck": {
+    "exitCode": 1,
+    "output": "公告发布静态核查失败：已有公告 20261211-joule-preview 被删除或更换标识，请保留历史记录\r\n"
+  },
+  "actualMasterCheck": {
+    "exitCode": 0,
+    "output": "公告发布静态核查通过：39 个文件变化，1 条新增或修订公告，展示 42 条，归档 34 条。\r\n  2026-12-11 · 焦耳定律待审与主线网关维护记录 · 20261211-gateway-unification@3\r\n需人工确认公告覆盖全部已完成改动；此检查不代表功能测试或公网部署通过。\r\n"
+  }
+}

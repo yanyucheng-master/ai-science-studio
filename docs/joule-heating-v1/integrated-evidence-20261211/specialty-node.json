@@ -1,0 +1,15 @@
+{
+  "command": "node --test server/test/joule-heating.test.js",
+  "exitCode": 0,
+  "finished": "2026-12-11T13:31:34.0477679Z",
+  "sourceSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "started": "2026-12-11T13:31:33.5448213Z",
+  "tapSummary": [
+    "ℹ tests 13",
+    "ℹ pass 13",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ todo 0"
+  ]
+}

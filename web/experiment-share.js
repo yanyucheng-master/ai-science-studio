@@ -137,6 +137,7 @@
   }
 
   function modeKeys(template) {
+    if (template === "jouleHeating") return ["constraint", "time", "unit"];
     if (template === "brake") return ["braking"];
     if (template === "solenoid") return ["viewEnd", "windingDirection", "hasCore"];
     if (template === "biology" || template === "chemistry"
@@ -177,6 +178,12 @@
     if (plan.kind === "extra") {
       const template = GENERIC_TEMPLATES[plan.templateId];
       const fixed = template.fixedWithDefaults(parse.fixed);
+      if (plan.templateId === "jouleHeating") {
+        const comparison = window.MasterLabJouleQuestions.comparison(data.question, {params:data.params, mode:data.mode});
+        if (!comparison) fail("焦耳定律比较条件无效或超出范围");
+        Object.assign(fixed, comparison.mode);
+        expectedMode = comparison.mode;
+      }
       if (template.level === "both") {
         expectedMode = { level: template.contentLevel(fixed), locked: data.mode.locked };
         parse.fixed = { ...parse.fixed, levelLocked: data.mode.locked };
@@ -246,7 +253,8 @@
     const generic = activeGenericTemplate();
     const template = currentShareTemplateId();
     let mode = {};
-    if (generic?.level === "both") mode = { level: generic.contentLevel(state.extraFixed[generic.id]), locked: Boolean(generic.fixedWithDefaults(state.extraFixed[generic.id]).levelLocked) };
+    if (template === "jouleHeating") mode = jouleComparisonMode();
+    else if (generic?.level === "both") mode = { level: generic.contentLevel(state.extraFixed[generic.id]), locked: Boolean(generic.fixedWithDefaults(state.extraFixed[generic.id]).levelLocked) };
     else if (template === "brake") mode = { braking: state.brakeMode };
     else if (template === "solenoid") mode = { viewEnd: state.solenoidViewEnd, windingDirection: state.solenoidWindingDirection, hasCore: state.solenoidHasCore };
     else if (template === "chemistry") mode = { level: chemistryForm().level, locked: chemistryForm().levelLocked };
@@ -256,7 +264,12 @@
     const parse = prepared.plan.parse;
     // Confirm all fixed conditions that affect results; slider values may differ from the original question.
     let matches = true;
-    if (generic) matches = same(generic.fixedWithDefaults(state.extraFixed[generic.id]), generic.fixedWithDefaults(parse.fixed));
+    if (generic) {
+      const current = generic.fixedWithDefaults(state.extraFixed[generic.id]);
+      const original = generic.fixedWithDefaults(parse.fixed);
+      if (template === "jouleHeating") for (const key of ["constraint", "time", "unit"]) { delete current[key]; delete original[key]; }
+      matches = same(current, original);
+    }
     else if (template === "brake") matches = (state.brakeMode !== "friction" || same(state.brakeGravity, parse.gravity || 9.8))
       && (state.brakeMode !== "linear_drag" || same(state.brakeMass, parse.mass || 1000));
     else if (template === "boardSlider") matches = ["blockMass", "boardMass", "frictionCoefficient", "gravity"].every(key => same(state.boardSliderParams[key], parse.params[key]));
@@ -283,6 +296,7 @@
       resetBiologyCellModel();
     } else {
       [state.p1, state.p2] = payload.params;
+      if (payload.template === "jouleHeating") state.extraFixed = {...state.extraFixed,jouleHeating:{...plan.parse.fixed,...payload.mode}};
       if (plan.kind === "extra") syncGenericContent(plan.templateId);
       else if (plan.kind === "brake") syncPhysicsBrakeContent();
       else if (plan.kind === "boardSlider") {

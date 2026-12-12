@@ -1,0 +1,27 @@
+{
+  "originalMaster": "148a92c6cca6ebcd56748a60a16aeaa3f811d617",
+  "adoptedMaster": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+  "testedMergeCommit": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "intermediateMaster": "457eefaf74c81707f6b7470cb687f3fe556e61a2",
+  "backendTreesIdenticalToMaster": true,
+  "jouleRuntimeChangedFromE29": "",
+  "laterMetadataCommit": "22f43a1401bdad57bd86331fe96bfa29ffdabd89",
+  "testDataCommit": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "laterTestDataChanges": "",
+  "testDataCorrection": {
+    "oldBankHash": "4546eedb969c1333",
+    "newBankHash": "985308686516534e",
+    "updatedQuestionIndex": 37,
+    "questionTextUnchanged": true,
+    "changedBaselineFields": [
+      "bankHash"
+    ],
+    "reason": "Complete mandatory kind and strengthen visible result expectations only"
+  },
+  "laterRuntimeChanges": "",
+  "importedMainlineFilesChangedByFeature": "",
+  "postResourceSHA": "3f231343c0a5c86e8c73d5315e7daccb4c9e9597",
+  "postResourceChangedFiles": "web/announcements.json\nweb/index.html",
+  "postResourceIndexDiff": "diff --git a/web/index.html b/web/index.html\nindex 02f99b2..497b5e3 100644\n--- a/web/index.html\n+++ b/web/index.html\n@@ -1182,7 +1182,7 @@\n   <script src=\"biology-leaf-disks.js?v=20261117-manual-steps-1\"></script>\n   <script src=\"photosynthesis-learning.js?v=20261117-manual-steps-1\"></script>\n   <script src=\"biology-cell-3d.js?v=20261204-cell-highlight-1\"></script>\n-  <script src=\"experiment-icons.js?v=20261207-mobile-1\"></script>\n+  <script src=\"experiment-icons.js?v=20261211-joule-1\"></script>\n   <script src=\"app.js?v=20261211-joule-1\"></script>\n   <script src=\"short-share-config.js?v=20261128-render-share-1\"></script>\n   <script src=\"experiment-share.js?v=20261211-joule-1\"></script>",
+  "laterIndexChanges": ""
+}

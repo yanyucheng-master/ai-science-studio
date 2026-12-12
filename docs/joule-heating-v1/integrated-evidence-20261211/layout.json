@@ -1,0 +1,43 @@
+{
+  "applicationSHA": "b1bedbcee441fc80aa0c7a91153a7dc7f68d7ffb",
+  "checks": [
+    "resistance-1366 no page overflow",
+    "resistance-1366 full diagram inside natural-height scene",
+    "resistance-1366 SVG labels within viewBox",
+    "resistance-1366 independent numeric result",
+    "current-1366 no page overflow",
+    "current-1366 full diagram inside natural-height scene",
+    "current-1366 SVG labels within viewBox",
+    "current-1366 independent numeric result",
+    "stove-1366 no page overflow",
+    "stove-1366 full diagram inside natural-height scene",
+    "stove-1366 SVG labels within viewBox",
+    "stove-1366 independent numeric result",
+    "resistance-390 no page overflow",
+    "resistance-390 full diagram inside natural-height scene",
+    "resistance-390 SVG labels within viewBox",
+    "resistance-390 independent numeric result",
+    "current-390 no page overflow",
+    "current-390 full diagram inside natural-height scene",
+    "current-390 SVG labels within viewBox",
+    "current-390 independent numeric result",
+    "stove-390 no page overflow",
+    "stove-390 full diagram inside natural-height scene",
+    "stove-390 SVG labels within viewBox",
+    "stove-390 independent numeric result",
+    "no API request",
+    "no uncaught page error"
+  ],
+  "screenshots": [
+    "resistance-1366.png",
+    "current-1366.png",
+    "stove-1366.png",
+    "resistance-390.png",
+    "current-390.png",
+    "stove-390.png"
+  ],
+  "api": [],
+  "errors": [],
+  "browser": "158.0.4370.61",
+  "complete": true
+}

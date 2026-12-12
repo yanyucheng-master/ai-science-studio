@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-11",
+  "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76",
+  "sourceTree": "74a9300620cf5df71a0c176abe455bd73c45b2b2",
+  "baseSHA": "148a92c6cca6ebcd56748a60a16aeaa3f811d617",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "node": "v24.22.1",
+    "python": "3.12.14"
+  },
+  "browserRuns": [
+    {
+      "command": "node docs/joule-heating-v1/checks/verify-preview.cjs",
+      "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76",
+      "channel": "msedge",
+      "started": "2026-12-11T02:52:09.544Z",
+      "finished": "2026-12-11T02:52:16.058Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "158.0.4370.61",
+      "passed": 142,
+      "failed": 0,
+      "unreached": 0,
+      "requests": 0,
+      "pageErrors": 0
+    },
+    {
+      "command": "node docs/joule-heating-v1/checks/verify-preview.cjs",
+      "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76",
+      "channel": "chromium",
+      "started": "2026-12-11T02:52:13.048Z",
+      "finished": "2026-12-11T02:52:19.274Z",
+      "exitCode": 0,
+      "timeout": false,
+      "browser": "151.0.7922.34",
+      "passed": 142,
+      "failed": 0,
+      "unreached": 0,
+      "requests": 0,
+      "pageErrors": 0
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "docs/joule-heating-v1/preview/index.html",
+      "sha256": "8023f2734e5e968cafe7777bededc6282a76b1ff06f67135e3f66b2950368185"
+    },
+    {
+      "path": "docs/joule-heating-v1/preview/joule-core.js",
+      "sha256": "02ecf35fb1188cb1b39dafaea70216ae3b0b36f3bbb6a8ee0c3f30a118b817f1"
+    },
+    {
+      "path": "docs/joule-heating-v1/preview/preview.css",
+      "sha256": "a695557cb4ca958ed7171f0e14e3f29cd6f8b6924632796d010772900249d475"
+    },
+    {
+      "path": "docs/joule-heating-v1/preview/preview.js",
+      "sha256": "37997e2f83245e082592ecfe51b75e07f79ac0f3aa562ba984ae2c33ad38ce36"
+    },
+    {
+      "path": "docs/joule-heating-v1/checks/hand-calculation.py",
+      "sha256": "0357d77b9dc665e709cc8a5ab83600f38187ecab04dc1b30d796acbee1dad3ea"
+    },
+    {
+      "path": "docs/joule-heating-v1/checks/model.test.cjs",
+      "sha256": "f6d7df1e11059332946b8fa64e792ab85ff6e4f60131b1c8154869a529f50d48"
+    },
+    {
+      "path": "docs/joule-heating-v1/checks/verify-preview.cjs",
+      "sha256": "1b97a4c6ef39327d477e30d8091d19bbabb9be538f0fbcc8fd3476fc2269edb7"
+    }
+  ],
+  "selectedMedia": [
+    {
+      "path": "resistance-1366.png",
+      "sha256": "e0f6bf3edfb68e2669b3ec320c52ceeb5cb276e54aa26a13640ffcc2ff15b7c8",
+      "dimensions": [
+        1366,
+        1000
+      ],
+      "browser": "Edge",
+      "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76"
+    },
+    {
+      "path": "resistance-390.png",
+      "sha256": "0cf1e53012bcea01a82f085628e6b564f6823ca2d3ecf4b7fc8353631648e18b",
+      "dimensions": [
+        390,
+        844
+      ],
+      "browser": "Edge",
+      "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76"
+    },
+    {
+      "path": "current-1366.png",
+      "sha256": "9c37ffb4d6dacc96c7106f07a2fb493714e09b2f588e9f1069fb649f41a4763f",
+      "dimensions": [
+        1366,
+        1000
+      ],
+      "browser": "Edge",
+      "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76"
+    },
+    {
+      "path": "current-390.png",
+      "sha256": "5d3fa2d52a89d64759972eaa80813ea11e51225d5f371ae86b408b61aa3b5a99",
+      "dimensions": [
+        390,
+        844
+      ],
+      "browser": "Edge",
+      "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76"
+    },
+    {
+      "path": "stove-1366.png",
+      "sha256": "00aed8643b467639d0ff40c3bc7ad0fde992244b24f416ef3d31167367321403",
+      "dimensions": [
+        1366,
+        1000
+      ],
+      "browser": "Edge",
+      "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76"
+    },
+    {
+      "path": "stove-390.png",
+      "sha256": "5da644375900fc43b3be5b09354c9725536292a6df27491c3d9fc8f65ee446e6",
+      "dimensions": [
+        390,
+        844
+      ],
+      "browser": "Edge",
+      "sourceSHA": "1c79c37c016ec367a96dd3d87c69daf6a39d9d76"
+    }
+  ],
+  "scope": "Standalone textbook preview only; no production app/menu/parser/favorites/share/tutor integration. Product browser suites, Firefox, Safari, real devices, real AI and deployment not executed. CI/check states must be read from GitHub separately."
+}
