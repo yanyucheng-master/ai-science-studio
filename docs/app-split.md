@@ -9,6 +9,7 @@
 | 文件 | 内容 | 拆出时间 |
 |---|---|---|
 | `app-format.js` | 数值与公式的显示格式：`smartNumber`、`exactPlaces`、`exactNumber`、`formatNumber`、`clamp`、`fractionHtml` 等 14 个函数 | 2026-12-13 |
+| `app-question-checks.js` | 题目条件解析：题目文字规范化与数值提取（`normalizeQuestionText`、`firstNumberByPatterns`）、条件核验入口 `questionGuard`、专用模板严格条件检查 `QUESTION_SPECS` 与 `*StrictCheck`、按题目判断学科 `detectSubjectStrict` / `detectSubject`。各专用实验自己的解析器仍在 `app.js` | 2026-12-13 |
 
 ## 加载规则（继续拆分时必须遵守）
 
