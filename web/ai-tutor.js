@@ -2460,6 +2460,13 @@
       Boolean(window.MasterLabJouleQuestions?.plan(context.originalQuestion)?.ok);
   }
 
+  function isJouleClarificationContext(context) {
+    if (context?.mode !== "question" || context.subject !== "物理" || context.templateId ||
+        !text(context.currentStep).startsWith("本地核对未通过：")) return false;
+    const plan = window.MasterLabJouleQuestions?.plan?.(context.originalQuestion);
+    return Boolean(plan?.owned && !plan.ok);
+  }
+
   function contextScope(context) {
     if (!context || typeof context !== "object") return "";
     const parameters = Object.entries(context.parameters || {}).sort(([a], [b]) => a.localeCompare(b));
@@ -3453,7 +3460,8 @@
       .map(([key, value]) => `${PARAMETER_NAMES[key] || key} ${value}`).join("；");
     return [context?.originalQuestion ? `题目：${context.originalQuestion}` : "",
       parameters ? `参数：${parameters}` : "",
-      isJouleComparisonContext(context) ? `当前比较：${text(context.deterministicResult?.metrics)}\n程序结果：${text(context.deterministicResult?.resultText)}` : ""
+      isJouleComparisonContext(context) ? `当前比较：${text(context.deterministicResult?.metrics)}\n程序结果：${text(context.deterministicResult?.resultText)}` : "",
+      isJouleClarificationContext(context) ? `待确认：${text(context.currentStep)}` : ""
     ].filter(Boolean).join("\n");
   }
 
@@ -3665,6 +3673,10 @@
     if (/^(?:换(?:一|个|道)?题|下一题|新题|另(?:一|有)道题)/.test(message)) return false;
     // A complete set of givens beats a reference embedded in a later sub-question.
     if (/^(?:已知|一个|一辆|一只|一份|某|关于|长方形|矩形|如图|设[点函数实数]|在.{1,20}中[，,])/.test(message)) return false;
+    // Explaining an already rejected local question keeps its actual gap, rather
+    // than inventing missing givens or replacing it with the explanation request.
+    if (state.followHost && isJouleClarificationContext(state.context) &&
+        /^(?:请|请帮我|帮我)?(?:解释|说明|分析)(?:这道|当前|本次)?(?:待确认|未识别|未通过核对)(?:的)?(?:题|题目|条件|缺口)(?:的(?:条件|缺口))?(?:[，,](?:不要|不能|请勿)使用旧实验答案)?[。！？?]?$/.test(message.replace(/\s+/g, ""))) return true;
     if (state.followHost && isJouleComparisonContext(state.context) &&
         /^(?:请|请帮我|帮我)?(?:解释|说明|分析)(?:一下)?(?:当前|现在)(?:图中|图里|图|实验|这组比较)(?:的)?(?:保持量|控制量|变化量|比较条件|电流|电压|电阻|通电时间|时间|热量|计算结果|结果|关系)(?:[、，和与及](?:保持量|控制量|变化量|比较条件|电流|电压|电阻|通电时间|时间|热量|计算结果|结果|关系))*[。！？?！]?$/.test(message.replace(/\s+/g, ""))) return true;
     if (/^(?:如果把|若把|若改|如果改|改为|取此时|请?再|能否再|请?(?:解释|说明)?(?:这|那|上|前|第)[一二三四五六七八九十\d步题问]|为[什何]|怎么得到|怎么算出来|这里|它|因此呢|所以呢|然后呢|继续|不懂|没看懂)/.test(message)) return true;
