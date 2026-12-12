@@ -1,0 +1,29 @@
+# app.js 拆分说明（大更新第一步 1.3）
+
+网页主程序 `web/app.js` 按职责拆成多个普通 `<script>` 文件，不引入构建工具。拆分只搬位置，不改代码：每个顶层声明连同紧贴在上方的注释整段剪切到新文件，内容逐字不变，原有先后顺序保留。计划见 `docs/major-update-plan-2026-12.md` 第 3 节。
+
+## 已拆出的文件
+
+`index.html` 里按下表顺序加载，全部紧挨着放在 `app.js` 之前。
+
+| 文件 | 内容 | 拆出时间 |
+|---|---|---|
+
+## 加载规则（继续拆分时必须遵守）
+
+1. **普通脚本共享全局声明。** 顶层的 `function`、`const`、`let`、`class` 在所有普通脚本之间共享，`mobile-shell.js`、`ui-motion.js` 等本来就靠这一点直接用 `state`、`PRESET_OPTIONS`。拆分后各文件互相调用的方式不变。
+2. **函数提升不跨文件。** 在同一个文件里，函数可以在声明之前调用；跨文件就不行。所以拆出的文件必须先于 `app.js` 加载，并且它们在**加载时立即执行**的代码（`const`/`let` 的初始值、顶层语句，以及这些初始值里立即调用的函数）只能用到更早加载的文件里的名字，不能用到 `app.js` 或更晚的拆分文件。函数体里的引用在调用时才求值，不受限制。
+   - 例：收藏的函数已拆到 `app-favorites.js`，但 `let favoriteRecords = loadFavoriteRecords();` 留在 `app.js` 原位，因为 `loadFavoriteRecords` 会用到 `app.js` 里的 `SUBJECTS`。
+3. **事件绑定和初始化仍留在 `app.js`。** 顶层语句（`addEventListener`、首次渲染等）不搬，保证执行时机不变。
+4. **版本号。** 新文件和 `app.js` 用同一个 `?v=` 版本号，每个提交改一次。
+5. **测试按源码截取函数时**用 `server/scripts/helpers/app-source.js` 的 `readAppSource()`：按 `index.html` 的加载顺序拼接全部 app 文件，函数搬到哪个文件都能找到。浏览器回归脚本里有文件白名单的（`verify-announcements-browser.js`、`verify-tutor-browser.js`）已放行 `app-*.js`。
+6. **安卓包**按 git 跟踪的 `web/` 文件全部复制（`android-public/build.ps1`），新文件自动打进包里。以后同步鸿蒙时，鸿蒙侧的同步脚本要加入新文件。
+
+## 验证方法
+
+每拆一块：
+
+- 纯搬移核对：原 `app.js` 的每个顶层语句和每条注释都原样、只出现一次地分布在拆分后的文件里，各文件内顺序与原文一致（Claude 在云端用解析器核对，结果写进交付说明）。
+- `node --test` 全部通过。
+- `npm run check:plans` 与基线 `server/eval/baselines/local-plans.json` 逐题一致。
+- 整批完成后跑全部浏览器回归脚本，与拆分前的结果逐项对比。

@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { readAppSource } from '../scripts/helpers/app-source.js';
 
-const [physicsSource, conditionsSource, appSource, tutorSource] = await Promise.all([
-  'physics-extra.js', 'question-conditions.js', 'app.js', 'ai-tutor.js'
+const [physicsSource, conditionsSource, tutorSource] = await Promise.all([
+  'physics-extra.js', 'question-conditions.js', 'ai-tutor.js'
 ].map(file => readFile(new URL(`../../web/${file}`, import.meta.url), 'utf8')));
+const appSource = await readAppSource();
 const original = '一辆汽车以20m/s的速度行驶，紧急刹车后加速度大小为5m/s²，摩擦系数0.4，求刹车距离。';
 
 function load() {

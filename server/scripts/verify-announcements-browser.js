@@ -28,7 +28,7 @@ const server = createServer(async (req, res) => {
     return;
   }
   const name = path === '/' ? 'index.html' : path.slice(1);
-  if (!files.has(name)) { res.writeHead(204); res.end(); return; }
+  if (!files.has(name) && !/^app-[a-z0-9-]+\.js$/.test(name)) { res.writeHead(204); res.end(); return; }
   const body = await readFile(resolve(root, 'web', name));
   res.writeHead(200, { 'Content-Type': `${mime[name.split('.').at(-1)]}; charset=utf-8`, 'Cache-Control': 'no-store' });
   res.end(body);
