@@ -13,6 +13,7 @@
 | `app-template-dispatch.js` | 通用模板调度：模板登记表 `GENERIC_TEMPLATES` / `EXTRA_PHYSICS_TEMPLATES`、当前学科的当前通用模板（`activeGenericTemplate` 等）、通用模板的识别 / 解析 / 内容生成，以及本地方案规划 `planLocalExperiment`、`planStandardExperiment`、`planFitsQuestion`、`mappedPlanFitsOriginal` | 2026-12-13 |
 | `app-favorites.js` | 收藏：存储键与上限、旧版默认收藏清理、本机读写、当前实验的收藏记录、收藏列表与收藏按钮。`let favoriteRecords = loadFavoriteRecords();` 和事件绑定留在 `app.js` 原位 | 2026-12-13 |
 | `app-exp-mechanics.js` | 力学专用实验：刹车（含摩擦、线性阻力）、板块模型、平抛的取值范围、模型、题目解析、内容生成与场景绘制（45 个声明）。`window.parse*Question` 导出、预设菜单 `preselect*Question`、导师挑战题取值函数留在 `app.js` | 2026-12-13 |
+| `app-exp-electric.js` | 电学专用实验：串联电路、通电螺线管的取值范围、模型、题目解析、内容生成，螺线管画布绘制和电路电流动画同步（40 个声明）。动画状态变量和螺线管拖动等控件事件留在 `app.js` | 2026-12-13 |
 
 ## 加载规则（继续拆分时必须遵守）
 
