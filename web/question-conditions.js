@@ -22,7 +22,8 @@
       const measuredForces = G.extractQuantities(source).filter(token => token.cls === "force");
       if (!(measuredForces.length >= 2 && /物重|重力|空气中/.test(source) && /测力计|示数|读数/.test(source))) return "由排液量计算浮力";
     }
-    if (/压强|液体压力/.test(source) && /液体|水|酒精|煤油|深度|水深/.test(source)) return "计算液体压强";
+    // “水平地面、水平桌面”里的“水”不是液体：固体压强题不能因此被当成液体压强去问 g（2026-12-15）
+    if (/压强|液体压力/.test(source) && /液体|水(?!平)|酒精|煤油|深度/.test(source)) return "计算液体压强";
     if (/\bmg\b|ρ\s*g|重力势能|重力做功/.test(source)) return "计算重力或重力势能";
     if (/单摆|摆长/.test(source) && /周期|频率|摆长/.test(asks)) return "计算单摆运动";
     const tokens = G.extractQuantities(source);
