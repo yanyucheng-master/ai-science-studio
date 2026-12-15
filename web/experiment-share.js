@@ -179,7 +179,9 @@
       const template = GENERIC_TEMPLATES[plan.templateId];
       const fixed = template.fixedWithDefaults(parse.fixed);
       if (plan.templateId === "jouleHeating") {
-        const comparison = window.MasterLabJouleQuestions.comparison(data.question, {params:data.params, mode:data.mode});
+        const comparison = window.MasterLabJouleQuestions.comparison(data.question, {
+          params: data.params, mode: data.mode
+        });
         if (!comparison) fail("焦耳定律比较条件无效或超出范围");
         Object.assign(fixed, comparison.mode);
         expectedMode = comparison.mode;
@@ -267,7 +269,12 @@
     if (generic) {
       const current = generic.fixedWithDefaults(state.extraFixed[generic.id]);
       const original = generic.fixedWithDefaults(parse.fixed);
-      if (template === "jouleHeating") for (const key of ["constraint", "time", "unit"]) { delete current[key]; delete original[key]; }
+      if (template === "jouleHeating") {
+        for (const key of modeKeys(template)) {
+          delete current[key];
+          delete original[key];
+        }
+      }
       matches = same(current, original);
     }
     else if (template === "brake") matches = (state.brakeMode !== "friction" || same(state.brakeGravity, parse.gravity || 9.8))
@@ -296,7 +303,11 @@
       resetBiologyCellModel();
     } else {
       [state.p1, state.p2] = payload.params;
-      if (payload.template === "jouleHeating") state.extraFixed = {...state.extraFixed,jouleHeating:{...plan.parse.fixed,...payload.mode}};
+      if (payload.template === "jouleHeating") {
+        state.extraFixed = {
+          ...state.extraFixed, jouleHeating: { ...plan.parse.fixed, ...payload.mode }
+        };
+      }
       if (plan.kind === "extra") syncGenericContent(plan.templateId);
       else if (plan.kind === "brake") syncPhysicsBrakeContent();
       else if (plan.kind === "boardSlider") {

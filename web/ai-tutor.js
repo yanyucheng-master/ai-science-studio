@@ -2460,6 +2460,22 @@
       Boolean(window.MasterLabJouleQuestions?.plan(context.originalQuestion)?.ok);
   }
 
+  function jouleFollowUp(context, message) {
+    const request = message.replace(/\s+/g, "");
+    if (isJouleClarificationContext(context)) {
+      const topic = /^(?:请|请帮我|帮我)?(?:解释|说明|分析)(?:这道|当前|本次)?(?:待确认|未识别|未通过核对)(?:的)?(?:题目|题|条件|缺口)(?:的(?:条件|缺口))?/;
+      const matched = request.match(topic);
+      return Boolean(matched && /^(?:[，,](?:不要|不能|请勿)使用旧实验答案)?[。！？?]?$/.test(request.slice(matched[0].length)));
+    }
+    if (!isJouleComparisonContext(context)) return false;
+    const topic = /^(?:请|请帮我|帮我)?(?:解释|说明|分析)(?:一下)?(?:当前|现在)(?:图中|图里|图|实验|这组比较)(?:的)?/;
+    const matched = request.match(topic);
+    if (!matched) return false;
+    const items = request.slice(matched[0].length).replace(/[。！？?]$/, "").split(/[、，和与及]/);
+    const quantity = /^(?:保持量|控制量|变化量|比较条件|电流|电压|电阻|通电时间|时间|热量|计算结果|结果|关系)$/;
+    return items.every(item => quantity.test(item));
+  }
+
   function isJouleClarificationContext(context) {
     if (context?.mode !== "question" || context.subject !== "物理" || context.templateId ||
         !text(context.currentStep).startsWith("本地核对未通过：")) return false;
@@ -3673,12 +3689,8 @@
     if (/^(?:换(?:一|个|道)?题|下一题|新题|另(?:一|有)道题)/.test(message)) return false;
     // A complete set of givens beats a reference embedded in a later sub-question.
     if (/^(?:已知|一个|一辆|一只|一份|某|关于|长方形|矩形|如图|设[点函数实数]|在.{1,20}中[，,])/.test(message)) return false;
-    // Explaining an already rejected local question keeps its actual gap, rather
-    // than inventing missing givens or replacing it with the explanation request.
-    if (state.followHost && isJouleClarificationContext(state.context) &&
-        /^(?:请|请帮我|帮我)?(?:解释|说明|分析)(?:这道|当前|本次)?(?:待确认|未识别|未通过核对)(?:的)?(?:题|题目|条件|缺口)(?:的(?:条件|缺口))?(?:[，,](?:不要|不能|请勿)使用旧实验答案)?[。！？?]?$/.test(message.replace(/\s+/g, ""))) return true;
-    if (state.followHost && isJouleComparisonContext(state.context) &&
-        /^(?:请|请帮我|帮我)?(?:解释|说明|分析)(?:一下)?(?:当前|现在)(?:图中|图里|图|实验|这组比较)(?:的)?(?:保持量|控制量|变化量|比较条件|电流|电压|电阻|通电时间|时间|热量|计算结果|结果|关系)(?:[、，和与及](?:保持量|控制量|变化量|比较条件|电流|电压|电阻|通电时间|时间|热量|计算结果|结果|关系))*[。！？?！]?$/.test(message.replace(/\s+/g, ""))) return true;
+    // Preserve the actual rejected question or active comparison on a bounded follow-up.
+    if (state.followHost && jouleFollowUp(state.context, message)) return true;
     if (/^(?:如果把|若把|若改|如果改|改为|取此时|请?再|能否再|请?(?:解释|说明)?(?:这|那|上|前|第)[一二三四五六七八九十\d步题问]|为[什何]|怎么得到|怎么算出来|这里|它|因此呢|所以呢|然后呢|继续|不懂|没看懂)/.test(message)) return true;
     if (/本题|这题|这道题|上(?:一|道|次|面)|刚才|原题|该(?:点|题|图)|刚刚|这一步|这两|补充条件|请用另|换.{0,3}(?:方法|说法)|重新(?:画|解|算)|我(?:认为|觉得|算得)|(?:改成|改为)|单独解释/.test(message)) return true;
     if (/^(?:请|帮我|给我|能否|可以|只|完整|用文字|按步骤|详细|直接|再|继续|画出|画|绘制|算出|给出|讲解|解释|检[查验]|解答|说说|做|回答|步骤|提示|答案|示意图|受力图|[，。！？\s])+$/.test(message)) return true;

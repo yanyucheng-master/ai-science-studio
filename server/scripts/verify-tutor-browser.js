@@ -114,7 +114,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': name.endsWith('.css') ? 'text/css' : name.endsWith('.js') ? 'text/javascript' : 'application/octet-stream' });
     res.end(body); return;
   }
-  if (!webFiles.has(name)) { res.writeHead(204); res.end(); return; }
+  if (!webFiles.has(name) && !/^app-[a-z0-9-]+\.js$/.test(name)) { res.writeHead(204); res.end(); return; }
   let body = await readFile(resolve(root, 'web', name), 'utf8');
   if (name === 'ai-tutor.js') {
     body = body.replace('const DEEPSEEK_BASE_URL = "https://api.deepseek.com";',

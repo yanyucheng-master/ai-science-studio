@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
+import { readAppSource } from '../scripts/helpers/app-source.js';
 
 const web = path => readFile(new URL(`../../web/${path}`, import.meta.url), 'utf8');
 const physicsSource = await web('physics-extra.js');
@@ -20,7 +21,7 @@ const microscopeSources = await Promise.all(['biology-microscope-core.js','biolo
 const populationSources = await Promise.all(['biology-population-core.js','biology-population-questions.js','biology-population.js'].map(web));
 const leafSources = await Promise.all(['biology-leaf-disks-core.js','biology-leaf-disks-questions.js','biology-leaf-disks.js'].map(web));
 const html = await web('index.html');
-const app = await web('app.js');
+const app = await readAppSource();
 const bank = JSON.parse(await readFile(new URL('../eval/local-template-bank.json', import.meta.url), 'utf8'));
 
 function load() {
