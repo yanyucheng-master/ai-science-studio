@@ -9,8 +9,9 @@
 - **一道题能不能本地算**：属于下表某个实验，问的正是这个实验能算的量（对照“示例题”的问法），条件给全，数值在参数范围内，就应走本地；缺一样就应交给 AI。程序不会把超出范围的数夹到范围内。
 - **边界题很有用**：和某个模板只差一点的题（问的量不同、多一个条件、数值超范围、换了情境），标“交给 AI”，并在 `target` 写它靠近的模板编号。下表“边界 AI”一栏就是这类题的数量，少的模板最需要补。
 - **没有模板的知识点**：直接写成“交给 AI”的题，`target` 留空；以后定新模板时按这些题挑。
-- **先放候选文件**：大更新第一步（拆分 `app.js` 等）完成前，新题不直接改 `local-template-bank.json`，单独放候选文件，写清题目、标准答案和推算、应走本地还是 AI、人教版出处（册、章、节、页），格式可参照 PR #20 的 `server/eval/physics-joule-candidates.json`。维护方审核后并入评测集，同时用 `npm run check:plans -- --write` 更新基线。
-- **评测集字段**：`q` 题目；`expect` 为 `local` 或 `ai`；`kind` 为专用实验名（`brake`、`chemistry`、`math`、`biology` 等）或 `extra`（通用模板）；`templateId` 通用模板编号；`level` 学段；`answer` / `values` 标准答案；`show` 实验卡上应出现的文字；`target` 边界题靠近的模板；`note` 说明。
+- **先放候选文件**：大更新第一步完成前，新题不直接改 `local-template-bank.json`，单独放候选文件，格式、检查命令（`npm run check:candidates`）和并入流程见 [template-contributing.md](template-contributing.md) 第 5 节；PR #20 的旧格式脚本也认。维护方审核后用 `--merge` 并入评测集，同时更新 `check:plans` 基线。
+- **写新模板**：第一步完成后按 [template-contributing.md](template-contributing.md) 第 1–4 节，`npm run check:templates` 检查。
+- **评测集字段**：`q` 题目；`expect` 为 `local` 或 `ai`；`kind` 为专用实验名（`brake`、`chemistry`、`math`、`biology` 等）或 `extra`（通用模板）；`templateId` 通用模板编号；`level` 学段；`answer` / `values` 标准答案；`show` 实验卡上应出现的文字；`target` 边界题靠近的模板；`note` 说明；由候选题并入的题另有 `textbook` 人教版出处、`from` 来源（候选文件#题号）、`future` 计划接它的模板。
 
 ## 总表
 
