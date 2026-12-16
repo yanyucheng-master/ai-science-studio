@@ -10,7 +10,8 @@ import { checkTemplates, EXEMPT, EXISTING_AT_1_4 } from '../scripts/check-templa
 import { checkCandidates, fromV1, appendToBank, toBankEntry } from '../scripts/check-candidates.js';
 import { loadTemplateRegistry, repoRoot } from '../scripts/helpers/template-registry.js';
 
-const doc = readFileSync(join(repoRoot, 'docs/template-contributing.md'), 'utf8');
+// Git 的 Windows 检出可能使用 CRLF；仅统一换行，不改变示例文字和代码块边界。
+const doc = readFileSync(join(repoRoot, 'docs/template-contributing.md'), 'utf8').replace(/\r\n/g, '\n');
 function docBlock(name) {
   const match = doc.match(new RegExp(`<!-- ${name} 开始 -->\\s*\`\`\`\\w*\\n([\\s\\S]*?)\\n\`\`\`\\s*<!-- ${name} 结束 -->`));
   assert.ok(match, `文档里找不到“${name}”代码块`);
@@ -51,9 +52,11 @@ const rulesOf = (report, id) => {
 };
 const focus = (...ids) => new Set(ids);
 
-test('current master: all 31 generic templates pass; the gap lists match the inventory at 1.4', () => {
+test('the 1.4 inventory and jouleHeating all pass; the original gap lists are unchanged', () => {
   const report = checkTemplates();
-  assert.equal(report.summary.templates, 31);
+  const expected = [...EXISTING_AT_1_4, 'jouleHeating'];
+  assert.equal(report.summary.templates, expected.length);
+  assert.deepEqual(report.templates.map(item => item.id).sort(), expected.sort());
   assert.deepEqual(report.global.errors, []);
   for (const item of report.templates) assert.deepEqual(item.errors, [], `${item.id}: ${item.errors.map(entry => entry.message).join('；')}`);
   assert.equal(report.summary.errors, 0);
