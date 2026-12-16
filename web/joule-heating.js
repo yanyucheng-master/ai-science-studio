@@ -11,9 +11,9 @@
         /[&<>"']/g,
         (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
       );
-  let learning = { prediction: "", checked: false, observed: false, signature: "" };
+  const learning = { prediction: "", checked: false, observed: false, signature: "" };
   function clear() {
-    learning = { prediction: "", checked: false, observed: false, signature: "" };
+    Object.assign(learning, { prediction: "", checked: false, observed: false, signature: "" });
   }
   function model(a, r, f) {
     const m = C.model(a, r, f),
@@ -262,14 +262,25 @@
     resetToQuestion: true,
     manualSteps: 4,
     protocolFrame: frame,
-    localOnly: true,
+    failMessage: "请给出恒定电流或纯电阻两端电压、阻值和通电时间，例如电流2A，电阻5Ω，通电60s，求热量。",
+    textbook: [
+      {
+        book: "人教版 物理 九年级全一册",
+        edition: "2024 年审核通过",
+        chapter: "第十八章 电功率",
+        section: "第4节 焦耳定律",
+        pages: [120, 121, 122, 123, 124],
+        locator: "电流的热效应、两组控制变量实验、焦耳定律与纯电阻发热",
+      },
+    ],
     keywords: /焦耳|热量|发热|电炉/,
     params: [
       { label: "电流I", unit: "A", min: 0, max: 10, step: 0.001, value: 2 },
       { label: "指定电阻R", unit: "Ω", min: 0.1, max: 2000, step: 0.01, value: 5 },
     ],
     strict: {
-      intent: { require: [/./] },
+      intent: { require: [/热量|焦耳/] },
+      sameConditions: true,
       originalText: true,
       fixedDefaults: Q.defaults(),
       preciseParams: true,
@@ -278,8 +289,25 @@
         [0.1, 2000],
       ],
       values: Q.parse,
-      used: () => [],
-      asks: { supported: /./, unsupported: /$a/ },
+      used(a, r, fixed) {
+        const given = [
+          { cls: fixed.constraint === "I" ? "current" : "voltage", value: a },
+          { cls: "resistance", value: r },
+          { cls: "time", value: fixed.time * (fixed.unit === "min" ? 60 : 1) },
+        ];
+        if (fixed.view === "resistance") given.push({ cls: "resistance", value: 10 });
+        return given;
+      },
+      // 工具包会把省略前导零的 .5A 同时抽成 5A。只有完整题面已由 values
+      // 严格核对、且该片段确实从小数点后开始时，才排除这个重复的整数片段。
+      ignore: [
+        (token, source) => {
+          const prefix = source.slice(0, token.index);
+          return /(?:^|[^\d.])\.$/.test(prefix) && /^\d+/.test(token.text);
+        },
+      ],
+      // values 已逐字验证所问。公共守卫还会拆出问句后紧跟的已知量。
+      asks: { supported: /热量|焦耳|电流|电阻|阻值|电压|时间|通电|保持量|变化量|发热/ },
       checkFixed: (f, a, r) => C.issue(a, r, f),
     },
     parameter: (p, i, f) =>
@@ -293,6 +321,11 @@
         : f.view === "calculation"
           ? p
           : { ...p, locked: true, lockText: "教材对照固定5Ω" },
+    // 预检只指出属于本模板的无效输入，成功题仍经工具包的完整解析和路由。
+    inputProblem(text) {
+      const check = Q.plan(text);
+      return check.owned && !check.ok ? check.parse.message : "";
+    },
     question: Q.question,
     model,
     visual,
@@ -315,128 +348,5 @@
     }),
   };
   kit.register({ jouleHeating: t });
-  window.EXTRA_PHYSICS_TEMPLATES.jouleHeating = t;
-  t.parseQuestion = (text) => {
-    const p = Q.parse(text);
-    return p.ok
-      ? { ...p, subject: "物理", type: t.id, recognitionText: model(p.p1, p.p2, p.fixed).conclusion }
-      : p;
-  };
-  t.checkQuestion = (text, a, r, f) => {
-    const p = Q.parse(text);
-    return p.ok && p.p1 === a && p.p2 === r && JSON.stringify(p.fixed) === JSON.stringify(f)
-      ? { ok: true }
-      : { ok: false, message: "题目固定条件或数值与实验不一致。" };
-  };
-  document.addEventListener("change", (e) => {
-    if (!e.target.closest(".joule-lab")) return;
-    if (e.target.name === "joule-prediction") {
-      learning.prediction = e.target.value;
-      learning.checked = false;
-      e.target.closest(".joule-lab").querySelector("[data-joule-feedback]").textContent = "";
-    }
-    if (e.target.name === "constraint") {
-      const form = e.target.form;
-      form.elements.drive.value = e.target.value === "I" ? "2" : "10";
-      form.querySelector("[data-joule-form-feedback]").textContent =
-        `新的比较约束：固定${e.target.value}=${form.elements.drive.value}${e.target.value === "I" ? "A" : "V"}，应用后生效；原题不变。`;
-    }
-  });
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest(".joule-lab button");
-    if (!b) return;
-    const host = window.MasterLabJouleHost;
-    if (!host?.active()) return;
-    if (b.dataset.jouleCase) {
-      const k = b.dataset.jouleCase,
-        f = {
-          ...Q.defaults(),
-          view: ["current", "resistance"].includes(k) ? k : "calculation",
-          time: k === "stove" || ["current", "resistance"].includes(k) ? 10 : 60,
-          unit: k === "stove" ? "min" : "s",
-          constraint: k === "stove" ? "U" : "I",
-        };
-      host.generate(
-        k === "stove"
-          ? "一只电炉接在 220V 电路中，电阻为 44Ω，通电 10 分钟产生多少热量？"
-          : Q.question(2, 5, f),
-      );
-    } else if (b.hasAttribute("data-joule-observe")) {
-      learning.observed = true;
-      host.seek(2);
-    } else if (b.hasAttribute("data-joule-check")) {
-      learning.checked = true;
-      host.repaint();
-    }
-  });
-  document.addEventListener("submit", (e) => {
-    if (!e.target.matches("[data-joule-form]")) return;
-    e.preventDefault();
-    const form = e.target,
-      host = window.MasterLabJouleHost;
-    if (!host?.active()) return;
-    const a = form.elements.drive.value,
-      r = form.elements.resistance.value,
-      time = form.elements.time.value,
-      feedback = form.querySelector("[data-joule-form-feedback]");
-    if (
-      !/^\d+(?:\.\d{1,3})?$/.test(a) ||
-      !/^\d+(?:\.\d{1,2})?$/.test(r) ||
-      !/^\d+(?:\.\d{1,2})?$/.test(time)
-    ) {
-      feedback.textContent =
-        "请完整填写合法十进制值；电流/电压最多3位小数，电阻/时间最多2位，不补默认或舍入。";
-      return;
-    }
-    const result = host.apply(Number(a), Number(r), {
-      constraint: form.elements.constraint.value,
-      time: Number(time),
-      unit: form.elements.unit.value,
-    });
-    if (result) feedback.textContent = result;
-  });
-  // Focused number input -> direct touch submit; exclude drags and deduplicate the compatibility click.
-  let press = null,
-    done = null;
-  document.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "touch") return;
-    done = null;
-    const b = e.target.closest?.("[data-joule-form] button[type=submit]");
-    press = b && e.isPrimary ? { id: e.pointerId, b, x: e.clientX, y: e.clientY, cancel: false } : null;
-  });
-  document.addEventListener("pointermove", (e) => {
-    if (press?.id === e.pointerId && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10)
-      press.cancel = true;
-  });
-  document.addEventListener("pointercancel", () => {
-    press = null;
-  });
-  document.addEventListener("pointerup", (e) => {
-    if (press?.id !== e.pointerId) return;
-    const p = press;
-    press = null;
-    done = e.pointerId;
-    const r = p.b.getBoundingClientRect();
-    if (
-      !p.cancel &&
-      p.b.isConnected &&
-      e.clientX >= r.left &&
-      e.clientX <= r.right &&
-      e.clientY >= r.top &&
-      e.clientY <= r.bottom
-    )
-      p.b.form.requestSubmit(p.b);
-  });
-  document.addEventListener(
-    "click",
-    (e) => {
-      if (done === e.pointerId && e.pointerType === "touch") {
-        done = null;
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    },
-    true,
-  );
-  window.MasterLabJoule = Object.freeze({ clear, model, comparison: Q.comparison });
+  window.MasterLabJoule = Object.freeze({ clear, model, learning, comparison: Q.comparison });
 })();

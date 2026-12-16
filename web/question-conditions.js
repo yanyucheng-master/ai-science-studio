@@ -22,7 +22,8 @@
       const measuredForces = G.extractQuantities(source).filter(token => token.cls === "force");
       if (!(measuredForces.length >= 2 && /物重|重力|空气中/.test(source) && /测力计|示数|读数/.test(source))) return "由排液量计算浮力";
     }
-    if (/压强|液体压力/.test(source) && /液体|水|酒精|煤油|深度|水深/.test(source)) return "计算液体压强";
+    // “水平地面、水平桌面”里的“水”不是液体：固体压强题不能因此被当成液体压强去问 g（2026-12-15）
+    if (/压强|液体压力/.test(source) && /液体|水(?!平)|酒精|煤油|深度/.test(source)) return "计算液体压强";
     if (/\bmg\b|ρ\s*g|重力势能|重力做功/.test(source)) return "计算重力或重力势能";
     if (/单摆|摆长/.test(source) && /周期|频率|摆长/.test(asks)) return "计算单摆运动";
     const tokens = G.extractQuantities(source);
@@ -35,6 +36,15 @@
     return "";
   }
 
+  // 只在生成实验时使用模板声明的输入约束。普通概念问答和其它未匹配题仍走原回退。
+  function templateInputIssue(question) {
+    for (const template of Object.values(window.MASTER_LAB_TEMPLATES || {})) {
+      const message = template.inputProblem?.(question);
+      if (message) return { code: "INVALID_TEMPLATE_INPUT", subject: template.subject, message };
+    }
+    return null;
+  }
+
   function inspect(question, options = {}) {
     const G = guard();
     if (!G) return { code: "CONDITIONS_UNAVAILABLE", message: "题目条件检查组件未加载，请刷新后重试。" };
@@ -42,6 +52,10 @@
     if (brake.candidate && brake.simpleModel && (brake.accelValues.length > 1 || brake.muValues.length > 1)) return {
       code: "CONFLICTING_BRAKE_VALUES", message: "题目对加速度或摩擦因数给出了不同数值，请先核对并修改条件。"
     };
+    if (options.forExperiment) {
+      const issue = templateInputIssue(question);
+      if (issue) return issue;
+    }
     const reason = gravityReason(question, options);
     if (reason && !Number.isFinite(gravity.value)) return gravity.stated
       ? { code: "INVALID_GRAVITY", message: "题目中的 g 无法识别、数值冲突或不是正数，请核对后明确填写 g 的数值与单位。" }
@@ -117,6 +131,10 @@
       if (!isCurrent()) return { ok: false, cancelled: true };
       const issue = inspect(prepared, { forExperiment });
       if (!issue) return { ok: true, question: prepared, changed: prepared !== String(question).trim() };
+      if (issue.code === "INVALID_TEMPLATE_INPUT") {
+        window.setRecognitionFeedback?.(issue, true);
+        return { ok: false, cancelled: true, issue };
+      }
       const answer = await ask(issue, isCurrent);
       if (!answer) return { ok: false, cancelled: true, issue };
       prepared += answer === "background" ? `\n（${guard().BRAKE_BACKGROUND_CONFIRMATION}）`
@@ -125,5 +143,5 @@
     return { ok: false, cancelled: true };
   }
 
-  window.MasterLabQuestionConditions = Object.freeze({ inspect, resolve, gravityReason, get pending() { return Boolean(activeDialog); } });
+  window.MasterLabQuestionConditions = Object.freeze({ inspect, resolve, templateInputIssue, gravityReason, get pending() { return Boolean(activeDialog); } });
 })();

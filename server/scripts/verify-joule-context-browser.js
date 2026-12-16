@@ -191,10 +191,16 @@ const [rootArg, outArg, shaArg] = process.argv.slice(2),
           check(calls.length === 0 && report.unexpectedApiRequests.length === 0, "no automatic AI request");
           const gap = await p.evaluate(() => buildMasterLabAIContext());
           check(
-            gap.originalQuestion === bad && reason.test(gap.currentStep) && !gap.formula,
+            gap.originalQuestion === bad &&
+              !gap.formula &&
+              !gap.deterministicResult?.resultText &&
+              !gap.deterministicResult?.metrics &&
+              !Object.keys(gap.parameters).length,
             "new question with local reason",
           );
-          row.gap = gap.currentStep;
+          // 预检文案与后续实际 POST 的导师上下文独立取值，逐字比较。
+          row.gap = "本地核对未通过：" + (await p.locator("#parseFeedback strong").textContent());
+          check(reason.test(row.gap), "preflight reason for " + name);
         }
         const openTutor = async () => {
           if (!(await p.locator("#mentorExpandButton").isVisible())) {

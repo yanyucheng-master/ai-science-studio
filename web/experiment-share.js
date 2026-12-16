@@ -255,7 +255,10 @@
     const generic = activeGenericTemplate();
     const template = currentShareTemplateId();
     let mode = {};
-    if (template === "jouleHeating") mode = jouleComparisonMode();
+    if (template === "jouleHeating") {
+      const { constraint, time, unit } = state.extraFixed.jouleHeating;
+      mode = { constraint, time, unit };
+    }
     else if (generic?.level === "both") mode = { level: generic.contentLevel(state.extraFixed[generic.id]), locked: Boolean(generic.fixedWithDefaults(state.extraFixed[generic.id]).levelLocked) };
     else if (template === "brake") mode = { braking: state.brakeMode };
     else if (template === "solenoid") mode = { viewEnd: state.solenoidViewEnd, windingDirection: state.solenoidWindingDirection, hasCore: state.solenoidHasCore };

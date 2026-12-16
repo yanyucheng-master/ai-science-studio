@@ -979,41 +979,6 @@ function updateParameters(reset = true, options = {}) {
   if (state.hasGenerated) dispatchAIContextChanged(options.syncQuestion ? "parameters" : "context");
 }
 
-function jouleComparisonMode() {
-  const { constraint, time, unit } = state.extraFixed.jouleHeating;
-  return { constraint, time, unit };
-}
-
-window.MasterLabJouleHost = Object.freeze({
-  active: () => state.hasGenerated && activeGenericId() === "jouleHeating",
-  seek: seekExperimentStep,
-  repaint: () => updateScene(),
-  generate(question) {
-    const input = $("#questionInput");
-    input.value = question;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    return generateExperiment({ allowAiFallback: false });
-  },
-  apply(drive, resistance, mode) {
-    if (!this.active()) return "请先生成焦耳定律实验。";
-    const fixed = { ...state.extraFixed.jouleHeating, ...mode };
-    const error = window.MasterLabJouleCore.issue(drive, resistance, fixed);
-    if (error) return error;
-    pauseExperiment();
-    state.p1 = drive;
-    state.p2 = resistance;
-    state.extraFixed = { ...state.extraFixed, jouleHeating: fixed };
-    syncGenericContent("jouleHeating");
-    syncPhysicsControlsFromState();
-    refreshGeneratedSubjectSurface("物理");
-    seekExperimentStep(3);
-    saveCurrentSubjectSnapshot();
-    syncFavoriteState();
-    dispatchAIContextChanged("parameters");
-    return "";
-  }
-});
-
 window.MasterLabAIHost = Object.freeze({
   getContext: buildMasterLabAIContext,
   restoreRetainedExperiment() {
@@ -1775,10 +1740,6 @@ $("#favoriteList")?.addEventListener("click", event => {
   if (!item) return;
   applyWaitingState(item.dataset.subject);
   $("#questionInput").value = item.dataset.question;
-  const favorite = favoriteRecords.find(record => record.id === item.dataset.favoriteId);
-  state.joulePendingFavorite = favorite?.jouleComparison
-    ? { question: favorite.question, comparison: favorite.jouleComparison }
-    : null;
   window.scrollTo({ top: 0, behavior: motionPreference.matches ? "auto" : "smooth" });
   showToast(`${item.dataset.subject}收藏实验已载入，点击生成实验开始建模`);
 });

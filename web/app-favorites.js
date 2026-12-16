@@ -42,14 +42,7 @@ function sanitizeFavoriteRecord(record) {
   const visual = FAVORITE_VISUALS.has(record?.visual) ? record.visual : subject === "化学" ? "flask" : subject === "数学" ? "math" : subject === "生物" ? "cell" : "physics";
   // 实验键（预设或模板 id）只用于显示该实验的图标；旧记录没有时按标题匹配，仍匹配不到就用学科图标
   const preset = typeof record?.preset === "string" && /^[A-Za-z][\w-]{0,47}$/.test(record.preset) ? record.preset : "";
-  const jouleComparison = subject === "物理" && record?.jouleComparison
-    ? window.MasterLabJouleQuestions?.comparison(question, record.jouleComparison)
-    : null;
-  return {
-    id: favoriteRecordId(subject, question), subject, question, title, detail, visual,
-    ...(preset ? { preset } : {}),
-    ...(jouleComparison ? { jouleComparison } : {})
-  };
+  return { id: favoriteRecordId(subject, question), subject, question, title, detail, visual, ...(preset ? { preset } : {}) };
 }
 
 function loadFavoriteRecords() {
@@ -101,8 +94,7 @@ function favoriteVisualForCurrentExperiment() {
 
 function currentFavoriteRecord() {
   const hasActiveExperiment = state.hasGenerated && !document.body.classList.contains("awaiting-generation");
-  const jouleActive = hasActiveExperiment && activeGenericId() === "jouleHeating";
-  const question = normalizeFavoriteQuestion(hasActiveExperiment && !jouleActive && activeGenericTemplate()?.resetToQuestion
+  const question = normalizeFavoriteQuestion(hasActiveExperiment && activeGenericTemplate()?.resetToQuestion
     ? buildGenericQuestionText() : state.generatedQuestion || (hasActiveExperiment ? $("#questionInput")?.value : ""));
   if (!hasActiveExperiment || !question) return null;
   const subject = state.subject;
@@ -114,10 +106,7 @@ function currentFavoriteRecord() {
     title,
     detail: `${subject} · ${engine}`,
     visual: favoriteVisualForCurrentExperiment(),
-    preset: currentPresetKey(subject),
-    ...(jouleActive ? {
-      jouleComparison: { params: [state.p1, state.p2], mode: jouleComparisonMode() }
-    } : {})
+    preset: currentPresetKey(subject)
   });
 }
 

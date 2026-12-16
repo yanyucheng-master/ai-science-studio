@@ -226,7 +226,6 @@ function pauseExperiment() {
 
 function resetExperiment({ restoreQuestion = true } = {}) {
   pauseExperiment();
-  if (activeGenericId() === "jouleHeating") window.MasterLabJoule?.clear();
   window.MasterLabGeneticsUI?.clear(elements.genericPhysicsVisual);
   state.time = 0;
   const resetTemplate = activeGenericTemplate();

@@ -165,11 +165,10 @@ function buildMasterLabAIContext() {
   const currentExperimentIsActive = state.hasGenerated && generatedQuestion && inputQuestion === generatedQuestion;
   if (!currentExperimentIsActive) {
     const genetics = window.MasterLabGeneticsQuestions?.plan(inputQuestion);
-    const joule = window.MasterLabJouleQuestions?.plan(inputQuestion);
-    const localGap = [genetics, joule].find(plan => plan?.owned && !plan.ok);
+    const localGap = genetics?.owned && !genetics.ok ? genetics : null;
     return {
       mode: "question",
-      subject: localGap?.subject || state.subject,
+      subject: localGap ? "生物" : state.subject,
       originalQuestion: inputQuestion,
       templateId: "",
       parameters: {},

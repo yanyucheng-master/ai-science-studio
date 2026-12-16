@@ -129,8 +129,6 @@ function planLocalExperiment(question, context = {}) {
   if (conditionIssue) return { ok: false, subject: "物理", parse: { ok: false, ...conditionIssue } };
   const geneticsPlan = window.MasterLabGeneticsQuestions?.plan(question);
   if (geneticsPlan?.owned) return geneticsPlan;
-  const joulePlan = window.MasterLabJouleQuestions?.plan(question);
-  if (joulePlan?.owned) return joulePlan;
   // 学段只用来给双学段实验选讲法（题目没写学段线索时），不影响能否本地生成
   const gradeLevel = normalizeGradeLevel(context.gradeLevel || state.gradeLevel);
   const subjectContext = context.subject ?? state.subject;
@@ -210,7 +208,6 @@ function planStandardExperiment(question, detected, strictSubject, gradeLevel, t
     }
     if (!boardSliderCandidate && !solenoidCandidate) {
       for (const id of extraIds) {
-        if (id === "jouleHeating") continue;
         const plan = attempt("extra", parseGenericQuestion(question, id, { subject: "物理", gradeLevel }), { templateId: id });
         if (plan) return plan;
       }

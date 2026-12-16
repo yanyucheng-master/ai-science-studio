@@ -211,8 +211,20 @@ try {
   await p.locator("#favoriteButton").click();
   check(
     await p.evaluate((q) => {
-      const r = JSON.parse(localStorage.getItem("master-lab-favorites-v1")).find((r) => r.question === q);
-      return r.jouleComparison.mode.time === 20;
+      // 1.4 收藏主键由当前参数生成，附加字段保留可重置的原题。
+      const r = JSON.parse(localStorage.getItem("master-lab-favorites-v1")).find(
+        (r) => r.jouleComparison?.originalQuestion === q,
+      );
+      const parsed = window.MasterLabJouleQuestions.parse(r.question);
+      return (
+        parsed.ok &&
+        parsed.fixed.time === 20 &&
+        parsed.fixed.unit === "min" &&
+        r.jouleComparison.mode.time === 20 &&
+        r.jouleComparison.mode.unit === "min" &&
+        r.jouleComparison.mode.constraint === "U" &&
+        r.jouleComparison.params.join(",") === "220,44"
+      );
     }, stove),
     "favorite stores original and current time",
   );
@@ -387,6 +399,16 @@ try {
     (await model(p)).Q === 1320000 && (await p.evaluate((q) => state.generatedQuestion === q, stove)),
     "favorite actual load+generate restores original and comparison",
   );
+  await p.reload();
+  await p.waitForFunction(() => !!window.MasterLabJouleHost);
+  await p.locator(".favorite-item").filter({ hasText: "焦耳定律" }).first().click();
+  check((await p.locator("#questionInput").inputValue()) === stove, "favorite reload keeps original wording");
+  await p.locator("#generateButton").click();
+  await p.waitForFunction(() => state.hasGenerated && !document.querySelector("#generationOverlay.show"));
+  check((await model(p)).Q === 1320000, "favorite reload restores compared time");
+  await p.locator("[data-experiment-reset]").click();
+  check((await model(p)).Q === 660000, "favorite reload reset uses original conditions");
+  await apply(p, { time: 20 });
   await seek(p, 2);
   const retained = await p.evaluate(() => ({
     time: state.time,
@@ -510,6 +532,29 @@ try {
   await op.waitForFunction(() => !document.querySelector("#generateButton").classList.contains("loading"));
   check(report.api.length > previous, "ordinary concept retains mocked fallback");
   report.concept = { requests: report.api.length - previous, responseStatus: 503 };
+  // B4 的两道反求题应进入普通回退，不显示正向计算或沿用旧实验的答案。
+  const bank = JSON.parse(await readFile(resolve(root, "server/eval/local-template-bank.json"), "utf8"));
+  const boundaries = bank.filter((item) => item.target === "jouleHeating");
+  assert.ok(boundaries.length >= 2);
+  for (const { q } of boundaries) {
+    const isolated = await context();
+    const boundary = await isolated.newPage();
+    await boundary.goto(base);
+    await boundary.locator('[data-grade="junior"]:visible').first().click();
+    const count = report.api.length;
+    const response = boundary.waitForResponse(
+      (r) => new URL(r.url()).pathname === "/api/v1/experiment/generate",
+    );
+    await boundary.locator("#questionInput").fill(q);
+    await boundary.locator("#generateButton").click();
+    assert.equal((await response).status(), 503);
+    await boundary.waitForFunction(() => !document.querySelector("#generateButton.loading"));
+    check(
+      report.api.length === count + 1 && (await boundary.evaluate(() => !state.hasGenerated)),
+      "inverse question uses only mocked fallback: " + q,
+    );
+    await isolated.close();
+  }
   const bc = await context(1366, 1000, { routing: false }),
     bp = await bc.newPage();
   await bp.goto(link);

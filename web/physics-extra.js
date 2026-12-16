@@ -2236,6 +2236,9 @@
         continue;
       }
       registry[template.id] = decorate(template);
+      // 其他文件登记的物理模板也放进物理表：物理调度（app-template-dispatch.js）只在物理表里按关键词逐个尝试；
+      // 本文件的物理模板本来就在表里，这一行对它们不起作用，新模板排在已有模板之后
+      if (registry[template.id].subject === "物理") templates[template.id] = registry[template.id];
     }
     return registry;
   }

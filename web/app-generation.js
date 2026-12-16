@@ -339,9 +339,6 @@ async function generateExperiment(options = {}) {
   clearReasoningTimers();
   let question = String(options.questionOverride ?? $("#questionInput").value).trim();
   let displayQuestion = String(options.displayQuestion ?? question).trim();
-  // A selection is consumed by exactly one attempt, including an aborted or unrelated question.
-  const jouleFavorite = options.shared ? null : state.joulePendingFavorite;
-  state.joulePendingFavorite = null;
   if (!question) {
     showToast("请先输入一道理科题目");
     return;
@@ -392,7 +389,7 @@ async function generateExperiment(options = {}) {
   button.classList.add("loading");
   $("span", button).textContent = "生成中";
   try {
-    return await buildLocalExperiment(plan, displayQuestion, options, phonePage, jouleFavorite);
+    return await buildLocalExperiment(plan, displayQuestion, options, phonePage);
   } finally {
     button.classList.remove("loading");
     $("span", button).textContent = "生成实验";
@@ -400,7 +397,7 @@ async function generateExperiment(options = {}) {
   }
 }
 
-async function buildLocalExperiment(plan, displayQuestion, options, phonePage, jouleFavorite = null) {
+async function buildLocalExperiment(plan, displayQuestion, options, phonePage) {
   const detected = plan.subject;
   window.MasterLabPhotosynthesisLearning?.clear(elements.genericPhysicsVisual);
   // A prompt can switch subjects without clicking a subject tab. Save the
@@ -455,16 +452,6 @@ async function buildLocalExperiment(plan, displayQuestion, options, phonePage, j
   } else if (plan.kind === "extra") {
     // 任一学科的通用模板：学科取自模板登记的 subject
     genericParse = plan.parse;
-    if (genericParse.templateId === "jouleHeating") {
-      window.MasterLabJoule?.clear();
-      const comparison = jouleFavorite?.question === displayQuestion
-        ? window.MasterLabJouleQuestions.comparison(displayQuestion, jouleFavorite.comparison)
-        : null;
-      if (comparison) {
-        const [p1, p2] = comparison.params;
-        genericParse = { ...genericParse, p1, p2, fixed: { ...genericParse.fixed, ...comparison.mode } };
-      }
-    }
     if (window.MasterLabGeneticsData?.byId[genericParse.templateId]) window.MasterLabGeneticsUI?.clearAll();
     const genericSubject = GENERIC_TEMPLATES[genericParse.templateId].subject;
     state.subject = genericSubject;

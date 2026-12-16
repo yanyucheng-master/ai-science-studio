@@ -3,13 +3,37 @@
   const C = scope.MasterLabJouleCore;
   const defaults = () => ({ constraint: "I", time: 60, unit: "s", view: "calculation" });
   const fail = (message) => ({ ok: false, message });
-  const normalize = (s) => String(s).normalize("NFKC").replace(/Ω/g, "Ω").replace(/\s+/g, "");
+  // 只折叠全角 ASCII 和欧姆符号。NFKC 会把 10²、10₂ 与 102 合并。
+  const normalize = (text) =>
+    String(text)
+      .replace(/[！-～]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
+      .replace(/Ω/g, "Ω")
+      .replace(/\s+/g, "");
+
+  function notationProblem(text) {
+    // R₁、R₂ 表示元件编号，不能解释为阻值里的数字。
+    if (/(?:电阻|[RＲ])\s*[₀-₉]/.test(text)) {
+      return "暂不支持多个电阻或带元件编号的电路。请明确一个指定电阻及其通电条件。";
+    }
+    if (/[⁰¹²³⁴-⁹⁺⁻⁽⁾^＾]/.test(text)) {
+      return "题目含上标或幂。请先核实数值，改用普通十进制填写并保留单位。";
+    }
+    if (/[₀-₉₊₋₍₎]/.test(text)) {
+      return "题目中的下标含义不明确。请核实数值并用普通十进制填写，保留单位。";
+    }
+    if (/[0-9０-９]\s+[0-9０-９]/.test(text)) {
+      return "数字中间有空格，请确认数值并用连续的十进制数字填写。";
+    }
+    return "";
+  }
   function question(a = 2, r = 5, f = defaults()) {
     if (f.view !== "calculation")
       return `焦耳定律控制变量实验：${f.view === "resistance" ? "两个相同容器内分别5Ω和10Ω电阻串联" : "两个相同容器内均5Ω电阻，右侧容器外另并联5Ω分流"}，总电流${a}A，通电${f.time}${f.unit}，预测并解释保持量、变化量和两侧发热。`;
     return `${f.constraint === "I" ? `恒定电流${a}A通过` : `电压${a}V加在`}阻值不变的${r}Ω纯电阻${f.constraint === "U" ? "两端" : ""}，通电${f.time}${f.unit}，求该电阻产生的热量。`;
   }
   function parse(text) {
+    const issue = notationProblem(text);
+    if (issue) return fail(issue);
     const s = normalize(text);
     if (!s || s.length > 2000) return fail("题目为空或超过2000字符。");
     // Two finite textbook apparatus grammars; numbers keep their circuit roles.
@@ -117,6 +141,7 @@
   }
 
   function parseCalculation(source) {
+    if (/\.\.\d/.test(source)) return fail("数字中有连续小数点，请核对十进制写法。");
     const problem = scopeProblem(source);
     if (problem) return fail(problem);
     const asks = [...source.matchAll(heatAsk)];
@@ -156,7 +181,7 @@
         s.startsWith("焦耳定律控制变量实验:") ||
         /焦耳定律计算/.test(s) ||
         (/(?:求|计算)[^，,。；;?？]{0,60}(?:热量|焦耳)|产生多少热量/.test(s) &&
-          /电阻|电炉|电流|通电|电动机|绕组|Ω|R[12]/.test(s));
+          /电阻|电炉|电流|通电|电动机|绕组|Ω|R[12₁₂]/.test(s));
     if (!owned) return { owned: false };
     const p = parse(text);
     return {
@@ -182,6 +207,7 @@
       return null;
     const f = { ...p.fixed, ...c.mode };
     if (C.issue(...c.params, f)) return null;
+    if (p.fixed.view !== "calculation" && (f.constraint !== "I" || c.params[1] !== 5)) return null;
     return { params: [...c.params], mode: { constraint: f.constraint, time: f.time, unit: f.unit } };
   }
   const api = { defaults, question, parse, plan, comparison };

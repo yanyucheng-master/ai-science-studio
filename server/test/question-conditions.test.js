@@ -207,3 +207,24 @@ test('AI template reconstruction preserves original g and explicit background-da
   assert.equal(guard.brakingOf(mapped.question).backgroundConfirmed, true);
   assert.equal(guard.gravityOf(mapped.question).value, 10);
 });
+
+test('the 水 in 水平 is not a liquid: solid pressure questions are not asked for g', () => {
+  const { conditions } = load();
+  // 固体压强：只有“水平地面 / 水平桌面”里的“水”，不需要 g
+  for (const question of [
+    '一个木箱放在水平地面上，对地面的压力为 50N，受力面积为 200cm²，求木箱对地面的压强。',
+    '一块砖平放在水平桌面上，压力为 24N，受力面积为 0.03m²，求压强。'
+  ]) {
+    assert.equal(conditions.gravityReason(question, { forExperiment: true }), '', question);
+    assert.equal(conditions.inspect(question, { forExperiment: true }), null, question);
+  }
+  // 真正的液体压强仍要 g，即使题里也有“水平”
+  for (const question of [
+    '容器放在水平桌面上，容器中水深 10cm，求水对容器底部的压强。',
+    '水中深度为 12cm 处的压强是多少？',
+    '将压强计探头放入液体中，深度为 30cm，液体密度为 1000kg/m³，求该处液体压强。'
+  ]) {
+    assert.equal(conditions.gravityReason(question, { forExperiment: true }), '计算液体压强', question);
+    assert.equal(conditions.inspect(question, { forExperiment: true })?.code, 'MISSING_GRAVITY', question);
+  }
+});

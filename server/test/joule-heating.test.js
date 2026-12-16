@@ -188,3 +188,98 @@ test("distinguish unsupported operating conditions from missing winding resistan
   assert.match(change.parse.message, /换阻/);
   assert.doesNotMatch(change.parse.message, /其他子问|联合所问/);
 });
+
+test("数值先于字符兼容处理，幂或无定义下标均不得拼接到数值末尾", () => {
+  for (const mark of [..."⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉", "⁻²", "^2", "＾２"]) {
+    const reason = /[₀-₉]/.test(mark) ? /下标/ : /上标/;
+    for (const text of [
+      q(2, "10" + mark, 10),
+      q(2, 1, "10" + mark),
+      q("1" + mark, 10, 10),
+      "电压１０" + mark + "V加在5Ω纯电阻两端，通电10s，求热量。",
+      Q.question(2, 5, { ...Q.defaults(), view: "current" }).replace("60s", "10" + mark + "s"),
+    ]) {
+      const p = Q.parse(text),
+        plan = Q.plan(text);
+      assert.equal(p.ok, false, text);
+      assert.match(p.message, reason);
+      assert.match(p.message, /十进制/);
+      assert.equal(plan.owned, true);
+      assert.equal(plan.ok, false);
+      assert.equal(plan.parse.message, p.message);
+      assert.equal("p2" in plan.parse, false);
+      assert.equal(
+        Q.comparison(text, { params: [2, 102], mode: { constraint: "I", time: 10, unit: "s" } }),
+        null,
+      );
+    }
+  }
+});
+
+test("十进制与全角等价，显式 102 保留；超限、带圈数字、空格拼数均拒绝", () => {
+  for (const [text, heat] of [
+    ["电流2A，电阻100Ω，通电10s，求热量。", 4000],
+    ["电流２Ａ，电阻１００Ω，通电１０ｓ，求热量。", 4000],
+    [q(2, 102, 10), 4080],
+    [q(2, 1, 102), 408],
+    [q(2, 1, "１００"), 400],
+    [q(2, "１０．５", 10), 420],
+    [q(2, 1, "１０．５"), 42],
+    [q(1, 2000, 3600), 7200000],
+  ]) {
+    const parsed = Q.parse(text);
+    assert.equal(parsed.ok, true, text);
+    assert.equal(C.model(parsed.p1, parsed.p2, parsed.fixed).Q, heat);
+  }
+  for (const text of [
+    q(2, "１ ０", 1),
+    q(2, "10②", 10),
+    q(2, "１０₋²", 1),
+    q(2, "10⁴", 1),
+    q(2, 1, "１０⁴"),
+    q(2, 10000, 1),
+    q(2, 1, 10000),
+  ]) {
+    assert.equal(Q.parse(text).ok, false, text);
+  }
+});
+
+test("工具包统一注册，原题核对、反馈、单位折算和固定条件一致", async () => {
+  const { registry, loadFailures } = (
+    await import("../scripts/helpers/template-registry.js")
+  ).loadTemplateRegistry();
+  const j = registry.jouleHeating;
+  assert.ok(j);
+  assert.ok(!loadFailures.some((e) => e.file.includes("joule-heating")));
+  for (const [text, heat] of [
+    [q(".5", 5, 10), 12.5],
+    [q(2, ".5", 10), 20],
+    [q(2, 1, ".5"), 2],
+  ]) {
+    const value = j.parseQuestion(text);
+    assert.equal(value.ok, true, text);
+    assert.equal(j.model(value.p1, value.p2, value.fixed).Q, heat);
+  }
+  assert.equal(j.parseQuestion(q(2, "..5", 10)).ok, false);
+  assert.equal(j.parseQuestion(q(2, ".5", 10) + "另有5Ω。").ok, false);
+  const good = "电流2000mA，电阻10Ω，通电1min，求热量。";
+  const p = j.parseQuestion(good);
+  assert.equal(p.ok, true, p.message);
+  assert.equal(j.checkQuestion(good, 2, 10, p.fixed).ok, true);
+  assert.equal(j.checkQuestion(good, 2, 10, { ...p.fixed, time: 60 }).ok, false);
+  assert.equal(j.checkQuestion(good, 2, 10, { ...p.fixed, constraint: "U" }).ok, false);
+  const values = Array.from(j.strict.used(2, 10, p.fixed), (x) => [x.cls, x.value]);
+  assert.deepEqual(values, [
+    ["current", 2],
+    ["resistance", 10],
+    ["time", 60],
+  ]);
+  for (const q of ["电流2A，电阻10²Ω，通电10s，求热量。", "电流2A，电阻１Ω，通电10₂s，求热量。"]) {
+    assert.equal(j.parseQuestion(q).ok, false);
+    assert.equal(j.checkQuestion(q, 2, 102, { ...Q.defaults(), time: 10 }).ok, false);
+    assert.match(j.inputProblem(q), /十进制/);
+  }
+  assert.match(j.inputProblem("R₁=5Ω与R₂=10Ω串联，电流2A，通电10s，求R₂产生的热量。"), /多个电阻/);
+  assert.equal(j.inputProblem("一台电炉接在220V电源两端，电阻44Ω，求电流。"), "");
+  assert.equal(j.inputProblem("使用10² cm²的受力面积，压力20N，求压强。"), "");
+});

@@ -1,0 +1,223 @@
+// 模板规范（docs/template-contributing.md）与两个检查脚本的单元测试。
+// 文档里的示例模板、菜单按钮、评测题和候选文件直接从文档取出来运行：文档示例必须能通过检查，
+// 再把示例逐项改坏，确认每类问题都会被对应编号的检查报出来。页面路由（--browser）由浏览器脚本另行核对。
+import test, { after } from 'node:test';
+import assert from 'node:assert/strict';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkTemplates, EXEMPT, EXISTING_AT_1_4 } from '../scripts/check-templates.js';
+import { checkCandidates, fromV1, appendToBank, toBankEntry } from '../scripts/check-candidates.js';
+import { loadTemplateRegistry, repoRoot } from '../scripts/helpers/template-registry.js';
+
+const doc = readFileSync(join(repoRoot, 'docs/template-contributing.md'), 'utf8');
+function docBlock(name) {
+  const match = doc.match(new RegExp(`<!-- ${name} 开始 -->\\s*\`\`\`\\w*\\n([\\s\\S]*?)\\n\`\`\`\\s*<!-- ${name} 结束 -->`));
+  assert.ok(match, `文档里找不到“${name}”代码块`);
+  return match[1];
+}
+const exampleTemplate = docBlock('示例模板');
+const exampleButton = docBlock('示例菜单按钮');
+const exampleBank = JSON.parse(docBlock('示例评测题'));
+const exampleCandidates = JSON.parse(docBlock('示例候选文件'));
+
+const roots = [];
+after(() => { for (const root of roots) rmSync(root, { recursive: true, force: true }); });
+
+// 临时副本：web 下的脚本和 index.html、评测集；按需放入示例模板、菜单按钮和评测题
+function makeRoot({ template = exampleTemplate, button = exampleButton, bank = exampleBank, script = 'before-app', file = 'physics-pressure.js' } = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'template-spec-'));
+  roots.push(root);
+  mkdirSync(join(root, 'web'), { recursive: true });
+  mkdirSync(join(root, 'server/eval'), { recursive: true });
+  for (const name of readdirSync(join(repoRoot, 'web'))) {
+    if (name.endsWith('.js') || name === 'index.html') cpSync(join(repoRoot, 'web', name), join(root, 'web', name));
+  }
+  let html = readFileSync(join(root, 'web/index.html'), 'utf8');
+  if (template !== null) writeFileSync(join(root, 'web', file), template);
+  const tag = `<script src="${file}?v=20261215-test-1"></script>`;
+  if (template !== null && script === 'before-app') html = html.replace(/(\s*)<script src="app-format\.js/, `$1${tag}$1<script src="app-format.js`);
+  if (template !== null && script === 'after-app') html = html.replace(/(<script src="app\.js[^>]*><\/script>)/, `$1\n  ${tag}`);
+  if (template !== null && script === 'no-version') html = html.replace(/(\s*)<script src="app-format\.js/, `$1<script src="${file}"></script>$1<script src="app-format.js`);
+  if (button) html = html.replace(/(\s*)(<button class="preset-option" type="button" data-preset="efficiency")/, `$1${button}$1$2`);
+  writeFileSync(join(root, 'web/index.html'), html);
+  const original = JSON.parse(readFileSync(join(repoRoot, 'server/eval/local-template-bank.json'), 'utf8'));
+  writeFileSync(join(root, 'server/eval/local-template-bank.json'), JSON.stringify([...original, ...bank], null, 1));
+  return root;
+}
+const rulesOf = (report, id) => {
+  const item = report.templates.find(entry => entry.id === id);
+  return { errors: item ? item.errors.map(entry => entry.rule) : [], warnings: item ? item.warnings.map(entry => entry.rule) : [], global: report.global.errors.map(entry => entry.rule) };
+};
+const focus = (...ids) => new Set(ids);
+
+test('current master: all 31 generic templates pass; the gap lists match the inventory at 1.4', () => {
+  const report = checkTemplates();
+  assert.equal(report.summary.templates, 31);
+  assert.deepEqual(report.global.errors, []);
+  for (const item of report.templates) assert.deepEqual(item.errors, [], `${item.id}: ${item.errors.map(entry => entry.message).join('；')}`);
+  assert.equal(report.summary.errors, 0);
+  assert.equal(EXISTING_AT_1_4.length, 31);
+  assert.deepEqual([...EXEMPT.textbook].sort(), [...EXISTING_AT_1_4].sort());
+  assert.deepEqual([...EXEMPT.bankLocal].sort(), ['geneticsFamily', 'geneticsPeas']);
+  assert.equal(EXEMPT.bankBoundary.length, 15);
+  // 豁免只针对确有缺口的模板：补齐后检查会提示删掉，所以现在不应有“可以删”的警告
+  assert.equal(report.summary.warnings, 0);
+});
+
+test('the example template in the guide passes every static check and joins the physics view', () => {
+  const root = makeRoot();
+  const report = checkTemplates({ root, focus: focus('solidPressure') });
+  const rules = rulesOf(report, 'solidPressure');
+  assert.deepEqual(rules.global, []);
+  assert.deepEqual(rules.errors, [], report.templates.find(entry => entry.id === 'solidPressure')?.errors.map(entry => entry.message).join('；'));
+  // 只缺可选的图标
+  assert.deepEqual(rules.warnings, ['W1']);
+  const { registry, sandbox } = loadTemplateRegistry(root);
+  assert.equal(registry.solidPressure.subject, '物理');
+  // 工具包登记的物理模板也进物理表，物理调度才会尝试它；排在已有物理模板之后
+  assert.equal(sandbox.EXTRA_PHYSICS_TEMPLATES.solidPressure, registry.solidPressure);
+  assert.equal(Object.keys(sandbox.EXTRA_PHYSICS_TEMPLATES).at(-1), 'solidPressure');
+  const content = registry.solidPressure.content(50, 200);
+  assert.match(content.resultTitle, /p = 2500 Pa/);
+  assert.equal(content.metrics[2][0], '压强 p');
+});
+
+test('loading rules: the file must be loaded before app-format.js with a version (L1)', () => {
+  for (const script of [null, 'after-app', 'no-version']) {
+    const report = checkTemplates({ root: makeRoot({ script }), focus: focus('solidPressure') });
+    assert.ok(report.global.errors.some(entry => entry.rule === 'L1' && entry.message.includes('physics-pressure.js')), String(script));
+  }
+});
+
+test('structure rules: id, params count and the textbook source are enforced (S1, S5, S7)', () => {
+  const noTextbook = exampleTemplate.replace(/\n\s*textbook: \[.*\],/, '');
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: noTextbook }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('S7'));
+  const noPages = exampleTemplate.replace(', pages: [29, 30, 31, 32]', '');
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: noPages }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('S7'));
+  const threeParams = exampleTemplate.replace(/(\{ label: "受力面积 S"[^\n]*\})/, '$1,\n      { label: "温度 t", desc: "", unit: "℃", min: 0, max: 50, step: 1, value: 20 }');
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: threeParams }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('S5'));
+  const clash = exampleTemplate.replace('id: "solidPressure"', 'id: "circuit"').replace('kit.register({ solidPressure })', 'kit.register({ circuit: solidPressure })');
+  const report = checkTemplates({ root: makeRoot({ template: clash, button: null, bank: [] }), focus: focus('circuit') });
+  assert.ok(rulesOf(report, 'circuit').errors.includes('S1'));
+});
+
+test('consistency rules: generated questions must parse back; model fields are required (C1, C2)', () => {
+  const brokenRoundTrip = exampleTemplate.replace('${fmtInput(p2)}cm²，求物体', '${fmtInput(p2)}mm²，求物体');
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: brokenRoundTrip }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('C1'));
+  const noBadge = exampleTemplate.replace(/,\n\s*badge: "固体压强"/, '');
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: noBadge }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('C2'));
+  const nanText = exampleTemplate.replace('`${fmt(p1)} N`', '`${p1 / 0 * 0} N`');
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: nanText }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('C2'));
+});
+
+test('routing rules: keywords must reach the template; templates must not take each other’s questions (K1, X1, B3)', () => {
+  const narrow = exampleTemplate.replace('keywords: /压强|受力面积/', 'keywords: /固体压强/');
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: narrow }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('K1'));
+  const copy = exampleTemplate.replace('kit.register({ solidPressure });', 'kit.register({ solidPressure });\n  kit.register({ leverCopy: { ...window.MASTER_LAB_TEMPLATES.lever, id: "leverCopy" } });');
+  const report = checkTemplates({ root: makeRoot({ template: copy }), focus: focus('leverCopy') });
+  const rules = rulesOf(report, 'leverCopy');
+  assert.ok(rules.errors.includes('X1'));
+  assert.ok(rules.errors.includes('B3'));
+  assert.ok(rulesOf(report, 'lever').errors.includes('X1'));
+});
+
+test('menu and eval bank rules (M1, B1, B2, B4)', () => {
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ button: null }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('M1'));
+  const wrongBlock = exampleButton.replace('data-block="力学"', 'data-block="热学"');
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ button: wrongBlock }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('M1'));
+  const noBank = rulesOf(checkTemplates({ root: makeRoot({ bank: [] }), focus: focus('solidPressure') }), 'solidPressure');
+  assert.equal(noBank.errors.filter(rule => rule === 'B4').length, 2);
+  const unparseable = exampleBank.map((item, index) => index === 0 ? { ...item, q: '一个木箱对地面的压强为 2500Pa，受力面积为 200cm²，求压力。' } : item);
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ bank: unparseable }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('B1'));
+  const accepted = exampleBank.map((item, index) => index === 2 ? { ...item, q: '一个物体静止在桌面上，对桌面的压力为 40N，受力面积为 400cm²，求物体对桌面的压强。' } : item);
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ bank: accepted }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('B2'));
+});
+
+test('the example candidate file in the guide passes the static candidate checks', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'candidates-'));
+  roots.push(dir);
+  const file = join(dir, 'example-candidates.json');
+  writeFileSync(file, JSON.stringify(exampleCandidates, null, 2));
+  const result = await checkCandidates({ files: [file], browser: false });
+  assert.equal(result.rows.length, 2);
+  for (const row of result.rows) {
+    assert.deepEqual(row.errors, [], `${row.item.id}: ${row.errors.join('；')}`);
+    assert.deepEqual(row.warnings, [], `${row.item.id}: ${row.warnings.join('；')}`);
+  }
+  assert.deepEqual(result.rows[0].vm, ['lampPower']);
+  assert.deepEqual(result.rows[1].vm, []);
+});
+
+test('candidate checks report missing fields, wrong labels and duplicates', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'candidates-'));
+  roots.push(dir);
+  const bank = JSON.parse(readFileSync(join(repoRoot, 'server/eval/local-template-bank.json'), 'utf8'));
+  const [local, boundary] = exampleCandidates.questions;
+  const questions = [
+    { ...local, id: 'A-01', show: undefined },
+    { ...local, id: 'A-02', q: `${local.q}（另一问）`, answer: { ...local.answer, missing: ['电流'] } },
+    { ...local, id: 'A-03', q: '小灯泡两端的电压为 3V，通过它的电流为 0.2A，求小灯泡的实际功率。', textbook: [{ book: '人教版 物理 九年级全一册', chapter: '第十八章 电功率', section: '第2节 电功率' }] },
+    { ...local, id: 'A-03', q: '小灯泡两端的电压为 1.5V，通过它的电流为 0.2A，求小灯泡的实际功率。' },
+    { ...boundary, id: 'A-05', q: bank[0].q, pairWith: undefined },
+    { ...boundary, id: 'A-06', q: bank[0].q.replace('20m/s', '25m/s'), pairWith: 'ZZ-99' },
+    { ...local, id: 'A-07', templateId: 'lever' },
+    { ...boundary, id: 'A-08', q: local.q.replace('2V', '2.5V'), pairWith: undefined }
+  ];
+  const file = join(dir, 'bad-candidates.json');
+  writeFileSync(file, JSON.stringify({ schemaVersion: 2, author: 'test', topic: '测试', questions }));
+  const result = await checkCandidates({ files: [file], browser: false });
+  const row = (id, index = 0) => result.rows.filter(entry => entry.item.id === id)[index];
+  assert.ok(row('A-01').errors.some(message => message.includes('show')));
+  assert.ok(row('A-02').errors.some(message => message.includes('missing')));
+  assert.ok(row('A-03').errors.some(message => message.includes('pages')));
+  assert.ok(row('A-03', 1).errors.some(message => message.includes('重复')));
+  assert.ok(row('A-05').errors.some(message => message.includes('评测集第 1 题')));
+  assert.ok(row('A-06').warnings.some(message => message.includes('只差数字')));
+  assert.ok(row('A-06').errors.some(message => message.includes('ZZ-99')));
+  assert.ok(row('A-07').errors.some(message => message.includes('所标模板 lever')));
+  assert.ok(row('A-08').errors.some(message => message.includes('会接住')));
+});
+
+test('PR #20 style files (schemaVersion 1) convert to the guide format', () => {
+  const converted = fromV1({
+    schemaVersion: 1,
+    textbooks: { book9: { title: '义务教育教科书 物理 九年级 全一册', edition: '2024审核通过' } },
+    questions: [{
+      id: 'JH-01', level: 'junior', subject: '物理', q: '一个纯电阻，电阻10Ω，电流恒定为2 A，通电10 s，求产生的热量。',
+      answer: { text: '400 J', quantities: [{ symbol: 'Q', value: 400, unit: 'J' }], missing: [], independentReasoning: ['Q=I²Rt=400 J'] },
+      textbook: { editionRef: 'book9', references: [{ chapter: '第十八章 电功率', section: '第4节 焦耳定律', printedPages: [121] }] },
+      expected: { master: { action: 'ai_fallback', reason: '没有焦耳模板' }, pr18: { action: 'local_calculation', template: 'jouleHeating' } },
+      minimalPair: { with: 'JH-02', axis: '只差一个字' }
+    }]
+  });
+  assert.equal(converted.length, 1);
+  const [item] = converted;
+  assert.equal(item.expect, 'ai');
+  assert.equal(item.futureTemplate, 'jouleHeating');
+  assert.deepEqual(item.answer.values, { Q: 400 });
+  assert.deepEqual(item.textbook[0], { book: '人教版 物理 九年级 全一册', edition: '2024审核通过', chapter: '第十八章 电功率', section: '第4节 焦耳定律', pages: [121], locator: undefined });
+  assert.equal(item.pairWith, 'JH-02');
+});
+
+test('merging appends to the eval bank without touching existing entries', () => {
+  const text = readFileSync(join(repoRoot, 'server/eval/local-template-bank.json'), 'utf8');
+  const row = {
+    set: { name: 'example-candidates.json' },
+    item: { ...exampleCandidates.questions[0] },
+    plan: { ok: true, kind: 'extra', templateId: 'lampPower', p1: 2, p2: 0.25 }
+  };
+  const entry = toBankEntry(row);
+  assert.deepEqual(entry.answer, { p1: 2, p2: 0.25 });
+  assert.equal(entry.kind, 'extra');
+  assert.equal(entry.from, 'example-candidates.json#EP-01');
+  const merged = appendToBank(text, [entry]);
+  const before = JSON.parse(text);
+  const parsed = JSON.parse(merged);
+  assert.equal(parsed.length, before.length + 1);
+  assert.deepEqual(parsed.slice(0, before.length), before);
+  assert.deepEqual(parsed.at(-1), entry);
+  // 原文逐字保留（只在最后一个对象后面追加）
+  const head = text.slice(0, text.lastIndexOf('}') + 1);
+  assert.equal(merged.slice(0, head.length), head);
+});

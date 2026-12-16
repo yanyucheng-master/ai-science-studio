@@ -2209,6 +2209,14 @@
 
   function currentHostContext() {
     const context = host().getContext?.();
+    // 输入框已经换题时，只补充本次预检原因。已生成题和独立问答保持原上下文。
+    if (context?.mode === "question" && !context.currentStep && context.originalQuestion &&
+        !context.deterministicResult?.resultText) {
+      const issue = window.MasterLabQuestionConditions?.templateInputIssue?.(context.originalQuestion);
+      if (issue) {
+        return { ...context, subject: issue.subject, currentStep: ("本地核对未通过：" + issue.message).slice(0, 600) };
+      }
+    }
     if (context && typeof context === "object") return context;
     const question = document.querySelector("#questionInput")?.value?.trim() || "";
     return {

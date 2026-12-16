@@ -327,8 +327,20 @@
  },
  {
   "q": "一只电炉接在 220V 电路中，电阻为 44Ω，通电 10 分钟产生多少热量？",
-  "expect": "ai",
-  "note": "电热"
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "jouleHeating",
+  "level": "junior",
+  "answer": {
+   "p1": 220,
+   "p2": 44,
+   "readout": "热量 660000 J"
+  },
+  "show": [
+   "660000 J",
+   "600s"
+  ],
+  "note": "焦耳定律，纯电阻电炉 I = 220 / 44 = 5 A，10 min = 600 s，Q = 660000 J。"
  },
  {
   "q": "一个200匝的通电螺线管接入0.5A电流。从左端观察，线圈中的电流沿逆时针方向。请判断螺线管左右两端的磁极。若将电流增大到1.0A、线圈匝数增加到400匝，并在线圈中插入铁芯，磁性将如何变化？",
@@ -5933,5 +5945,35 @@
   "readout": "全部子代：1/4"
  },
  "note": "genetics review: legal B/b control"
+},
+{
+ "q": "恒定电流2A通过电阻为１０．５Ω的纯电阻，通电10s，求产生的热量。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "jouleHeating",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 10.5,
+  "readout": "热量 420 J"
+ },
+ "show": [
+  "420 J"
+ ],
+ "note": "全角小数，Q = 2² × 10.5 × 10 = 420 J。"
+},
+{
+ "q": "恒定电流2A通过5Ω纯电阻，产生1200J热量，求通电时间。",
+ "expect": "ai",
+ "target": "jouleHeating",
+ "level": "junior",
+ "note": "反求时间，t = Q/(I²R) = 60 s。首版只正向求热量。"
+},
+{
+ "q": "一个5Ω纯电阻在60s内产生1200J热量，求通过它的恒定电流。",
+ "expect": "ai",
+ "target": "jouleHeating",
+ "level": "junior",
+ "note": "反求电流大小，I = √(Q/(Rt)) = 2 A。不能套用正向热量题。"
 }
 ]
