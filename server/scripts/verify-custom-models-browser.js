@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://local').pathname);
   if (path === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end('{"ok":true,"aiConfigured":true,"publicKimiModel":"kimi-k3.1-pro-highspeed"}');
+    res.end('{"ok":true,"aiConfigured":true,"publicKimiModel":"kimi-k3.1-pro-highspeed","publicMinimaxModel":"MiniMax-M4"}');
     return;
   }
   const file = resolve(web, path.slice(1) || 'index.html');
@@ -113,9 +113,9 @@ const shot = (page, name, locator) => (locator ? page.locator(locator) : page).s
   await page.waitForSelector('#publicAiDialog[open]');
   await page.waitForFunction(() => !document.querySelector('#publicAiModel option[value="kimi-k3.1-pro-highspeed"]').disabled);
   const options = await nativeOptions(page);
-  check(JSON.stringify(options.map(item => item.text)) === JSON.stringify(['DeepSeek V4.1 Flash', 'Kimi K3.1 Pro Highspeed', '＋ 添加其他模型…']),
-    '模型下拉：默认两个公益模型之后是“添加其他模型”', options);
-  check(options[0].group === '公益 AI · 免费' && options[2].group === '我的模型 · 个人 API Key', '模型下拉分为公益与我的模型两组', options);
+  check(JSON.stringify(options.map(item => item.text)) === JSON.stringify(['DeepSeek V4.1 Flash', 'Kimi K3.1 Pro Highspeed', 'MiniMax M4', '＋ 添加其他模型…']),
+    '模型下拉：三个公益模型之后是“添加其他模型”', options);
+  check(options[0].group === '公益 AI · 免费' && options[3].group === '我的模型 · 个人 API Key', '模型下拉分为公益与我的模型两组', options);
   check((await page.locator('#publicAiTitle').textContent()).startsWith('AI 模型'), '桌面端标题为“AI 模型”');
   check(await page.locator('#publicAiCancel').isVisible(), '桌面端有“取消”按钮');
   await page.locator('#publicAiDialog .menu-select-trigger').click();
@@ -238,7 +238,7 @@ const shot = (page, name, locator) => (locator ? page.locator(locator) : page).s
   await page.evaluate(() => document.querySelector('.mentor-mark').click());
   await page.waitForSelector('#publicAiDialog[open]');
   const options = await nativeOptions(page);
-  check(options.length === 2 && options.every(item => !item.group), '手机端下拉只有两个公益模型、不分组', options);
+  check(options.length === 3 && options.every(item => !item.group), '手机端下拉只有三个公益模型、不分组', options);
   check((await page.locator('#publicAiTitle').textContent()).startsWith('公益 AI'), '手机端标题仍为“公益 AI”');
   check(await page.locator('#publicAiCancel').isHidden(), '手机端仍只有一个按钮');
   await shot(page, 'mobile-1-public-only');

@@ -10,6 +10,15 @@
   const DEEPSEEK_MODEL_LABEL = "DeepSeek V4.1 Flash";
   const PUBLIC_KIMI_MODEL = "kimi-k3.1-pro-highspeed";
   const PUBLIC_KIMI_LABEL = "Kimi K3.1 Pro Highspeed";
+  const PUBLIC_MINIMAX_MODEL = "MiniMax-M4";
+  // 限时免费的公益模型（由网关调用，密钥在网关）：网关 /health 报告可用时才能选择，失败时自动转用公益 DeepSeek
+  const PUBLIC_LIMITED_MODELS = Object.freeze([
+    { id: PUBLIC_KIMI_MODEL, label: PUBLIC_KIMI_LABEL, short: "Kimi", source: "kimi",
+      reply: "大师 · Kimi Highspeed", health: "publicKimiModel", limitCode: "PUBLIC_KIMI_LIMIT" },
+    { id: PUBLIC_MINIMAX_MODEL, label: "MiniMax M4", short: "MiniMax", source: "minimax",
+      reply: "大师 · MiniMax M4", health: "publicMinimaxModel", limitCode: "" }
+  ].map(item => Object.freeze(item)));
+  const publicLimitedModel = id => PUBLIC_LIMITED_MODELS.find(item => item.id === id) || null;
   // 个人模型（2026-12-11 起）：用户自己添加的 OpenAI 兼容模型，可以添加多个。密钥只存在本机浏览器，
   // 请求由浏览器直连平台，不经过网关。供应商只列 2026-12-11 从公网页面实测允许网页直接调用（跨域放行）的平台；
   // 智谱、火山方舟、腾讯混元、OpenAI 官方接口当时不放行，用户仍可选“自定义”填地址自行测试。
@@ -340,7 +349,7 @@
     const payload = softValidateChat(value.payload, level, { context, message: text(value.question) });
     if (!payload) return null;
     // Persist display data only. Never restore executable patches or provider reasoning.
-    payload.source = ["kimi", "local_fallback"].includes(value.payload.source) ? value.payload.source : "saved";
+    payload.source = ["kimi", "minimax", "local_fallback"].includes(value.payload.source) ? value.payload.source : "saved";
     const message = text(value.question).slice(0, 2000);
     const sceneQuestion = text(value.sceneQuestion).slice(0, 2000);
     const validated = value.scene && window.MasterLabInstantScene?.validateDiagram(value.scene, sceneQuestion);
@@ -847,16 +856,18 @@
     const select = elements.publicAiModel;
     if (!select) return;
     const previous = select.value;
-    const kimiDisabled = select.querySelector(`option[value="${PUBLIC_KIMI_MODEL}"]`)?.disabled ?? true;
     const deepseek = new Option(DEEPSEEK_MODEL_LABEL, DEEPSEEK_MODEL);
-    const kimi = new Option(PUBLIC_KIMI_LABEL, PUBLIC_KIMI_MODEL);
-    kimi.disabled = kimiDisabled;
+    const limited = PUBLIC_LIMITED_MODELS.map(item => {
+      const option = new Option(item.label, item.id);
+      option.disabled = select.querySelector(`option[value="${item.id}"]`)?.disabled ?? true;
+      return option;
+    });
     if (state.modelDialogPhone) {
-      select.replaceChildren(deepseek, kimi);
+      select.replaceChildren(deepseek, ...limited);
     } else {
       const publicGroup = document.createElement("optgroup");
       publicGroup.label = "公益 AI · 免费";
-      publicGroup.append(deepseek, kimi);
+      publicGroup.append(deepseek, ...limited);
       const mine = document.createElement("optgroup");
       mine.label = "我的模型 · 个人 API Key";
       loadModelStore().list.forEach(entry => mine.append(new Option(modelOptionLabel(entry), entry.id)));
@@ -905,7 +916,7 @@
     const select = elements.publicAiModel;
     const { model } = personalRequestConfig();
     renderModelOptions();
-    select.querySelector(`option[value="${PUBLIC_KIMI_MODEL}"]`).disabled = true;
+    PUBLIC_LIMITED_MODELS.forEach(item => { select.querySelector(`option[value="${item.id}"]`).disabled = true; });
     const initial = !phone && model && !state.publicTutorModel ? model.entryId : DEEPSEEK_MODEL;
     select.value = initial;
     state.modelSelection = initial;
@@ -917,9 +928,9 @@
       elements.publicAiHint.textContent = phone ? "无需配置个人密钥，可直接问导师。"
         : "公益模型无需密钥，可直接问导师；有自己的 API Key 也可以添加其他模型。";
     }
-    elements.publicAiOffer.textContent = phone ? "限时免费" : "Kimi 限时免费";
+    elements.publicAiOffer.textContent = "限时免费";
     elements.publicAiOffer.hidden = true;
-    elements.publicAiStatus.textContent = "正在检查 Kimi 服务…";
+    elements.publicAiStatus.textContent = "正在检查公益模型服务…";
     state.publicAiEnterTutor = enterTutor;
     elements.publicAiApply.textContent = enterTutor ? "开始问答" : "使用此模型";
     dialog.showModal();
@@ -929,25 +940,32 @@
     const controller = new AbortController();
     state.publicAiAvailabilityRequest = controller;
     const timeout = window.setTimeout(() => controller.abort(), 8000);
-    let available = false;
+    let health = null;
     try {
       const response = await fetch(`${API_BASE_URL}/health`, { cache: "no-store", signal: controller.signal });
       if (response.ok) {
         markServiceAwake();
-        const health = await response.json();
-        available = health.publicKimiModel === PUBLIC_KIMI_MODEL;
+        health = await response.json();
       }
     } catch { /* DeepSeek remains selectable if the capability check fails. */ }
     finally { window.clearTimeout(timeout); }
     if (!dialog.open || state.publicAiAvailabilityRequest !== controller) return;
-    const kimiOption = select.querySelector(`option[value="${PUBLIC_KIMI_MODEL}"]`);
-    if (kimiOption) kimiOption.disabled = !available;
-    elements.publicAiOffer.hidden = !available;
-    elements.publicAiStatus.textContent = available ? "" : "公益 Kimi 暂未开放，可直接使用 DeepSeek。";
+    const available = PUBLIC_LIMITED_MODELS.filter(item => health?.[item.health] === item.id);
+    PUBLIC_LIMITED_MODELS.forEach(item => {
+      const option = select.querySelector(`option[value="${item.id}"]`);
+      if (option) option.disabled = !available.includes(item);
+    });
+    const names = list => list.map(item => item.short).join("、");
+    const closed = PUBLIC_LIMITED_MODELS.filter(item => !available.includes(item));
+    // 电脑端在标题旁写明哪些模型限时免费；手机端位置窄，只写“限时免费”
+    elements.publicAiOffer.textContent = phone ? "限时免费" : `${names(available)} 限时免费`;
+    elements.publicAiOffer.hidden = !available.length;
+    elements.publicAiStatus.textContent = closed.length ? `公益 ${names(closed)} 暂未开放，可直接使用 DeepSeek。` : "";
     // 检查期间用户自己改过选择就不再替他切换
-    if (available && state.publicTutorModel === PUBLIC_KIMI_MODEL && select.value === initial) {
-      select.value = PUBLIC_KIMI_MODEL;
-      state.modelSelection = PUBLIC_KIMI_MODEL;
+    const remembered = publicLimitedModel(state.publicTutorModel);
+    if (remembered && available.includes(remembered) && select.value === initial) {
+      select.value = remembered.id;
+      state.modelSelection = remembered.id;
       syncModelTools();
     }
   }
@@ -964,8 +982,8 @@
       state.publicTutorModel = "";
     } else {
       const selected = elements.publicAiModel.selectedOptions[0];
-      state.publicTutorModel = selected?.value === PUBLIC_KIMI_MODEL && !selected.disabled
-        ? PUBLIC_KIMI_MODEL : DEEPSEEK_MODEL;
+      state.publicTutorModel = publicLimitedModel(selected?.value) && !selected.disabled
+        ? selected.value : DEEPSEEK_MODEL;
       // 桌面端选公益模型即停用个人模型（模型仍保存在列表里）；手机端沿用原来的做法，只在本页生效
       if (!state.modelDialogPhone && store.active && !writeModelStore({ ...store, active: "" })) {
         elements.publicAiStatus.textContent = "无法保存，请允许此网站使用浏览器存储后重试";
@@ -2149,8 +2167,8 @@
       }
     }
     if (path === "/api/v1/tutor/chat") {
-      if (personalConfig.publicModel === PUBLIC_KIMI_MODEL) {
-        body = { ...body, publicModel: PUBLIC_KIMI_MODEL };
+      if (publicLimitedModel(personalConfig.publicModel)) {
+        body = { ...body, publicModel: personalConfig.publicModel };
       }
       body = gatewayChatRequest(body);
     }
@@ -2190,8 +2208,8 @@
           (response.status === 429 ? "RATE_LIMITED" : "AI_UNAVAILABLE");
         throw new TutorRequestError(code, response.status);
       }
-      if (personalConfig.publicModel === PUBLIC_KIMI_MODEL &&
-          (payload?.model !== PUBLIC_KIMI_MODEL || payload?.source !== "kimi")) {
+      const limited = publicLimitedModel(personalConfig.publicModel);
+      if (limited && (payload?.model !== limited.id || payload?.source !== limited.source)) {
         throw new TutorRequestError("INVALID_AI_RESPONSE", response.status);
       }
       return path === "/api/v1/tutor/chat" ? validateGatewayChat(payload, body.responseLevel, body) : payload;
@@ -3552,7 +3570,8 @@
 
   function replySourceLabel(source, scene) {
     if (scene && (!source || source === "local_diagram")) return "大师 · 本地受力图解";
-    if (source === "kimi") return "大师 · Kimi Highspeed";
+    const limited = PUBLIC_LIMITED_MODELS.find(item => item.source === source);
+    if (limited) return limited.reply;
     return source === "local_fallback" ? "大师 · 本地提示" : "大师 · AI 导师";
   }
 
@@ -3727,11 +3746,12 @@
         if (error?.code === "ABORTED" || error?.name === "AbortError" || requestSerial !== state.requestSerial) {
           throw new TutorRequestError("ABORTED");
         }
-        if (route.apiKey || route.publicModel === PUBLIC_KIMI_MODEL) {
+        const limited = publicLimitedModel(route.publicModel);
+        if (route.apiKey || limited) {
           fallbackNotice = route.apiKey ? personalFallbackNotice(error, route.model)
-            : error?.code === "PUBLIC_KIMI_LIMIT"
-              ? "公益 Kimi 已达到本小时用量上限，本次改用公益 AI · DeepSeek。"
-              : "公益 Kimi 暂不可用，本次改用公益 AI · DeepSeek。";
+            : limited.limitCode && error?.code === limited.limitCode
+              ? `公益 ${limited.short} 已达到本小时用量上限，本次改用公益 AI · DeepSeek。`
+              : `公益 ${limited.short} 暂不可用，本次改用公益 AI · DeepSeek。`;
           route = { apiKey: "" };
           clearPendingPreview();
           updatePendingReasoning("");
