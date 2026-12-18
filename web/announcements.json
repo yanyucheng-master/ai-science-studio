@@ -2,6 +2,18 @@
   "version": 1,
   "announcements": [
     {
+      "id": "20261218-public-minimax",
+      "revision": 1,
+      "date": "2026-12-18",
+      "title": "公益 AI 新增 MiniMax M4（限时免费）",
+      "summary": "AI 导师的公益模型新增 MiniMax M4，和 Kimi 一样限时免费，无需自己的密钥即可选用；Kimi 改为更仔细的思考档位。",
+      "details": [
+        "在烧瓶图标或“AI 模型”弹窗里可以选择 MiniMax M4，电脑端和手机端都可用。",
+        "MiniMax M4 和 Kimi 都使用中等思考强度，回答比原来的 Kimi 更仔细，可能稍慢一些。",
+        "所选的限时免费模型暂时不可用时，本次问答会自动改用公益 DeepSeek，并在回答里说明。"
+      ]
+    },
+    {
       "id": "20261215-template-spec",
       "revision": 1,
       "date": "2026-12-15",
