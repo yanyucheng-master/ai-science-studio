@@ -283,3 +283,93 @@ test("工具包统一注册，原题核对、反馈、单位折算和固定条�
   assert.equal(j.inputProblem("一台电炉接在220V电源两端，电阻44Ω，求电流。"), "");
   assert.equal(j.inputProblem("使用10² cm²的受力面积，压力20N，求压强。"), "");
 });
+
+test("电器背景不能把吸热、放热、热平衡温度等问题变成电阻发热", () => {
+  const water = "将 0.2kg、75℃ 的热水与 0.3kg、25℃ 的冷水混合，不计热量损失，";
+  for (const intro of ["", "电炉已断电，", "电流表和电阻放在桌边。", "教室原有两台220V电炉。"])
+    for (const ask of [
+      "求冷水吸收的热量。",
+      "求热水放出的热量。",
+      "求热平衡温度和冷水吸收的热量。",
+      "热水放出的热量是多少焦耳？",
+      "求放出的热量。",
+    ]) {
+      for (const q of [intro + water + ask, water + ask + intro]) {
+        assert.equal(Q.plan(q).owned, false, q);
+        assert.equal(Q.parse(q).ok, false, q);
+      }
+    }
+});
+
+test("焦耳仅作单位时不推断发热，电动机绕组的真实子问仍需完整核对", () => {
+  const motor = "电动机两端电压12V，电流2A，通电10s，";
+  for (const ask of [
+    "求消耗的电能是多少焦耳？",
+    "求电能。",
+    "求输入电能（单位：焦耳）。",
+    "计算电流做的功是多少焦耳？",
+    "电动机消耗的电能是多少焦耳？",
+    "求电能和功率。",
+    "求做功多少焦耳？",
+    "求多少焦耳？",
+    "求绕组消耗的电能是多少焦耳？",
+  ]) {
+    for (const q of [motor + ask, ask + motor]) {
+      assert.equal(Q.plan(q).owned, false, q);
+      assert.equal(Q.parse(q).ok, false, q);
+      assert.doesNotMatch(Q.parse(q).message, /缺绕组|暂不处理电动机/);
+    }
+  }
+  for (const ask of [
+    "求绕组产生的热量。",
+    "求该绕组产生的热量是多少焦耳？",
+    "求电动机线圈的发热量。",
+    "绕组产生的热量是多少焦耳？",
+  ]) {
+    for (const q of [motor + ask, ask + motor]) assert.match(Q.plan(q).parse.message, /缺绕组电阻/, q);
+  }
+  for (const ask of [
+    "求输入电能和绕组产生的热量。",
+    "求绕组热量、电能。",
+    "求消耗的电能。另求电动机绕组发热量。",
+  ]) {
+    assert.match(Q.plan(motor + ask).parse.message, /联合所问/, ask);
+  }
+});
+
+test("公共预检与模板判读保持一致，电能回退不附加绕组提示", async () => {
+  const { sandbox, registry } = (
+    await import("../scripts/helpers/template-registry.js")
+  ).loadTemplateRegistry();
+  const c = sandbox.MasterLabQuestionConditions;
+  const water = "电炉已断电，将 0.2kg、75℃ 的热水与 0.3kg、25℃ 的冷水混合，不计热量损失，求冷水吸收的热量。";
+  const p = registry.heatBalance.parseQuestion(water, { gradeLevel: "junior" });
+  assert.equal(p.ok, true, p.message);
+  assert.equal(registry.heatBalance.model(p.p1, p.p2, p.fixed).metrics[2], 45);
+  assert.equal(0.3 * 4200 * (45 - 25), 25200);
+  const motor = "电动机两端电压12V，电流2A，通电10s，";
+  for (const q of [water, motor + "求消耗的电能是多少焦耳？", motor + "求输入电能。"]) {
+    assert.equal(c.inspect(q, { forExperiment: true }), null, q);
+    assert.equal(c.templateInputIssue(q), null, q);
+    assert.equal(registry.jouleHeating.parseQuestion(q).ok, false);
+  }
+  for (const [q, reason] of [
+    [motor + "求绕组产生的热量。", /缺绕组电阻/],
+    ["求热量。电阻10²Ω，电流2A，通电10s。", /上标/],
+    ["电阻10Ω，电流2A，通电10₂s，求热量。", /下标/],
+    ["电阻5Ω，电流2A，通电60s，求热量。电压=？", /联合所问/],
+  ]) {
+    assert.match(c.inspect(q, { forExperiment: true }).message, reason);
+    assert.match(c.templateInputIssue(q).message, reason);
+  }
+});
+
+test("不能用背景电动机冒充所求绕组，倒序联合所问也要拆问", () => {
+  const background = "电动机已关闭。电流2A通过5Ω电阻，通电10s，求该电阻产生的热量。";
+  const plan = Q.plan(background);
+  assert.equal(plan.ok, false);
+  assert.doesNotMatch(plan.parse.message, /绕组/);
+  assert.match(Q.plan("电流2A，电阻5Ω，通电60s，求电压和热量。").parse.message, /联合所问/);
+  assert.equal(Q.plan("电流2A，电阻5Ω，通电10s，求电流做功多少焦耳？").owned, false);
+  assert.equal(Q.plan("电流2A，电阻5Ω，通电10s，求电阻的功率和消耗的电能。").owned, false);
+});

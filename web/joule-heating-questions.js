@@ -32,11 +32,18 @@
     return `${f.constraint === "I" ? `恒定电流${a}A通过` : `电压${a}V加在`}阻值不变的${r}Ω纯电阻${f.constraint === "U" ? "两端" : ""}，通电${f.time}${f.unit}，求该电阻产生的热量。`;
   }
   function parse(text) {
+    const s = normalize(text);
+    const target = requestedHeat(s);
+    if (!target) return fail("本题未明确要求计算电阻或绕组发热。");
+    return parseTarget(text, s, target);
+  }
+
+  function parseTarget(text, s, target) {
+    if (target === "joint") return fail(jointMessage);
     const issue = notationProblem(text);
     if (issue) return fail(issue);
-    const s = normalize(text);
     if (!s || s.length > 2000) return fail("题目为空或超过2000字符。");
-    // Two finite textbook apparatus grammars; numbers keep their circuit roles.
+    // 两种教材装置分别约束容器内电阻和外置分流，数值不能换位。
     if (s.startsWith("焦耳定律控制变量实验:")) {
       const re =
         /^焦耳定律控制变量实验:(两个相同容器内分别5Ω和10Ω电阻串联|两个相同容器内均5Ω电阻[,，]右侧容器外另并联5Ω分流)[,，]总电流(\d+(?:\.\d+)?)A[,，]通电(\d+(?:\.\d+)?)(s|min)[,，]预测并解释保持量[、,，]变化量和两侧发热[。.]?$/;
@@ -52,7 +59,7 @@
       const error = C.issue(a, 5, f);
       return error ? fail(error) : { ok: true, p1: a, p2: 5, fixed: f };
     }
-    return parseCalculation(s);
+    return parseCalculation(s, target);
   }
 
   const units = {
@@ -85,9 +92,65 @@
     /(?:求|计算)(?:该|此|这个)?(?:纯电阻|电阻丝|电阻|电炉)?(?:所)?(?:产生|放出)?的?(?:热量|多少焦耳)(?:为多少|是多少|多少)?|产生多少热量/g;
   const jointMessage = "当前只计算指定电阻产生的热量。题目还含其他所问，请把联合所问拆开提交。";
 
-  function scopeProblem(source) {
-    if (/电动机|马达|电风扇|绕组/.test(source)) {
-      // A terminal voltage cannot stand in for the winding's resistive voltage drop.
+  // 先定位所问，再看发热对象。单位“焦耳”本身不说明是电能、功还是热量。
+  // 这里只决定是否应给本地提示；可计算题仍须由后面的完整文法逐项核对。
+  const component =
+    /^(?:该|此|这个|指定的?|换入的?|换后的?)?(?:纯电阻|电阻丝|电阻|电炉|电热丝|R[\d₀-₉]*|(?:电动机|电机|马达|电风扇)的?(?:绕组|线圈)?|绕组|线圈)/;
+  const winding = /电动机|电机|马达|电风扇|绕组|线圈/;
+  const heating =
+    /^(?:的)?(?:在(?:这|该)?[\d.]+(?:s|min|分钟|秒)内)?(?:所)?(?:产生|放出|释放)?的?(?:多少)?热量(?!损失|之比|的比值)|^(?:的)?(?:发热量|焦耳热)|^产生多少焦耳/;
+
+  function requestedHeat(source) {
+    if (source.startsWith("焦耳定律控制变量实验:")) return "apparatus";
+
+    // 省略发热对象的“求热量”需要电路条件支撑。器材名称或展板文字不是条件。
+    const electricGiven =
+      /(?:电流|电压|通电|阻值|电阻)(?:恒定|恒|为|是|=|不变|约)*[+\-.\d]|[\d⁰¹²³⁴-⁹₀-₉](?:m?A|V|Ω|安培?|伏特?|欧姆?)|(?:电阻|电炉|绕组|线圈)通电|(?:电阻|电炉)的?阻值/.test(
+        source,
+      );
+    const mixing = /热平衡|混合|比热容|吸热|吸收的?热量/.test(source);
+    let target = "";
+    // 没有明确对象时，只从带电路条件的同一分句判断是否在讲电动机。
+    const motorGiven = source
+      .split(/[。；;?!,]/)
+      .some((part) => winding.test(part) && /通电|电流|电压|电阻|[0-9](?:V|A|Ω)/.test(part));
+    let otherGoal = false;
+    for (const clause of source.split(/[。；;?!]/)) {
+      // 同一问句中可以有多个目标。只检查求问词后的分项，不把陈述的能量当成所问。
+      const command = /(?:求(?:出)?|计算(?:出)?|算出|试问|请问)[:]?/.exec(clause);
+      const tail = command ? clause.slice(command.index + command[0].length) : clause;
+      for (const item of tail.split(/以及|并求|和|与|及|、|,/)) {
+        const part = item.replace(/^(?:再)?(?:求|计算|算出)[:]?/, "");
+        if (!command && !/多少|几焦耳|多大/.test(part)) continue;
+        // 电能、功和水吸放热有各自的对象。问电压也要与后置的“电压=10V”区分。
+        if (
+          /^(?:该|这台|该台)?(?:电动机|电机|马达|电炉)?(?:所|的)?(?:消耗了?|输入|耗用|吸收)?的?(?:电能|电功|输入能量)/.test(
+            part,
+          ) ||
+          /^(?:电流|电压|功率|温度|时间|阻值)(?:是多少|为多少|多大|多少|=)?$/.test(part) ||
+          /^(?:冷水|热水|水)(?:所)?(?:吸收|放出)的?热量/.test(part)
+        ) {
+          otherGoal = true;
+          continue;
+        }
+        // 电炉原题是“通电 10 分钟产生多少热量”，没有“求”字和紧邻的主语。
+        const timedHeat = /(?:分钟|min|秒钟?|s|电阻丝?|电炉)产生多少热量/.test(part);
+        const object = part.match(component)?.[0] || "";
+        const goal = part.slice(object.length);
+        if (!timedHeat && !heating.test(goal)) continue;
+        if (object) {
+          target = winding.test(object) ? "winding" : "resistor";
+        } else if (electricGiven && !mixing) {
+          target = motorGiven ? "winding" : "resistor";
+        }
+      }
+    }
+    return target && otherGoal ? "joint" : target;
+  }
+
+  function scopeProblem(source, target) {
+    if (target === "winding") {
+      // 端电压不能代替绕组电阻上的电压。
       if (/(?:Ω|欧姆|欧)|(?:绕组|线圈)(?:的)?(?:电阻|阻值)(?:恒定|已知|不变)/.test(source)) {
         return "本实验仅支持单个恒定电阻，暂不处理电动机绕组题。绕组发热取决于该绕组的电流、电阻和通电时间，整机输入电能不能直接当作绕组热量。";
       }
@@ -140,9 +203,9 @@
     return { ok: true, values, rest: rest + source.slice(cursor) };
   }
 
-  function parseCalculation(source) {
+  function parseCalculation(source, target) {
     if (/\.\.\d/.test(source)) return fail("数字中有连续小数点，请核对十进制写法。");
-    const problem = scopeProblem(source);
+    const problem = scopeProblem(source, target);
     if (problem) return fail(problem);
     const asks = [...source.matchAll(heatAsk)];
     if (asks.length !== 1) return fail(asks.length ? jointMessage : "请明确所求的是指定电阻产生的热量。");
@@ -176,14 +239,10 @@
   }
 
   function plan(text) {
-    const s = normalize(text),
-      owned =
-        s.startsWith("焦耳定律控制变量实验:") ||
-        /焦耳定律计算/.test(s) ||
-        (/(?:求|计算)[^，,。；;?？]{0,60}(?:热量|焦耳)|产生多少热量/.test(s) &&
-          /电阻|电炉|电流|通电|电动机|绕组|Ω|R[12₁₂]/.test(s));
-    if (!owned) return { owned: false };
-    const p = parse(text);
+    const s = normalize(text);
+    const target = requestedHeat(s);
+    if (!target) return { owned: false };
+    const p = parseTarget(text, s, target);
     return {
       owned: true,
       ok: p.ok,
