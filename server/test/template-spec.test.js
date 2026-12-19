@@ -51,9 +51,11 @@ const rulesOf = (report, id) => {
 };
 const focus = (...ids) => new Set(ids);
 
-test('current master: all 31 generic templates pass; the gap lists match the inventory at 1.4', () => {
+test('the 1.4 inventory and jouleHeating all pass; the original gap lists are unchanged', () => {
   const report = checkTemplates();
-  assert.equal(report.summary.templates, 31);
+  const expected = [...EXISTING_AT_1_4, 'jouleHeating'];
+  assert.equal(report.summary.templates, expected.length);
+  assert.deepEqual(report.templates.map(item => item.id).sort(), expected.sort());
   assert.deepEqual(report.global.errors, []);
   for (const item of report.templates) assert.deepEqual(item.errors, [], `${item.id}: ${item.errors.map(entry => entry.message).join('；')}`);
   assert.equal(report.summary.errors, 0);
