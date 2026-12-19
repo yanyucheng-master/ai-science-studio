@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 2,
+  "author": "soxheks",
+  "topic": "初中物理焦耳定律的阻值和时间写法（幂、下标与十进制数）",
+  "questions": [
+    {
+      "id": "JPR-01",
+      "q": "电流2A，电阻10²Ω，通电10s，求热量。",
+      "subject": "物理",
+      "level": "junior",
+      "expect": "ai",
+      "futureTemplate": "jouleHeating",
+      "answer": {
+        "text": "该电阻产生的热量为 4000 J。",
+        "values": { "Q": 4000 },
+        "missing": []
+      },
+      "reasoning": [
+        "10² = 10 × 10 = 100，故 R = 100 Ω。",
+        "Q = I²Rt = 2² × 100 × 10 J = 4000 J。"
+      ],
+      "textbook": [
+        {
+          "book": "人教版 物理 九年级全一册",
+          "edition": "2024 年审核通过",
+          "chapter": "第十八章 电功率",
+          "section": "第4节 焦耳定律",
+          "pages": [121],
+          "locator": "焦耳定律 Q = I²Rt，电流、电阻和通电时间分别用 A、Ω 和 s 表示。"
+        }
+      ],
+      "pairWith": "JPR-02",
+      "pairNote": "仅将阻值的 10² 改写成 100，电流和时间不变。",
+      "note": "依据教材公式自编。独立答案按幂计算。限普通十进制输入时应明确提示改写，不能拼接数字。"
+    },
+    {
+      "id": "JPR-02",
+      "q": "电流2A，电阻100Ω，通电10s，求热量。",
+      "subject": "物理",
+      "level": "junior",
+      "expect": "local",
+      "templateId": "jouleHeating",
+      "answer": {
+        "text": "该电阻产生的热量为 4000 J。",
+        "values": { "Q": 4000 },
+        "missing": []
+      },
+      "reasoning": [
+        "I = 2 A，R = 100 Ω，t = 10 s。",
+        "Q = I²Rt = 2² × 100 × 10 J = 4000 J。"
+      ],
+      "textbook": [
+        {
+          "book": "人教版 物理 九年级全一册",
+          "edition": "2024 年审核通过",
+          "chapter": "第十八章 电功率",
+          "section": "第4节 焦耳定律",
+          "pages": [121],
+          "locator": "焦耳定律 Q = I²Rt，电流、电阻和通电时间分别用 A、Ω 和 s 表示。"
+        }
+      ],
+      "pairWith": "JPR-01",
+      "pairNote": "仅将阻值的 10² 改写成 100，电流和时间不变。",
+      "show": ["4000 J"],
+      "note": "依据教材公式自编。用普通十进制数核对题给条件和热量。"
+    },
+    {
+      "id": "JPT-01",
+      "q": "电流2A，电阻1Ω，通电10²s，求热量。",
+      "subject": "物理",
+      "level": "junior",
+      "expect": "ai",
+      "futureTemplate": "jouleHeating",
+      "answer": {
+        "text": "该电阻产生的热量为 400 J。",
+        "values": { "Q": 400 },
+        "missing": []
+      },
+      "reasoning": [
+        "10² = 10 × 10 = 100，故 t = 100 s。",
+        "Q = I²Rt = 2² × 1 × 100 J = 400 J。"
+      ],
+      "textbook": [
+        {
+          "book": "人教版 物理 九年级全一册",
+          "edition": "2024 年审核通过",
+          "chapter": "第十八章 电功率",
+          "section": "第4节 焦耳定律",
+          "pages": [121],
+          "locator": "焦耳定律 Q = I²Rt，电流、电阻和通电时间分别用 A、Ω 和 s 表示。"
+        }
+      ],
+      "pairWith": "JPT-02",
+      "pairNote": "仅将时间的 10² 改写成 100，电流和电阻不变。",
+      "note": "依据教材公式自编。独立答案按幂计算。限普通十进制输入时应明确提示改写，不能拼接数字。"
+    },
+    {
+      "id": "JPT-02",
+      "q": "电流2A，电阻1Ω，通电100s，求热量。",
+      "subject": "物理",
+      "level": "junior",
+      "expect": "local",
+      "templateId": "jouleHeating",
+      "answer": {
+        "text": "该电阻产生的热量为 400 J。",
+        "values": { "Q": 400 },
+        "missing": []
+      },
+      "reasoning": [
+        "I = 2 A，R = 1 Ω，t = 100 s。",
+        "Q = I²Rt = 2² × 1 × 100 J = 400 J。"
+      ],
+      "textbook": [
+        {
+          "book": "人教版 物理 九年级全一册",
+          "edition": "2024 年审核通过",
+          "chapter": "第十八章 电功率",
+          "section": "第4节 焦耳定律",
+          "pages": [121],
+          "locator": "焦耳定律 Q = I²Rt，电流、电阻和通电时间分别用 A、Ω 和 s 表示。"
+        }
+      ],
+      "pairWith": "JPT-01",
+      "pairNote": "仅将时间的 10² 改写成 100，电流和电阻不变。",
+      "show": ["400 J"],
+      "note": "依据教材公式自编。用普通十进制数核对题给条件和热量。"
+    },
+    {
+      "id": "JSR-01",
+      "q": "恒定电流２A通过１０₂Ω纯电阻，通电１０s，求产生的热量。",
+      "subject": "物理",
+      "level": "junior",
+      "expect": "ai",
+      "futureTemplate": "jouleHeating",
+      "answer": {
+        "text": "阻值写作「１０₂Ω」，请用普通十进制写明电阻值后再计算热量。",
+        "values": {},
+        "missing": ["可确定的电阻值（Ω）"]
+      },
+      "reasoning": [
+        "电流为 2 A，通电时间为 10 s。",
+        "题面未定义下标 ₂ 的含义，不能把它并入个位，也不能直接舍去。",
+        "Q = I²Rt 随 R 变化，阻值未明确，热量没有唯一数值。"
+      ],
+      "textbook": [
+        {
+          "book": "人教版 物理 九年级全一册",
+          "edition": "2024 年审核通过",
+          "chapter": "第十八章 电功率",
+          "section": "第4节 焦耳定律",
+          "pages": [121],
+          "locator": "焦耳定律 Q = I²Rt，电流、电阻和通电时间分别用 A、Ω 和 s 表示。"
+        }
+      ],
+      "pairWith": "JSR-02",
+      "pairNote": "仅在全角阻值 １０ 后增加下标 ₂，核对是否先要求澄清。",
+      "note": "依据教材公式自编。下标含义未定义，需先确认数值。"
+    },
+    {
+      "id": "JSR-02",
+      "q": "恒定电流２A通过１０Ω纯电阻，通电１０s，求产生的热量。",
+      "subject": "物理",
+      "level": "junior",
+      "expect": "local",
+      "templateId": "jouleHeating",
+      "answer": {
+        "text": "该电阻产生的热量为 400 J。",
+        "values": { "Q": 400 },
+        "missing": []
+      },
+      "reasoning": [
+        "全角十进制数字给出 I = 2 A，R = 10 Ω，t = 10 s。",
+        "Q = I²Rt = 2² × 10 × 10 J = 400 J。"
+      ],
+      "textbook": [
+        {
+          "book": "人教版 物理 九年级全一册",
+          "edition": "2024 年审核通过",
+          "chapter": "第十八章 电功率",
+          "section": "第4节 焦耳定律",
+          "pages": [121],
+          "locator": "焦耳定律 Q = I²Rt，电流、电阻和通电时间分别用 A、Ω 和 s 表示。"
+        }
+      ],
+      "pairWith": "JSR-01",
+      "pairNote": "仅在全角阻值 １０ 后增加下标 ₂，核对是否先要求澄清。",
+      "show": ["400 J"],
+      "note": "依据教材公式自编。用普通十进制数核对题给条件和热量。"
+    },
+    {
+      "id": "JST-01",
+      "q": "电阻为１Ω，电流恒为２A，通电１０₂s，求热量。",
+      "subject": "物理",
+      "level": "junior",
+      "expect": "ai",
+      "futureTemplate": "jouleHeating",
+      "answer": {
+        "text": "时间写作「１０₂s」，请用普通十进制写明通电秒数后再计算热量。",
+        "values": {},
+        "missing": ["可确定的通电时间（s）"]
+      },
+      "reasoning": [
+        "电阻为 1 Ω，电流为 2 A。",
+        "题面未定义下标 ₂ 的含义，不能把它并入个位，也不能直接舍去。",
+        "Q = I²Rt 随 t 变化，通电时间未明确，热量没有唯一数值。"
+      ],
+      "textbook": [
+        {
+          "book": "人教版 物理 九年级全一册",
+          "edition": "2024 年审核通过",
+          "chapter": "第十八章 电功率",
+          "section": "第4节 焦耳定律",
+          "pages": [121],
+          "locator": "焦耳定律 Q = I²Rt，电流、电阻和通电时间分别用 A、Ω 和 s 表示。"
+        }
+      ],
+      "pairWith": "JST-02",
+      "pairNote": "仅在全角时间 １０ 后增加下标 ₂，核对是否先要求澄清。",
+      "note": "依据教材公式自编。下标含义未定义，需先确认数值。"
+    },
+    {
+      "id": "JST-02",
+      "q": "电阻为１Ω，电流恒为２A，通电１０s，求热量。",
+      "subject": "物理",
+      "level": "junior",
+      "expect": "local",
+      "templateId": "jouleHeating",
+      "answer": {
+        "text": "该电阻产生的热量为 40 J。",
+        "values": { "Q": 40 },
+        "missing": []
+      },
+      "reasoning": [
+        "全角十进制数字给出 R = 1 Ω，I = 2 A，t = 10 s。",
+        "Q = I²Rt = 2² × 1 × 10 J = 40 J。"
+      ],
+      "textbook": [
+        {
+          "book": "人教版 物理 九年级全一册",
+          "edition": "2024 年审核通过",
+          "chapter": "第十八章 电功率",
+          "section": "第4节 焦耳定律",
+          "pages": [121],
+          "locator": "焦耳定律 Q = I²Rt，电流、电阻和通电时间分别用 A、Ω 和 s 表示。"
+        }
+      ],
+      "pairWith": "JST-01",
+      "pairNote": "仅在全角时间 １０ 后增加下标 ₂，核对是否先要求澄清。",
+      "show": ["40 J"],
+      "note": "依据教材公式自编。用普通十进制数核对题给条件和热量。"
+    }
+  ]
+}

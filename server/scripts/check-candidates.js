@@ -37,6 +37,7 @@ export function fromV1(data) {
       expect: local ? 'local' : 'ai',
       ...(local && master.template ? (DEDICATED_KINDS.includes(master.template) ? { kind: master.template } : { templateId: master.template }) : {}),
       ...(!local && future ? { futureTemplate: future } : {}),
+      ...(local && Array.isArray(item.show) ? { show: item.show } : {}),
       answer: { text: item.answer?.text, values, units, missing: item.answer?.missing || [] },
       reasoning: item.answer?.independentReasoning || [],
       textbook: (item.textbook?.references || []).map(ref => {

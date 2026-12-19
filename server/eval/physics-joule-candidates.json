@@ -1,0 +1,1659 @@
+{
+  "schemaVersion": 1,
+  "status": "review_candidate",
+  "task": "https://github.com/yanyucheng-master/ai-science-studio/issues/19",
+  "integration": "独立候选数据。待第一步重构结束，由维护方选择如何纳入现有评测。",
+  "snapshots": {
+    "master": {
+      "sha": "f6265e256ba9339ec3ada1e34fa4dbccd3facca0",
+      "ref": "refs/heads/master"
+    },
+    "pr18": {
+      "sha": "9b3f97de5b6eb1b8763bf955d386ba1092695cc0",
+      "url": "https://github.com/yanyucheng-master/ai-science-studio/pull/18"
+    }
+  },
+  "textbooks": {
+    "pep-physics-9-2024-reviewed": {
+      "title": "义务教育教科书 物理 九年级 全一册",
+      "publisher": "人民教育出版社",
+      "edition": "封面标明2024审核通过，精确版次和印次未核实",
+      "indexUrl": "https://keben.app/book/0485",
+      "bodyUrl": "https://media.keben.app/a183d03f2349401d4613c9d90de277dd05f725d23c84f3e54c2e4af128e21ea4.pdf",
+      "pdfSha256": "a183d03f2349401d4613c9d90de277dd05f725d23c84f3e54c2e4af128e21ea4",
+      "pagination": "正文页+7为从1开始的PDF页。按同一PDF核对正文。"
+    }
+  },
+  "questions": [
+    {
+      "id": "JH-01",
+      "group": "single_resistor_heat",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "一个纯电阻，电阻10Ω，电流恒定为2 A，通电10 s，求产生的热量。",
+      "answer": {
+        "status": "determinate",
+        "text": "该电阻产生 400 J 热量。",
+        "quantities": [
+          {
+            "symbol": "Q",
+            "quantity": "电阻产生的热量",
+            "value": 400,
+            "unit": "J"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "I=2 A，R=10 Ω，t=10 s。",
+          "Q=I²Rt=(2 A)²×10 Ω×10 s=400 J。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编语义对照，依据焦耳定律正文",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121
+            ],
+            "pdfPagesOneBased": [
+              128
+            ],
+            "locator": "焦耳定律正文和 Q=I²Rt，单位统一为 A、Ω、s、J"
+          }
+        ]
+      },
+      "show": ["400 J"],
+      "expected": {
+        "master": {
+          "action": "local_calculation",
+          "template": "jouleHeating",
+          "reason": "电流恒定且给出了电阻和通电时间，由本地 jouleHeating 计算发热量。"
+        },
+        "pr18": {
+          "action": "local_calculation",
+          "reason": "完整的恒定 I、R、t 单电阻热量题，按原题给出热量。",
+          "template": "jouleHeating"
+        }
+      },
+      "minimalPair": {
+        "with": "JH-02",
+        "axis": "只在电阻数值前增删“为”字"
+      },
+      "relatedExistingItems": [
+        {
+          "file": "server/eval/local-template-bank.json",
+          "entryOneBased": 37,
+          "relation": "题库原电炉为单电阻电热题，master 标为 AI",
+          "variation": "候选改为给定电流的 10 Ω 最小对照、分钟换算、受控换阻等独立考点，不重录 220 V/44 Ω/10 min 原题"
+        }
+      ],
+      "observed": {
+        "master": {
+          "id": "JH-01",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JH-01",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": "本轮只计算一个指定电阻在恒定条件下的热量；额定/实际、温变、效率或复杂电路条件尚不支持。"
+          },
+          "button": {
+            "action": "local_clarification",
+            "generated": false,
+            "template": null,
+            "feedback": "识别提示\n本轮只计算一个指定电阻在恒定条件下的热量；额定/实际、温变、效率或复杂电路条件尚不支持。 如需讲解，请主动打开 AI 导师提问。",
+            "values": null,
+            "grade": "junior",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "wording_regression_candidate",
+          "note": "与JH-02仅差“为”字。#18误把“电阻10Ω”开头的“电阻1”命中多电阻编号检查，拒绝了完整单电阻题。"
+        }
+      }
+    },
+    {
+      "id": "JH-02",
+      "group": "single_resistor_heat",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "一个纯电阻，电阻为10Ω，电流恒定为2 A，通电10 s，求产生的热量。",
+      "answer": {
+        "status": "determinate",
+        "text": "该电阻产生 400 J 热量。",
+        "quantities": [
+          {
+            "symbol": "Q",
+            "quantity": "电阻产生的热量",
+            "value": 400,
+            "unit": "J"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "I=2 A，R=10 Ω，t=10 s。",
+          "Q=I²Rt=(2 A)²×10 Ω×10 s=400 J。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编语义对照，依据焦耳定律正文",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121
+            ],
+            "pdfPagesOneBased": [
+              128
+            ],
+            "locator": "焦耳定律正文和 Q=I²Rt，单位统一为 A、Ω、s、J"
+          }
+        ]
+      },
+      "show": ["400 J"],
+      "expected": {
+        "master": {
+          "action": "local_calculation",
+          "template": "jouleHeating",
+          "reason": "电流恒定且给出了电阻和通电时间，由本地 jouleHeating 计算发热量。"
+        },
+        "pr18": {
+          "action": "local_calculation",
+          "reason": "完整的恒定 I、R、t 单电阻热量题，按原题给出热量。",
+          "template": "jouleHeating"
+        }
+      },
+      "minimalPair": {
+        "with": "JH-01",
+        "axis": "只在电阻数值前增删“为”字"
+      },
+      "relatedExistingItems": [
+        {
+          "file": "server/eval/local-template-bank.json",
+          "entryOneBased": 37,
+          "relation": "题库原电炉为单电阻电热题，master 标为 AI",
+          "variation": "候选改为给定电流的 10 Ω 最小对照、分钟换算、受控换阻等独立考点，不重录 220 V/44 Ω/10 min 原题"
+        }
+      ],
+      "observed": {
+        "master": {
+          "id": "JH-02",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JH-02",
+          "planner": {
+            "ok": true,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": null
+          },
+          "button": {
+            "action": "local_calculation",
+            "generated": true,
+            "template": "jouleHeating",
+            "feedback": "识别结果\n已识别典型题型模板",
+            "values": {
+              "Q": 400,
+              "seconds": 10
+            },
+            "grade": "junior",
+            "answerStep": "4\n当前步骤\n回答所问\n\n指定电阻在10s内产生热量400 J。",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "matches_target",
+          "note": "本地给出400 J，未请求AI。"
+        }
+      }
+    },
+    {
+      "id": "JH-03",
+      "group": "single_resistor_heat",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "恒定电流2 A通过阻值不变的2 Ω电阻丝，通电1 min，求该电阻丝产生的热量。",
+      "answer": {
+        "status": "determinate",
+        "text": "该电阻丝产生 480 J 热量。",
+        "quantities": [
+          {
+            "symbol": "Q",
+            "quantity": "电阻产生的热量",
+            "value": 480,
+            "unit": "J"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "1 min=60 s。",
+          "Q=(2 A)²×2 Ω×60 s=480 J。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "教材练习改述，原数值与原所问，显式补写恒定条件",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121
+            ],
+            "pdfPagesOneBased": [
+              128
+            ],
+            "locator": "焦耳定律正文和 Q=I²Rt，单位统一为 A、Ω、s、J"
+          },
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              124
+            ],
+            "pdfPagesOneBased": [
+              131
+            ],
+            "locator": "练习与应用第1题"
+          }
+        ]
+      },
+      "show": ["480 J"],
+      "expected": {
+        "master": {
+          "action": "local_calculation",
+          "template": "jouleHeating",
+          "reason": "电流恒定且给出了电阻和通电时间，由本地 jouleHeating 计算发热量。"
+        },
+        "pr18": {
+          "action": "local_calculation",
+          "reason": "完整的恒定 I、R、t 单电阻热量题，按原题给出热量。",
+          "template": "jouleHeating"
+        }
+      },
+      "observed": {
+        "master": {
+          "id": "JH-03",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JH-03",
+          "planner": {
+            "ok": true,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": null
+          },
+          "button": {
+            "action": "local_calculation",
+            "generated": true,
+            "template": "jouleHeating",
+            "feedback": "识别结果\n已识别典型题型模板",
+            "values": {
+              "Q": 480,
+              "seconds": 60
+            },
+            "grade": "junior",
+            "answerStep": "4\n当前步骤\n回答所问\n\n指定电阻在60s内产生热量480 J。",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "matches_target",
+          "note": "本地给出480 J并保留60 s换算，未请求AI。"
+        }
+      }
+    },
+    {
+      "id": "JH-04",
+      "group": "single_resistor_heat",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "把接在12 V恒压电源两端的8 Ω纯电阻换成16 Ω纯电阻。换好后才开始计时，通电20 s，求换入电阻产生的热量。",
+      "answer": {
+        "status": "determinate",
+        "text": "换入的 16 Ω 电阻产生 180 J 热量。",
+        "quantities": [
+          {
+            "symbol": "Q",
+            "quantity": "电阻产生的热量",
+            "value": 180,
+            "unit": "J"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "换阻前的8 Ω是对照背景，所问仅为换阻后独立计时的20 s。两次接入的端电压都为12 V。",
+          "I后=12 V÷16 Ω=0.75 A。",
+          "Q后=(0.75 A)²×16 Ω×20 s=180 J。固定电压和时间下，阻值加倍，发热减半。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编变式，把教材的同电压对照改为同一电源先后换阻",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121,
+              122
+            ],
+            "pdfPagesOneBased": [
+              128,
+              129
+            ],
+            "locator": "纯电阻中电能全部转化为内能时 Q=W=UIt，结合欧姆定律可换算"
+          },
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              122,
+              123
+            ],
+            "pdfPagesOneBased": [
+              129,
+              130
+            ],
+            "locator": "图18.4-5例题的同电压关系，p123推得Q=U²t/R"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "换阻前后有两个状态，需明确换入电阻的条件。未生成本地计算方案，页面预检会先提示原因。"
+        },
+        "pr18": {
+          "action": "local_scope_clarification",
+          "reason": "当前只接收单一阻值。应指出换阻前后是两个状态，需拆开核对所问的换后状态。不得固定旧电流或任取一个阻值。",
+          "template": "jouleHeating"
+        },
+        "futureCoverage": "识别换前与换后角色，按换后16 Ω计算180 J。"
+      },
+      "relatedExistingItems": [
+        {
+          "file": "server/eval/local-template-bank.json",
+          "entryOneBased": 37,
+          "relation": "题库原电炉为单电阻电热题，master 标为 AI",
+          "variation": "候选改为给定电流的 10 Ω 最小对照、分钟换算、受控换阻等独立考点，不重录 220 V/44 Ω/10 min 原题"
+        }
+      ],
+      "observed": {
+        "master": {
+          "id": "JH-04",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JH-04",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": "请明确且只提出题目指定电阻产生的热量；其他子问不能默默改答。"
+          },
+          "button": {
+            "action": "local_clarification",
+            "generated": false,
+            "template": null,
+            "feedback": "识别提示\n请明确且只提出题目指定电阻产生的热量；其他子问不能默默改答。 如需讲解，请主动打开 AI 导师提问。",
+            "values": null,
+            "grade": "junior",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "local_block_with_vague_reason",
+          "note": "本地拦截且未请求AI。提示要求只问热量，但该题只问换入电阻发热。应明确前后状态和换后所问的范围。"
+        }
+      }
+    },
+    {
+      "id": "JM-01",
+      "group": "joint_and_missing",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "恒定电流2 A通过阻值不变的5 Ω纯电阻，通电60 s，求热量、电压？",
+      "answer": {
+        "status": "determinate",
+        "text": "产生的热量是 1200 J，电阻两端电压是 10 V。",
+        "quantities": [
+          {
+            "symbol": "Q",
+            "quantity": "电阻产生的热量",
+            "value": 1200,
+            "unit": "J"
+          },
+          {
+            "symbol": "U",
+            "quantity": "电阻两端电压",
+            "value": 10,
+            "unit": "V"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "Q=(2 A)²×5 Ω×60 s=1200 J。",
+          "U=IR=2 A×5 Ω=10 V。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编联合所问的最小对照",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121
+            ],
+            "pdfPagesOneBased": [
+              128
+            ],
+            "locator": "焦耳定律正文和 Q=I²Rt，单位统一为 A、Ω、s、J"
+          },
+          {
+            "chapter": "第十七章 欧姆定律",
+            "section": "第2节 欧姆定律",
+            "printedPages": [
+              98
+            ],
+            "pdfPagesOneBased": [
+              105
+            ],
+            "locator": "I=U/R 的公式及对应物理量、单位"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "同时求热量和电压，需要拆问。未生成本地计算方案，页面预检会先提示原因。"
+        },
+        "pr18": {
+          "action": "local_scope_clarification",
+          "reason": "当前只回答热量，可明确提示整题尚有电压子问并请求拆问。不得生成一个仅回答热量的实验冒充完整回答。",
+          "template": "jouleHeating"
+        }
+      },
+      "minimalPair": {
+        "with": "JM-02",
+        "axis": "同一题干，仅替换两种联合所问的标点和第二问写法"
+      },
+      "observed": {
+        "master": {
+          "id": "JM-01",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JM-01",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": "热量后的联合所问尚不支持，请只提出指定电阻产生的热量，不忽略其他子问。"
+          },
+          "button": {
+            "action": "local_clarification",
+            "generated": false,
+            "template": null,
+            "feedback": "识别提示\n热量后的联合所问尚不支持，请只提出指定电阻产生的热量，不忽略其他子问。 如需讲解，请主动打开 AI 导师提问。",
+            "values": null,
+            "grade": "junior",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "matches_current_scope",
+          "note": "本地明确提示联合所问尚不支持，未仅答热量。完整评测答案仍包含1200 J与10 V。"
+        }
+      }
+    },
+    {
+      "id": "JM-02",
+      "group": "joint_and_missing",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "恒定电流2 A通过阻值不变的5 Ω纯电阻，通电60 s，求热量。电压=？",
+      "answer": {
+        "status": "determinate",
+        "text": "产生的热量是 1200 J，电阻两端电压是 10 V。",
+        "quantities": [
+          {
+            "symbol": "Q",
+            "quantity": "电阻产生的热量",
+            "value": 1200,
+            "unit": "J"
+          },
+          {
+            "symbol": "U",
+            "quantity": "电阻两端电压",
+            "value": 10,
+            "unit": "V"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "Q=(2 A)²×5 Ω×60 s=1200 J。",
+          "U=IR=2 A×5 Ω=10 V。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编联合所问的最小对照",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121
+            ],
+            "pdfPagesOneBased": [
+              128
+            ],
+            "locator": "焦耳定律正文和 Q=I²Rt，单位统一为 A、Ω、s、J"
+          },
+          {
+            "chapter": "第十七章 欧姆定律",
+            "section": "第2节 欧姆定律",
+            "printedPages": [
+              98
+            ],
+            "pdfPagesOneBased": [
+              105
+            ],
+            "locator": "I=U/R 的公式及对应物理量、单位"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "同时求热量和电压，需要拆问。未生成本地计算方案，页面预检会先提示原因。"
+        },
+        "pr18": {
+          "action": "local_scope_clarification",
+          "reason": "当前只回答热量，可明确提示整题尚有电压子问并请求拆问。不得生成一个仅回答热量的实验冒充完整回答。",
+          "template": "jouleHeating"
+        }
+      },
+      "minimalPair": {
+        "with": "JM-01",
+        "axis": "同一题干，仅替换两种联合所问的标点和第二问写法"
+      },
+      "observed": {
+        "master": {
+          "id": "JM-02",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JM-02",
+          "planner": {
+            "ok": true,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": null
+          },
+          "button": {
+            "action": "local_calculation",
+            "generated": true,
+            "template": "jouleHeating",
+            "feedback": "识别结果\n已识别典型题型模板",
+            "values": {
+              "Q": 1200,
+              "seconds": 60
+            },
+            "grade": "junior",
+            "answerStep": "4\n当前步骤\n回答所问\n\n指定电阻在60s内产生热量1200 J。",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "drops_requested_quantity_candidate",
+          "note": "句号分隔版生成了热量实验，仅给1200 J，未答10 V，也未提示电压子问。"
+        }
+      }
+    },
+    {
+      "id": "JM-03",
+      "group": "joint_and_missing",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "恒定电流1.5 A通过阻值不变的4 Ω纯电阻，求该电阻产生的热量。",
+      "answer": {
+        "status": "insufficient_conditions",
+        "text": "条件不足，无法确定热量。需给出通电时间及单位。",
+        "quantities": [],
+        "missing": [
+          "通电时间（s 或 min）"
+        ],
+        "independentReasoning": [
+          "I、R能确定每秒发热 9 J，但 Q=9 W×t 仍随 t 变化。不能用演示默认时间。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编缺条件负例",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121
+            ],
+            "pdfPagesOneBased": [
+              128
+            ],
+            "locator": "焦耳定律正文和 Q=I²Rt，单位统一为 A、Ω、s、J"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "缺少通电时间和单位。未生成本地计算方案，页面预检会先提示原因。"
+        },
+        "pr18": {
+          "action": "local_missing_condition",
+          "reason": "指出缺通电时间及单位，保留旧实验，零自动 AI 生成请求。",
+          "template": "jouleHeating"
+        }
+      },
+      "observed": {
+        "master": {
+          "id": "JM-03",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JM-03",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": "缺少通电时间及秒/分钟单位，不能使用默认演示时间。"
+          },
+          "button": {
+            "action": "local_clarification",
+            "generated": false,
+            "template": null,
+            "feedback": "识别提示\n缺少通电时间及秒/分钟单位，不能使用默认演示时间。 如需讲解，请主动打开 AI 导师提问。",
+            "values": null,
+            "grade": "junior",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "matches_target",
+          "note": "指出缺通电时间，零自动请求。"
+        }
+      }
+    },
+    {
+      "id": "JM-04",
+      "group": "joint_and_missing",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "一个阻值不变的6 Ω纯电阻通电45 s，求该电阻产生的热量。",
+      "answer": {
+        "status": "insufficient_conditions",
+        "text": "条件不足，无法确定热量。需给出恒定电流，或给出该纯电阻两端的恒定电压。",
+        "quantities": [],
+        "missing": [
+          "恒定电流（A）或所问纯电阻两端恒定电压（V），任给其一"
+        ],
+        "independentReasoning": [
+          "已知的R与t不能确定I。题目给出I可用Q=I²Rt，给出两端U可用I=U/R后代入。不能默认电源或电流。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编缺条件负例",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121
+            ],
+            "pdfPagesOneBased": [
+              128
+            ],
+            "locator": "焦耳定律正文和 Q=I²Rt，单位统一为 A、Ω、s、J"
+          },
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121,
+              122
+            ],
+            "pdfPagesOneBased": [
+              128,
+              129
+            ],
+            "locator": "纯电阻中电能全部转化为内能时 Q=W=UIt，结合欧姆定律可换算"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "缺少恒定电流或指定电阻两端的电压。未生成本地计算方案，页面预检会先提示原因。"
+        },
+        "pr18": {
+          "action": "local_missing_condition",
+          "reason": "指出缺恒定电流或指定纯电阻两端的恒定电压及其单位，零自动 AI 生成请求。",
+          "template": "jouleHeating"
+        }
+      },
+      "observed": {
+        "master": {
+          "id": "JM-04",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JM-04",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": "缺少恒定电流或指定纯电阻两端电压及单位。"
+          },
+          "button": {
+            "action": "local_clarification",
+            "generated": false,
+            "template": null,
+            "feedback": "识别提示\n缺少恒定电流或指定纯电阻两端电压及单位。 如需讲解，请主动打开 AI 导师提问。",
+            "values": null,
+            "grade": "junior",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "matches_target",
+          "note": "指出缺电流或电压，零自动请求。"
+        }
+      }
+    },
+    {
+      "id": "JN-01",
+      "group": "winding_and_neighbors",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "一台直流电动机稳定转动时端电压为18 V，电流恒为2.5 A，持续40 s。求绕组产生的热量。",
+      "answer": {
+        "status": "insufficient_conditions",
+        "text": "绕组产生的热量无法确定。可以算出电动机消耗的总电能为 1800 J。",
+        "quantities": [],
+        "missing": [
+          "所问绕组的电阻，且须确认绕组电流，或给出足以确定该绕组热量的能量分配条件"
+        ],
+        "independentReasoning": [
+          "W电=UIt=18 V×2.5 A×40 s=1800 J，这是整机输入的电能。",
+          "稳定转动时还有机械能等去向。要用Q绕=I绕²R绕t，须知道绕组阻值，并确认给出的电流是否为所问绕组电流。也可提供足以确定该绕组热量的能量分配条件。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编电动机缺条件对照，依据电能不全转为内能的正文",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121,
+              122
+            ],
+            "pdfPagesOneBased": [
+              128,
+              129
+            ],
+            "locator": "焦耳定律和电动机运转时电能还转化为机械能的正文说明"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "缺少绕组电阻，且需确认绕组电流。未生成本地计算方案，页面预检会先提示原因。"
+        },
+        "pr18": {
+          "action": "local_missing_condition",
+          "reason": "区分整机电能与绕组发热，提示缺少绕组条件，零自动 AI 生成请求。",
+          "template": "jouleHeating"
+        }
+      },
+      "observed": {
+        "master": {
+          "id": "JN-01",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JN-01",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": "电动机端电压、电流和时间不能确定绕组发热；还缺绕组电阻或明确损耗条件。本轮只处理指定恒定电阻。"
+          },
+          "button": {
+            "action": "local_clarification",
+            "generated": false,
+            "template": null,
+            "feedback": "识别提示\n电动机端电压、电流和时间不能确定绕组发热；还缺绕组电阻或明确损耗条件。本轮只处理指定恒定电阻。 如需讲解，请主动打开 AI 导师提问。",
+            "values": null,
+            "grade": "junior",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "matches_current_scope",
+          "note": "指出电动机总电能不能确定绕组发热，零自动请求。独立答案说明还须确认所问绕组的电流。"
+        }
+      }
+    },
+    {
+      "id": "JN-02",
+      "group": "winding_and_neighbors",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "一台直流电动机稳定转动时端电压为18 V，电流恒为2.5 A，持续40 s。已知所问绕组的电阻恒为3.2 Ω，通过该绕组的电流也恒为2.5 A。求该绕组在这40 s内产生的热量。",
+      "answer": {
+        "status": "determinate",
+        "text": "该绕组产生 800 J 热量。整机消耗的 1800 J 电能不等于这部分热量。",
+        "quantities": [
+          {
+            "symbol": "Q_winding",
+            "quantity": "电动机绕组产生的热量",
+            "value": 800,
+            "unit": "J"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "Q绕=(2.5 A)²×3.2 Ω×40 s=800 J。",
+          "整机W电=18 V×2.5 A×40 s=1800 J。18 V是整机端电压，不能把它代入纯电阻的U²t/R来算绕组热，也不把剩余1000 J直接断定为机械输出。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编电动机信息充分对照，电流、电阻与所求绕组同对象",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第4节 焦耳定律",
+            "printedPages": [
+              121,
+              122
+            ],
+            "pdfPagesOneBased": [
+              128,
+              129
+            ],
+            "locator": "焦耳定律和电动机运转时电能还转化为机械能的正文说明"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "已知绕组条件，但电动机绕组超出单电阻模板的范围。未生成本地计算方案，页面预检会先提示原因。"
+        },
+        "pr18": {
+          "action": "local_scope_clarification",
+          "reason": "当前绕组题超出单电阻模板可接收题面。允许给出准确的范围提示，但题干已有绕组R、I、t，不能称缺少绕组电阻。",
+          "template": "jouleHeating"
+        },
+        "futureCoverage": "本地按同一绕组的I²Rt得800 J，端电压只用于区分整机电能。"
+      },
+      "observed": {
+        "master": {
+          "id": "JN-02",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JN-02",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": "extra",
+            "templateId": "jouleHeating",
+            "localOnly": true,
+            "jouleOwned": true,
+            "parseMessage": "电动机端电压、电流和时间不能确定绕组发热；还缺绕组电阻或明确损耗条件。本轮只处理指定恒定电阻。"
+          },
+          "button": {
+            "action": "local_clarification",
+            "generated": false,
+            "template": null,
+            "feedback": "识别提示\n电动机端电压、电流和时间不能确定绕组发热；还缺绕组电阻或明确损耗条件。本轮只处理指定恒定电阻。 如需讲解，请主动打开 AI 导师提问。",
+            "values": null,
+            "grade": "junior",
+            "requests": [],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "misleading_missing_condition_candidate",
+          "note": "有绕组电阻、电流、时间，标准答案800 J。候选仍提示缺电阻。不支持时应说明范围，不能将已给条件说成缺项。"
+        }
+      }
+    },
+    {
+      "id": "JN-03",
+      "group": "winding_and_neighbors",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "课堂展板介绍了电热现象。一个纯电阻两端电压为7.2 V，电阻为9 Ω，求通过该电阻的电流。",
+      "answer": {
+        "status": "determinate",
+        "text": "通过该电阻的电流是 0.8 A。",
+        "quantities": [
+          {
+            "symbol": "I",
+            "quantity": "通过电阻的电流",
+            "value": 0.8,
+            "unit": "A"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "I=U/R=7.2 V÷9 Ω=0.8 A。展板内容只是背景，题目只问电流。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编欧姆定律与电热背景分流对照",
+        "references": [
+          {
+            "chapter": "第十七章 欧姆定律",
+            "section": "第2节 欧姆定律",
+            "printedPages": [
+              98
+            ],
+            "pdfPagesOneBased": [
+              105
+            ],
+            "locator": "I=U/R 的公式及对应物理量、单位"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "按当前主线的全题面规则，“电热”会拦截此本地模板。该背景本身不改变题目所问。",
+          "intendedSubjectTemplate": "circuit"
+        },
+        "pr18": {
+          "action": "other_local_template",
+          "reason": "交原欧姆定律模板，焦耳题不认领。",
+          "template": "circuit"
+        }
+      },
+      "relatedExistingItems": [
+        {
+          "file": "server/eval/local-template-bank.json",
+          "entryOneBased": 28,
+          "relation": "原题也是U、R求I",
+          "variation": "改用7.2 V/9 Ω并加入无关电热背景，专测路由归属"
+        }
+      ],
+      "observed": {
+        "master": {
+          "id": "JN-03",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "题目包含“电热”，超出欧姆定律模板的建模范围。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JN-03",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": false,
+            "parseMessage": "题目包含“电热”，超出欧姆定律模板的建模范围。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "preexisting_background_fallback",
+          "note": "两版本均因原欧姆定律模板的题面限制而回退，#18未认领焦耳。去掉前置背景，同题均生成电流0.8 A。"
+        }
+      }
+    },
+    {
+      "id": "JN-04",
+      "group": "winding_and_neighbors",
+      "level": "junior",
+      "grade": "九年级",
+      "subject": "物理",
+      "q": "课堂展板介绍了电热现象。小灯泡工作时两端电压为2.4 V，通过的电流为0.35 A，求小灯泡的实际功率。",
+      "answer": {
+        "status": "determinate",
+        "text": "小灯泡在该工作状态下的实际电功率是 0.84 W。",
+        "quantities": [
+          {
+            "symbol": "P",
+            "quantity": "小灯泡的实际电功率",
+            "value": 0.84,
+            "unit": "W"
+          }
+        ],
+        "missing": [],
+        "independentReasoning": [
+          "P=UI=2.4 V×0.35 A=0.84 W。使用同一状态的实际电压、电流，不据此推额定功率、亮度或热量。"
+        ]
+      },
+      "textbook": {
+        "editionRef": "pep-physics-9-2024-reviewed",
+        "type": "自编灯泡功率与电热背景分流对照",
+        "references": [
+          {
+            "chapter": "第十八章 电功率",
+            "section": "第2节 电功率",
+            "printedPages": [
+              114,
+              116,
+              117
+            ],
+            "pdfPagesOneBased": [
+              121,
+              123,
+              124
+            ],
+            "locator": "P=UI，额定功率的定义，以及由同一工作状态下的电压、电流计算实测功率"
+          }
+        ]
+      },
+      "expected": {
+        "master": {
+          "action": "ai_fallback",
+          "reason": "按当前主线的全题面规则，“电热”会拦截此本地模板。该背景本身不改变题目所问。",
+          "intendedSubjectTemplate": "lampPower"
+        },
+        "pr18": {
+          "action": "other_local_template",
+          "reason": "交原小灯泡功率题型，焦耳题不认领。即使旧规则转AI也不能改按热量题。",
+          "template": "lampPower"
+        }
+      },
+      "relatedExistingItems": [
+        {
+          "file": "server/eval/local-template-bank.json",
+          "entryOneBased": 66,
+          "relation": "原题同为实测U、I求实际功率",
+          "variation": "改用2.4 V/0.35 A，保留无额定电压与只问实际功率，增加无关电热背景"
+        },
+        {
+          "file": "server/eval/questions.json",
+          "entryOneBased": 8,
+          "relation": "原题公式相同",
+          "variation": "本题数值不同，增加背景分流边界"
+        }
+      ],
+      "observed": {
+        "master": {
+          "id": "JN-04",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": null,
+            "parseMessage": "题目包含“电热”，超出“测量小灯泡电功率”模板的建模范围。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "pr18": {
+          "id": "JN-04",
+          "planner": {
+            "ok": false,
+            "subject": "物理",
+            "kind": null,
+            "templateId": null,
+            "localOnly": false,
+            "jouleOwned": false,
+            "parseMessage": "题目包含“电热”，超出“测量小灯泡电功率”模板的建模范围。"
+          },
+          "button": {
+            "action": "ai_fallback_mock",
+            "generated": false,
+            "template": null,
+            "feedback": "待重新识别\nAI 服务暂时不可用，题目和当前实验状态均已保留。",
+            "values": null,
+            "grade": "junior",
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/api/v1/experiment/generate",
+                "simulatedStatus": 503
+              }
+            ],
+            "pageErrors": []
+          }
+        },
+        "assessment": {
+          "code": "preexisting_background_fallback",
+          "note": "两版本均因原灯泡模板的题面限制而回退，#18未认领焦耳。去掉前置背景，同题均生成实际功率0.84 W。"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "type": "local_mock_only",
+    "date": "2026-12-13",
+    "environment": {
+      "browser": "Edge 159.0.4402.55",
+      "isolation": "临时浏览器配置、每题单独会话、1366×900、初中物理",
+      "network": "只服务固定快照的本地文件，拦截其余地址。AI生成入口以本机模拟503响应记录请求。"
+    },
+    "method": "各题先在初中物理状态下调用 planLocalExperiment，再在相同会话输入同一原题正常点击生成实验，记录当前题是否生成、模型结果或提示、模拟请求数。焦耳生成成功时再点正常第4步，记录可见答案。无真实AI答案实测。",
+    "verifierScope": "两源码各12道题及2道去背景对照，共28次正常按钮操作。共28次获得有效观测。观察执行成功不代表题目路由满足目标。",
+    "routingCounts": {
+      "master": {
+        "ai_fallback_mock": 12
+      },
+      "pr18": {
+        "local_clarification": 7,
+        "local_calculation": 3,
+        "ai_fallback_mock": 2
+      }
+    },
+    "controlsOutsideCandidateBank": [
+      {
+        "id": "JN-03-control",
+        "q": "一个纯电阻两端电压为7.2 V，电阻为9 Ω，求通过该电阻的电流。",
+        "countedInTwelve": false,
+        "onlyChange": "删除题首的电热背景句",
+        "observed": {
+          "master": {
+            "id": "JN-03-control",
+            "planner": {
+              "ok": true,
+              "subject": "物理",
+              "kind": "circuit",
+              "templateId": null,
+              "localOnly": false,
+              "jouleOwned": null,
+              "parseMessage": "已识别：电压 7.2V，电阻 9Ω"
+            },
+            "button": {
+              "action": "local_calculation",
+              "generated": true,
+              "template": "circuit",
+              "feedback": "识别结果\n电压 7.2V｜电阻 9Ω｜电流 0.80A｜功率 5.76W",
+              "values": {
+                "I": 0.8
+              },
+              "grade": "junior",
+              "requests": [],
+              "pageErrors": []
+            }
+          },
+          "pr18": {
+            "id": "JN-03-control",
+            "planner": {
+              "ok": true,
+              "subject": "物理",
+              "kind": "circuit",
+              "templateId": null,
+              "localOnly": false,
+              "jouleOwned": false,
+              "parseMessage": "已识别：电压 7.2V，电阻 9Ω"
+            },
+            "button": {
+              "action": "local_calculation",
+              "generated": true,
+              "template": "circuit",
+              "feedback": "识别结果\n电压 7.2V｜电阻 9Ω｜电流 0.80A｜功率 5.76W",
+              "values": {
+                "I": 0.8
+              },
+              "grade": "junior",
+              "requests": [],
+              "pageErrors": []
+            }
+          }
+        }
+      },
+      {
+        "id": "JN-04-control",
+        "q": "小灯泡工作时两端电压为2.4 V，通过的电流为0.35 A，求小灯泡的实际功率。",
+        "countedInTwelve": false,
+        "onlyChange": "删除题首的电热背景句",
+        "observed": {
+          "master": {
+            "id": "JN-04-control",
+            "planner": {
+              "ok": true,
+              "subject": "物理",
+              "kind": "extra",
+              "templateId": "lampPower",
+              "localOnly": false,
+              "jouleOwned": null,
+              "parseMessage": "已识别：小灯泡功率｜P = UI = 2.4 V × 0.35 A = 0.84 W｜未给出额定电压"
+            },
+            "button": {
+              "action": "local_calculation",
+              "generated": true,
+              "template": "lampPower",
+              "feedback": "识别结果\n小灯泡功率｜P = UI = 2.4 V × 0.35 A = 0.84 W｜未给出额定电压",
+              "values": {
+                "P": 0.84
+              },
+              "grade": "junior",
+              "requests": [],
+              "pageErrors": []
+            }
+          },
+          "pr18": {
+            "id": "JN-04-control",
+            "planner": {
+              "ok": true,
+              "subject": "物理",
+              "kind": "extra",
+              "templateId": "lampPower",
+              "localOnly": false,
+              "jouleOwned": false,
+              "parseMessage": "已识别：小灯泡功率｜P = UI = 2.4 V × 0.35 A = 0.84 W｜未给出额定电压"
+            },
+            "button": {
+              "action": "local_calculation",
+              "generated": true,
+              "template": "lampPower",
+              "feedback": "识别结果\n小灯泡功率｜P = UI = 2.4 V × 0.35 A = 0.84 W｜未给出额定电压",
+              "values": {
+                "P": 0.84
+              },
+              "grade": "junior",
+              "requests": [],
+              "pageErrors": []
+            }
+          }
+        }
+      }
+    ],
+    "bankDeduplication": {
+      "existingLocalBankItems": 631,
+      "existingBankSha256": "81e4701791d91c92bc14711c10fbfb12198baed0025f4a28957939c6b6a1fad7",
+      "exactNormalizedDuplicates": 0,
+      "relatedPositions": "题中相关旧题用文件内从1开始的条目号标注。类似考点保留可区分的新变量或分流边界。"
+    },
+    "existingSuite": {
+      "node": {
+        "command": "cd server; node --test",
+        "context": "master 原核对版本，全量，不含候选专用检测",
+        "passed": 1449,
+        "failed": 0,
+        "exitCode": 0
+      },
+      "plans": {
+        "command": "cd server; node scripts/snapshot-local-plans.js --out <local>/master-plans.json",
+        "context": "check:plans同入口，无 --write",
+        "matched": 630,
+        "total": 631,
+        "exitCode": 1,
+        "baselineDifferences": [
+          {
+            "entryOneBased": 267,
+            "reason": "解方程组 0.5x + y = 2，x − y = 1。实验卡或推理卡文字的已有差异。"
+          }
+        ]
+      }
+    }
+  }
+}
