@@ -98,7 +98,7 @@
     /^(?:该|此|这个|指定的?|换入的?|换后的?)?(?:纯电阻|电阻丝|电阻|电炉|电热丝|R[\d₀-₉]*|(?:电动机|电机|马达|电风扇)的?(?:绕组|线圈)?|绕组|线圈)/;
   const winding = /电动机|电机|马达|电风扇|绕组|线圈/;
   const heating =
-    /^(?:的)?(?:在(?:这|该)?[\d.]+(?:s|min|分钟|秒)内)?(?:所)?(?:产生|放出|释放)?的?(?:多少)?热量(?!损失|之比|的比值)|^(?:的)?(?:发热量|焦耳热)|^产生多少焦耳/;
+    /^(?:的)?(?:在(?:这|该)?[\d.]+(?:s|min|分钟|秒)内)?(?:所)?(?:(?:产生|放出|释放)了?)?的?(?:多少)?热量(?!损失|之比|的比值)|^(?:的)?(?:发热量|焦耳热)|^产生多少焦耳/;
 
   function requestedHeat(source) {
     if (source.startsWith("焦耳定律控制变量实验:")) return "apparatus";
@@ -117,7 +117,8 @@
     let otherGoal = false;
     for (const clause of source.split(/[。；;?!]/)) {
       // 同一问句中可以有多个目标。只检查求问词后的分项，不把陈述的能量当成所问。
-      const command = /(?:求(?:出)?|计算(?:出)?|算出|试问|请问)[:]?/.exec(clause);
+      // 单独的“问”只在句首或分句开头引出所问，不从“问题”等叙述中截取。
+      const command = /(?:求(?:出)?|计算(?:出)?|算出|试问|请问|(?:^|,)问(?!题)):?/.exec(clause);
       const tail = command ? clause.slice(command.index + command[0].length) : clause;
       for (const item of tail.split(/以及|并求|和|与|及|、|,/)) {
         const part = item.replace(/^(?:再)?(?:求|计算|算出)[:]?/, "");

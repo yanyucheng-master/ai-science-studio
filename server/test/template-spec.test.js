@@ -10,7 +10,6 @@ import { checkTemplates, EXEMPT, EXISTING_AT_1_4 } from '../scripts/check-templa
 import { checkCandidates, fromV1, appendToBank, toBankEntry } from '../scripts/check-candidates.js';
 import { loadTemplateRegistry, repoRoot } from '../scripts/helpers/template-registry.js';
 
-// Git 的 Windows 检出可能使用 CRLF；仅统一换行，不改变示例文字和代码块边界。
 const doc = readFileSync(join(repoRoot, 'docs/template-contributing.md'), 'utf8').replace(/\r\n/g, '\n');
 function docBlock(name) {
   const match = doc.match(new RegExp(`<!-- ${name} 开始 -->\\s*\`\`\`\\w*\\n([\\s\\S]*?)\\n\`\`\`\\s*<!-- ${name} 结束 -->`));

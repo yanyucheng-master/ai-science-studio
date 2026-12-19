@@ -373,3 +373,43 @@ test("不能用背景电动机冒充所求绕组，倒序联合所问也要拆�
   assert.equal(Q.plan("电流2A，电阻5Ω，通电10s，求电流做功多少焦耳？").owned, false);
   assert.equal(Q.plan("电流2A，电阻5Ω，通电10s，求电阻的功率和消耗的电能。").owned, false);
 });
+
+test("绕组发热的问词与动态助词不改变所问对象或预检缺项", async () => {
+  const { sandbox } = (await import("../scripts/helpers/template-registry.js")).loadTemplateRegistry();
+  const preflight = sandbox.MasterLabQuestionConditions;
+  const motor = "电动机两端电压12V，电流2A，通电10s，";
+  for (const ask of [
+    "绕组产生多少热量？",
+    "绕组产生了多少热量？",
+    "问绕组产生多少热量？",
+    "问：该线圈放出了多少热量？",
+    "请问电动机的绕组产生了多少热量？",
+  ]) {
+    for (const text of [motor + ask, ask + motor]) {
+      const plan = Q.plan(text);
+      assert.equal(plan.owned, true, text);
+      assert.equal(plan.localOnly, true);
+      assert.equal(plan.ok, false);
+      assert.match(plan.parse.message, /缺绕组电阻.*确认通过该绕组的电流/);
+      assert.equal(preflight.templateInputIssue(text).message, plan.parse.message);
+      assert.equal(Q.parse(text).message, plan.parse.message);
+    }
+  }
+  const known = motor + "已知绕组电阻3Ω，问绕组产生了多少热量？";
+  assert.match(Q.plan(known).parse.message, /暂不处理电动机绕组/);
+  assert.match(Q.plan(motor + "问绕组产生了多少热量和输入电能？").parse.message, /联合所问/);
+});
+
+test("问和了不把整机输入、电功或其他对象的热量转成绕组发热", () => {
+  const motor = "电动机两端电压12V，电流2A，通电10s，";
+  for (const ask of [
+    "问电动机消耗了多少电能？",
+    "问输入的电能是多少焦耳？",
+    "电流做了多少功？",
+    "问绕组中的电流是多少？",
+    "问水吸收了多少热量？",
+    "问冷水吸收了多少焦耳的热量？",
+  ]) {
+    assert.equal(Q.plan(motor + ask).owned, false, ask);
+  }
+});

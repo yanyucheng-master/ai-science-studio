@@ -24,12 +24,20 @@ export const DEEPSEEK_OFFICIAL_MODEL = Object.freeze({
   reasoningEffort: 'max'
 });
 
+// Kimi K3.1 accepts low / high / max only; high is its middle level (2026-12-18).
 export const KIMI_PUBLIC_MODEL = Object.freeze({
   id: 'kimi-k3.1-pro-highspeed',
-  reasoningEffort: 'low'
+  reasoningEffort: 'high'
+});
+
+// MiniMax M4 accepts low / medium / high / xhigh / max (checked against the API on 2026-12-18).
+export const MINIMAX_PUBLIC_MODEL = Object.freeze({
+  id: 'MiniMax-M4',
+  reasoningEffort: 'medium'
 });
 
 const kimiEndsAt = (process.env.PUBLIC_KIMI_END_AT || '').trim();
+const minimaxEndsAt = (process.env.PUBLIC_MINIMAX_END_AT || '').trim();
 
 export const config = Object.freeze({
   port: integerFromEnv('PORT', 10000, 1, 65535),
@@ -43,6 +51,11 @@ export const config = Object.freeze({
   publicKimiApiKey: (process.env.PUBLIC_KIMI_API_KEY || '').trim(),
   publicKimiEndsAt: kimiEndsAt ? Date.parse(kimiEndsAt) : Infinity,
   publicKimiHourlyLimit: integerFromEnv('PUBLIC_KIMI_HOURLY_LIMIT', 60, 1, 500),
+  // MiniMax has no hourly cap; its own concurrency limit still applies.
+  publicMinimaxApiKey: (process.env.PUBLIC_MINIMAX_API_KEY || '').trim(),
+  publicMinimaxEndsAt: minimaxEndsAt ? Date.parse(minimaxEndsAt) : Infinity,
+  // Keys from the mainland platform (platform.minimaxi.com) only work on this host.
+  publicMinimaxBaseUrl: (process.env.PUBLIC_MINIMAX_BASE_URL || 'https://api.minimaxi.com/v1').replace(/\/$/, ''),
   // 0 disables address-based quotas; upstream concurrency remains bounded.
   rateLimitMax: integerFromEnv('RATE_LIMIT_MAX', 0, 0, 500),
   rateLimitWindowMs: integerFromEnv('RATE_LIMIT_WINDOW_MS', 600000, 60000, 3600000),

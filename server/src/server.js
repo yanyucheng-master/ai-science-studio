@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import { createServer as createHttpServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { config, DEEPSEEK_OFFICIAL_MODEL, KIMI_PUBLIC_MODEL } from './config.js';
-import { DeepSeekClient, KimiClient } from './deepseek-client.js';
+import { config, DEEPSEEK_OFFICIAL_MODEL, KIMI_PUBLIC_MODEL, MINIMAX_PUBLIC_MODEL } from './config.js';
+import { DeepSeekClient, KimiClient, MiniMaxClient } from './deepseek-client.js';
 import { InstantSceneService } from './instant-scene-service.js';
 import { MAX_IMAGE_BYTES, MAX_RECOGNIZE_BODY_BYTES, QuestionRecognizer, sanitizeRecognizeRequest } from './question-recognizer.js';
 import { localGenerateFallback, localTutorChatFallback, localTutorFallback } from './local-fallback.js';
@@ -144,6 +144,7 @@ export function createMasterLabServer(options = {}) {
   const deepSeek = options.deepSeekClient || new DeepSeekClient();
   const kimi = options.kimiClient || new KimiClient();
   const kimiLimiter = new RateLimiter(config.publicKimiHourlyLimit, 60 * 60 * 1000);
+  const minimax = options.minimaxClient || new MiniMaxClient();
   const instantScenes = options.instantSceneService || new InstantSceneService();
   const allowedOrigins = options.allowedOrigins || config.allowedOrigins;
   const limiter = options.rateLimiter || new RateLimiter(config.rateLimitMax, config.rateLimitWindowMs);
@@ -194,6 +195,7 @@ export function createMasterLabServer(options = {}) {
           reasoningEffort: DEEPSEEK_OFFICIAL_MODEL.reasoningEffort,
           aiConfigured: deepSeek.configured,
           publicKimiModel: kimi.configured ? KIMI_PUBLIC_MODEL.id : null,
+          publicMinimaxModel: minimax.configured ? MINIMAX_PUBLIC_MODEL.id : null,
           perAddressRateLimitEnabled: limiter.limit > 0,
           maxConcurrentAiRequests: config.maxConcurrentAiRequests,
           photoRecognition: {
@@ -342,7 +344,7 @@ export function createMasterLabServer(options = {}) {
           return;
         }
         const requestedModel = body.publicModel ?? DEEPSEEK_OFFICIAL_MODEL.id;
-        if (requestedModel !== KIMI_PUBLIC_MODEL.id && requestedModel !== DEEPSEEK_OFFICIAL_MODEL.id) {
+        if (![KIMI_PUBLIC_MODEL.id, MINIMAX_PUBLIC_MODEL.id, DEEPSEEK_OFFICIAL_MODEL.id].includes(requestedModel)) {
           status = 400;
           sendJson(response, status, { error: 'INVALID_PUBLIC_MODEL' }, requestId);
           return;
@@ -358,7 +360,13 @@ export function createMasterLabServer(options = {}) {
           sendJson(response, status, { error: 'PUBLIC_KIMI_LIMIT' }, requestId);
           return;
         }
-        const client = useKimi ? kimi : deepSeek;
+        const useMinimax = requestedModel === MINIMAX_PUBLIC_MODEL.id;
+        if (useMinimax && !minimax.configured) {
+          status = 503;
+          sendJson(response, status, { error: 'PUBLIC_MINIMAX_UNAVAILABLE' }, requestId);
+          return;
+        }
+        const client = useKimi ? kimi : useMinimax ? minimax : deepSeek;
         if (!client.configured) {
           const fallback = localTutorChatFallback(input);
           if (fallback) {
@@ -382,14 +390,15 @@ export function createMasterLabServer(options = {}) {
           status = 200;
           sendJson(response, status, {
             ...validated,
-            source: useKimi ? 'kimi' : 'deepseek',
-            ...(useKimi ? { model: KIMI_PUBLIC_MODEL.id } : {}),
+            source: useKimi ? 'kimi' : useMinimax ? 'minimax' : 'deepseek',
+            ...(useKimi ? { model: KIMI_PUBLIC_MODEL.id } : useMinimax ? { model: MINIMAX_PUBLIC_MODEL.id } : {}),
             requestId
           }, requestId);
           return;
         } catch (error) {
           aiFailure = aiFailureOf(error);
-          const fallback = useKimi ? null : localTutorChatFallback(input);
+          // Kimi and MiniMax failures go back to the browser, which retries with DeepSeek.
+          const fallback = useKimi || useMinimax ? null : localTutorChatFallback(input);
           if (fallback) {
             status = 200;
             sendJson(response, status, { ...fallback, source: 'local_fallback', requestId }, requestId);

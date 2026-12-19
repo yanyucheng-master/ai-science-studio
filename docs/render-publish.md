@@ -40,7 +40,7 @@ GitHub 推送成功与公网更新成功是两个验收步骤。手动部署也�
 - 服务：`masterlab-harmony-ai-2026`，服务 ID `srv-daue6cflot8c73aq28l0`，地址 <https://masterlab-harmony-ai-2026.onrender.com>，新加坡区。
 - 监听分支 `codex/harmony-flash-max`，**自动部署关闭**，部署都是手动触发。
 - Root Directory 留空（仓库根目录），构建 `npm ci --prefix server`，启动 `npm start --prefix server`，健康检查 `/health`。服务端从仓库内引用 `web/tutor-figures.js`、`web/tutor-diagram.js`、`web/instant-scene.js`，所以不能把根目录改成 `server`。
-- 已设置的环境变量（只列名称）：`ALLOWED_ORIGINS`、`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MAX_TOKENS`、`MAX_CONCURRENT_AI_REQUESTS`、`NODE_VERSION`、`PUBLIC_KIMI_API_KEY`、`PUBLIC_KIMI_END_AT`、`RATE_LIMIT_MAX`、`RATE_LIMIT_WINDOW_MS`、`THINKING_TIMEOUT_MS`。未设置的项使用 `server/src/config.js` 的默认值。
+- 已设置的环境变量（只列名称）：`ALLOWED_ORIGINS`、`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MAX_TOKENS`、`MAX_CONCURRENT_AI_REQUESTS`、`NODE_VERSION`、`PUBLIC_KIMI_API_KEY`、`PUBLIC_KIMI_END_AT`、`PUBLIC_MINIMAX_API_KEY`（2026-12-18 起，用户在 Render 上自行添加；可选 `PUBLIC_MINIMAX_END_AT`、`PUBLIC_MINIMAX_BASE_URL`）、`RATE_LIMIT_MAX`、`RATE_LIMIT_WINDOW_MS`、`THINKING_TIMEOUT_MS`。未设置的项使用 `server/src/config.js` 的默认值。
 - `render.yaml` 里的 `master-lab-api` 条目是旧网关的说明，没有任何 Blueprint 使用该文件，也不代表线上网关的配置。旧网关 `master-lab-api` 已不在 Render 工作区中。
 
 2026-12-11 起 `server/` 以线上网关（`58e85ec`）为准并入 `master`，网关分支与公网分支一样只作发布指针：
@@ -48,7 +48,7 @@ GitHub 推送成功与公网更新成功是两个验收步骤。手动部署也�
 1. 服务端改动先在 `master` 上提交，`cd server && node --test` 通过。
 2. 选定要上线的提交，快进推送：`git push origin <提交>:codex/harmony-flash-max`。不在网关分支单独提交，不强推。
 3. 在 Render 手动部署（控制台 Manual Deploy → Deploy latest commit，或 Render API）。部署前记下当前 Live 的部署 ID 和提交，作为回滚目标。
-4. 确认最新部署的提交 SHA 与推送一致且为 Live，`/health` 中 `aiConfigured` 为 `true`，再从公网页面实测一次 DeepSeek 问答、一次 Kimi 问答（`PUBLIC_KIMI_END_AT` 未到期时）和一次拍照识题，并查看 Render 日志中这几次请求的状态码。实测会消耗公益额度。
+4. 确认最新部署的提交 SHA 与推送一致且为 Live，`/health` 中 `aiConfigured` 为 `true`，再从公网页面实测一次 DeepSeek 问答、一次 Kimi 问答（`PUBLIC_KIMI_END_AT` 未到期时）、一次 MiniMax M4 问答（已设置 `PUBLIC_MINIMAX_API_KEY` 且未到期时）和一次拍照识题，并查看 Render 日志中这几次请求的状态码。实测会消耗公益额度。
 5. 出问题时在 Render 控制台对上一次 Live 部署执行 Rollback；回滚不需要改分支。
 
 网关部署与公网静态站点互相独立：只改 `server/` 时不需要发布静态站点；只改 `web/` 时也不会改变网关，但网关引用的三个共用网页文件改动后，要等网关重新部署才在服务端生效。
@@ -82,3 +82,10 @@ GitHub 推送成功与公网更新成功是两个验收步骤。手动部署也�
 4 道用户确认的题保存在 web/incline-presets.json，只含条件 JSON。原文精确命中后仍独立核对条件，再走同一推导与渲染。完整且核对通过的非预设题也允许出图。修改经用户确认的预设后执行 node server/scripts/build-incline-presets.js，同步提交生成的 web/incline-presets.js；npm test 会核对数据包与 JSON 一致。已提交的静态包可直接发布，无需修改 Render 构建命令或部署公益服务。
 
 第 3、4 步资源版本分别为 20261020-incline-render-1、20261020-incline-competition-1。此记录不代表已经推送或上线；发布仍需核对远端、Live SHA 与带版本号的资源。
+
+## 公益模型（2026-12-18 起三个）
+
+- DeepSeek V4.1 Flash（max 思考）、Kimi K3.1 Pro Highspeed（high 思考，Kimi 只有 low / high / max 三档，high 为中档）、MiniMax M4（`MiniMax-M4`，medium 思考）。后两个在网页上标“限时免费”，网关 `/health` 的 `publicKimiModel`、`publicMinimaxModel` 不为 null 时网页才允许选择；调用失败时网页本次自动改用公益 DeepSeek。
+- MiniMax 不设每小时上限，只受它自己的并发上限（2）约束；Kimi 仍为 `PUBLIC_KIMI_HOURLY_LIMIT`。
+- MiniMax 国内平台（platform.minimaxi.com）的密钥只能在 `https://api.minimaxi.com/v1` 使用，国际平台密钥要把 `PUBLIC_MINIMAX_BASE_URL` 设为 `https://api.minimax.io/v1`。
+- 密钥只放 Render 环境变量，仓库是公开的，不得写进代码或文档。

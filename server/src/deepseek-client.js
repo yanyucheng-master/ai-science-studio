@@ -1,6 +1,6 @@
 import TutorDiagram from '../../web/tutor-diagram.js';
 import TutorFigures from '../../web/tutor-figures.js';
-import { config, DEEPSEEK_OFFICIAL_MODEL, KIMI_PUBLIC_MODEL } from './config.js';
+import { config, DEEPSEEK_OFFICIAL_MODEL, KIMI_PUBLIC_MODEL, MINIMAX_PUBLIC_MODEL } from './config.js';
 import { latestTutorQuestion, isTargetedTutorFollowUp as isTargetedFollowUp } from './protocol.js';
 import { parseModelJson } from './model-json.js';
 
@@ -469,7 +469,8 @@ export class KimiClient extends ChatCompletionsClient {
       ...options,
       apiKey: options.apiKey ?? config.publicKimiApiKey,
       baseUrl: 'https://api.moonshot.cn/v1',
-      timeoutMs: options.timeoutMs ?? 60000,
+      // high thinking takes longer than the earlier low setting
+      timeoutMs: options.timeoutMs ?? 120000,
       maxConcurrentRequests: 2
     });
     this.endsAt = options.endsAt ?? config.publicKimiEndsAt;
@@ -477,5 +478,31 @@ export class KimiClient extends ChatCompletionsClient {
 
   get configured() {
     return super.configured && !this.apiKey.startsWith('sk-kimi-') && Date.now() < this.endsAt;
+  }
+}
+
+export class MiniMaxClient extends ChatCompletionsClient {
+  constructor(options = {}) {
+    super({
+      model: MINIMAX_PUBLIC_MODEL,
+      // Like Kimi, earlier answers (possibly from another model) go in as reference data.
+      historyAsContext: true,
+      maxAttempts: 1,
+      requestParameters: {
+        max_tokens: 8192,
+        reasoning_effort: MINIMAX_PUBLIC_MODEL.reasoningEffort
+      }
+    }, {
+      ...options,
+      apiKey: options.apiKey ?? config.publicMinimaxApiKey,
+      baseUrl: options.baseUrl ?? config.publicMinimaxBaseUrl,
+      timeoutMs: options.timeoutMs ?? 120000,
+      maxConcurrentRequests: 2
+    });
+    this.endsAt = options.endsAt ?? config.publicMinimaxEndsAt;
+  }
+
+  get configured() {
+    return super.configured && Date.now() < this.endsAt;
   }
 }

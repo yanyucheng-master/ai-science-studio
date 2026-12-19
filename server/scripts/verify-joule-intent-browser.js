@@ -6,7 +6,12 @@ import { repoRoot } from "./helpers/template-registry.js";
 const water = "将 0.2kg、75℃ 的热水与 0.3kg、25℃ 的冷水混合，不计热量损失，求冷水吸收的热量。";
 const motor = "电动机两端电压12V，电流2A，通电10s，";
 const seed = "电流2A，电阻5Ω，通电60s，求热量。";
+const windingGap = /缺绕组电阻.*确认通过该绕组的电流/;
 const cases = [
+  [motor + "绕组产生多少热量？", "gap", windingGap, 2],
+  [motor + "绕组产生了多少热量？", "gap", windingGap, 2],
+  [motor + "问绕组产生多少热量？", "gap", windingGap, 2],
+  [motor + "问电动机消耗了多少焦耳的电能？", "energy", undefined, 2],
   [water, "mix"],
   ["电炉已断电，" + water, "mix"],
   [water.replace("冷水吸收", "热水放出") + "旁边摆着一台电炉。", "mix"],
@@ -23,7 +28,7 @@ const cases = [
 ];
 
 const site = await openSite(repoRoot);
-async function check([q, kind, reason]) {
+async function check([q, kind, reason, step = 3]) {
   const { context, page, errors } = await site.freshPage();
   const api = [];
   let sent;
@@ -71,7 +76,13 @@ async function check([q, kind, reason]) {
     };
     await submit(seed);
     await page.waitForFunction(() => state.hasGenerated && activeGenericId() === "jouleHeating");
-    await click('[data-experiment-step="2"]');
+    await click(`[data-experiment-step="${step - 1}"]`);
+    const stepLabel = page.locator("[data-joule-step]");
+    const expectedStep = `第${step}步 / 共4步`;
+    await page.waitForFunction(
+      (label) => document.querySelector("[data-joule-step]")?.textContent === label,
+      expectedStep,
+    );
     const old = () =>
       page.evaluate(() => [state.generatedQuestion, state.p1, state.p2, state.time, activeGenericId()]);
     const before = await old();
@@ -110,6 +121,7 @@ async function check([q, kind, reason]) {
         assert.match(await page.locator("#parseFeedback").innerText(), reason);
       }
       assert.deepEqual(await old(), before);
+      assert.equal(await stepLabel.innerText(), expectedStep);
     }
     const expected = kind === "energy" ? ["/api/v1/experiment/generate"] : [];
     assert.equal(await page.locator("#questionInput").inputValue(), q);
@@ -134,15 +146,19 @@ async function check([q, kind, reason]) {
       assert.doesNotMatch(sent.currentStep + result.resultText, /绕组|1200 J/);
     } else {
       assert.ok(!result?.resultText && !result?.metrics && !sent.formula);
-      if (reason) assert.match(sent.currentStep, reason);
-      else {
+      if (reason) {
+        assert.match(sent.currentStep, reason);
+        assert.doesNotMatch(sent.currentStep, /1200|1\.2×10³/);
+        assert.deepEqual(sent.parameters, {});
+        assert.equal(sent.templateId, "");
+      } else {
         assert.doesNotMatch(sent.currentStep || "", /绕组|指定电阻|本地核对未通过/);
         assert.equal(sent.templateId, "");
         assert.deepEqual(sent.parameters, {});
       }
     }
     assert.deepEqual(errors, []);
-    console.log("PASS", kind, q, api.join(","), sent.currentStep || "原题");
+    console.log("PASS", kind, q, "旧题起始", expectedStep, api.join(","), sent.currentStep || "原题");
   } finally {
     await context.close();
   }
