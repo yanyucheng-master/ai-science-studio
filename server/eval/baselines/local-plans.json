@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "8dddbfd8e8c096bc",
- "total": 634,
- "local": 299,
+ "bankHash": "aa46870a4b52468c",
+ "total": 695,
+ "local": 329,
  "items": [
   {
    "index": 1,
@@ -10365,7 +10365,7 @@
      4,
      4
     ],
-    "textHash": "3a221151ef6f8cca",
+    "textHash": "5cd9bb41cdd95b64",
     "reasoning": "解题路径 1 / 4 人教高中 · 确定性遗传模型 每个亲本在各位点提供一个等位基因；独立位点的配子概率相乘 结果 两对独立基因 1 当前步骤 1 读图找关系 母方YyRr；父方YyRr。先区分各位点与亲本性别角色。 2 待探索 2 推基因型 3 待探索 3 列配子 4 待探索 4 回答所问",
     "errors": []
    }
@@ -10865,6 +10865,1067 @@
    "templateId": "",
    "message": "当前热平衡模板需要识别热水质量和热水初温，例如：热水100g，初温80℃。",
    "planHash": "96f71969ec686219"
+  },
+  {
+   "index": 635,
+   "q": "小车从斜面顶端由静止滑下，通过 90cm 的路程用时 3s，求小车的平均速度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "cartSpeed",
+   "message": "",
+   "planHash": "b33c382422d6651d",
+   "render": {
+    "subject": "物理",
+    "template": "cartSpeed",
+    "p1": 90,
+    "p2": 3,
+    "sliders": [
+     90,
+     3
+    ],
+    "textHash": "0fd8ac1a03f30904",
+    "reasoning": "解题路径 4 / 4 v = s t v = s t 结果 v 1 = 0.3 m/s 1 已完成 提取条件 全程 s 1 = 90cm，t 1 = 3s 2 已完成 选择公式 v = s t 3 已完成 代入计算 v 1 = s 1 t 1 = 0.9 m 3 s = 0.3 m/s 4 当前步骤 现象验证 小车通过全程的平均速度为 0.3m/s。上半段的时间题目没有给，按匀加速下滑模拟，上半段的平均速度约为 0.212m/s，比全程小：小车越滑越快。",
+    "errors": []
+   }
+  },
+  {
+   "index": 636,
+   "q": "在测量小车平均速度的实验中，小车通过全程的路程为 1.2m，所用时间为 4s，求小车通过全程的平均速度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "cartSpeed",
+   "message": "",
+   "planHash": "5dac25924ec03fd5",
+   "render": {
+    "subject": "物理",
+    "template": "cartSpeed",
+    "p1": 120,
+    "p2": 4,
+    "sliders": [
+     120,
+     4
+    ],
+    "textHash": "a6a27118415d5cbb",
+    "reasoning": "解题路径 4 / 4 v = s t v = s t 结果 v 1 = 0.3 m/s 1 已完成 提取条件 全程 s 1 = 120cm，t 1 = 4s 2 已完成 选择公式 v = s t 3 已完成 代入计算 v 1 = s 1 t 1 = 1.2 m 4 s = 0.3 m/s 4 当前步骤 现象验证 小车通过全程的平均速度为 0.3m/s。上半段的时间题目没有给，按匀加速下滑模拟，上半段的平均速度约为 0.212m/s，比全程小：小车越滑越快。",
+    "errors": []
+   }
+  },
+  {
+   "index": 637,
+   "q": "小车从斜面顶端由静止滑下，通过全程的路程为 80cm，用时 2.5s；通过上半段的路程为 40cm，用时 1.6s。求小车通过全程和上半段的平均速度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "cartSpeed",
+   "message": "",
+   "planHash": "b9738484a0107def",
+   "render": {
+    "subject": "物理",
+    "template": "cartSpeed",
+    "p1": 80,
+    "p2": 2.5,
+    "sliders": [
+     80,
+     2.5
+    ],
+    "textHash": "a10c1c1ded6682eb",
+    "reasoning": "解题路径 4 / 4 v = s t v = s t 结果 v 1 = 0.32 m/s 1 已完成 提取条件 全程 s 1 = 80cm，t 1 = 2.5s；上半段 s 2 = 40cm，t 2 = 1.6s 2 已完成 选择公式 v = s t 3 已完成 代入计算 v 1 = s 1 t 1 = 0.8 m 2.5 s = 0.32 m/s；v 2 = s 2 t 2 = 0.4 m 1.6 s = 0.25 m/s 4 当前步骤 现象验证 小车通过全程的平均速度为 0.32m/s。上半段为 0.25m/s，下半段约为 0.444m/s。小车越滑越快，所以上半段的平均速度比全程小。",
+    "errors": []
+   }
+  },
+  {
+   "index": 638,
+   "q": "小车从斜面上滑下，s1=90cm，t1=3s，s2=45cm，t2=2s，求小车下半段的平均速度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "cartSpeed",
+   "message": "",
+   "planHash": "0daf4dc266b44ef7",
+   "render": {
+    "subject": "物理",
+    "template": "cartSpeed",
+    "p1": 90,
+    "p2": 3,
+    "sliders": [
+     90,
+     3
+    ],
+    "textHash": "0a3db26058d205c9",
+    "reasoning": "解题路径 4 / 4 v = s t v = s t 结果 v 1 = 0.3 m/s 1 已完成 提取条件 全程 s 1 = 90cm，t 1 = 3s；上半段 s 2 = 45cm，t 2 = 2s 2 已完成 选择公式 v = s t 3 已完成 代入计算 v 1 = s 1 t 1 = 0.9 m 3 s = 0.3 m/s；v 2 = s 2 t 2 = 0.45 m 2 s = 0.225 m/s 4 当前步骤 现象验证 小车通过全程的平均速度为 0.3m/s。上半段为 0.225m/s，下半段为 0.45m/s。小车越滑越快，所以上半段的平均速度比全程小。",
+    "errors": []
+   }
+  },
+  {
+   "index": 639,
+   "q": "小车在斜面上运动，平均速度为 0.3m/s，用时 3s，求小车通过的路程。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 640,
+   "q": "小车从斜面顶端由静止滑下，通过 90cm 的路程用时 3s，求小车通过上半段路程的平均速度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "“测量小车的平均速度”模板不能直接回答“小车通过上半段路程的平均速度”。",
+   "planHash": "f6b235fc45d2b28e"
+  },
+  {
+   "index": 641,
+   "q": "小车从斜面顶端滑下，全程 90cm 用时 3s，下半段路程 45cm 用时 1s，求小车上半段的平均速度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目给的是下半段的路程或时间，当前实验只能由全程和上半段的数据计算。",
+   "planHash": "7ccc1b8bc29fc3e6"
+  },
+  {
+   "index": 642,
+   "q": "汽车在平直公路上 2h 行驶了 160km，求汽车的平均速度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 643,
+   "q": "探究重力的大小跟质量的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "gravityMass",
+   "message": "",
+   "planHash": "9d0df19c325aa6c8",
+   "render": {
+    "subject": "物理",
+    "template": "gravityMass",
+    "p1": 0.2,
+    "p2": 9.8,
+    "sliders": [
+     0.2,
+     9.8
+    ],
+    "textHash": "4b302b02beb06f24",
+    "reasoning": "解题路径 4 / 4 G = mg G = mg 结果 G = 1.96 N 1 已完成 提取条件 质量 m = 0.2kg，g 取 9.8N/kg 2 已完成 选择公式 G = mg 3 已完成 代入计算 G = mg = 0.2 kg × 9.8 N/kg = 1.96 N 4 当前步骤 现象验证 质量为 0.2kg 时，所受重力为 1.96N。改变质量，重力与质量之比不变：物体所受的重力跟它的质量成正比。",
+    "errors": []
+   }
+  },
+  {
+   "index": 644,
+   "q": "质量为 0.3kg 的物体静止挂在弹簧测力计下，g 取 10N/kg，求物体受到的重力。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "gravityMass",
+   "message": "",
+   "planHash": "e72c7e609b2ad528",
+   "render": {
+    "subject": "物理",
+    "template": "gravityMass",
+    "p1": 0.3,
+    "p2": 10,
+    "sliders": [
+     0.3,
+     10
+    ],
+    "textHash": "a30156258fdd489e",
+    "reasoning": "解题路径 4 / 4 G = mg G = mg 结果 G = 3 N 1 已完成 提取条件 质量 m = 0.3kg，g 取 10N/kg 2 已完成 选择公式 G = mg 3 已完成 代入计算 G = mg = 0.3 kg × 10 N/kg = 3 N 4 当前步骤 现象验证 质量为 0.3kg 时，所受重力为 3N。改变质量，重力与质量之比不变：物体所受的重力跟它的质量成正比。",
+    "errors": []
+   }
+  },
+  {
+   "index": 645,
+   "q": "一个苹果的质量为 150g，g 取 10N/kg，它所受的重力是多少？",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "gravityMass",
+   "message": "",
+   "planHash": "620beb8072633fa7",
+   "render": {
+    "subject": "物理",
+    "template": "gravityMass",
+    "p1": 0.15,
+    "p2": 10,
+    "sliders": [
+     0.15,
+     10
+    ],
+    "textHash": "ac6cc07c1d5bb34d",
+    "reasoning": "解题路径 4 / 4 G = mg G = mg 结果 G = 1.5 N 1 已完成 提取条件 质量 m = 0.15kg，g 取 10N/kg 2 已完成 选择公式 G = mg 3 已完成 代入计算 G = mg = 0.15 kg × 10 N/kg = 1.5 N 4 当前步骤 现象验证 质量为 0.15kg 时，所受重力为 1.5N。改变质量，重力与质量之比不变：物体所受的重力跟它的质量成正比。",
+    "errors": []
+   }
+  },
+  {
+   "index": 646,
+   "q": "一个物体所受的重力为 4.9N，g 取 9.8N/kg，求它的质量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究重力跟质量的关系需要物体的质量和 g 的取值，例如：质量为 0.2kg 的钩码，g 取 9.8N/kg，求它所受的重力。",
+   "planHash": "90b2d3c2176d8b54"
+  },
+  {
+   "index": 647,
+   "q": "质量为 60kg 的人站在水平地面上，g 取 10N/kg，求他所受的重力。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "识别到质量 m为 60kg，超出当前演示范围（0.01–2kg）。",
+   "planHash": "def66bd2b876b903"
+  },
+  {
+   "index": 648,
+   "q": "质量为 0.2kg 的物体在月球上所受的重力是多少？月球上 g 约为 1.6N/kg。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“月球”，超出“重力跟质量的关系”模板的建模范围。",
+   "planHash": "f2d25acae378db68"
+  },
+  {
+   "index": 649,
+   "q": "探究浮力的大小与哪些因素有关。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "buoyancyFactors",
+   "message": "",
+   "planHash": "6be6a69ba9794676",
+   "render": {
+    "subject": "物理",
+    "template": "buoyancyFactors",
+    "p1": 5,
+    "p2": 1,
+    "sliders": [
+     5,
+     1
+    ],
+    "textHash": "8a909e9436d9dda8",
+    "reasoning": "解题路径 4 / 4 称重法 · 控制变量法 F 浮 = G − F 示 结果 F 浮 = 1 N 1 已完成 探究方法 控制变量法：每次只改变一个量 2 已完成 测量原理 F 浮 = G − F 示 3 已完成 读数记录 F 浮 = G − F 示 = 6 N − 5 N = 1 N 4 当前步骤 得出结论 浸在液体中的体积越大、液体密度越大，浮力越大",
+    "errors": []
+   }
+  },
+  {
+   "index": 650,
+   "q": "探究浮力的大小与物体浸在液体中的体积的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "buoyancyFactors",
+   "message": "",
+   "planHash": "6be6a69ba9794676",
+   "render": {
+    "subject": "物理",
+    "template": "buoyancyFactors",
+    "p1": 5,
+    "p2": 1,
+    "sliders": [
+     5,
+     1
+    ],
+    "textHash": "0e7873588b1e9d1b",
+    "reasoning": "解题路径 4 / 4 称重法 · 控制变量法 F 浮 = G − F 示 结果 F 浮 = 1 N 1 已完成 探究方法 控制变量法：每次只改变一个量 2 已完成 测量原理 F 浮 = G − F 示 3 已完成 读数记录 F 浮 = G − F 示 = 6 N − 5 N = 1 N 4 当前步骤 得出结论 浸在液体中的体积越大、液体密度越大，浮力越大",
+    "errors": []
+   }
+  },
+  {
+   "index": 651,
+   "q": "物体浸没在水中后，继续增大深度，浮力的大小怎样变化？用实验探究。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "buoyancyFactors",
+   "message": "",
+   "planHash": "e7c4dadc06b64597",
+   "render": {
+    "subject": "物理",
+    "template": "buoyancyFactors",
+    "p1": 12,
+    "p2": 1,
+    "sliders": [
+     12,
+     1
+    ],
+    "textHash": "db3c10b1b884b465",
+    "reasoning": "解题路径 4 / 4 称重法 · 控制变量法 F 浮 = G − F 示 结果 F 浮 = 2 N 1 已完成 探究方法 控制变量法：每次只改变一个量 2 已完成 测量原理 F 浮 = G − F 示 3 已完成 读数记录 F 浮 = G − F 示 = 6 N − 4 N = 2 N 4 当前步骤 得出结论 浸在液体中的体积越大、液体密度越大，浮力越大",
+    "errors": []
+   }
+  },
+  {
+   "index": 652,
+   "q": "探究浮力的大小与哪些因素有关。把高 10cm、底面积 20cm² 的圆柱体挂在弹簧测力计下浸入盐水中，下表面所处的深度为 8cm，g 取 10N/kg，观察浮力的大小。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "buoyancyFactors",
+   "message": "",
+   "planHash": "0adb5656065f137d",
+   "render": {
+    "subject": "物理",
+    "template": "buoyancyFactors",
+    "p1": 8,
+    "p2": 2,
+    "sliders": [
+     8,
+     2
+    ],
+    "textHash": "dd1985f319f34a37",
+    "reasoning": "解题路径 4 / 4 称重法 · 控制变量法 F 浮 = G − F 示 结果 F 浮 = 1.76 N 1 已完成 探究方法 控制变量法：每次只改变一个量 2 已完成 测量原理 F 浮 = G − F 示 3 已完成 读数记录 F 浮 = G − F 示 = 6 N − 4.24 N = 1.76 N 4 当前步骤 得出结论 浸在液体中的体积越大、液体密度越大，浮力越大",
+    "errors": []
+   }
+  },
+  {
+   "index": 653,
+   "q": "探究浮力的大小与物体排开液体所受重力的关系。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前浮力模板需要排开液体的体积。",
+   "planHash": "f6e09b7bf743cbe9"
+  },
+  {
+   "index": 654,
+   "q": "探究浮力的大小与物体的形状是否有关。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前浮力模板需要排开液体的体积。",
+   "planHash": "f6e09b7bf743cbe9"
+  },
+  {
+   "index": 655,
+   "q": "探究浮力的大小：把高 8cm 的圆柱体浸入水中，下表面深度为 5cm，求浮力。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前浮力模板需要排开液体的体积。",
+   "planHash": "f6e09b7bf743cbe9"
+  },
+  {
+   "index": 656,
+   "q": "探究同种物质的质量与体积的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "massVolume",
+   "message": "",
+   "planHash": "77a13a3fcc421f06",
+   "render": {
+    "subject": "物理",
+    "template": "massVolume",
+    "p1": 40,
+    "p2": 1,
+    "sliders": [
+     40,
+     1
+    ],
+    "textHash": "c617a2d2e767ab86",
+    "reasoning": "解题路径 4 / 4 m–V 图像 m V = 定值（同种物质） 结果 m = 108 g 1 已完成 实验思路 取大小不同的同种物质的物体 2 已完成 记录数据 m V = 108 g 40 cm 3 = 2.7 g/cm 3 3 已完成 画图像 以体积 V 为横坐标、质量 m 为纵坐标描点 4 当前步骤 得出结论 同种物质的质量与体积成正比",
+    "errors": []
+   }
+  },
+  {
+   "index": 657,
+   "q": "探究铁块的质量与体积的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "massVolume",
+   "message": "",
+   "planHash": "30f206f572219560",
+   "render": {
+    "subject": "物理",
+    "template": "massVolume",
+    "p1": 40,
+    "p2": 2,
+    "sliders": [
+     40,
+     2
+    ],
+    "textHash": "2dd037ddb7ec653f",
+    "reasoning": "解题路径 4 / 4 m–V 图像 m V = 定值（同种物质） 结果 m = 316 g 1 已完成 实验思路 取大小不同的同种物质的物体 2 已完成 记录数据 m V = 316 g 40 cm 3 = 7.9 g/cm 3 3 已完成 画图像 以体积 V 为横坐标、质量 m 为纵坐标描点 4 当前步骤 得出结论 同种物质的质量与体积成正比",
+    "errors": []
+   }
+  },
+  {
+   "index": 658,
+   "q": "探究同种物质的质量与体积的关系：取体积为 60cm³ 的干松木块，求它的质量以及质量与体积之比。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "massVolume",
+   "message": "",
+   "planHash": "78bc0944b96b29d7",
+   "render": {
+    "subject": "物理",
+    "template": "massVolume",
+    "p1": 60,
+    "p2": 3,
+    "sliders": [
+     60,
+     3
+    ],
+    "textHash": "19648183821f8809",
+    "reasoning": "解题路径 4 / 4 m–V 图像 m V = 定值（同种物质） 结果 m = 30 g 1 已完成 实验思路 取大小不同的同种物质的物体 2 已完成 记录数据 m V = 30 g 60 cm 3 = 0.5 g/cm 3 3 已完成 画图像 以体积 V 为横坐标、质量 m 为纵坐标描点 4 当前步骤 得出结论 同种物质的质量与体积成正比",
+    "errors": []
+   }
+  },
+  {
+   "index": 659,
+   "q": "探究水的质量与体积的关系。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“水”，超出“质量与体积的关系”模板的建模范围。",
+   "planHash": "ebda82f49083e1f7"
+  },
+  {
+   "index": 660,
+   "q": "一块铝的质量与体积的关系图像如图所示，求铝的密度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“如图”，超出“质量与体积的关系”模板的建模范围。",
+   "planHash": "6675f22bee252cfb"
+  },
+  {
+   "index": 661,
+   "q": "用天平测得小石块的质量为 52g，量筒中原有 60mL 水，放入小石块浸没后水面升到 80mL，求小石块的密度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "solidDensity",
+   "message": "",
+   "planHash": "345f18562420b478",
+   "render": {
+    "subject": "物理",
+    "template": "solidDensity",
+    "p1": 52,
+    "p2": 20,
+    "sliders": [
+     52,
+     20
+    ],
+    "textHash": "911e79bd518db958",
+    "reasoning": "解题路径 4 / 4 ρ = m V ρ = m V 结果 ρ = 2.6 g/cm 3 1 已完成 提取条件 质量 m = 52g；放入前 V 1 = 60mL，浸没后 V 2 = 80mL 2 已完成 选择公式 ρ = m V 3 已完成 代入计算 ρ = m V = 52 g 20 cm 3 = 2.6 g/cm 3 4 当前步骤 现象验证 体积 V = V 2 − V 1 = 20cm 3 ，密度为 2.6g/cm 3 ，即 2.6×10 3 kg/m 3 。",
+    "errors": []
+   }
+  },
+  {
+   "index": 662,
+   "q": "一个金属块的质量为 158g，体积为 20cm³，求它的密度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "solidDensity",
+   "message": "",
+   "planHash": "02566360e0972860",
+   "render": {
+    "subject": "物理",
+    "template": "solidDensity",
+    "p1": 158,
+    "p2": 20,
+    "sliders": [
+     158,
+     20
+    ],
+    "textHash": "ebf8a852600bd82f",
+    "reasoning": "解题路径 4 / 4 ρ = m V ρ = m V 结果 ρ = 7.9 g/cm 3 1 已完成 提取条件 质量 m = 158g，体积 V = 20cm 3 2 已完成 选择公式 ρ = m V 3 已完成 代入计算 ρ = m V = 158 g 20 cm 3 = 7.9 g/cm 3 4 当前步骤 现象验证 密度为 7.9g/cm 3 ，即 7.9×10 3 kg/m 3 。",
+    "errors": []
+   }
+  },
+  {
+   "index": 663,
+   "q": "小石块质量为 75g，把它放入装有 40mL 水的量筒中，水面上升到 70mL，求小石块的体积和密度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "solidDensity",
+   "message": "",
+   "planHash": "4c4b9abd070ceb62",
+   "render": {
+    "subject": "物理",
+    "template": "solidDensity",
+    "p1": 75,
+    "p2": 30,
+    "sliders": [
+     75,
+     30
+    ],
+    "textHash": "8aec643ee72fd87a",
+    "reasoning": "解题路径 4 / 4 ρ = m V ρ = m V 结果 ρ = 2.5 g/cm 3 1 已完成 提取条件 质量 m = 75g；放入前 V 1 = 40mL，浸没后 V 2 = 70mL 2 已完成 选择公式 ρ = m V 3 已完成 代入计算 ρ = m V = 75 g 30 cm 3 = 2.5 g/cm 3 4 当前步骤 现象验证 体积 V = V 2 − V 1 = 30cm 3 ，密度为 2.5g/cm 3 ，即 2.5×10 3 kg/m 3 。",
+    "errors": []
+   }
+  },
+  {
+   "index": 664,
+   "q": "一个实心物体的质量为 5.4kg，体积为 2dm³，求这个物体的密度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "solidDensity",
+   "message": "",
+   "planHash": "c49dc29390dd1d80",
+   "render": {
+    "subject": "物理",
+    "template": "solidDensity",
+    "p1": 5400,
+    "p2": 2000,
+    "sliders": [
+     5400,
+     2000
+    ],
+    "textHash": "80796047bed0fd1f",
+    "reasoning": "解题路径 4 / 4 ρ = m V ρ = m V 结果 ρ = 2.7 g/cm 3 1 已完成 提取条件 质量 m = 5400g，体积 V = 2000cm 3 2 已完成 选择公式 ρ = m V 3 已完成 代入计算 ρ = m V = 5400 g 2000 cm 3 = 2.7 g/cm 3 4 当前步骤 现象验证 密度为 2.7g/cm 3 ，即 2.7×10 3 kg/m 3 。",
+    "errors": []
+   }
+  },
+  {
+   "index": 665,
+   "q": "小石块质量为 52g，放入量筒后水面升到 80mL，求小石块的密度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用量筒测体积要有放入前、浸没后两个读数。",
+   "planHash": "60ab5c5ce8291981"
+  },
+  {
+   "index": 666,
+   "q": "一块石头的质量为 52g，密度为 2.6g/cm³，求它的体积。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测固体的密度需要质量和体积，例如：小石块的质量为 52g，量筒中原有 60mL 水，放入小石块后水面升到 80mL，求小石块的密度。",
+   "planHash": "ed1d0aa01fc7d6eb"
+  },
+  {
+   "index": 667,
+   "q": "用天平测得蜡块质量为 18g，用细针把蜡块压入水中，水面从 40mL 升到 60mL，求蜡块的密度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“蜡”，超出“测量固体的密度”模板的建模范围。",
+   "planHash": "ad148c67eec61df7"
+  },
+  {
+   "index": 668,
+   "q": "一个空心铜球质量为 178g，体积为 30cm³，求空心部分的体积。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前题目没有匹配到本地实验模板。",
+   "planHash": "c9fd73de94187b76"
+  },
+  {
+   "index": 669,
+   "q": "测量盐水的密度：杯和盐水的总质量为 150g，把一部分盐水倒入量筒，体积为 50cm³，杯和剩余盐水的质量为 95g，求盐水的密度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "brineDensity",
+   "message": "",
+   "planHash": "f39c9f4d44e792c8",
+   "render": {
+    "subject": "物理",
+    "template": "brineDensity",
+    "p1": 95,
+    "p2": 50,
+    "sliders": [
+     95,
+     50
+    ],
+    "textHash": "6c668856cb4ba3d6",
+    "reasoning": "解题路径 4 / 4 剩余法 ρ = m 1 − m 2 V 结果 ρ = 1.1 g/cm 3 1 已完成 提取条件 杯和盐水 m 1 = 150g；杯和剩余盐水 m 2 = 95g；量筒中盐水 V = 50cm 3 2 已完成 选择公式 ρ = m 1 − m 2 V 3 已完成 代入计算 ρ = m 1 − m 2 V = 150 g − 95 g 50 cm 3 = 1.1 g/cm 3 4 当前步骤 现象验证 量筒中盐水的质量 m = m 1 − m 2 = 55g，密度为 1.1g/cm 3 ，即 1.1×10 3 kg/m 3 。",
+    "errors": []
+   }
+  },
+  {
+   "index": 670,
+   "q": "烧杯和盐水的总质量为 128g，倒入量筒中一些盐水后，烧杯和剩余盐水的质量为 62g，量筒中盐水的体积为 60mL，求盐水的密度。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "brineDensity",
+   "message": "",
+   "planHash": "2ac212726dba2696",
+   "render": {
+    "subject": "物理",
+    "template": "brineDensity",
+    "p1": 62,
+    "p2": 60,
+    "sliders": [
+     62,
+     60
+    ],
+    "textHash": "c4962434bb775bf4",
+    "reasoning": "解题路径 4 / 4 剩余法 ρ = m 1 − m 2 V 结果 ρ = 1.1 g/cm 3 1 已完成 提取条件 杯和盐水 m 1 = 128g；杯和剩余盐水 m 2 = 62g；量筒中盐水 V = 60cm 3 2 已完成 选择公式 ρ = m 1 − m 2 V 3 已完成 代入计算 ρ = m 1 − m 2 V = 128 g − 62 g 60 cm 3 = 1.1 g/cm 3 4 当前步骤 现象验证 量筒中盐水的质量 m = m 1 − m 2 = 66g，密度为 1.1g/cm 3 ，即 1.1×10 3 kg/m 3 。",
+    "errors": []
+   }
+  },
+  {
+   "index": 671,
+   "q": "空烧杯的质量为 30g，烧杯和盐水的总质量为 140g，盐水的体积为 100mL，求盐水的密度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前液体压强模板需要识别深度和液体密度，例如：深度30cm，密度1000kg/m³。",
+   "planHash": "331cc915d68314a5"
+  },
+  {
+   "index": 672,
+   "q": "盐水的质量为 55g，体积为 50cm³，求盐水的密度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前液体压强模板需要识别深度和液体密度，例如：深度30cm，密度1000kg/m³。",
+   "planHash": "331cc915d68314a5"
+  },
+  {
+   "index": 673,
+   "q": "杯和盐水的总质量为 150g，杯和剩余盐水的质量为 95g，盐水的密度为 1.1g/cm³，求量筒中盐水的体积。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前液体压强模板需要识别深度和液体密度，例如：深度30cm，密度1000kg/m³。",
+   "planHash": "331cc915d68314a5"
+  },
+  {
+   "index": 674,
+   "q": "探究串联电路中各处电流的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "seriesLaws",
+   "message": "",
+   "planHash": "da5ea35b737be1b1",
+   "render": {
+    "subject": "物理",
+    "template": "seriesLaws",
+    "p1": 10,
+    "p2": 5,
+    "sliders": [
+     10,
+     5
+    ],
+    "textHash": "b8e17429942b107c",
+    "reasoning": "解题路径 4 / 4 串联电路的规律 I A = I B = I C ；U = U 1 + U 2 结果 I = 0.2 A 1 已完成 设计电路 两只规格不同的小灯泡串联 2 已完成 记录电流 三处示数都是 0.2 A 3 已完成 记录电压 U 1 + U 2 = 2 V + 1 V = 3 V 4 当前步骤 得出结论 电流处处相等；电源电压等于各灯泡两端电压之和",
+    "errors": []
+   }
+  },
+  {
+   "index": 675,
+   "q": "探究串联电路中用电器两端电压与电源两端电压的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "seriesLaws",
+   "message": "",
+   "planHash": "3ee620b9fd7a768c",
+   "render": {
+    "subject": "物理",
+    "template": "seriesLaws",
+    "p1": 10,
+    "p2": 5,
+    "sliders": [
+     10,
+     5
+    ],
+    "textHash": "f73b165e12b73663",
+    "reasoning": "解题路径 4 / 4 串联电路的规律 I A = I B = I C ；U = U 1 + U 2 结果 I = 0.2 A 1 已完成 设计电路 两只规格不同的小灯泡串联 2 已完成 记录电流 三处示数都是 0.2 A 3 已完成 记录电压 U 1 + U 2 = 2 V + 1 V = 3 V 4 当前步骤 得出结论 电流处处相等；电源电压等于各灯泡两端电压之和",
+    "errors": []
+   }
+  },
+  {
+   "index": 676,
+   "q": "把 8Ω 的小灯泡 L1 和 4Ω 的小灯泡 L2 串联接在 6V 电源上，比较各处的电流以及两只灯泡两端的电压。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "seriesLaws",
+   "message": "",
+   "planHash": "5829bb76ea64dc5b",
+   "render": {
+    "subject": "物理",
+    "template": "seriesLaws",
+    "p1": 8,
+    "p2": 4,
+    "sliders": [
+     8,
+     4
+    ],
+    "textHash": "67dfad01763ef697",
+    "reasoning": "解题路径 4 / 4 串联电路的规律 I A = I B = I C ；U = U 1 + U 2 结果 I = 0.5 A 1 已完成 设计电路 两只规格不同的小灯泡串联 2 已完成 记录电流 三处示数都是 0.5 A 3 已完成 记录电压 U 1 + U 2 = 4 V + 2 V = 6 V 4 当前步骤 得出结论 电流处处相等；电源电压等于各灯泡两端电压之和",
+    "errors": []
+   }
+  },
+  {
+   "index": 677,
+   "q": "探究串联电路中各处电流的关系时，为什么要换用不同规格的小灯泡？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前小灯泡功率模板需要灯泡两端的电压和通过的电流。",
+   "planHash": "a37cc35bab463ddd"
+  },
+  {
+   "index": 678,
+   "q": "探究串联电路电流的规律时，灯 L1 突然熄灭，电流表示数为零，故障可能是什么？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联电路模板需要电源电压以及 R₁、R₂ 的阻值。",
+   "planHash": "ec7dcaaa7002df03"
+  },
+  {
+   "index": 679,
+   "q": "探究并联电路中干路电流与各支路电流的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "parallelLaws",
+   "message": "",
+   "planHash": "6e45002c5a067f48",
+   "render": {
+    "subject": "物理",
+    "template": "parallelLaws",
+    "p1": 10,
+    "p2": 5,
+    "sliders": [
+     10,
+     5
+    ],
+    "textHash": "86c458f69527d16d",
+    "reasoning": "解题路径 4 / 4 并联电路的规律 I = I A + I B ；U 1 = U 2 = U 结果 I = 0.9 A 1 已完成 设计电路 两只规格不同的小灯泡并联 2 已完成 记录电流 I = I A + I B = 0.3 A + 0.6 A = 0.9 A 3 已完成 记录电压 U 1 = U 2 = U = 3 V 4 当前步骤 得出结论 干路电流等于各支路电流之和；各支路两端电压等于电源两端电压",
+    "errors": []
+   }
+  },
+  {
+   "index": 680,
+   "q": "探究并联电路中各支路用电器两端电压与电源两端电压的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "parallelLaws",
+   "message": "",
+   "planHash": "67cb1d19fbd04944",
+   "render": {
+    "subject": "物理",
+    "template": "parallelLaws",
+    "p1": 10,
+    "p2": 5,
+    "sliders": [
+     10,
+     5
+    ],
+    "textHash": "456049e61adb085a",
+    "reasoning": "解题路径 4 / 4 并联电路的规律 I = I A + I B ；U 1 = U 2 = U 结果 I = 0.9 A 1 已完成 设计电路 两只规格不同的小灯泡并联 2 已完成 记录电流 I = I A + I B = 0.3 A + 0.6 A = 0.9 A 3 已完成 记录电压 U 1 = U 2 = U = 3 V 4 当前步骤 得出结论 干路电流等于各支路电流之和；各支路两端电压等于电源两端电压",
+    "errors": []
+   }
+  },
+  {
+   "index": 681,
+   "q": "把 10Ω 的小灯泡 L1 和 20Ω 的小灯泡 L2 并联接在 6V 电源上，比较干路电流与各支路电流的关系。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "parallelLaws",
+   "message": "",
+   "planHash": "bd86ff297f6cfff0",
+   "render": {
+    "subject": "物理",
+    "template": "parallelLaws",
+    "p1": 10,
+    "p2": 20,
+    "sliders": [
+     10,
+     20
+    ],
+    "textHash": "9eef30937db0ff63",
+    "reasoning": "解题路径 4 / 4 并联电路的规律 I = I A + I B ；U 1 = U 2 = U 结果 I = 0.9 A 1 已完成 设计电路 两只规格不同的小灯泡并联 2 已完成 记录电流 I = I A + I B = 0.6 A + 0.3 A = 0.9 A 3 已完成 记录电压 U 1 = U 2 = U = 6 V 4 当前步骤 得出结论 干路电流等于各支路电流之和；各支路两端电压等于电源两端电压",
+    "errors": []
+   }
+  },
+  {
+   "index": 682,
+   "q": "探究并联电路电流的关系时，只测一组数据就得出结论，有什么不妥？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "并联模板需要明确给出电源电压。",
+   "planHash": "3c02abcab1e7f867"
+  },
+  {
+   "index": 683,
+   "q": "探究并联电路中电流的关系，两只小灯泡 L1、L2 并联，干路电流为 0.5A，通过 L1 的电流为 0.2A，求通过 L2 的电流。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“小灯”，超出“并联电路电流与电阻”模板的建模范围。",
+   "planHash": "5c4f3f868a05e516"
+  },
+  {
+   "index": 684,
+   "q": "一束光射到平面镜上，入射角为 45°，求反射角。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "lightReflection",
+   "message": "",
+   "planHash": "9b2568850b61e7ef",
+   "render": {
+    "subject": "物理",
+    "template": "lightReflection",
+    "p1": 45,
+    "p2": 1,
+    "sliders": [
+     45,
+     1
+    ],
+    "textHash": "6c6222df3d323bf9",
+    "reasoning": "解题路径 4 / 4 反射角等于入射角 r = i 结果 r = 45° 1 已完成 安装器材 平面镜平放，纸板竖直立在镜面上 2 已完成 测量角度 r = i = 45° 3 已完成 折转纸板 把右半纸板向后折 4 当前步骤 得出结论 三线共面，两线分居，反射角等于入射角",
+    "errors": []
+   }
+  },
+  {
+   "index": 685,
+   "q": "探究光的反射定律。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "lightReflection",
+   "message": "",
+   "planHash": "7f1138fee1c4e4d0",
+   "render": {
+    "subject": "物理",
+    "template": "lightReflection",
+    "p1": 40,
+    "p2": 1,
+    "sliders": [
+     40,
+     1
+    ],
+    "textHash": "aed12587187785a7",
+    "reasoning": "解题路径 4 / 4 反射角等于入射角 r = i 结果 r = 40° 1 已完成 安装器材 平面镜平放，纸板竖直立在镜面上 2 已完成 测量角度 r = i = 40° 3 已完成 折转纸板 把右半纸板向后折 4 当前步骤 得出结论 三线共面，两线分居，反射角等于入射角",
+    "errors": []
+   }
+  },
+  {
+   "index": 686,
+   "q": "入射光线与平面镜镜面的夹角为 30°，求反射角。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "lightReflection",
+   "message": "",
+   "planHash": "8dafb14278a32189",
+   "render": {
+    "subject": "物理",
+    "template": "lightReflection",
+    "p1": 60,
+    "p2": 1,
+    "sliders": [
+     60,
+     1
+    ],
+    "textHash": "56706b83c5e05154",
+    "reasoning": "解题路径 4 / 4 反射角等于入射角 r = i 结果 r = 60° 1 已完成 安装器材 平面镜平放，纸板竖直立在镜面上 2 已完成 测量角度 i = 90° − 30° = 60°；r = i = 60° 3 已完成 折转纸板 把右半纸板向后折 4 当前步骤 得出结论 三线共面，两线分居，反射角等于入射角",
+    "errors": []
+   }
+  },
+  {
+   "index": 687,
+   "q": "探究光的反射定律时，把右半纸板向后折，在纸板上还能看到反射光吗？",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "lightReflection",
+   "message": "",
+   "planHash": "9af56349a9ebb857",
+   "render": {
+    "subject": "物理",
+    "template": "lightReflection",
+    "p1": 40,
+    "p2": 2,
+    "sliders": [
+     40,
+     2
+    ],
+    "textHash": "d1c93a88d8e73719",
+    "reasoning": "解题路径 4 / 4 反射角等于入射角 r = i 结果 r = 40° 1 已完成 安装器材 平面镜平放，纸板竖直立在镜面上 2 已完成 测量角度 r = i = 40° 3 已完成 折转纸板 把右半纸板向后折 4 当前步骤 得出结论 三线共面，两线分居，反射角等于入射角",
+    "errors": []
+   }
+  },
+  {
+   "index": 688,
+   "q": "反射光线与入射光线的夹角为 80°，求入射角。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目给的是反射角或两条光线的夹角，当前实验从入射角开始演示。",
+   "planHash": "8c705cdbc601730b"
+  },
+  {
+   "index": 689,
+   "q": "入射光线不变，把平面镜转过 10°，反射光线转过多少度？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“转过”，超出“平面镜成像规律”模板的建模范围。",
+   "planHash": "48e55f1bc2177087"
+  },
+  {
+   "index": 690,
+   "q": "光从空气斜射入水中，入射角为 45°，反射角和折射角各是多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“水中”，超出“探究光的反射定律”模板的建模范围。",
+   "planHash": "8a85f724c4011848"
+  },
+  {
+   "index": 691,
+   "q": "入射角增大10°，反射光线与入射光线的夹角增大多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“增大”，超出“探究光的反射定律”模板的建模范围。",
+   "planHash": "937874063586d3ab"
+  },
+  {
+   "index": 692,
+   "q": "光从玻璃射向空气，入射角为30°，发生反射，反射角为多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“玻璃”，超出“探究光的反射定律”模板的建模范围。",
+   "planHash": "a34620477c843162"
+  },
+  {
+   "index": 693,
+   "q": "物体的质量增加200g，重力增加多少？g取10N/kg",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“增加”，超出“重力跟质量的关系”模板的建模范围。",
+   "planHash": "dc6a3de8960877ec"
+  },
+  {
+   "index": 694,
+   "q": "浮力的大小与物体的重力有什么关系？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前浮力模板需要排开液体的体积。",
+   "planHash": "f6e09b7bf743cbe9"
+  },
+  {
+   "index": 695,
+   "q": "小石块质量为52g，浸入水中后水面升高了20mL，求小石块的密度。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前浮力模板需要识别排液体积和液体密度，例如：排开300mL，液体密度1000kg/m³。",
+   "planHash": "97b618cdb7014b41"
   }
  ]
 }

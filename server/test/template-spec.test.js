@@ -53,9 +53,10 @@ const focus = (...ids) => new Set(ids);
 
 test('the 1.4 inventory and jouleHeating all pass; the original gap lists are unchanged', () => {
   const report = checkTemplates();
-  const expected = [...EXISTING_AT_1_4, 'jouleHeating'];
-  assert.equal(report.summary.templates, expected.length);
-  assert.deepEqual(report.templates.map(item => item.id).sort(), expected.sort());
+  // 新模板会不断加进来，这里只要求登记过的模板都被检查到、原有的一个不少，不写死总数
+  const ids = report.templates.map(item => item.id);
+  assert.deepEqual([...ids].sort(), Object.keys(loadTemplateRegistry().registry).sort());
+  assert.deepEqual([...EXISTING_AT_1_4, 'jouleHeating'].filter(id => !ids.includes(id)), []);
   assert.deepEqual(report.global.errors, []);
   for (const item of report.templates) assert.deepEqual(item.errors, [], `${item.id}: ${item.errors.map(entry => entry.message).join('；')}`);
   assert.equal(report.summary.errors, 0);

@@ -161,6 +161,10 @@
               <span>浮力与阿基米德原理验证</span>
               <small>F浮 = ρgV排 · 称重法</small>
             </button>
+            <button class="preset-option" type="button" data-preset="buoyancyFactors" data-subject="物理" data-level="junior" data-block="力学">
+              <span>浮力大小的影响因素</span>
+              <small>浸在液体中的体积 · 液体密度 · 深度</small>
+            </button>
             <button class="preset-option" type="button" data-preset="friction" data-subject="物理" data-level="both" data-block="力学" data-meta-junior="压力大小 · 接触面粗糙程度 · 二力平衡">
               <span>滑动摩擦力影响因素</span>
               <small>f = μF压 · 压力与粗糙程度</small>
@@ -181,9 +185,21 @@
               <span>平面镜成像规律</span>
               <small>物像等距 · 正立等大 · 虚像</small>
             </button>
+            <button class="preset-option" type="button" data-preset="lightReflection" data-subject="物理" data-level="junior" data-block="光学">
+              <span>探究光的反射定律</span>
+              <small>反射角等于入射角 · 三线共面</small>
+            </button>
             <button class="preset-option" type="button" data-preset="seriesCircuit" data-subject="物理" data-level="junior" data-block="电学">
               <span>串联电路动态分析</span>
               <small>滑动变阻器 · 电流与电压变化</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="seriesLaws" data-subject="物理" data-level="junior" data-block="电学">
+              <span>串联电路的电流与电压</span>
+              <small>电流处处相等 · U = U₁ + U₂</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="parallelLaws" data-subject="物理" data-level="junior" data-block="电学">
+              <span>并联电路的电流与电压</span>
+              <small>干路电流等于支路电流之和 · U₁ = U₂ = U</small>
             </button>
             <button class="preset-option" type="button" data-preset="heatBalance" data-subject="物理" data-level="junior" data-block="热学">
               <span>比热容与热平衡计算</span>
@@ -196,6 +212,26 @@
             <button class="preset-option" type="button" data-preset="efficiency" data-subject="物理" data-level="junior" data-block="力学">
               <span>机械效率实验</span>
               <small>η = <span class="vfrac"><span class="vfrac-num">W有</span><span class="vfrac-den">W总</span></span> · 滑轮组</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="cartSpeed" data-subject="物理" data-level="junior" data-block="力学">
+              <span>测量小车的平均速度</span>
+              <small>v = s / t · 刻度尺与秒表</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="massVolume" data-subject="物理" data-level="junior" data-block="力学">
+              <span>质量与体积的关系</span>
+              <small>m–V 图像 · 同种物质的比值不变</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="solidDensity" data-subject="物理" data-level="junior" data-block="力学">
+              <span>测量固体的密度</span>
+              <small>ρ = m / V · 天平与量筒</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="brineDensity" data-subject="物理" data-level="junior" data-block="力学">
+              <span>测量盐水的密度</span>
+              <small>ρ = (m₁ − m₂) / V · 天平与量筒</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="gravityMass" data-subject="物理" data-level="junior" data-block="力学">
+              <span>重力跟质量的关系</span>
+              <small>G = mg · 钩码与弹簧测力计</small>
             </button>
             <button class="preset-option" type="button" data-preset="sound" data-subject="物理" data-level="junior" data-block="声学">
               <span>声音的传播与音调响度</span>
@@ -1150,7 +1186,7 @@
   <script src="science-formulas.js?v=20261221-svg-1"></script>
   <script src="science-motion.js?v=20261108-diagram-fixes-1"></script>
   <script src="biology-protocol-questions.js?v=20261108-lesson-1"></script>
-  <script src="physics-extra.js?v=20261221-textbook-1"></script>
+  <script src="physics-extra.js?v=20261221-kit-1"></script>
   <script src="question-conditions.js?v=20261216-joule-1"></script>
   <script src="math-extra.js?v=20261206-polish-1"></script>
   <script src="math-experiments.js?v=20261030-acceptance-1"></script>
@@ -1183,10 +1219,14 @@
   <script src="biology-leaf-disks.js?v=20261117-manual-steps-1"></script>
   <script src="photosynthesis-learning.js?v=20261117-manual-steps-1"></script>
   <script src="biology-cell-3d.js?v=20261204-cell-highlight-1"></script>
-  <script src="experiment-icons.js?v=20261216-joule-1"></script>
+  <script src="experiment-icons.js?v=20261221-junior-lab-1"></script>
   <script src="joule-heating-core.js?v=20261216-joule-1"></script>
   <script src="joule-heating-questions.js?v=20261219-joule-winding-1"></script>
   <script src="joule-heating.js?v=20261220-joule-1"></script>
+  <script src="physics-mechanics-lab.js?v=20261221-junior-lab-1"></script>
+  <script src="physics-density.js?v=20261221-junior-lab-1"></script>
+  <script src="physics-circuit-laws.js?v=20261221-junior-lab-1"></script>
+  <script src="physics-reflection.js?v=20261221-junior-lab-1"></script>
   <script src="app-format.js?v=20261214-split-16"></script>
   <script src="app-question-checks.js?v=20261214-split-16"></script>
   <script src="app-template-dispatch.js?v=20261214-split-16"></script>
@@ -1218,7 +1258,7 @@
   <script src="announcements.js?v=20261008-announcements-2"></script>
   <script src="photo-question.js?v=20261207-chat-files"></script>
   <script src="mobile-shell.js?v=20261209-review-1"></script>
-  <script src="ui-motion.js?v=20261206-polish-1"></script>
+  <script src="ui-motion.js?v=20261221-junior-lab-1"></script>
   <script src="menu-select.js?v=20261107-menu-select-1"></script>
   <dialog id="tutorFileReview" class="ai-file-review" aria-labelledby="tutorFileTitle">
     <h2 id="tutorFileTitle">附件题面</h2><p id="tutorFileName"></p>

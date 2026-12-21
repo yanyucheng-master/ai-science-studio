@@ -2293,6 +2293,8 @@
   // 其他学科的模板文件（如 math-extra.js）通过这个工具包注册，复用同一套严格解析与显示规则
   window.MasterLabTemplateKit = Object.freeze({
     register,
-    helpers: Object.freeze({ clamp, exactPlaces, fmt, fmtInput, eq, about, mark, miss, fact, stages, commonSteps, tokensOf, leadOf, tailOf, lastLabel, anyOf, n2 })
+    helpers: Object.freeze({ clamp, exactPlaces, fmt, fmtInput, eq, about, mark, miss, fact, stages, commonSteps, tokensOf, leadOf, tailOf, lastLabel, anyOf, n2,
+      // 画示意图用：diagram 底图（含箭头和剖面线定义）、dimension 尺寸线、caption 图题、shell 外框，和已有物理图示同一套样式（styles.css 的 dg-*）
+      diagram, dimension, caption, shell: genericShell })
   });
 })();

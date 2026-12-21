@@ -5975,5 +5975,682 @@
  "target": "jouleHeating",
  "level": "junior",
  "note": "反求电流大小，I = √(Q/(Rt)) = 2 A。不能套用正向热量题。"
+},
+{
+ "q": "小车从斜面顶端由静止滑下，通过 90cm 的路程用时 3s，求小车的平均速度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "cartSpeed",
+ "level": "junior",
+ "answer": {
+  "p1": 90,
+  "p2": 3
+ },
+ "show": [
+  "0.3 m/s"
+ ],
+ "note": "v = 0.9 m ÷ 3 s"
+},
+{
+ "q": "在测量小车平均速度的实验中，小车通过全程的路程为 1.2m，所用时间为 4s，求小车通过全程的平均速度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "cartSpeed",
+ "level": "junior",
+ "answer": {
+  "p1": 120,
+  "p2": 4
+ },
+ "show": [
+  "0.3 m/s"
+ ],
+ "note": "路程以 m 给出"
+},
+{
+ "q": "小车从斜面顶端由静止滑下，通过全程的路程为 80cm，用时 2.5s；通过上半段的路程为 40cm，用时 1.6s。求小车通过全程和上半段的平均速度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "cartSpeed",
+ "level": "junior",
+ "answer": {
+  "p1": 80,
+  "p2": 2.5
+ },
+ "show": [
+  "0.32 m/s",
+  "0.25 m/s"
+ ],
+ "note": "两组数据，v₁ = 0.32，v₂ = 0.25"
+},
+{
+ "q": "小车从斜面上滑下，s1=90cm，t1=3s，s2=45cm，t2=2s，求小车下半段的平均速度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "cartSpeed",
+ "level": "junior",
+ "answer": {
+  "p1": 90,
+  "p2": 3
+ },
+ "show": [
+  "0.45 m/s"
+ ],
+ "note": "下半段由两组数据相减，v₃ = 0.45 m ÷ 1 s"
+},
+{
+ "q": "小车在斜面上运动，平均速度为 0.3m/s，用时 3s，求小车通过的路程。",
+ "expect": "ai",
+ "target": "cartSpeed",
+ "level": "junior",
+ "note": "反求路程"
+},
+{
+ "q": "小车从斜面顶端由静止滑下，通过 90cm 的路程用时 3s，求小车通过上半段路程的平均速度。",
+ "expect": "ai",
+ "target": "cartSpeed",
+ "level": "junior",
+ "note": "没给上半段时间，不能用模拟值作答"
+},
+{
+ "q": "小车从斜面顶端滑下，全程 90cm 用时 3s，下半段路程 45cm 用时 1s，求小车上半段的平均速度。",
+ "expect": "ai",
+ "target": "cartSpeed",
+ "level": "junior",
+ "note": "给的是下半段的数据"
+},
+{
+ "q": "汽车在平直公路上 2h 行驶了 160km，求汽车的平均速度。",
+ "expect": "ai",
+ "target": "cartSpeed",
+ "level": "junior",
+ "note": "不是斜面小车实验"
+},
+{
+ "q": "探究重力的大小跟质量的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "gravityMass",
+ "level": "junior",
+ "answer": {
+  "p1": 0.2,
+  "p2": 9.8
+ },
+ "show": [
+  "1.96 N"
+ ],
+ "note": "课本探究题不给数值，从 4 个钩码开始"
+},
+{
+ "q": "质量为 0.3kg 的物体静止挂在弹簧测力计下，g 取 10N/kg，求物体受到的重力。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "gravityMass",
+ "level": "junior",
+ "answer": {
+  "p1": 0.3,
+  "p2": 10
+ },
+ "show": [
+  "3 N"
+ ],
+ "note": "G = mg"
+},
+{
+ "q": "一个苹果的质量为 150g，g 取 10N/kg，它所受的重力是多少？",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "gravityMass",
+ "level": "junior",
+ "answer": {
+  "p1": 0.15,
+  "p2": 10
+ },
+ "show": [
+  "1.5 N"
+ ],
+ "note": "g 换算成 kg"
+},
+{
+ "q": "一个物体所受的重力为 4.9N，g 取 9.8N/kg，求它的质量。",
+ "expect": "ai",
+ "target": "gravityMass",
+ "level": "junior",
+ "note": "反求质量"
+},
+{
+ "q": "质量为 60kg 的人站在水平地面上，g 取 10N/kg，求他所受的重力。",
+ "expect": "ai",
+ "target": "gravityMass",
+ "level": "junior",
+ "note": "超出测力计和钩码的演示范围"
+},
+{
+ "q": "质量为 0.2kg 的物体在月球上所受的重力是多少？月球上 g 约为 1.6N/kg。",
+ "expect": "ai",
+ "target": "gravityMass",
+ "level": "junior",
+ "note": "月球上的 g"
+},
+{
+ "q": "探究浮力的大小与哪些因素有关。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "buoyancyFactors",
+ "level": "junior",
+ "answer": {
+  "p1": 5,
+  "p2": 1
+ },
+ "show": [
+  "1 N",
+  "5 N"
+ ],
+ "note": "模拟圆柱体在水中深 5cm：V = 100cm³，F浮 = 1 N"
+},
+{
+ "q": "探究浮力的大小与物体浸在液体中的体积的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "buoyancyFactors",
+ "level": "junior",
+ "answer": {
+  "p1": 5,
+  "p2": 1
+ },
+ "show": [
+  "1 N"
+ ],
+ "note": "控制液体不变"
+},
+{
+ "q": "物体浸没在水中后，继续增大深度，浮力的大小怎样变化？用实验探究。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "buoyancyFactors",
+ "level": "junior",
+ "answer": {
+  "p1": 12,
+  "p2": 1
+ },
+ "show": [
+  "2 N"
+ ],
+ "note": "浸没后与深度无关"
+},
+{
+ "q": "探究浮力的大小与哪些因素有关。把高 10cm、底面积 20cm² 的圆柱体挂在弹簧测力计下浸入盐水中，下表面所处的深度为 8cm，g 取 10N/kg，观察浮力的大小。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "buoyancyFactors",
+ "level": "junior",
+ "answer": {
+  "p1": 8,
+  "p2": 2
+ },
+ "show": [
+  "1.76 N"
+ ],
+ "note": "ρ = 1.1g/cm³，V = 160cm³"
+},
+{
+ "q": "探究浮力的大小与物体排开液体所受重力的关系。",
+ "expect": "ai",
+ "target": "buoyancyFactors",
+ "level": "junior",
+ "note": "阿基米德原理，要用溢水杯"
+},
+{
+ "q": "探究浮力的大小与物体的形状是否有关。",
+ "expect": "ai",
+ "target": "buoyancyFactors",
+ "level": "junior",
+ "note": "形状不在这个实验里"
+},
+{
+ "q": "探究浮力的大小：把高 8cm 的圆柱体浸入水中，下表面深度为 5cm，求浮力。",
+ "expect": "ai",
+ "target": "buoyancyFactors",
+ "level": "junior",
+ "note": "圆柱体尺寸与模拟器材不同"
+},
+{
+ "q": "探究同种物质的质量与体积的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "massVolume",
+ "level": "junior",
+ "answer": {
+  "p1": 40,
+  "p2": 1
+ },
+ "show": [
+  "108 g",
+  "2.7 g/cm³"
+ ],
+ "note": "默认铝块 40cm³"
+},
+{
+ "q": "探究铁块的质量与体积的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "massVolume",
+ "level": "junior",
+ "answer": {
+  "p1": 40,
+  "p2": 2
+ },
+ "show": [
+  "316 g"
+ ],
+ "note": "铁 7.9g/cm³"
+},
+{
+ "q": "探究同种物质的质量与体积的关系：取体积为 60cm³ 的干松木块，求它的质量以及质量与体积之比。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "massVolume",
+ "level": "junior",
+ "answer": {
+  "p1": 60,
+  "p2": 3
+ },
+ "show": [
+  "30 g",
+  "0.5 g/cm³"
+ ],
+ "note": "松木 0.5g/cm³"
+},
+{
+ "q": "探究水的质量与体积的关系。",
+ "expect": "ai",
+ "target": "massVolume",
+ "level": "junior",
+ "note": "液体要用量筒和烧杯"
+},
+{
+ "q": "一块铝的质量与体积的关系图像如图所示，求铝的密度。",
+ "expect": "ai",
+ "target": "massVolume",
+ "level": "junior",
+ "note": "数据在图中"
+},
+{
+ "q": "用天平测得小石块的质量为 52g，量筒中原有 60mL 水，放入小石块浸没后水面升到 80mL，求小石块的密度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "solidDensity",
+ "level": "junior",
+ "answer": {
+  "p1": 52,
+  "p2": 20
+ },
+ "show": [
+  "2.6 g/cm³"
+ ],
+ "note": "V = 20cm³"
+},
+{
+ "q": "一个金属块的质量为 158g，体积为 20cm³，求它的密度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "solidDensity",
+ "level": "junior",
+ "answer": {
+  "p1": 158,
+  "p2": 20
+ },
+ "show": [
+  "7.9 g/cm³"
+ ],
+ "note": "直接给体积"
+},
+{
+ "q": "小石块质量为 75g，把它放入装有 40mL 水的量筒中，水面上升到 70mL，求小石块的体积和密度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "solidDensity",
+ "level": "junior",
+ "answer": {
+  "p1": 75,
+  "p2": 30
+ },
+ "show": [
+  "2.5 g/cm³",
+  "30 cm³"
+ ],
+ "note": "问体积和密度"
+},
+{
+ "q": "一个实心物体的质量为 5.4kg，体积为 2dm³，求这个物体的密度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "solidDensity",
+ "level": "junior",
+ "answer": {
+  "p1": 5400,
+  "p2": 2000
+ },
+ "show": [
+  "2.7 g/cm³"
+ ],
+ "note": "kg 与 dm³ 换算"
+},
+{
+ "q": "小石块质量为 52g，放入量筒后水面升到 80mL，求小石块的密度。",
+ "expect": "ai",
+ "target": "solidDensity",
+ "level": "junior",
+ "note": "缺少放入前的读数"
+},
+{
+ "q": "一块石头的质量为 52g，密度为 2.6g/cm³，求它的体积。",
+ "expect": "ai",
+ "target": "solidDensity",
+ "level": "junior",
+ "note": "反求体积"
+},
+{
+ "q": "用天平测得蜡块质量为 18g，用细针把蜡块压入水中，水面从 40mL 升到 60mL，求蜡块的密度。",
+ "expect": "ai",
+ "target": "solidDensity",
+ "level": "junior",
+ "note": "针压法，另一种方法"
+},
+{
+ "q": "一个空心铜球质量为 178g，体积为 30cm³，求空心部分的体积。",
+ "expect": "ai",
+ "target": "solidDensity",
+ "level": "junior",
+ "note": "空心问题"
+},
+{
+ "q": "测量盐水的密度：杯和盐水的总质量为 150g，把一部分盐水倒入量筒，体积为 50cm³，杯和剩余盐水的质量为 95g，求盐水的密度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "brineDensity",
+ "level": "junior",
+ "answer": {
+  "p1": 95,
+  "p2": 50
+ },
+ "show": [
+  "1.1 g/cm³"
+ ],
+ "note": "m = 55g"
+},
+{
+ "q": "烧杯和盐水的总质量为 128g，倒入量筒中一些盐水后，烧杯和剩余盐水的质量为 62g，量筒中盐水的体积为 60mL，求盐水的密度。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "brineDensity",
+ "level": "junior",
+ "answer": {
+  "p1": 62,
+  "p2": 60
+ },
+ "show": [
+  "1.1 g/cm³"
+ ],
+ "note": "m = 66g"
+},
+{
+ "q": "空烧杯的质量为 30g，烧杯和盐水的总质量为 140g，盐水的体积为 100mL，求盐水的密度。",
+ "expect": "ai",
+ "target": "brineDensity",
+ "level": "junior",
+ "note": "另一种步骤，没有剩余质量"
+},
+{
+ "q": "盐水的质量为 55g，体积为 50cm³，求盐水的密度。",
+ "expect": "ai",
+ "target": "brineDensity",
+ "level": "junior",
+ "note": "直接给质量和体积，不是剩余法"
+},
+{
+ "q": "杯和盐水的总质量为 150g，杯和剩余盐水的质量为 95g，盐水的密度为 1.1g/cm³，求量筒中盐水的体积。",
+ "expect": "ai",
+ "target": "brineDensity",
+ "level": "junior",
+ "note": "反求体积"
+},
+{
+ "q": "探究串联电路中各处电流的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesLaws",
+ "level": "junior",
+ "answer": {
+  "p1": 10,
+  "p2": 5
+ },
+ "show": [
+  "0.2 A"
+ ],
+ "note": "3V、10Ω、5Ω 的模拟灯泡"
+},
+{
+ "q": "探究串联电路中用电器两端电压与电源两端电压的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesLaws",
+ "level": "junior",
+ "answer": {
+  "p1": 10,
+  "p2": 5
+ },
+ "show": [
+  "2 V",
+  "1 V"
+ ],
+ "note": "U = U₁ + U₂"
+},
+{
+ "q": "把 8Ω 的小灯泡 L1 和 4Ω 的小灯泡 L2 串联接在 6V 电源上，比较各处的电流以及两只灯泡两端的电压。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesLaws",
+ "level": "junior",
+ "answer": {
+  "p1": 8,
+  "p2": 4
+ },
+ "show": [
+  "0.5 A",
+  "4 V",
+  "2 V"
+ ],
+ "note": "给出数值"
+},
+{
+ "q": "探究串联电路中各处电流的关系时，为什么要换用不同规格的小灯泡？",
+ "expect": "ai",
+ "target": "seriesLaws",
+ "level": "junior",
+ "note": "问实验设计的理由"
+},
+{
+ "q": "探究串联电路电流的规律时，灯 L1 突然熄灭，电流表示数为零，故障可能是什么？",
+ "expect": "ai",
+ "target": "seriesLaws",
+ "level": "junior",
+ "note": "故障分析"
+},
+{
+ "q": "探究并联电路中干路电流与各支路电流的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "parallelLaws",
+ "level": "junior",
+ "answer": {
+  "p1": 10,
+  "p2": 5
+ },
+ "show": [
+  "0.9 A",
+  "0.3 A",
+  "0.6 A"
+ ],
+ "note": "I = 0.3 + 0.6"
+},
+{
+ "q": "探究并联电路中各支路用电器两端电压与电源两端电压的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "parallelLaws",
+ "level": "junior",
+ "answer": {
+  "p1": 10,
+  "p2": 5
+ },
+ "show": [
+  "U₁ = U₂ = 3 V"
+ ],
+ "note": "电压相等"
+},
+{
+ "q": "把 10Ω 的小灯泡 L1 和 20Ω 的小灯泡 L2 并联接在 6V 电源上，比较干路电流与各支路电流的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "parallelLaws",
+ "level": "junior",
+ "answer": {
+  "p1": 10,
+  "p2": 20
+ },
+ "show": [
+  "0.9 A"
+ ],
+ "note": "0.6 + 0.3"
+},
+{
+ "q": "探究并联电路电流的关系时，只测一组数据就得出结论，有什么不妥？",
+ "expect": "ai",
+ "target": "parallelLaws",
+ "level": "junior",
+ "note": "评价实验方案"
+},
+{
+ "q": "探究并联电路中电流的关系，两只小灯泡 L1、L2 并联，干路电流为 0.5A，通过 L1 的电流为 0.2A，求通过 L2 的电流。",
+ "expect": "ai",
+ "target": "parallelLaws",
+ "level": "junior",
+ "note": "由电流求电流"
+},
+{
+ "q": "一束光射到平面镜上，入射角为 45°，求反射角。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "lightReflection",
+ "level": "junior",
+ "answer": {
+  "p1": 45,
+  "p2": 1
+ },
+ "show": [
+  "45°"
+ ],
+ "note": "r = i"
+},
+{
+ "q": "探究光的反射定律。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "lightReflection",
+ "level": "junior",
+ "answer": {
+  "p1": 40,
+  "p2": 1
+ },
+ "show": [
+  "40°"
+ ],
+ "note": "默认 40°"
+},
+{
+ "q": "入射光线与平面镜镜面的夹角为 30°，求反射角。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "lightReflection",
+ "level": "junior",
+ "answer": {
+  "p1": 60,
+  "p2": 1
+ },
+ "show": [
+  "60°"
+ ],
+ "note": "i = 90° − 30°"
+},
+{
+ "q": "探究光的反射定律时，把右半纸板向后折，在纸板上还能看到反射光吗？",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "lightReflection",
+ "level": "junior",
+ "answer": {
+  "p1": 40,
+  "p2": 2
+ },
+ "show": [
+  "看不到"
+ ],
+ "note": "三线共面"
+},
+{
+ "q": "反射光线与入射光线的夹角为 80°，求入射角。",
+ "expect": "ai",
+ "target": "lightReflection",
+ "level": "junior",
+ "note": "由两条光线的夹角反求"
+},
+{
+ "q": "入射光线不变，把平面镜转过 10°，反射光线转过多少度？",
+ "expect": "ai",
+ "target": "lightReflection",
+ "level": "junior",
+ "note": "镜面转动"
+},
+{
+ "q": "光从空气斜射入水中，入射角为 45°，反射角和折射角各是多少？",
+ "expect": "ai",
+ "target": "lightReflection",
+ "level": "junior",
+ "note": "含折射"
+},
+{
+ "q": "入射角增大10°，反射光线与入射光线的夹角增大多少？",
+ "expect": "ai",
+ "target": "lightReflection",
+ "level": "junior",
+ "note": "给的是变化量，不能当成入射角 10°"
+},
+{
+ "q": "光从玻璃射向空气，入射角为30°，发生反射，反射角为多少？",
+ "expect": "ai",
+ "target": "lightReflection",
+ "level": "junior",
+ "note": "两种介质的界面，不是平面镜"
+},
+{
+ "q": "物体的质量增加200g，重力增加多少？g取10N/kg",
+ "expect": "ai",
+ "target": "gravityMass",
+ "level": "junior",
+ "note": "质量的变化量"
+},
+{
+ "q": "浮力的大小与物体的重力有什么关系？",
+ "expect": "ai",
+ "target": "buoyancyFactors",
+ "level": "junior",
+ "note": "物重不是这个实验要改的量"
+},
+{
+ "q": "小石块质量为52g，浸入水中后水面升高了20mL，求小石块的密度。",
+ "expect": "ai",
+ "target": "solidDensity",
+ "level": "junior",
+ "note": "给的是体积差，不是两次读数"
 }
 ]

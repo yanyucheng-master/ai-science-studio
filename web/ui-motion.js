@@ -357,7 +357,8 @@
     lever: ["F1", "l1"], lens: ["u", "f"], buoyancy: ["V排", "ρ液"], lampPower: ["U", "I"],
     parallelCircuit: ["R1", "R2"], planeMirror: ["u", null], seriesCircuit: ["U", "R2"], liquidPressure: ["h", "ρ"],
     efficiency: ["G", "F"], sound: ["f", "A"], naclSolution: [null, "w"], kno3Cooling: ["W", "T"],
-    pythagoras: ["a", "b"], unitCircle: ["θ", null], tangent: ["x", null], population: ["λ", null]
+    pythagoras: ["a", "b"], unitCircle: ["θ", null], tangent: ["x", null], population: ["λ", null],
+    cartSpeed: ["s", "t"], gravityMass: ["m", "g"], massVolume: ["V", null], solidDensity: ["m", "V"], brineDensity: ["m2", "V"]
   };
   function templateKey() {
     if (!appReady()) return "";
