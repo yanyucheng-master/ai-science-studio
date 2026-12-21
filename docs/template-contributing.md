@@ -1,15 +1,16 @@
 # 通用模板与候选题规范
 
-大更新计划 1.4（2026-12-15）。写给补题、写模板的同学和他的 AI 助手（GPT 等），也给验收方和维护方核对用。规范里的每条要求都有脚本检查，文档中的示例（第 2 节的模板、菜单按钮、评测题，第 5 节的候选文件）由单元测试 `server/test/template-spec.test.js` 直接从本文取出来运行，所以本文和检查脚本始终一致。
+大更新计划 1.4（2026-12-15）；2026-12-21 起开放提交新模板。写给补题、写模板的同学和他的 AI 助手（GPT 等），也给验收方和维护方核对用。规范里的每条要求都有脚本检查，文档中的示例（第 2 节的模板、菜单按钮、评测题，第 5 节的候选文件）由单元测试 `server/test/template-spec.test.js` 直接从本文取出来运行，所以本文和检查脚本始终一致。
 
 ## 0. 先看这里
 
-**什么时候交什么**
+**现在可以交什么**（2026-12-21 起，用户已同意）
 
-| 阶段 | 可以交 | 不要交 |
-|---|---|---|
-| 大更新第一步完成前（现在） | 候选题文件（第 5 节） | 任何代码改动 |
-| 第一步完成后 | 新的通用模板（第 1–4 节）+ 配套评测题；候选题照常 | 改主程序 `app*.js`、改工具包、给自己的模板在 `planLocalExperiment` 里加专门入口 |
+| 可以交 | 不要交 |
+|---|---|
+| 新的通用模板（第 1–4 节）+ 配套评测题；候选题文件（第 5 节）照常 | 改主程序 `app*.js`、改工具包、改别人的模板、给自己的模板在 `planLocalExperiment` 里加专门入口 |
+
+提交方式：一个 PR 只放 1 个模板，或同一节课本里的几个相关模板。开工前先看第 6 节的认领办法，避免两边写同一个实验。PR 按 AGENTS.md“验收队友交付”逐项核对，**用户批准后才合入**；检查脚本通过只是提交的前提，不等于验收通过。
 
 第二步会把模板参数从 2 个扩展到任意多个；按本文写的两参数模板到时继续有效，不用重写。
 
@@ -23,7 +24,7 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 
 浏览器检查需要 Playwright（与 `npm run check:plans` 相同）：在 `server` 目录 `npm install --no-save playwright`，默认用本机 Edge；没有 Edge 时设环境变量 `BROWSER_CHANNEL=chrome`。
 
-**范围**：只讲通用模板，即通过 `MasterLabTemplateKit.register` 登记的模板（现有 31 个，清单见 [template-inventory.md](template-inventory.md)）。8 个专用实验（刹车、电路、细胞等，`web/app-exp-*.js`）是手写的，不在本规范内，也不要改。
+**范围**：只讲通用模板，即通过 `MasterLabTemplateKit.register` 登记的模板（清单见 [template-inventory.md](template-inventory.md)）。8 个专用实验（刹车、电路、细胞等，`web/app-exp-*.js`）是手写的，不在本规范内，也不要改。
 
 ## 1. 一个模板由哪几部分组成
 
@@ -136,6 +137,8 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 ```
 <!-- 示例评测题 结束 -->
 
+带示意图、下拉选项和多种问法的完整写法，看 `web/physics-mechanics-lab.js`、`web/physics-density.js`、`web/physics-circuit-laws.js`、`web/physics-reflection.js`（2026-12-21 的 9 个初中物理学生实验）。
+
 示例的出处取自 2024 年审核通过的八年级下册（第九章第1节第 40–44 页）。只按最新版教材写：初中用依据 2022 年版课标修订的新教材，高中用 2019 版；页码以自己手上的教材为准。物理各实验在哪一册哪一页、有没有模板，查 [textbook-coverage-physics.md](textbook-coverage-physics.md)。
 
 ### 字段
@@ -151,7 +154,7 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 | `textbook` | 是 | 人教版出处数组，每条 `{ book, chapter, section, pages }`，`book` 写明“人教版”，`pages` 是印刷页码；可加 `edition`、`locator`（S7）。 |
 | `defaults` | 是 | 两个参数的默认值，等于两个 `params` 的 `value`（S5）。 |
 | `keywords` | 是 | 正则。页面先用它筛出候选模板，必须能匹配自己的每道题（K1）；写得太宽不会抢题（还要严格解析），写窄了题目到不了你的模板。 |
-| `params` | 是 | **恰好 2 个**：`{ label, desc, unit, min, max, step, value }`，`value` 在范围内并落在步长刻度上（S5）。上下限相同表示固定条件。 |
+| `params` | 是 | **恰好 2 个**：`{ label, desc, unit, min, max, step, value }`，`value` 在范围内并落在步长刻度上（S5）。上下限相同表示固定条件。要做成下拉选项时加 `control: "select"`、`options: [{ value, label }]` 和 `valueText`，并**放在第二个**：手机首屏只留第一个参数的滑块。 |
 | `strict.intent` | 是 | `{ require: [正则…], forbid: [正则…] }`：题目必须出现的词、出现就不接的词（S4）。 |
 | `strict.values(source, tokens, context)` | 是 | 从题目取两个参数：成功返回 `{ ok: true, p1, p2, fixed? }`，否则 `miss("缺什么")`（S4）。 |
 | `strict.used(p1, p2, fixed)` | 是 | 列出本模板用掉的题目数值 `[{ cls, value }…]`，单位与 tokens 相同；题中有没用掉的量，模板就不接（S4）。 |
@@ -168,7 +171,10 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 - **严格解析**：条件缺一不可、不夹值、不套默认值、超出范围不接；题中每个量都要用到，所问内容必须能回答。做不到就返回未匹配，交给 AI。
 - **数值如实**：能精确写出的写“=”，近似值用 `eq()`、`about()` 写“≈ / 约”，不能四舍五入后写“=”。显示用 `fmt()`，题目里的输入值用 `fmtInput()`。
 - **单位**：tokens 已换算成基准单位：力 N、长度 m、面积 m²、体积 cm³（mL）、质量 kg、时间 s、速度 m/s、加速度 m/s²、密度 kg/m³、压强 Pa、能量 J、功率 W、电压 V、电流 A、电阻 Ω、温度 ℃、频率 Hz、物质的量 mol。滑块用什么单位由你定，在 `values` 和 `used` 里换算。
-- **工具函数**（`kit.helpers`）：`fmt`、`fmtInput`、`eq`、`about`、`mark`、`miss`、`fact`、`tokensOf`、`leadOf`、`tailOf`、`lastLabel`、`anyOf`、`stages`、`commonSteps`、`clamp`、`exactPlaces`、`n2`。
+- **工具函数**（`kit.helpers`）：`fmt`、`fmtInput`、`eq`、`about`、`mark`、`miss`、`fact`、`tokensOf`、`leadOf`、`tailOf`、`lastLabel`、`anyOf`、`stages`、`commonSteps`、`clamp`、`exactPlaces`、`n2`；画图用 `diagram`、`dimension`、`caption`、`shell`。
+- **示意图**：`visual: model => shell(model, diagram(...))`，画布宽 760。参数取最小值、最大值时文字都不能重叠或出界，电脑宽度和手机宽度（390px）各看一遍。坐标轴名称（如 `m/kg`）加 `data-no-formula`，否则会被排成竖分式。
+- **模拟的数值要写明**：题目没给、由程序补上的数值（器材尺寸、模拟读数）在图上或结果里写“模拟”，不能当成题目答案。
+- **变化量不是数值**：“增大 10°”“增加 200g”给的是变化量，不能当成参数本身；在 `forbid` 里挡掉，并加一道边界题。
 - 代码风格与现有文件一致：正常缩进换行，不写压缩长行；注释用中文说明为什么这样写。
 
 ## 3. 页面怎样找到你的模板
@@ -216,13 +222,13 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 ### 提交前
 
 1. `npm run check:templates` 和 `npm run check:templates -- --browser` 都没有错误。
-2. `node --test` 全部通过，测试数不少于 master。
+2. `node --test` 全部通过，测试数不少于 master。新模板要有自己的单元测试，数值独立手算，不从模板代码里抄（参考 `server/test/physics-junior-lab.test.js`）。
 3. `npm run check:plans`：新模板会改变原来交给 AI 的题时，与基线的差异逐题写进 PR 说明。**不要自己改基线**，维护方审核后更新。
 4. `npm run list:templates` 重新生成 `docs/template-inventory.md`。物理模板另在 `server/eval/textbook-coverage-physics.json` 里把对应条目改成 `covered` 或 `partial`，再运行 `npm run list:coverage`。
 5. 浏览器回归按 AGENTS.md“验收队友交付”第 6 节；涉及手机布局或触控的，列出要在真机上看的地方。
 6. PR 基于最新 `origin/master`；只含本次的文件；PR 说明写清：新模板编号、人教版出处、评测题清单、`check:plans` 差异说明、检查命令的输出。
 
-## 5. 候选题文件（现阶段只交这个）
+## 5. 候选题文件
 
 候选题是给评测集补的新题，先单独放一个文件，审核通过后由维护方并入。文件放 `server/eval/<学科>-<主题>-candidates.json`（如 `physics-electric-power-candidates.json`），`schemaVersion` 写 2。
 
@@ -311,9 +317,22 @@ PR #20 的旧格式（`schemaVersion` 1）脚本也认，会自动转换后检�
 3. 用户批准后，维护方运行 `npm run check:candidates -- <文件> --merge <题号,题号…>`：只追加到 `local-template-bank.json` 末尾，原有内容不动；每题记下来源（`from`）和出处（`textbook`）。有错误的题不会并入。
 4. 同一个提交里：`npm run check:templates`、`npm run check:plans`（只应多出新题）、确认后 `npm run check:plans -- --write` 更新基线、`npm run list:templates` 更新模板清单；提交说明逐题写明并入了哪些题、来自哪个文件。
 
-## 6. 第一批补题任务
+## 6. 可以做什么
 
-`check:templates` 列出的历史缺口就是现在最需要的题（2026-12-15）：
+### 选实验
+
+- **物理**：从 [textbook-coverage-physics.md](textbook-coverage-physics.md) 里挑状态为“缺口”的实验，顺序是：课标必做（★）→ 第一层 → 第二层。两个参数能说清的先做。
+- **初中物理适合先做的**（按课本第一层剩下的缺口，2026-12-21）：探究二力平衡的条件（八年级下册 24 页）、水在沸腾前后温度变化的特点（八年级上册 71 页）、磁体周围磁场的方向（九年级 149 页）、导体在磁场中运动产生感应电流的条件（九年级 167 页）。
+- **先不要做的**：天平、刻度尺、秒表、温度计、弹簧测力计、电流表、电压表的读数练习和电路连接，要先定统一的操作方式；杠杆平衡条件（两侧都可调）和伏安法测电阻要等第二步的多参数模板。
+- **化学、生物、数学**：还没有覆盖表。可以做，出处照样要写全。
+
+### 认领
+
+开工前先开一个草稿 PR，标题写“认领：<实验名>（<册> <页码>）”，正文写打算用的模板编号和两个参数。已经有人认领的实验不要重复做。
+
+### 补题
+
+`check:templates` 列出的历史缺口（2026-12-15）：
 
 - **边界题为 0 的模板（15 个）**：`lever`、`lens`、`buoyancy`、`lampPower`、`seriesCircuit`、`heatBalance`、`liquidPressure`、`efficiency`、`sound`，以及遗传 6 个（`geneticsFamily`、`geneticsXR`、`geneticsAuto`、`geneticsXD`、`geneticsPeas`、`geneticsCombined`）。每个先补 2 道以上边界题。
 - **走本地的题不足 2 道**：`geneticsFamily`、`geneticsPeas`。
