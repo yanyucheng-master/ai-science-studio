@@ -65,7 +65,7 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
     stage: "初中核心",
     block: "力学",
     title: "固体压强：压力与受力面积",
-    textbook: [{ book: "人教版 物理 八年级下册", edition: "2021 年印次", chapter: "第九章 压强", section: "第1节 压强", pages: [29, 30, 31, 32] }],
+    textbook: [{ book: "人教版 物理 八年级下册", edition: "2024 年审核通过", chapter: "第九章 压强", section: "第1节 压强", pages: [40, 41, 42, 43, 44] }],
     defaults: [20, 100],
     keywords: /压强|受力面积/,
     params: [
@@ -136,7 +136,7 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 ```
 <!-- 示例评测题 结束 -->
 
-示例的出处取自教材目录（2021 年印次八年级下册：第九章第1节从第 29 页起，第2节从第 33 页起）。交题时按自己手上的版本核对，版本不同就写清 `edition`。
+示例的出处取自 2024 年审核通过的八年级下册（第九章第1节第 40–44 页）。只按最新版教材写：初中用依据 2022 年版课标修订的新教材，高中用 2019 版；页码以自己手上的教材为准。物理各实验在哪一册哪一页、有没有模板，查 [textbook-coverage-physics.md](textbook-coverage-physics.md)。
 
 ### 字段
 
@@ -211,14 +211,14 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 | R1–R3 | （`--browser`）真实页面里：示例题在每个学段都由本模板接住；评测集走本地的题由本模板接住；边界题交给 AI |
 | W1 | 有同名图标（可选） |
 
-**历史缺口**：1.4 之前已有的模板有些缺口（31 个都没写人教版出处；部分模板评测题不够），只给提示。名单写在 `check-templates.js` 的 `EXEMPT` 里，**只减不增**：补齐后删掉对应编号（检查会提示“可以删”），新模板一律不进名单。
+**历史缺口**：1.4 之前已有的模板有些缺口（化学、数学、生物 19 个还没写人教版出处，物理 12 个已在 2026-12-21 补齐；部分模板评测题不够），只给提示。名单写在 `check-templates.js` 的 `EXEMPT` 里，**只减不增**：补齐后删掉对应编号（检查会提示“可以删”），新模板一律不进名单。
 
 ### 提交前
 
 1. `npm run check:templates` 和 `npm run check:templates -- --browser` 都没有错误。
 2. `node --test` 全部通过，测试数不少于 master。
 3. `npm run check:plans`：新模板会改变原来交给 AI 的题时，与基线的差异逐题写进 PR 说明。**不要自己改基线**，维护方审核后更新。
-4. `npm run list:templates` 重新生成 `docs/template-inventory.md`。
+4. `npm run list:templates` 重新生成 `docs/template-inventory.md`。物理模板另在 `server/eval/textbook-coverage-physics.json` 里把对应条目改成 `covered` 或 `partial`，再运行 `npm run list:coverage`。
 5. 浏览器回归按 AGENTS.md“验收队友交付”第 6 节；涉及手机布局或触控的，列出要在真机上看的地方。
 6. PR 基于最新 `origin/master`；只含本次的文件；PR 说明写清：新模板编号、人教版出处、评测题清单、`check:plans` 差异说明、检查命令的输出。
 
