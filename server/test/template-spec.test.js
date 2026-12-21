@@ -60,7 +60,10 @@ test('the 1.4 inventory and jouleHeating all pass; the original gap lists are un
   for (const item of report.templates) assert.deepEqual(item.errors, [], `${item.id}: ${item.errors.map(entry => entry.message).join('；')}`);
   assert.equal(report.summary.errors, 0);
   assert.equal(EXISTING_AT_1_4.length, 31);
-  assert.deepEqual([...EXEMPT.textbook].sort(), [...EXISTING_AT_1_4].sort());
+  // 物理 12 个模板的人教版出处已在 2026-12-21 补齐，其余 19 个（化学、数学、生物）做各科覆盖表时补
+  const physics = report.templates.map(item => item.id).filter(id => loadTemplateRegistry().registry[id].subject === '物理' && EXISTING_AT_1_4.includes(id));
+  assert.equal(physics.length, 12);
+  assert.deepEqual([...EXEMPT.textbook].sort(), EXISTING_AT_1_4.filter(id => !physics.includes(id)).sort());
   assert.deepEqual([...EXEMPT.bankLocal].sort(), ['geneticsFamily', 'geneticsPeas']);
   assert.equal(EXEMPT.bankBoundary.length, 15);
   // 豁免只针对确有缺口的模板：补齐后检查会提示删掉，所以现在不应有“可以删”的警告
@@ -95,7 +98,8 @@ test('loading rules: the file must be loaded before app-format.js with a version
 test('structure rules: id, params count and the textbook source are enforced (S1, S5, S7)', () => {
   const noTextbook = exampleTemplate.replace(/\n\s*textbook: \[.*\],/, '');
   assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: noTextbook }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('S7'));
-  const noPages = exampleTemplate.replace(', pages: [29, 30, 31, 32]', '');
+  const noPages = exampleTemplate.replace(/, pages: \[[^\]]*\]/, '');
+  assert.notEqual(noPages, exampleTemplate);
   assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: noPages }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('S7'));
   const threeParams = exampleTemplate.replace(/(\{ label: "受力面积 S"[^\n]*\})/, '$1,\n      { label: "温度 t", desc: "", unit: "℃", min: 0, max: 50, step: 1, value: 20 }');
   assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: threeParams }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('S5'));

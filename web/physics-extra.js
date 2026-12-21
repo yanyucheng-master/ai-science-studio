@@ -1099,6 +1099,10 @@
       stage: "初中核心",
       block: "电学",
       title: "并联电路：电流分流与总电阻",
+      textbook: [
+        { book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", chapter: "第十五章 电流和电路", section: "第5节 串、并联电路中电流的规律", pages: [61, 62] },
+        { book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", chapter: "第十六章 电压 电阻", section: "第2节 串、并联电路中电压的规律", pages: [74, 75] }
+      ],
       defaults: [6, 3],
       keywords: /并联/,
       params: [
@@ -1197,6 +1201,9 @@
       stage: "初中核心",
       block: "光学",
       title: "平面镜成像：物像关于镜面对称",
+      textbook: [
+        { book: "人教版 物理 八年级上册", edition: "2024 年审核通过", chapter: "第四章 光现象", section: "第3节 平面镜成像", pages: [98, 99, 100] }
+      ],
       defaults: [20, 5],
       keywords: /平面镜/,
       params: [
@@ -1309,6 +1316,9 @@
       stage: "初中核心",
       block: "力学",
       title: "杠杆平衡条件：力与力臂如何配合",
+      textbook: [
+        { book: "人教版 物理 八年级下册", edition: "2024 年审核通过", chapter: "第十二章 简单机械", section: "第1节 杠杆", pages: [104, 105, 106, 107] }
+      ],
       defaults: [4, 30],
       keywords: /杠杆|力臂|钩码|支点|平衡条件/,
       params: [
@@ -1377,6 +1387,10 @@
       stage: "初中核心",
       block: "光学",
       title: "凸透镜成像：物距改变时像如何变化",
+      textbook: [
+        { book: "人教版 物理 八年级上册", edition: "2024 年审核通过", chapter: "第五章 透镜及其应用", section: "第3节 凸透镜成像的规律", pages: [122, 123, 124, 125] },
+        { book: "人教版 物理 八年级上册", edition: "2024 年审核通过", chapter: "第五章 透镜及其应用", section: "第2节 生活中的透镜", pages: [118, 119, 120] }
+      ],
       defaults: [30, 10],
       keywords: /凸透镜|成像|物距|像距|焦距|光屏|实像|虚像/,
       params: [
@@ -1436,6 +1450,10 @@
       stage: "初中核心",
       block: "力学",
       title: "浮力实验：排开液体越多，浮力越大",
+      textbook: [
+        { book: "人教版 物理 八年级下册", edition: "2024 年审核通过", chapter: "第十章 浮力", section: "第2节 阿基米德原理", pages: [69, 70, 71] },
+        { book: "人教版 物理 八年级下册", edition: "2024 年审核通过", chapter: "第十章 浮力", section: "第1节 浮力", pages: [64, 65, 66] }
+      ],
       defaults: [300, 1000],
       keywords: /浮力|阿基米德|排开|浸入/,
       params: [
@@ -1513,6 +1531,10 @@
       stage: "高中必修1",
       block: "力学",
       title: "滑动摩擦：压力和接触面如何影响摩擦力",
+      textbook: [
+        { book: "人教版 物理 八年级下册", edition: "2024 年审核通过", chapter: "第八章 运动和力", section: "第3节 摩擦力", pages: [27, 28, 29] },
+        { book: "人教版 物理 必修第一册", edition: "2019 版", chapter: "第三章 相互作用——力", section: "2 摩擦力", pages: [63, 64] }
+      ],
       defaults: [10, 0.3],
       keywords: /摩擦|粗糙|木板|接触面|匀速拉动/,
       params: [
@@ -1604,6 +1626,9 @@
       stage: "初中核心",
       block: "电学",
       title: "小灯泡电功率：调到额定电压再读数",
+      textbook: [
+        { book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", chapter: "第十八章 电功率", section: "第2节 电功率", pages: [114, 115, 116] }
+      ],
       defaults: [2.5, 0.3],
       keywords: /小灯泡|电功率|额定电压|实际功率|灯泡/,
       params: [
@@ -1756,6 +1781,12 @@
       stage: "初中核心",
       block: "电学",
       title: "串联电路动态：电阻变大时电流怎样变",
+      textbook: [
+        { book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", chapter: "第十五章 电流和电路", section: "第5节 串、并联电路中电流的规律", pages: [60, 61] },
+        { book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", chapter: "第十六章 电压 电阻", section: "第2节 串、并联电路中电压的规律", pages: [72, 73] },
+        { book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", chapter: "第十六章 电压 电阻", section: "第4节 变阻器", pages: [82, 83] },
+        { book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", chapter: "第十七章 欧姆定律", section: "第4节 欧姆定律在串、并联电路中的应用", pages: [105, 106] }
+      ],
       defaults: [6, 8],
       keywords: /串联|滑动变阻器|动态电路|电压表|电流表|电阻变大|电阻变小|R1|R2|R₁|R₂|总电阻/,
       params: [
@@ -1906,6 +1937,9 @@
       stage: "初中核心",
       block: "热学",
       title: "热平衡：热水和冷水混合后的温度",
+      textbook: [
+        { book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", chapter: "第十三章 内能", section: "第1节 热量 比热容", pages: [4, 5, 6] }
+      ],
       defaults: [100, 80],
       keywords: /比热容|热平衡|热量|吸热|放热|混合|初温|水温/,
       params: [
@@ -1965,6 +1999,9 @@
       stage: "初中核心",
       block: "力学",
       title: "液体压强：深度和密度如何改变压强",
+      textbook: [
+        { book: "人教版 物理 八年级下册", edition: "2024 年审核通过", chapter: "第九章 压强", section: "第2节 液体的压强", pages: [45, 46, 47, 48] }
+      ],
       defaults: [30, 1000],
       keywords: /液体压强|压强计|压强|深度|p=ρgh|rho|盐水|水银/,
       params: [
@@ -2018,6 +2055,9 @@
       stage: "初中核心",
       block: "力学",
       title: "机械效率：有用功占总功多少",
+      textbook: [
+        { book: "人教版 物理 八年级下册", edition: "2024 年审核通过", chapter: "第十二章 简单机械", section: "第4节 机械效率", pages: [117, 118, 119, 120] }
+      ],
       defaults: [30, 12],
       keywords: /机械效率|有用功|总功|滑轮组|额外功|提升|绳端拉力/,
       params: [
@@ -2105,6 +2145,9 @@
       stage: "初中核心",
       block: "声学",
       title: "声音的特性：音调与响度",
+      textbook: [
+        { book: "人教版 物理 八年级上册", edition: "2024 年审核通过", chapter: "第二章 声现象", section: "第2节 声音的特性", pages: [37, 38, 39, 40] }
+      ],
       defaults: [440, 50],
       keywords: /声音|声波|音调|响度|频率|振幅|介质|波形/,
       params: [

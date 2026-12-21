@@ -23,8 +23,10 @@ export const EXISTING_AT_1_4 = Object.freeze(['parallelCircuit', 'planeMirror', 
   'caco3Hcl', 'naclSolution', 'hclNaohNeutralization', 'kno3Cooling', 'mendel', 'photosynthesis', 'microscope', 'population',
   'geneticsFamily', 'geneticsXR', 'geneticsAuto', 'geneticsXD', 'geneticsPeas', 'geneticsCombined', 'leafDisks']);
 export const EXEMPT = Object.freeze({
-  // 人教版出处：做人教版覆盖表时补齐，补齐后这一项对全部模板改为必填
-  textbook: [...EXISTING_AT_1_4],
+  // 人教版出处：做各科覆盖表时补齐（物理 12 个已在 2026-12-21 补齐，见 docs/textbook-coverage-physics.md），补齐后对全部模板改为必填
+  textbook: ['quadratic', 'linearSystem', 'pythagoras', 'unitCircle', 'caco3Hcl', 'naclSolution', 'hclNaohNeutralization', 'kno3Cooling',
+    'mendel', 'photosynthesis', 'microscope', 'population', 'geneticsFamily', 'geneticsXR', 'geneticsAuto', 'geneticsXD', 'geneticsPeas',
+    'geneticsCombined', 'leafDisks'],
   // 评测集里“走本地”的题少于 2 道
   bankLocal: ['geneticsFamily', 'geneticsPeas'],
   // 评测集里靠近本模板的边界题少于 2 道
