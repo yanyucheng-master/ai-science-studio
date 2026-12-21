@@ -992,6 +992,8 @@ button, summary, label, select, a[href], [role="button"], [role="tab"], input[ty
 .parameter-choice + .phone-menu-select { display: none; }
 :root body .experiment-card .parameter.is-choice-control .parameter-choice + .phone-menu-select { display: inline-flex; }
 :root body .experiment-card .parameter.is-choice-control .phone-menu-select .menu-select-trigger { min-height: 36px; padding: 4px 8px 4px 10px; color: var(--blue); font-size: 16px; border: 0; border-radius: 10px; background: #fff; }
+/* 加减按钮的固定宽度不套到下拉按钮上，否则“木板”只显示“木…” */
+:root body .experiment-card .parameters .parameter.is-choice-control .number-control .phone-menu-select .menu-select-trigger { display: inline-flex; width: auto; height: auto; min-height: 44px; font-weight: 400; }
 :root body.phone-lab .solution-phone-steps .phone-menu-select { display: flex; min-width: 0; }
 :root body.phone-lab .solution-phone-steps .phone-menu-select .menu-select-trigger { width: 100%; min-height: 44px; justify-content: center; color: var(--phone-accent); font-weight: 650; border-color: var(--phone-card-line); border-radius: 12px; }
 

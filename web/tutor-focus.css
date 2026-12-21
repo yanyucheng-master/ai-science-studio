@@ -69,6 +69,8 @@
   display: flex;
   align-items: flex-end;
 }
+/* 生成过程中多一个“停止”按钮，不能把输入框撑出手机屏幕 */
+.ai-tutor-workspace .ai-tutor-composer { grid-template-columns: minmax(0, 1fr); }
 .ai-composer-input > textarea { flex: 1 1 0%; min-width: 0; }
 .ai-composer-input > button { flex: none; }
 .ai-file-button {

@@ -299,7 +299,7 @@
       if (node.nodeType === 3) {
         const nodes = parse(node.data);
         if (changed(nodes) || hasSymbol(nodes, mark)) { const fragment = document.createDocumentFragment(); appendNodes(fragment, nodes, mark); keepClosingPunctuation(fragment); node.replaceWith(fragment); }
-      } else if (node.nodeType === 1 && !node.matches("script, style, textarea, input, code, pre, .science-math, .katex, .ai-inline-math, .ai-display-math, [data-no-formula], [data-sym]")) enhance(node, mark);
+      } else if (node.nodeType === 1 && !node.matches("script, style, textarea, input, option, code, pre, .science-math, .katex, .ai-inline-math, .ai-display-math, [data-no-formula], [data-sym]")) enhance(node, mark);
     }
     if (root.matches?.(".vfrac:not(.science-math)")) {
       const numerator = root.querySelector(":scope > .vfrac-num"), denominator = root.querySelector(":scope > .vfrac-den");
@@ -391,6 +391,7 @@
     return { w: boxes.reduce((sum, b) => sum + b.w, 0), a: Math.max(0, ...boxes.map(b => b.a)), d: Math.max(0, ...boxes.map(b => b.d)), paint(x, y, glyphs, lines) { for (const b of boxes) { b.paint(x, y, glyphs, lines); x += b.w; } } };
   }
   function enhanceSvgText(node) {
+    if (node.closest("[data-no-formula]")) return;
     const previous = renderedSvg.get(node);
     const signature = ["x", "y", "text-anchor", "font-size", "visibility", "transform"].map(a => node.getAttribute(a)).join("|");
     const retained = previous?.text === node.textContent && node.hasAttribute("data-math-source");
