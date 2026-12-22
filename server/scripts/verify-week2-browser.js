@@ -212,7 +212,8 @@ try {
     const mineBlocks = [...new Set(menu.items.filter(item => item.group === 'mine').map(item => item.block))];
     check(mineBlocks.join() === '力学,电学,电磁学,光学,热学,声学', '初中实验按板块排序', mineBlocks);
     check(!menu.items.some(item => item.id === 'lever'), '当前实验（杠杆）不重复列出');
-    check(menu.other && /^高中实验（3 个）$/.test(menu.other.text) && !menu.other.open, '高中实验（刹车、木板—滑块、平抛）折叠在底部', menu.other);
+    const seniorOnly = menu.items.filter(item => item.group === 'other');
+    check(menu.other && menu.other.text === `高中实验（${seniorOnly.length} 个）` && seniorOnly.length >= 7 && seniorOnly.every(item => item.level === 'senior') && !menu.other.open, '高中实验（刹车、平抛、必修第一册学生实验等）折叠在底部', menu.other);
     const friction = menu.items.find(item => item.id === 'friction');
     check(friction?.group === 'mine' && /压力大小/.test(friction.meta) && !/μ/.test(friction.meta), '摩擦在初中组且摘要不出现 μ', friction);
     check(menu.scrollable && menu.hint, '菜单内容超出时显示“向下滚动查看更多”', { scrollable: menu.scrollable, hint: menu.hint });

@@ -7663,5 +7663,341 @@
  "target": "resistanceMeasure",
  "level": "junior",
  "note": "缺表测电阻"
+},
+{
+ "q": "用打点计时器测量纸带的平均速度和瞬时速度",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "tapeVelocity",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "打一条纸带"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "练习使用打点计时器",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "tapeVelocity",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "纸带放在"
+ ],
+ "note": "课本 18 页的实验，和测速度做成同一个"
+},
+{
+ "q": "用打点计时器测量纸带的瞬时速度，电源频率为 50Hz，每 3 个点取一个计数点，画出 v-t 图像",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "tapeVelocity",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 2
+ },
+ "show": [
+  "每 3 个点取一个计数点"
+ ],
+ "note": "指定计数点间隔"
+},
+{
+ "q": "打点计时器打出的纸带上，相邻计数点间还有四个点没有画出，x1=3.20cm，x2=3.74cm，求小车的加速度",
+ "expect": "ai",
+ "target": "tapeVelocity",
+ "level": "senior",
+ "note": "给了数据的计算题"
+},
+{
+ "q": "使用打点计时器时，为什么要先接通电源再拉动纸带？",
+ "expect": "ai",
+ "target": "tapeVelocity",
+ "level": "senior",
+ "note": "问原因"
+},
+{
+ "q": "用打点计时器探究小车速度随时间变化的规律",
+ "expect": "ai",
+ "target": "tapeVelocity",
+ "level": "senior",
+ "note": "另一个学生实验，还没有模板"
+},
+{
+ "q": "用频率为 60Hz 的电源，打点计时器测量纸带的瞬时速度",
+ "expect": "ai",
+ "target": "tapeVelocity",
+ "level": "senior",
+ "note": "频率不同"
+},
+{
+ "q": "探究弹簧弹力与形变量的关系",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "springForce",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "记录这一组"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "用弹簧乙探究弹簧的弹力和伸长量的关系，每个钩码 100g，画出 F-x 图像",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "springForce",
+ "level": "senior",
+ "answer": {
+  "p1": 2,
+  "p2": 2
+ },
+ "show": [
+  "逐个增加钩码"
+ ],
+ "note": "指定弹簧和钩码"
+},
+{
+ "q": "验证胡克定律，在弹簧下端悬挂钩码",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "springForce",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "刻度尺的零刻度线"
+ ],
+ "note": "规律名称"
+},
+{
+ "q": "一根弹簧原长为 10cm，挂上 5N 的重物后长 15cm，求弹簧的劲度系数",
+ "expect": "ai",
+ "target": "springForce",
+ "level": "senior",
+ "note": "给了数据的计算题"
+},
+{
+ "q": "两根弹簧串联后，探究弹力与伸长量的关系",
+ "expect": "ai",
+ "target": "springForce",
+ "level": "senior",
+ "note": "弹簧串联"
+},
+{
+ "q": "探究弹簧弹力与形变量的关系，每个钩码 30g",
+ "expect": "ai",
+ "target": "springForce",
+ "level": "senior",
+ "note": "没有这种钩码"
+},
+{
+ "q": "探究两个互成角度的力的合成规律",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "forceComposition",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "把小圆环拉到"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "探究两个互成角度的力的合成规律，两个拉力的夹角为 90°",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "forceComposition",
+ "level": "senior",
+ "answer": {
+  "p1": 2,
+  "p2": 1
+ },
+ "show": [
+  "第一次要调到 90°"
+ ],
+ "note": "指定夹角"
+},
+{
+ "q": "用橡皮条乙做实验，验证力的平行四边形定则",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "forceComposition",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 2
+ },
+ "show": [
+  "记下 O 点和两个力"
+ ],
+ "note": "实验的另一个常见名称"
+},
+{
+ "q": "两个力大小分别为 3N 和 4N，夹角为 90°，求合力的大小",
+ "expect": "ai",
+ "target": "forceComposition",
+ "level": "senior",
+ "note": "计算题"
+},
+{
+ "q": "验证力的平行四边形定则的实验中，为什么两次都要把结点拉到同一位置？",
+ "expect": "ai",
+ "target": "forceComposition",
+ "level": "senior",
+ "note": "问原因"
+},
+{
+ "q": "研究同一直线上二力的合成",
+ "expect": "ai",
+ "target": "forceComposition",
+ "level": "senior",
+ "note": "初中的演示实验"
+},
+{
+ "q": "探究两个互成角度的力的合成规律，两个拉力的夹角为 75°",
+ "expect": "ai",
+ "target": "forceComposition",
+ "level": "senior",
+ "note": "夹角不在选项里"
+},
+{
+ "q": "探究加速度与力、质量的关系",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "accelerationLab",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "质量不变，改变拉力"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "探究加速度与质量的关系，小车质量为 0.8kg，拉力保持不变",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "accelerationLab",
+ "level": "senior",
+ "answer": {
+  "p1": 2,
+  "p2": 2
+ },
+ "show": [
+  "拉力不变，改变质量"
+ ],
+ "note": "指定研究的量和小车"
+},
+{
+ "q": "用打点计时器探究加速度与力的关系，小车质量为 500g",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "accelerationLab",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "轻推小车"
+ ],
+ "note": "质量用克写"
+},
+{
+ "q": "质量为 2kg 的物体受到 10N 的合力，求加速度",
+ "expect": "ai",
+ "target": "accelerationLab",
+ "level": "senior",
+ "note": "计算题"
+},
+{
+ "q": "探究加速度与力、质量的关系，实验中为什么要平衡摩擦力？",
+ "expect": "ai",
+ "target": "accelerationLab",
+ "level": "senior",
+ "note": "问原因"
+},
+{
+ "q": "用气垫导轨和光电门探究加速度与力的关系",
+ "expect": "ai",
+ "target": "accelerationLab",
+ "level": "senior",
+ "note": "装置不同"
+},
+{
+ "q": "探究加速度与力的关系，小车质量为 0.3kg",
+ "expect": "ai",
+ "target": "accelerationLab",
+ "level": "senior",
+ "note": "没有这种小车"
+},
+{
+ "q": "测量做直线运动物体的瞬时速度",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "tapeVelocity",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "打一条纸带"
+ ],
+ "note": "课标必做实验的名称"
+},
+{
+ "q": "验证牛顿第二定律",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "accelerationLab",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "平衡阻力"
+ ],
+ "note": "实验的另一个常见名称"
+},
+{
+ "q": "在探究加速度与力、质量的关系的实验中，某同学作出的 a-F 图线不过原点，分析可能的原因",
+ "expect": "ai",
+ "target": "accelerationLab",
+ "level": "senior",
+ "note": "分析实验误差的考题"
+},
+{
+ "q": "用牛顿第二定律求物体的加速度，质量为 2kg，合力为 6N",
+ "expect": "ai",
+ "target": "accelerationLab",
+ "level": "senior",
+ "note": "计算题"
+},
+{
+ "q": "汽车速度计显示的是平均速度还是瞬时速度？",
+ "expect": "ai",
+ "target": "tapeVelocity",
+ "level": "senior",
+ "note": "概念辨析"
 }
 ]

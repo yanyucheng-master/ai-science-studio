@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "ca4c9df51c0ddf0c",
- "total": 788,
- "local": 374,
+ "bankHash": "07b808015a5bba4c",
+ "total": 820,
+ "local": 388,
  "items": [
   {
    "index": 1,
@@ -13534,6 +13534,540 @@
    "templateId": "",
    "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
    "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 789,
+   "q": "用打点计时器测量纸带的平均速度和瞬时速度",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "tapeVelocity",
+   "message": "",
+   "planHash": "cc6bebb479a15d17",
+   "render": {
+    "subject": "物理",
+    "template": "tapeVelocity",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "f4531f1ef7c54a40",
+    "reasoning": "解题路径 4 / 4 测量实验 v = Δx Δt 结果 先做实验，再得出结论 1 已完成 打纸带 纸带穿过限位孔，压在复写纸下面，先接通电源，再拉动纸带 2 已完成 取计数点 从能看清的点开始标 0，每几个点取一个计数点 3 已完成 算速度 测出各计数点到 0 点的距离 x，相减得到 Δx，再除以 Δt 4 当前步骤 得出结论 比较 D–G、D–F 两段的平均速度，画出 v–t 图像",
+    "errors": []
+   }
+  },
+  {
+   "index": 790,
+   "q": "练习使用打点计时器",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "tapeVelocity",
+   "message": "",
+   "planHash": "cc6bebb479a15d17",
+   "render": {
+    "subject": "物理",
+    "template": "tapeVelocity",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "05f23abb1cfd9eed",
+    "reasoning": "解题路径 4 / 4 测量实验 v = Δx Δt 结果 先做实验，再得出结论 1 已完成 打纸带 纸带穿过限位孔，压在复写纸下面，先接通电源，再拉动纸带 2 已完成 取计数点 从能看清的点开始标 0，每几个点取一个计数点 3 已完成 算速度 测出各计数点到 0 点的距离 x，相减得到 Δx，再除以 Δt 4 当前步骤 得出结论 比较 D–G、D–F 两段的平均速度，画出 v–t 图像",
+    "errors": []
+   }
+  },
+  {
+   "index": 791,
+   "q": "用打点计时器测量纸带的瞬时速度，电源频率为 50Hz，每 3 个点取一个计数点，画出 v-t 图像",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "tapeVelocity",
+   "message": "",
+   "planHash": "cb3d599581448b13",
+   "render": {
+    "subject": "物理",
+    "template": "tapeVelocity",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "9e8aa09cfa9a5fc4",
+    "reasoning": "解题路径 4 / 4 测量实验 v = Δx Δt 结果 先做实验，再得出结论 1 已完成 打纸带 纸带穿过限位孔，压在复写纸下面，先接通电源，再拉动纸带 2 已完成 取计数点 从能看清的点开始标 0，每几个点取一个计数点 3 已完成 算速度 测出各计数点到 0 点的距离 x，相减得到 Δx，再除以 Δt 4 当前步骤 得出结论 比较 D–G、D–F 两段的平均速度，画出 v–t 图像",
+    "errors": []
+   }
+  },
+  {
+   "index": 792,
+   "q": "打点计时器打出的纸带上，相邻计数点间还有四个点没有画出，x1=3.20cm，x2=3.74cm，求小车的加速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 793,
+   "q": "使用打点计时器时，为什么要先接通电源再拉动纸带？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用打点计时器测量速度：可以直接写“用打点计时器测量速度”，也可以写明计数点的取法，例如“用打点计时器测量纸带的平均速度和瞬时速度，每 3 个点取一个计数点”。",
+   "planHash": "f4429ca9a02aeb9c"
+  },
+  {
+   "index": 794,
+   "q": "用打点计时器探究小车速度随时间变化的规律",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 795,
+   "q": "用频率为 60Hz 的电源，打点计时器测量纸带的瞬时速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前声音模板需要识别频率和振幅，例如：频率440Hz，振幅50%。",
+   "planHash": "59e24f4b09eae7bc"
+  },
+  {
+   "index": 796,
+   "q": "探究弹簧弹力与形变量的关系",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "springForce",
+   "message": "",
+   "planHash": "ecae796a37e2d4ec",
+   "render": {
+    "subject": "物理",
+    "template": "springForce",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "2275993691c157b0",
+    "reasoning": "解题路径 4 / 4 探究实验 弹力等于钩码的重力 结果 先做实验，再得出结论 1 已完成 量原长 弹簧竖直悬挂，自由下垂时记下它的长度 2 已完成 挂钩码 逐个增加钩码，静止后记下弹簧的长度 3 已完成 画图像 以 F 为纵轴，在坐标纸上描点，画出图线 4 当前步骤 得出结论 看哪一种横轴画出的是过原点的直线",
+    "errors": []
+   }
+  },
+  {
+   "index": 797,
+   "q": "用弹簧乙探究弹簧的弹力和伸长量的关系，每个钩码 100g，画出 F-x 图像",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "springForce",
+   "message": "",
+   "planHash": "6df3a0d8c2e6e7a7",
+   "render": {
+    "subject": "物理",
+    "template": "springForce",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "fc7c8e68d30552e6",
+    "reasoning": "解题路径 4 / 4 探究实验 弹力等于钩码的重力 结果 先做实验，再得出结论 1 已完成 量原长 弹簧竖直悬挂，自由下垂时记下它的长度 2 已完成 挂钩码 逐个增加钩码，静止后记下弹簧的长度 3 已完成 画图像 以 F 为纵轴，在坐标纸上描点，画出图线 4 当前步骤 得出结论 看哪一种横轴画出的是过原点的直线",
+    "errors": []
+   }
+  },
+  {
+   "index": 798,
+   "q": "验证胡克定律，在弹簧下端悬挂钩码",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "springForce",
+   "message": "",
+   "planHash": "ecae796a37e2d4ec",
+   "render": {
+    "subject": "物理",
+    "template": "springForce",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "3e7956117e95d259",
+    "reasoning": "解题路径 4 / 4 探究实验 弹力等于钩码的重力 结果 先做实验，再得出结论 1 已完成 量原长 弹簧竖直悬挂，自由下垂时记下它的长度 2 已完成 挂钩码 逐个增加钩码，静止后记下弹簧的长度 3 已完成 画图像 以 F 为纵轴，在坐标纸上描点，画出图线 4 当前步骤 得出结论 看哪一种横轴画出的是过原点的直线",
+    "errors": []
+   }
+  },
+  {
+   "index": 799,
+   "q": "一根弹簧原长为 10cm，挂上 5N 的重物后长 15cm，求弹簧的劲度系数",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究弹簧弹力与形变量的关系：可以直接写“探究弹簧弹力与形变量的关系”，也可以写明弹簧和钩码，例如“探究弹簧弹力与形变量的关系，用弹簧乙，每个钩码 100g”。",
+   "planHash": "0b4929efffc8a355"
+  },
+  {
+   "index": 800,
+   "q": "两根弹簧串联后，探究弹力与伸长量的关系",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联电路模板需要电源电压以及 R₁、R₂ 的阻值。",
+   "planHash": "ec7dcaaa7002df03"
+  },
+  {
+   "index": 801,
+   "q": "探究弹簧弹力与形变量的关系，每个钩码 30g",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前杠杆模板需要识别拉力和力臂，例如：左侧拉力4N，力臂30cm。",
+   "planHash": "1f7e07cb591516f1"
+  },
+  {
+   "index": 802,
+   "q": "探究两个互成角度的力的合成规律",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "forceComposition",
+   "message": "",
+   "planHash": "0d9c41a6f077601a",
+   "render": {
+    "subject": "物理",
+    "template": "forceComposition",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "178aedb84c290c8c",
+    "reasoning": "解题路径 4 / 4 探究实验 用一个力代替两个力，效果相同 结果 先做实验，再得出结论 1 已完成 用两个力 用两个测力计把小圆环拉到 O 点，记下 O 点、两个力的大小和方向 2 已完成 用一个力 撤去两个力，用一个测力计把小圆环拉到同一个 O 点 3 已完成 作图 选定标度，画出 F 1 、F 2 和 F 的图示，再作平行四边形 4 当前步骤 得出结论 比较对角线和 F 的大小、方向，换夹角再做一次",
+    "errors": []
+   }
+  },
+  {
+   "index": 803,
+   "q": "探究两个互成角度的力的合成规律，两个拉力的夹角为 90°",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "forceComposition",
+   "message": "",
+   "planHash": "7340f40dcb3f8506",
+   "render": {
+    "subject": "物理",
+    "template": "forceComposition",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "a2926b2843f0ff39",
+    "reasoning": "解题路径 4 / 4 探究实验 用一个力代替两个力，效果相同 结果 先做实验，再得出结论 1 已完成 用两个力 用两个测力计把小圆环拉到 O 点，记下 O 点、两个力的大小和方向 2 已完成 用一个力 撤去两个力，用一个测力计把小圆环拉到同一个 O 点 3 已完成 作图 选定标度，画出 F 1 、F 2 和 F 的图示，再作平行四边形 4 当前步骤 得出结论 比较对角线和 F 的大小、方向，换夹角再做一次",
+    "errors": []
+   }
+  },
+  {
+   "index": 804,
+   "q": "用橡皮条乙做实验，验证力的平行四边形定则",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "forceComposition",
+   "message": "",
+   "planHash": "f040bdf1942d5b8a",
+   "render": {
+    "subject": "物理",
+    "template": "forceComposition",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "df63414a1c967647",
+    "reasoning": "解题路径 4 / 4 探究实验 用一个力代替两个力，效果相同 结果 先做实验，再得出结论 1 已完成 用两个力 用两个测力计把小圆环拉到 O 点，记下 O 点、两个力的大小和方向 2 已完成 用一个力 撤去两个力，用一个测力计把小圆环拉到同一个 O 点 3 已完成 作图 选定标度，画出 F 1 、F 2 和 F 的图示，再作平行四边形 4 当前步骤 得出结论 比较对角线和 F 的大小、方向，换夹角再做一次",
+    "errors": []
+   }
+  },
+  {
+   "index": 805,
+   "q": "两个力大小分别为 3N 和 4N，夹角为 90°，求合力的大小",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前题目没有匹配到本地实验模板。",
+   "planHash": "c9fd73de94187b76"
+  },
+  {
+   "index": 806,
+   "q": "验证力的平行四边形定则的实验中，为什么两次都要把结点拉到同一位置？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“为什么”，超出“探究两个互成角度的力的合成规律”模板的建模范围。",
+   "planHash": "f7bab066daaffce3"
+  },
+  {
+   "index": 807,
+   "q": "研究同一直线上二力的合成",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究两个互成角度的力的合成规律：可以直接写“探究两个互成角度的力的合成规律”，也可以写明第一次的夹角，例如“探究两个互成角度的力的合成规律，两个拉力的夹角为 90°”。",
+   "planHash": "848b595a295c4166"
+  },
+  {
+   "index": 808,
+   "q": "探究两个互成角度的力的合成规律，两个拉力的夹角为 75°",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究两个互成角度的力的合成规律：可以直接写“探究两个互成角度的力的合成规律”，也可以写明第一次的夹角，例如“探究两个互成角度的力的合成规律，两个拉力的夹角为 90°”。",
+   "planHash": "848b595a295c4166"
+  },
+  {
+   "index": 809,
+   "q": "探究加速度与力、质量的关系",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "accelerationLab",
+   "message": "",
+   "planHash": "34ae31d2bf16d6f0",
+   "render": {
+    "subject": "物理",
+    "template": "accelerationLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "ed42e73db357b5b9",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量 结果 先做实验，再得出结论 1 已完成 平衡阻力 不挂槽码，垫高木板，使小车能拖动纸带匀速运动 2 已完成 控制变量 保持小车质量不变，改变槽码的个数 3 已完成 测加速度 先接通电源，再放开小车，由纸带上的点算出加速度 4 当前步骤 得出结论 画出图像，看图线是不是过原点的直线",
+    "errors": []
+   }
+  },
+  {
+   "index": 810,
+   "q": "探究加速度与质量的关系，小车质量为 0.8kg，拉力保持不变",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "accelerationLab",
+   "message": "",
+   "planHash": "8b8f04ea01c64e27",
+   "render": {
+    "subject": "物理",
+    "template": "accelerationLab",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "7921eb440a510cc2",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量 结果 先做实验，再得出结论 1 已完成 平衡阻力 不挂槽码，垫高木板，使小车能拖动纸带匀速运动 2 已完成 控制变量 保持槽码个数不变，在小车上增加砝码 3 已完成 测加速度 先接通电源，再放开小车，由纸带上的点算出加速度 4 当前步骤 得出结论 画出图像，看图线是不是过原点的直线",
+    "errors": []
+   }
+  },
+  {
+   "index": 811,
+   "q": "用打点计时器探究加速度与力的关系，小车质量为 500g",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "accelerationLab",
+   "message": "",
+   "planHash": "34ae31d2bf16d6f0",
+   "render": {
+    "subject": "物理",
+    "template": "accelerationLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "9e875091220f731d",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量 结果 先做实验，再得出结论 1 已完成 平衡阻力 不挂槽码，垫高木板，使小车能拖动纸带匀速运动 2 已完成 控制变量 保持小车质量不变，改变槽码的个数 3 已完成 测加速度 先接通电源，再放开小车，由纸带上的点算出加速度 4 当前步骤 得出结论 画出图像，看图线是不是过原点的直线",
+    "errors": []
+   }
+  },
+  {
+   "index": 812,
+   "q": "质量为 2kg 的物体受到 10N 的合力，求加速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "暂未识别该刹车题，请输入初速度，并给出刹车加速度、动摩擦因数，或线性阻力模型中的质量 m 与系数 k。",
+   "planHash": "274b15fd4b13ef33"
+  },
+  {
+   "index": 813,
+   "q": "探究加速度与力、质量的关系，实验中为什么要平衡摩擦力？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“加速”，超出“滑动摩擦力影响因素”模板的建模范围。",
+   "planHash": "58461e20ebc4c291"
+  },
+  {
+   "index": 814,
+   "q": "用气垫导轨和光电门探究加速度与力的关系",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“气垫”，超出“探究加速度与力、质量的关系”模板的建模范围。",
+   "planHash": "ac7f5ee9c9e8e786"
+  },
+  {
+   "index": 815,
+   "q": "探究加速度与力的关系，小车质量为 0.3kg",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 816,
+   "q": "测量做直线运动物体的瞬时速度",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "tapeVelocity",
+   "message": "",
+   "planHash": "cc6bebb479a15d17",
+   "render": {
+    "subject": "物理",
+    "template": "tapeVelocity",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "aa9c4432a1f2137d",
+    "reasoning": "解题路径 4 / 4 测量实验 v = Δx Δt 结果 先做实验，再得出结论 1 已完成 打纸带 纸带穿过限位孔，压在复写纸下面，先接通电源，再拉动纸带 2 已完成 取计数点 从能看清的点开始标 0，每几个点取一个计数点 3 已完成 算速度 测出各计数点到 0 点的距离 x，相减得到 Δx，再除以 Δt 4 当前步骤 得出结论 比较 D–G、D–F 两段的平均速度，画出 v–t 图像",
+    "errors": []
+   }
+  },
+  {
+   "index": 817,
+   "q": "验证牛顿第二定律",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "accelerationLab",
+   "message": "",
+   "planHash": "34ae31d2bf16d6f0",
+   "render": {
+    "subject": "物理",
+    "template": "accelerationLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "777f167d403d34e5",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量 结果 先做实验，再得出结论 1 已完成 平衡阻力 不挂槽码，垫高木板，使小车能拖动纸带匀速运动 2 已完成 控制变量 保持小车质量不变，改变槽码的个数 3 已完成 测加速度 先接通电源，再放开小车，由纸带上的点算出加速度 4 当前步骤 得出结论 画出图像，看图线是不是过原点的直线",
+    "errors": []
+   }
+  },
+  {
+   "index": 818,
+   "q": "在探究加速度与力、质量的关系的实验中，某同学作出的 a-F 图线不过原点，分析可能的原因",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“某”，超出“探究加速度与力、质量的关系”模板的建模范围。",
+   "planHash": "09c2ef5bb19e85c8"
+  },
+  {
+   "index": 819,
+   "q": "用牛顿第二定律求物体的加速度，质量为 2kg，合力为 6N",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究加速度与力、质量的关系：可以直接写“探究加速度与力、质量的关系”，也可以写明研究哪一个关系，例如“探究加速度与质量的关系，小车质量为 0.8kg”。",
+   "planHash": "4cd755e35336355b"
+  },
+  {
+   "index": 820,
+   "q": "汽车速度计显示的是平均速度还是瞬时速度？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
   }
  ]
 }

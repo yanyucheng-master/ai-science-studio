@@ -328,6 +328,7 @@ PR #20 的旧格式（`schemaVersion` 1）脚本也认，会自动转换后检�
 - **仪器读数练习**已有 7 个（刻度尺、秒表、温度计、天平、弹簧测力计、电流表、电压表），共用 `web/reading-lab.js` 的 `define`：学生操作、自己填示数，再判断对错和错因。要加新的读数仪器，照 `web/physics-measure-mass-force.js` 里的弹簧测力计写，示数在读对以前不能出现在任何文字里（测试见 `server/test/reading-measure.test.js`）。
 - **连线实验**已有连接串联、并联电路（`web/physics-wiring.js`）：点两个接线柱连一根导线，程序按节点判断短路、漏接和接错。流程也用 `explore-lab.js`。要加新的连线实验，先和 Claude 说，把里面的判断和画图提成公用再写。
 - **探究类实验**（先操作、记录现象，看够了再回答结论）共用 `web/explore-lab.js` 的 `define`，字段说明在函数上方。照 `web/physics-balance-labs.js` 里的二力平衡写：一次只改一个条件，自动记下一行；`waiting` 说明还差哪些观察，没看够不能作答；结论在答对以前不能写进结论、步骤和导师的上下文（测试见 `server/test/explore-labs.test.js`）。
+- **要记录数据、描点画线的实验**（2026-12-23 起，高中必修第一册 4 个）也用 `explore-lab.js` 的 `define`，写 `level: "senior"` 和 `stageName`。另有三样共用零件：`web/explore-graph.js` 的坐标纸（`paper` 画图，`slopeOf`、`fit` 判断学生转动的直线画得对不对）；`Explore.calcForm`、`checkCalc`（中途的计算题，算对才往下做，算错说明错因，不计入作答次数）；`noteAt`（操作区很长时，让提示出现在那一步旁边）。照 `web/physics-force-labs.js` 里的弹簧实验写。两个以上的可变量放在操作状态里，不占模板的两个参数。模拟数据要用 `Reading.series` 固定算出，同一条件人人相同，并在画面上写“模拟数据”。
 - **化学、生物、数学**：还没有覆盖表。可以做，出处照样要写全。
 
 ### 认领

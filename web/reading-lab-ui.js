@@ -75,7 +75,8 @@
     if (!lab) return;
     const form = event.target;
     const values = Object.fromEntries([...form.querySelectorAll('input[name^="reading-"]')].map(input => [input.name.slice(8), input.value]));
-    run(lab, "answer", { text: form.elements.reading?.value, unit: form.elements.unit?.value, values });
+    // 中途的计算题有自己的名字，见 explore-lab.js 的 calcForm
+    run(lab, form.dataset.readingForm || "answer", { text: form.elements.reading?.value, unit: form.elements.unit?.value, values });
   });
   document.addEventListener("input", event => {
     const range = event.target.closest?.("[data-reading-range]");

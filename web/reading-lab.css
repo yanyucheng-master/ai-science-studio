@@ -19,7 +19,7 @@
 .rl-stage { position: sticky; top: 12px; align-self: start; min-width: 0; }
 .rl-circuit { max-width: 360px; margin: 8px auto 0; }
 .rl-panel { display: grid; align-content: start; gap: 14px; min-width: 0; }
-.rl-panel [role="status"]:not(:has(.rl-note)) { display: none; }
+.rl-panel [role="status"]:not(:has(.rl-note)), .rl-panel > [data-part]:empty { display: none; }
 
 .rl-case { fill: #dfe7f2; stroke: #9fb1c9; stroke-width: 2; }
 .rl-face { fill: #fff; stroke: #c4d1e3; stroke-width: 1.5; }
@@ -255,6 +255,45 @@ path.rl-hit { fill: none; stroke-width: 18; }
 path.rl-strand { stroke: #2f6fed; }
 .rl-strand-open { stroke-dasharray: 5 6; }
 
+/* 高中实验：坐标纸、纸带、弹簧、力的图示 */
+.rl-paper { display: block; width: 100%; max-width: 420px; height: auto; margin: 8px auto 4px; }
+.rl-grid-fine { fill: none; stroke: #eaf1fa; stroke-width: .8; }
+.rl-counter { align-items: center; }
+.reading-lab .rl-counter button { flex: 0 0 52px; font-size: 20px; line-height: 1; }
+.rl-row + .rl-table-wrap { margin-top: 10px; }
+.rl-counter output { flex: 1; font-size: 15px; font-weight: 600; text-align: center; }
+.reading-lab .rl-step-row { flex-wrap: wrap; }
+.reading-lab .rl-step-row button { flex: 1 1 calc(50% - 4px); }
+.rl-tape { fill: #fbe9d2; stroke: #dcbf95; stroke-width: 1.2; }
+.rl-tape-side { fill: none; stroke: #d9a35c; stroke-width: 3.4; }
+.rl-ink { fill: #17243a; }
+.rl-mark { fill: none; stroke: #2f6fed; stroke-width: 1.8; }
+.rl-span { fill: rgba(47, 111, 237, .14); stroke: #2f6fed; stroke-width: 1.6; }
+.rl-pick { fill: #d9412f; }
+.rl-lamp-on { fill: #35b779; stroke: #1c8f63; stroke-width: 2; }
+.rl-lamp-off { fill: #e6ebf3; stroke: #8d99ab; stroke-width: 2; }
+.rl-coil-box { fill: #f0c36a; stroke: #a9761a; stroke-width: 1.6; }
+.rl-carbon { fill: none; stroke: #333c4a; stroke-width: 4; }
+.rl-guide { fill: none; stroke: #8d99ab; stroke-width: 1.4; stroke-dasharray: 4 3; }
+.rl-hand-shape { fill: #f7d3b5; stroke: #b9835a; stroke-width: 1.6; stroke-linejoin: round; }
+.rl-buzz { animation: rl-buzz .12s linear infinite alternate; }
+@keyframes rl-buzz { from { transform: translateY(-1.5px); } to { transform: translateY(2.5px); } }
+.rl-board { transform-box: view-box; transform-origin: 92px 190px; }
+.rl-cart-text { font-size: 15px; font-weight: 700; fill: #fff; }
+.rl-stretch { transform-box: view-box; transform-origin: 0 0; transition: transform .7s cubic-bezier(.3, 1.6, .5, 1); }
+.rl-coil-line { fill: none; stroke: #5d7698; stroke-width: 2.6; vector-effect: non-scaling-stroke; }
+.rl-tick { fill: none; stroke: #17365f; stroke-width: 1.4; }
+.rl-tick-fine { fill: none; stroke: #17365f; stroke-width: .8; }
+.rl-sheet { fill: #fbfdff; stroke: #d5e0f0; stroke-width: 1.4; }
+.rl-band { fill: none; stroke: #b06a00; stroke-width: 6; stroke-linecap: round; }
+.rl-ring-now { fill: #fff; stroke: #d9412f; stroke-width: 4; }
+.rl-force-blue, .rl-force-green { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rl-force-blue { stroke: #2f6fed; }
+.rl-force-green { stroke: #1c8f63; }
+.rl-parallel { fill: none; stroke: #2f6fed; stroke-width: 1.6; stroke-dasharray: 6 5; }
+.rl-diagonal-tick { fill: none; stroke: #1c8f63; stroke-width: 1.2; }
+.rl-diagonal-text { paint-order: stroke; stroke: #fff; stroke-width: 3; }
+
 .rl-wrap { flex-wrap: wrap; }
 .rl-wrap button { flex: 1 1 calc(50% - 4px); }
 .rl-weights { margin-top: 8px; flex-wrap: wrap; }
@@ -273,4 +312,4 @@ path.rl-strand { stroke: #2f6fed; }
   .rl-panel { order: 2; }
   .rl-circuit { order: 3; width: 100%; margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .rl-pointer-group, .rl-move, .rl-glide, .rl-kick, .rl-cart-move, .rl-tip-move { transition: none; } .rl-needle-swing { animation: none; } .rl-bubble:is(.is-small, .is-big) { animation: none; transform: translateY(calc(var(--rise) * var(--at))) scale(var(--size)); } }
+@media (prefers-reduced-motion: reduce) { .rl-pointer-group, .rl-move, .rl-glide, .rl-kick, .rl-cart-move, .rl-tip-move, .rl-stretch { transition: none; } .rl-buzz { animation: none; } .rl-needle-swing { animation: none; } .rl-bubble:is(.is-small, .is-big) { animation: none; transform: translateY(calc(var(--rise) * var(--at))) scale(var(--size)); } }

@@ -1,7 +1,8 @@
 /* 探究类实验的共用流程（2026-12-22）：操作装置、记录现象，看够了再回答结论，页面判断对错。
    作答记录、按钮和局部更新沿用 reading-lab.js，页面事件沿用 reading-lab-ui.js。
-   具体实验用 MasterLabExplore.define 生成模板：physics-wiring.js、physics-boiling.js、physics-magnetism.js、
-   physics-balance-labs.js、physics-resistance-labs.js。 */
+   具体实验用 MasterLabExplore.define 生成模板：初中 physics-wiring.js、physics-boiling.js、physics-magnetism.js、
+   physics-balance-labs.js、physics-resistance-labs.js；高中 physics-tape-labs.js、physics-force-labs.js。
+   要描点画线的实验另用 explore-graph.js 的坐标纸。 */
 (() => {
   "use strict";
   const kit = window.MasterLabTemplateKit;
@@ -12,19 +13,38 @@
 
   // 记录表：head 表头，rows 每行几格；空表时显示 empty
   const table = (head, rows, empty = "") => rows.length
-    ? `<div class="rl-table-wrap"><table class="rl-record"><thead><tr>${head.map(cell => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${rows.map(cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+    ? `<div class="rl-table-wrap"><table class="rl-record"><thead><tr>${head.map(cell => `<th data-no-formula>${cell}</th>`).join("")}</tr></thead><tbody>${rows.map(cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
     : empty ? `<p class="rl-help">${empty}</p>` : "";
-  const noteBox = s => `<div role="status">${part("note", note(s.note))}</div>`;
+  // 提示放在哪一处：默认 "note"；操作区很长时，lab.noteAt 写明 { 操作: 位置 }，提示就出现在那一步旁边
+  const noteBox = (s, place = "note") => `<div role="status">${part(place, (s.noteAt || "note") === place ? note(s.note) : "")}</div>`;
+  // 一加一减的计数按钮，值是 "less" 或 "more"
+  const counter = (action, label, text, { less = true, more = true } = {}) => `<div class="rl-row"><span>${label}</span><div class="rl-choices rl-counter" role="group" aria-label="${label}">${[["less", "−", less, "减少"], ["more", "＋", more, "增加"]].map(([value, sign, on, name]) => `<button type="button" data-reading-action="${action}" data-value="${value}" aria-label="${label}${name}"${on ? "" : " disabled"}>${sign}</button>`).join(`<output>${text}</output>`)}</div></div>`;
+
+  /* 实验中途的计算：自己一个表单，算对了才接着做；算错在提示里说明错因，不计入作答次数。
+     act 收到的操作名就是 name，值是 { text }；用 checkCalc 判断。 */
+  const calcForm = (name, { label, unit, disabled = false }) => {
+    const off = disabled ? " disabled" : "";
+    return `<form data-reading-form="${name}" novalidate><label class="rl-field"><span>${label} =</span><input name="reading" type="text" inputmode="decimal" autocomplete="off" maxlength="12"${off}><span>${unit}</span></label><button type="submit" class="rl-primary"${off}>核对</button></form>`;
+  };
+  // gap：允许的误差；mistakes(填的数, near)：返回错因；near(值) 判断填的数是不是约等于它
+  function checkCalc(value, { truth, gap, mistakes }) {
+    const text = String(value?.text ?? "").trim(), read = Reading.readNumber(text);
+    if (!text) return { ok: false, message: "先把算出的数填上。" };
+    if (read === null) return { ok: false, message: "只填数字，例如 0.42。" };
+    if (Math.abs(read - truth) <= gap + 1e-9) return { ok: true, message: "" };
+    return { ok: false, message: mistakes(read, other => Math.abs(read - other) <= Math.max(Math.abs(other) * gap / Math.abs(truth), 1e-9)) };
+  }
 
   /* lab：
        id、menuTitle、menuMeta、title、block、textbook、keywords、require、forbid、supported
+       level：默认 "junior"；高中实验写 "senior"，再写 stageName（学段标签，如“高中必修1”）
        params：两个 { label, desc, options: [文字…] }；of(题目) → [第几项, 第几项]；ask(p1, p2) → 题目；example：写题的例子
        tokens、used：题目里允许出现的量（类别，见 physics-extra.js 的 tokensOf），默认一个都不允许
        setup(p1, p2) → 这道题的固定条件；initial(c) → 操作的初始状态
        act(c, 操作, 值) → { later, delay, animate }；c = { p1, p2, s, setup }
        waiting(c) → 还差哪些观察（文字，"" 表示看够了）；leave(s)：中途换题时停下还在进行的过程
        questions(c) → [{ key, label, options: [[值, 文字]…], answer, hint, wrap }]；或者自己写 form(c, 锁住) 和 judge(c, 填的值)
-       stage(c)、panel(c) → 画面和操作区；panel 里可以自己放 noteBox；questionTitle：结论这一步的标题
+       stage(c)、panel(c) → 画面和操作区；panel 里可以自己放 noteBox（放几处时配 noteAt）；questionTitle：结论这一步的标题
        solution(c)、intro、how、howDetail、after、readout、facts(c)、context(c)、copy(model)、next(p1, p2) */
   function define(lab) {
     const sizes = lab.params.map(param => param.options.length);
@@ -64,7 +84,9 @@
           if (!s.solved) { s.picks = { ...s.picks, [action.slice(4)]: value }; s.feedback = null; }
           return {};
         }
-        return lab.act(c, action, value) || {};
+        const before = s.note, outcome = lab.act(c, action, value) || {};
+        if (s.note !== before) s.noteAt = lab.noteAt?.[action] || "note";
+        return outcome;
       },
       frame: (p1, p2) => { const c = open(p1, p2); return lab.frame?.(c) ?? null; },
       leave: (p1, p2) => lab.leave?.(open(p1, p2).s),
@@ -92,8 +114,8 @@
     }
 
     return {
-      id: lab.id, subject: "物理", level: "junior", menuTitle: lab.menuTitle, menuMeta: lab.menuMeta, stage: "初中核心", block: lab.block, title: lab.title || lab.menuTitle,
-      textbook: lab.textbook.map(item => ({ edition: "2024 年审核通过", ...item })),
+      id: lab.id, subject: "物理", level: lab.level || "junior", menuTitle: lab.menuTitle, menuMeta: lab.menuMeta, stage: lab.stageName || "初中核心", block: lab.block, title: lab.title || lab.menuTitle,
+      textbook: lab.textbook.map(item => ({ edition: lab.level === "senior" ? "2019 版" : "2024 年审核通过", ...item })),
       defaults: [1, 1],
       keywords: lab.keywords,
       params: lab.params.map(({ label, desc, options }) => ({ label, desc, unit: "", min: 1, max: options.length, step: 1, value: 1, valueText: value => options[clamp(value, options.length) - 1], control: "select", options: options.map((text, index) => ({ value: index + 1, label: text })) })),
@@ -135,5 +157,5 @@
     };
   }
 
-  window.MasterLabExplore = Object.freeze({ define, table, noteBox });
+  window.MasterLabExplore = Object.freeze({ define, table, noteBox, counter, calcForm, checkCalc });
 })();
