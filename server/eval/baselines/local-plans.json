@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "aca913a1a089aed1",
- "total": 709,
- "local": 335,
+ "bankHash": "c7d570aaafe10be4",
+ "total": 741,
+ "local": 350,
  "items": [
   {
    "index": 1,
@@ -12158,6 +12158,553 @@
    "templateId": "",
    "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
    "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 710,
+   "q": "用刻度尺测量长度",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "rulerReading",
+   "message": "",
+   "planHash": "b01c33ae4782111e",
+   "render": {
+    "subject": "物理",
+    "template": "rulerReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "6d411936a2da2dee",
+    "reasoning": "解题路径 4 / 4 读数练习 长度 = 右端刻度 − 左端刻度 结果 示数待读出 1 已完成 认清刻度尺 看零刻度线在哪里、分度值是多少 2 已完成 放正刻度尺 有刻度的一边紧靠被测物体，和被测的边平行 3 已完成 读出刻度 左端对准零刻度线时，右端的刻度就是长度 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 711,
+   "q": "练习用刻度尺测量短铅笔的长度，第 7 题",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "rulerReading",
+   "message": "",
+   "planHash": "f749da14ef907ace",
+   "render": {
+    "subject": "物理",
+    "template": "rulerReading",
+    "p1": 7,
+    "p2": 2,
+    "sliders": [
+     7,
+     2
+    ],
+    "textHash": "b2ce286a84d8f4f2",
+    "reasoning": "解题路径 4 / 4 读数练习 长度 = 右端刻度 − 左端刻度 结果 示数待读出 1 已完成 认清刻度尺 看零刻度线在哪里、分度值是多少 2 已完成 放正刻度尺 有刻度的一边紧靠被测物体，和被测的边平行 3 已完成 读出刻度 左端对准零刻度线时，右端的刻度就是长度 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 712,
+   "q": "用直尺测量橡皮的长度",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "rulerReading",
+   "message": "",
+   "planHash": "b01c33ae4782111e",
+   "render": {
+    "subject": "物理",
+    "template": "rulerReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "684a3cd6ee3f5281",
+    "reasoning": "解题路径 4 / 4 读数练习 长度 = 右端刻度 − 左端刻度 结果 示数待读出 1 已完成 认清刻度尺 看零刻度线在哪里、分度值是多少 2 已完成 放正刻度尺 有刻度的一边紧靠被测物体，和被测的边平行 3 已完成 读出刻度 左端对准零刻度线时，右端的刻度就是长度 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 713,
+   "q": "用刻度尺测量硬币的直径",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“硬币”，超出“用刻度尺测量长度”模板的建模范围。",
+   "planHash": "9703540dd5495a8c"
+  },
+  {
+   "index": 714,
+   "q": "用刻度尺测得一支铅笔的长度，四次结果是 17.81cm、17.82cm、17.28cm、17.80cm，它的长度是多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“cm”，超出“用刻度尺测量长度”模板的建模范围。",
+   "planHash": "0416f2a983adddbd"
+  },
+  {
+   "index": 715,
+   "q": "使用刻度尺前要注意什么？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“注意”，超出“用刻度尺测量长度”模板的建模范围。",
+   "planHash": "693a6762090002b0"
+  },
+  {
+   "index": 716,
+   "q": "用刻度尺测量课桌的长度",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“测量课桌的长”，超出“用刻度尺测量长度”模板的建模范围。",
+   "planHash": "6be3110a96bffc21"
+  },
+  {
+   "index": 717,
+   "q": "用秒表测量时间",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "stopwatchReading",
+   "message": "",
+   "planHash": "3c1a90c0a991ac83",
+   "render": {
+    "subject": "物理",
+    "template": "stopwatchReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "ec2d433bae9b8ce1",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 小圈的分 + 大圈的秒 结果 示数待读出 1 已完成 认清表盘 大圈一圈 30s，小圈一圈 15min 2 已完成 会按按钮 按动按钮，看指针开始、停下和回零 3 已完成 读出时间 小圈指针过了半分钟，大圈就读 31～60 的数字 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 718,
+   "q": "练习使用机械秒表，第 15 题",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "stopwatchReading",
+   "message": "",
+   "planHash": "d67927ff08c101ab",
+   "render": {
+    "subject": "物理",
+    "template": "stopwatchReading",
+    "p1": 15,
+    "p2": 1,
+    "sliders": [
+     15,
+     1
+    ],
+    "textHash": "3dd26e90f149e24c",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 小圈的分 + 大圈的秒 结果 示数待读出 1 已完成 认清表盘 大圈一圈 30s，小圈一圈 15min 2 已完成 会按按钮 按动按钮，看指针开始、停下和回零 3 已完成 读出时间 小圈指针过了半分钟，大圈就读 31～60 的数字 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 719,
+   "q": "用停表测量脉搏跳动 10 次所用的时间",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "stopwatchReading",
+   "message": "",
+   "planHash": "39a7662789f24679",
+   "render": {
+    "subject": "物理",
+    "template": "stopwatchReading",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "fefdee5a6a1cfc99",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 小圈的分 + 大圈的秒 结果 示数待读出 1 已完成 认清表盘 大圈一圈 30s，小圈一圈 15min 2 已完成 会按按钮 按动按钮，看指针开始、停下和回零 3 已完成 读出时间 小圈指针过了半分钟，大圈就读 31～60 的数字 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 720,
+   "q": "用秒表测量单摆摆动 30 次的时间，求周期",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "本题需要 g 来计算单摆运动，题干尚未给出。是否取 g = 10 m/s²？",
+   "planHash": "5c41d6d2e49aabff"
+  },
+  {
+   "index": 721,
+   "q": "用刻度尺和秒表测量小车的速度",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 722,
+   "q": "机械秒表的小圈一格代表多少时间？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用秒表测量时间：可以直接写“用秒表测量时间”，也可以指定题号（1～40），例如“练习用秒表测量时间，第 5 题”。",
+   "planHash": "552841c19027a068"
+  },
+  {
+   "index": 723,
+   "q": "用温度计测量水的温度",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "thermometerReading",
+   "message": "",
+   "planHash": "7d278c3b7fdc22e4",
+   "render": {
+    "subject": "物理",
+    "template": "thermometerReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "9c129fe843dc8725",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 大刻度 + 小格数 × 分度值 结果 示数待读出 1 已完成 认清温度计 看清测量范围和分度值 2 已完成 放好温度计 玻璃泡全部浸入被测的液体，不碰容器底和容器壁 3 已完成 读出示数 先看液面在哪两个数字之间，再数小格 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 724,
+   "q": "练习用温度计测量热水的温度，第 6 题",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "thermometerReading",
+   "message": "",
+   "planHash": "5591796658530200",
+   "render": {
+    "subject": "物理",
+    "template": "thermometerReading",
+    "p1": 6,
+    "p2": 3,
+    "sliders": [
+     6,
+     3
+    ],
+    "textHash": "314b1bf3ce55b3a4",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 大刻度 + 小格数 × 分度值 结果 示数待读出 1 已完成 认清温度计 看清测量范围和分度值 2 已完成 放好温度计 玻璃泡全部浸入被测的液体，不碰容器底和容器壁 3 已完成 读出示数 先看液面在哪两个数字之间，再数小格 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 725,
+   "q": "用温度计测量冰箱冷冻室的温度",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "thermometerReading",
+   "message": "",
+   "planHash": "4a9934d00944df8d",
+   "render": {
+    "subject": "物理",
+    "template": "thermometerReading",
+    "p1": 1,
+    "p2": 4,
+    "sliders": [
+     1,
+     4
+    ],
+    "textHash": "545cd7b55270f897",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 大刻度 + 小格数 × 分度值 结果 示数待读出 1 已完成 认清温度计 看清测量范围和分度值 2 已完成 放好温度计 玻璃泡全部浸入被测的液体，不碰容器底和容器壁 3 已完成 读出示数 先看液面在哪两个数字之间，再数小格 4 当前步骤 记录结果 写上数值和单位",
+    "errors": []
+   }
+  },
+  {
+   "index": 726,
+   "q": "用温度计测量水沸腾时温度的变化",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“沸腾”，超出“用温度计测量温度”模板的建模范围。",
+   "planHash": "3b0dddabf585b0c8"
+  },
+  {
+   "index": 727,
+   "q": "体温计和实验室用温度计有哪些不同？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用温度计测量温度：可以直接写“用温度计测量温度”，也可以指定题号（1～40），例如“练习用温度计测量温度，第 5 题”。",
+   "planHash": "8804cb254d645748"
+  },
+  {
+   "index": 728,
+   "q": "常用液体温度计是根据什么原理制成的？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用温度计测量温度：可以直接写“用温度计测量温度”，也可以指定题号（1～40），例如“练习用温度计测量温度，第 5 题”。",
+   "planHash": "8804cb254d645748"
+  },
+  {
+   "index": 729,
+   "q": "用托盘天平测量物体的质量",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "balanceReading",
+   "message": "",
+   "planHash": "9ab23f5ae441400d",
+   "render": {
+    "subject": "物理",
+    "template": "balanceReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "a8b8969d9c5031ef",
+    "reasoning": "解题路径 4 / 4 读数练习 质量 = 砝码总质量 + 游码左端对应的质量 结果 示数待读出 1 已完成 放平调零 天平放在水平桌面上，游码移到标尺左端的零刻度线处 2 已完成 调平横梁 调平衡螺母，使指针指在分度盘的中线处 3 已完成 称量物体 左盘放物体，右盘用镊子加减砝码，再移游码 4 当前步骤 读出质量 横梁恢复水平平衡以后再读数",
+    "errors": []
+   }
+  },
+  {
+   "index": 730,
+   "q": "用托盘天平测量小石块的质量，练习第 9 题",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "balanceReading",
+   "message": "",
+   "planHash": "ca376c53d18c5f51",
+   "render": {
+    "subject": "物理",
+    "template": "balanceReading",
+    "p1": 9,
+    "p2": 3,
+    "sliders": [
+     9,
+     3
+    ],
+    "textHash": "d0fe5dc2d18f71db",
+    "reasoning": "解题路径 4 / 4 读数练习 质量 = 砝码总质量 + 游码左端对应的质量 结果 示数待读出 1 已完成 放平调零 天平放在水平桌面上，游码移到标尺左端的零刻度线处 2 已完成 调平横梁 调平衡螺母，使指针指在分度盘的中线处 3 已完成 称量物体 左盘放物体，右盘用镊子加减砝码，再移游码 4 当前步骤 读出质量 横梁恢复水平平衡以后再读数",
+    "errors": []
+   }
+  },
+  {
+   "index": 731,
+   "q": "用天平测量铅笔的质量",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "balanceReading",
+   "message": "",
+   "planHash": "642b2d2d8b87171c",
+   "render": {
+    "subject": "物理",
+    "template": "balanceReading",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "46d9b903765f7199",
+    "reasoning": "解题路径 4 / 4 读数练习 质量 = 砝码总质量 + 游码左端对应的质量 结果 示数待读出 1 已完成 放平调零 天平放在水平桌面上，游码移到标尺左端的零刻度线处 2 已完成 调平横梁 调平衡螺母，使指针指在分度盘的中线处 3 已完成 称量物体 左盘放物体，右盘用镊子加减砝码，再移游码 4 当前步骤 读出质量 横梁恢复水平平衡以后再读数",
+    "errors": []
+   }
+  },
+  {
+   "index": 732,
+   "q": "用天平和量筒测量小石块的密度",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测固体的密度需要质量和体积，例如：小石块的质量为 52g，量筒中原有 60mL 水，放入小石块后水面升到 80mL，求小石块的密度。",
+   "planHash": "ed1d0aa01fc7d6eb"
+  },
+  {
+   "index": 733,
+   "q": "用天平测量烧杯中盐水的质量",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前液体压强模板需要识别深度和液体密度，例如：深度30cm，密度1000kg/m³。",
+   "planHash": "331cc915d68314a5"
+  },
+  {
+   "index": 734,
+   "q": "天平称量时右盘有 50g、20g 砝码，游码在 2.4g 处，物体质量是多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“50g”，超出“用托盘天平测量物体的质量”模板的建模范围。",
+   "planHash": "1740b26c01ae2214"
+  },
+  {
+   "index": 735,
+   "q": "用天平测量一枚大头针的质量",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“测量一枚大头针的质量”，超出“用托盘天平测量物体的质量”模板的建模范围。",
+   "planHash": "840b8e4c5c954f17"
+  },
+  {
+   "index": 736,
+   "q": "用弹簧测力计测量力",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "springScaleReading",
+   "message": "",
+   "planHash": "96cf448e796272bc",
+   "render": {
+    "subject": "物理",
+    "template": "springScaleReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "cc26cc6494aa37a4",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 大刻度 + 小格数 × 分度值 结果 示数待读出 1 已完成 认清刻度 看清测量范围，认清每个小格表示多少牛 2 已完成 检查指针 指针不在零刻度线上时先调节，使它与零刻度线重合 3 已完成 测量拉力 提起文具袋，或沿水平方向匀速拖动它 4 当前步骤 读出示数 从上往下数：先看过了几牛，再数小格",
+    "errors": []
+   }
+  },
+  {
+   "index": 737,
+   "q": "用弹簧测力计沿水平方向拖动文具袋，测出拉力",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "springScaleReading",
+   "message": "",
+   "planHash": "609e4cc03ff6db12",
+   "render": {
+    "subject": "物理",
+    "template": "springScaleReading",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "7d795f729e36cbff",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 大刻度 + 小格数 × 分度值 结果 示数待读出 1 已完成 认清刻度 看清测量范围，认清每个小格表示多少牛 2 已完成 检查指针 指针不在零刻度线上时先调节，使它与零刻度线重合 3 已完成 测量拉力 提起文具袋，或沿水平方向匀速拖动它 4 当前步骤 读出示数 从上往下数：先看过了几牛，再数小格",
+    "errors": []
+   }
+  },
+  {
+   "index": 738,
+   "q": "练习使用弹簧测力计，第 21 题",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "springScaleReading",
+   "message": "",
+   "planHash": "6f88f2664ca0bda8",
+   "render": {
+    "subject": "物理",
+    "template": "springScaleReading",
+    "p1": 21,
+    "p2": 1,
+    "sliders": [
+     21,
+     1
+    ],
+    "textHash": "844d06723740fe20",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 大刻度 + 小格数 × 分度值 结果 示数待读出 1 已完成 认清刻度 看清测量范围，认清每个小格表示多少牛 2 已完成 检查指针 指针不在零刻度线上时先调节，使它与零刻度线重合 3 已完成 测量拉力 提起文具袋，或沿水平方向匀速拖动它 4 当前步骤 读出示数 从上往下数：先看过了几牛，再数小格",
+    "errors": []
+   }
+  },
+  {
+   "index": 739,
+   "q": "用弹簧测力计测量木块受到的滑动摩擦力",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前摩擦力模板需要压力和动摩擦因数。",
+   "planHash": "ae2ecd087eff39d4"
+  },
+  {
+   "index": 740,
+   "q": "弹簧测力计的示数为什么等于物体的重力？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究重力跟质量的关系需要物体的质量和 g 的取值，例如：质量为 0.2kg 的钩码，g 取 9.8N/kg，求它所受的重力。",
+   "planHash": "90b2d3c2176d8b54"
+  },
+  {
+   "index": 741,
+   "q": "用两个弹簧测力计对拉，研究相互作用力",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用弹簧测力计测量力：可以直接写“用弹簧测力计测量力”，也可以指定题号（1～40），例如“练习用弹簧测力计测量力，第 5 题”。",
+   "planHash": "923a6d5fa5b548c1"
   }
  ]
 }

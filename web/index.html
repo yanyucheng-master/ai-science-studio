@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="biology-population.css?v=20261108-diagram-fixes-1">
   <link rel="stylesheet" href="biology-genetics.css?v=20261206-polish-1">
   <link rel="stylesheet" href="joule-heating.css?v=20261216-joule-1">
-  <link rel="stylesheet" href="reading-lab.css?v=20261222-reading-1">
+  <link rel="stylesheet" href="reading-lab.css?v=20261222-reading-2">
   <link rel="stylesheet" href="biology-leaf-disks.css?v=20261102-leaf-disks-1">
   <link rel="stylesheet" href="photosynthesis-learning.css?v=20261117-manual-steps-1">
   <link rel="stylesheet" href="instant-experiment.css?v=20261018-instant-1">
@@ -210,6 +210,10 @@
               <span>并联电路的电流与电压</span>
               <small>干路电流等于支路电流之和 · U₁ = U₂ = U</small>
             </button>
+            <button class="preset-option" type="button" data-preset="thermometerReading" data-subject="物理" data-level="junior" data-block="热学">
+              <span>用温度计测量温度</span>
+              <small>放温度计 · 等稳定 · 自己读示数</small>
+            </button>
             <button class="preset-option" type="button" data-preset="heatBalance" data-subject="物理" data-level="junior" data-block="热学">
               <span>比热容与热平衡计算</span>
               <small>Q = cmΔt · 热量守恒</small>
@@ -221,6 +225,22 @@
             <button class="preset-option" type="button" data-preset="efficiency" data-subject="物理" data-level="junior" data-block="力学">
               <span>机械效率实验</span>
               <small>η = <span class="vfrac"><span class="vfrac-num">W有</span><span class="vfrac-den">W总</span></span> · 滑轮组</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="rulerReading" data-subject="物理" data-level="junior" data-block="力学">
+              <span>用刻度尺测量长度</span>
+              <small>放正 · 对零 · 自己读长度</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="stopwatchReading" data-subject="物理" data-level="junior" data-block="力学">
+              <span>用秒表测量时间</span>
+              <small>读两圈刻度 · 测自己的脉搏</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="balanceReading" data-subject="物理" data-level="junior" data-block="力学">
+              <span>用托盘天平测量物体的质量</span>
+              <small>调平 · 加减砝码 · 自己读质量</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="springScaleReading" data-subject="物理" data-level="junior" data-block="力学">
+              <span>用弹簧测力计测量力</span>
+              <small>认小格 · 调零 · 自己读拉力</small>
             </button>
             <button class="preset-option" type="button" data-preset="cartSpeed" data-subject="物理" data-level="junior" data-block="力学">
               <span>测量小车的平均速度</span>
@@ -1228,7 +1248,7 @@
   <script src="biology-leaf-disks.js?v=20261117-manual-steps-1"></script>
   <script src="photosynthesis-learning.js?v=20261117-manual-steps-1"></script>
   <script src="biology-cell-3d.js?v=20261204-cell-highlight-1"></script>
-  <script src="experiment-icons.js?v=20261222-reading-1"></script>
+  <script src="experiment-icons.js?v=20261222-reading-2"></script>
   <script src="joule-heating-core.js?v=20261216-joule-1"></script>
   <script src="joule-heating-questions.js?v=20261219-joule-winding-1"></script>
   <script src="joule-heating.js?v=20261220-joule-1"></script>
@@ -1236,8 +1256,11 @@
   <script src="physics-density.js?v=20261221-junior-lab-1"></script>
   <script src="physics-circuit-laws.js?v=20261222-conditions-1"></script>
   <script src="physics-reflection.js?v=20261221-junior-lab-1"></script>
-  <script src="reading-lab.js?v=20261222-reading-1"></script>
-  <script src="physics-meters.js?v=20261222-reading-1"></script>
+  <script src="reading-lab.js?v=20261222-reading-2"></script>
+  <script src="physics-meters.js?v=20261222-reading-2"></script>
+  <script src="physics-measure-length-time.js?v=20261222-reading-2"></script>
+  <script src="physics-measure-temperature.js?v=20261222-reading-2"></script>
+  <script src="physics-measure-mass-force.js?v=20261222-reading-2"></script>
   <script src="app-format.js?v=20261214-split-16"></script>
   <script src="app-question-checks.js?v=20261214-split-16"></script>
   <script src="app-template-dispatch.js?v=20261214-split-16"></script>
@@ -1257,7 +1280,7 @@
   <script src="app.js?v=20261214-split-16"></script>
   <script src="short-share-config.js?v=20261128-render-share-1"></script>
   <script src="joule-heating-ui.js?v=20261216-joule-1"></script>
-  <script src="reading-lab-ui.js?v=20261222-reading-1"></script>
+  <script src="reading-lab-ui.js?v=20261222-reading-2"></script>
   <script src="experiment-share.js?v=20261222-conditions-1"></script>
   <script src="vendor/katex/katex.min.js?v=0.19.0"></script>
   <script src="vendor/katex/mhchem.min.js?v=0.19.0"></script>
@@ -1270,7 +1293,7 @@
   <script src="announcements.js?v=20261008-announcements-2"></script>
   <script src="photo-question.js?v=20261207-chat-files"></script>
   <script src="mobile-shell.js?v=20261209-review-1"></script>
-  <script src="ui-motion.js?v=20261222-reading-1"></script>
+  <script src="ui-motion.js?v=20261222-reading-2"></script>
   <script src="menu-select.js?v=20261107-menu-select-1"></script>
   <dialog id="tutorFileReview" class="ai-file-review" aria-labelledby="tutorFileTitle">
     <h2 id="tutorFileTitle">附件题面</h2><p id="tutorFileName"></p>

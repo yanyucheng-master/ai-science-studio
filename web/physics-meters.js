@@ -7,8 +7,8 @@
   const kit = window.MasterLabTemplateKit;
   const Reading = window.MasterLabReading;
   if (!kit || !Reading) return;
-  const { miss, fact, n2 } = kit.helpers;
-  const { part, choice, button, note, answerForm, feedback, footer } = Reading.ui;
+  const { n2 } = kit.helpers;
+  const { part, button, row } = Reading.ui;
   const TICKS = 30;
   const SWEEP = 48; // 指针从 -48° 转到 +48°
   const exact = (ticks, division) => Number((ticks * division).toFixed(2));
@@ -61,13 +61,6 @@
   }
 
   /* ---------- 接线与通电 ---------- */
-  const initial = () => ({ input: "", output: "", power: "open" });
-  const record = (meter, p1, p2) => Reading.session(meter.id, p1, p2, () => {
-    // 换测量位置时沿用已选好的接线柱，开关重新断开
-    const other = Reading.peek(meter.id, p1, p2 === 1 ? 2 : 1);
-    return other ? { ...initial(), input: other.input, output: other.output } : initial();
-  });
-
   // 接线结果：ok 可以读数；其余各有一条说明。turn 是指针偏转占满刻度的比例
   function wiring(meter, question, { input, output }) {
     if (!input || !output) return { code: "missing", turn: 0, text: "两根导线都要接到接线柱上。" };
@@ -80,12 +73,10 @@
     return { code: "ok", range, turn, text: "" };
   }
 
-  function act(meter, action, value, p1, p2) {
-    const question = puzzle(meter, p1);
-    const s = record(meter, p1, p2);
+  function act(meter, s, action, value, question) {
     const link = () => wiring(meter, question, s);
     if (action === "input" || action === "output") {
-      if (s.solved) return {};
+      if (s.solved) return;
       const opposite = action === "input" ? "output" : "input";
       const powered = s.power === "closed";
       s[action] = value;
@@ -93,46 +84,31 @@
       s.power = "open";
       s.note = powered ? { text: "改接线前先断开开关，已经断开。" } : null;
       s.feedback = null;
-      return {};
-    }
-    if (action === "touch") {
+    } else if (action === "touch") {
       const result = link();
-      if (result.code === "missing") { s.note = { tone: "bad", text: result.text }; return {}; }
+      if (result.code === "missing") { s.note = { tone: "bad", text: result.text }; return; }
       s.power = "touch";
       s.note = result.code === "ok"
         ? { tone: "good", text: "试触：指针向右偏转，没有超出测量范围，可以闭合开关。" }
         : { tone: "bad", text: `试触：${result.text}` };
       return { later: "release", delay: 1100 };
-    }
-    if (action === "release") { if (s.power === "touch") s.power = "open"; return {}; }
-    if (action === "power") {
-      if (s.power === "closed") { s.power = "open"; s.note = null; return {}; }
+    } else if (action === "release") {
+      if (s.power === "touch") s.power = "open";
+    } else if (action === "power") {
+      if (s.power === "closed") { s.power = "open"; s.note = null; return; }
       const result = link();
-      if (result.code === "missing") { s.note = { tone: "bad", text: result.text }; return {}; }
+      if (result.code === "missing") { s.note = { tone: "bad", text: result.text }; return; }
       s.power = "closed";
       s.note = result.code === "ok" ? { tone: "good", text: `${meter.name}正常工作，正对表盘读数。` } : { tone: "bad", text: result.text };
-      return {};
     }
-    if (action === "reveal") { Reading.reveal(s); return { full: true }; }
-    if (action === "answer") {
-      if (s.solved || s.power !== "closed" || link().code !== "ok") return {};
-      return { full: Reading.submit(s, Reading.check({ ...value, truth: question.truth, units: meter.units, mistakes: read => mistake(meter, question, read) })) };
-    }
-    return {};
   }
 
   // 按填的数推断错在哪里，只指出原因，不说出示数
   function mistake(meter, { range, ticks, truth }, read) {
     const other = meter.ranges.find(item => item !== range);
-    const near = (a, b) => Math.abs(a - b) < 1e-6;
-    const major = Math.floor(ticks / 10) * 10 * range.division;
-    const minor = ticks % 10;
-    if (near(read, exact(ticks, other.division))) return `你读的是另一排刻度。现在接的是“${range.terminal}”接线柱，要看${range.rowText}（0～${range.max}${meter.unit}）。`;
-    if ([10, 100, 0.1, 0.01].some(scale => near(read, truth * scale))) return "数字对，小数点的位置不对。看看指针两边的大刻度各是多少。";
-    if (near(Math.abs(read - truth), range.division)) return "只差一个小格。正对表盘，从左边的大刻度起重新数一遍小格。";
-    if (minor && [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1].some(size => !near(size, range.division) && near(read, major + minor * size))) return "大刻度读对了，一个小格代表多少看错了。用两个大刻度的差除以中间的小格数，算出分度值。";
-    if (minor && near(read, major + (10 - minor) * range.division)) return "数小格的方向反了：从左边的大刻度往右数到指针。";
-    if (near(read, major) || near(read, major + 10 * range.division)) return "指针不是正好指在大刻度上，还要加上小格代表的数。";
+    if (Math.abs(read - exact(ticks, other.division)) < 1e-6) return `你读的是另一排刻度。现在接的是“${range.terminal}”接线柱，要看${range.rowText}（0～${range.max}${meter.unit}）。`;
+    const common = Reading.tickMistake(read, { truth, major: Math.floor(ticks / 10) * 10 * range.division, minor: ticks % 10, per: 10, division: range.division, order: "从左边的大刻度往右数到指针" });
+    if (common) return common;
     return "和指针的位置对不上。先看接的是哪个接线柱、该读哪一排，再算分度值，最后数小格。";
   }
 
@@ -183,116 +159,68 @@
 
   const solution = (meter, question) => `接“${question.range.terminal}”接线柱，测量范围 0～${question.range.max}${meter.unit}，看${question.range.rowText}；每小格 ${question.range.division}${meter.unit}，指针向右偏转 ${question.ticks} 小格，示数为 ${question.truth}${meter.unit}。`;
 
-  function visual(meter, model) {
-    const { s, link, question, p1, p2 } = model;
-    const options = [["-", "－"], ...meter.ranges.map(range => [range.terminal, range.terminal])];
-    const row = (action, label, current) => `<div class="rl-row"><span>${label}</span><div class="rl-choices" role="group" aria-label="${label}">${options.map(([value, text]) => choice(action, value, text, current === value, s.solved)).join("")}</div></div>`;
-    const ready = s.power === "closed" && link.code === "ok";
-    return `<section class="reading-lab" data-lab="${meter.id}" data-key="${p1}:${p2}" data-solved="${s.solved}" aria-label="${meter.menuTitle}">
-      <div class="rl-stage">
-        <svg class="rl-meter" viewBox="0 0 560 400" role="img" aria-label="${meter.name}表盘：上排刻度 0 到 ${meter.ranges[1].max}，下排刻度 0 到 ${meter.ranges[0].max}，从左到右共 ${TICKS} 小格。示数需要自己读">
+  const stage = (meter, s, question, place) => {
+    const link = wiring(meter, question, s);
+    return `<svg class="rl-meter" viewBox="0 0 560 400" role="img" aria-label="${meter.name}表盘：上排刻度 0 到 ${meter.ranges[1].max}，下排刻度 0 到 ${meter.ranges[0].max}，从左到右共 ${TICKS} 小格。示数需要自己读">
           ${dial(meter)}
           ${part("pointer", `<path class="rl-pointer" d="M280 272V92"/>`, "g", `class="rl-pointer-group" data-live-style style="${pointerStyle(link, s)}"`)}
           <circle class="rl-hub" cx="280" cy="272" r="11"/>
           ${part("posts", terminals(meter, s), "g")}
         </svg>
-        ${part("circuit", circuit(meter, s, link, p2), "div", `class="rl-circuit"`)}
-      </div>
-      <div class="rl-panel">
-        ${part("wires", `<h4>1. 接线</h4><p class="rl-help">${meter.name}和${meter === METERS.ammeter ? "被测用电器" : "被测部分"}${meter.connect}。选两根导线各接哪个接线柱。</p>
-          ${row("input", "电流流入", s.input)}${row("output", "电流流出", s.output)}`)}
-        ${part("power", `<h4>2. 通电</h4><div class="rl-actions">${button("touch", "试触", { disabled: s.solved || s.power !== "open" })}${button("power", s.power === "closed" ? "断开开关" : "闭合开关", { primary: s.power !== "closed" && !s.solved, disabled: s.power === "touch" })}</div>`)}
-        <div role="status">${part("note", note(s.note))}</div>
-        <div class="rl-answer"><h4>3. 读数</h4>${part("form", answerForm({ label: `${meter.symbol} =`, units: meter.units, ready, record: s }))}</div>
-        <div role="status">${part("feedback", feedback(s, { solution: `${solution(meter, question)}${meter.after}`, hint: "提示：两个大刻度之间有 10 个小格。" }))}</div>
-        ${part("footer", footer(s), "div", `class="rl-footer"`)}
-      </div>
-    </section>`;
-  }
+        ${part("circuit", circuit(meter, s, link, place), "div", `class="rl-circuit"`)}`;
+  };
+  const panel = (meter, s) => {
+    const options = [["-", "－"], ...meter.ranges.map(range => [range.terminal, range.terminal])];
+    return `${part("wires", `<h4>1. 接线</h4><p class="rl-help">${meter.name}和${meter === METERS.ammeter ? "被测用电器" : "被测部分"}${meter.connect}。选两根导线各接哪个接线柱。</p>
+          ${row("input", "电流流入", options, s.input, s.solved)}${row("output", "电流流出", options, s.output, s.solved)}`)}
+        ${part("power", `<h4>2. 通电</h4><div class="rl-actions">${button("touch", "试触", { disabled: s.solved || s.power !== "open" })}${button("power", s.power === "closed" ? "断开开关" : "闭合开关", { primary: s.power !== "closed" && !s.solved, disabled: s.power === "touch" })}</div>`)}`;
+  };
 
   /* ---------- 模板 ---------- */
-  function template(meter) {
-    const places = meter.places.map((label, index) => ({ value: index + 1, label }));
-    const need = `${meter.menuTitle}：可以直接写“${meter.menuTitle}”，也可以指定题号（1～${Reading.COUNT}），例如“练习${meter.menuTitle}，第 5 题”。`;
-    const placeText = place => meter === METERS.ammeter ? `电流表接在${meter.places[place - 1]}` : `电压表接在${meter.places[place - 1]}`;
-    const where = place => meter.places[Math.round(place) === 2 ? 1 : 0];
-    return {
-      id: meter.id,
-      subject: "物理",
-      level: "junior",
-      menuTitle: meter.menuTitle,
-      menuMeta: "选接线柱 · 试触 · 自己读示数",
-      stage: "初中核心",
-      block: "电学",
-      title: meter.title,
-      textbook: [{ book: "人教版 物理 九年级全一册", edition: "2024 年审核通过", ...meter.textbook }],
-      defaults: [1, 1],
-      keywords: meter.keywords,
-      params: [
-        { label: "题号", desc: "每题示数不同，同一题号示数相同", unit: "", min: 1, max: Reading.COUNT, step: 1, value: 1 },
-        { label: meter.placeLabel, desc: meter.placeNote, unit: "", min: 1, max: 2, step: 1, value: 1, valueText: value => where(value), control: "select", options: places }
-      ],
-      strict: {
-        intent: { require: meter.require, forbid: [meter.forbid] },
-        sameConditions: true,
-        values(source, tokens) {
-          if (tokens.length) return miss(need);
-          const numbers = [...source.matchAll(/第\s*(\d+)\s*题/g)].map(match => Number(match[1]));
-          if (numbers.length > 1 || numbers.some(number => number < 1 || number > Reading.COUNT)) return miss(need);
-          return { ok: true, p1: numbers[0] ?? 1, p2: meter.placeOf(source) };
-        },
-        used: () => [],
-        asks: { supported: /测量|示数|读数|读出|练习|接线柱|电流|电压/ }
+  const list = {};
+  for (const meter of Object.values(METERS)) {
+    const series = meter === METERS.ammeter;
+    list[meter.id] = Reading.define({
+      id: meter.id, name: meter.name, menuTitle: meter.menuTitle, menuMeta: "选接线柱 · 试触 · 自己读示数", title: meter.title, block: "电学",
+      textbook: [{ book: "人教版 物理 九年级全一册", ...meter.textbook }],
+      keywords: meter.keywords, require: meter.require, forbid: meter.forbid,
+      supported: /测量|示数|读数|读出|练习|接线柱|电流|电压/,
+      second: { label: meter.placeLabel, desc: meter.placeNote, options: meter.places, of: meter.placeOf, phrase: place => `${meter.name}接在${meter.places[place - 1]}` },
+      doing: "选择合适的接线柱，读出示数。",
+      symbol: meter.symbol, units: meter.units,
+      puzzle: number => puzzle(meter, number),
+      // 换测量位置时沿用已选好的接线柱，开关重新断开
+      initial: (question, number, place) => {
+        const other = Reading.peek(meter.id, number, place === 1 ? 2 : 1);
+        return { input: other?.input || "", output: other?.output || "", power: "open" };
       },
-      failMessage: need,
-      question: (number, place) => `练习${meter.menuTitle}（第 ${number} 题）：${placeText(Math.round(place) === 2 ? 2 : 1)}，选择合适的接线柱，读出示数。`,
-      given: (number, place) => `第 ${number} 题；${placeText(Math.round(place) === 2 ? 2 : 1)}`,
-      model(p1, p2) {
-        const number = Math.min(Reading.COUNT, Math.max(1, Math.round(p1)));
-        const place = Math.round(p2) === 2 ? 2 : 1;
-        const question = puzzle(meter, number);
-        const s = record(meter, number, place);
-        const link = wiring(meter, question, s);
-        const both = s.solved && Reading.peek(meter.id, number, place === 1 ? 2 : 1)?.solved;
-        const value = `${question.truth} ${meter.unit}`;
-        return {
-          p1: number, p2: place, question, s, link,
-          visual: "visual-reading",
-          metrics: [number, where(place), s.solved ? question.truth : 0],
-          metricUnit: s.solved ? meter.unit : "",
-          facts: s.solved
-            ? [fact("示数", value), fact("测量范围", `0～${question.range.max} ${meter.unit}`), fact("分度值", `${question.range.division} ${meter.unit}`)]
-            : [fact("示数", "待读出")],
-          conclusion: s.solved ? `${solution(meter, question)}${both ? meter.same : ""}` : `先选接线柱，再闭合开关，自己读出${meter.name}的示数。`,
-          formula: "示数 = 分度值 × 小格数",
-          formulaDetail: s.solved ? `${question.range.division} ${meter.unit} × ${question.ticks} = ${value}` : "看接线柱定测量范围，算出分度值，再数小格",
-          readout: s.solved ? `${meter.symbol} = ${value}` : "示数待读出",
-          badge: "读数练习",
-          contextParameters: s.solved ? `${meter.name}读数练习第${number}题，学生已完成。` : `${meter.name}读数练习第${number}题，学生还没有读出示数。程序不提供示数，不要猜测或代答，只讲接线和读数方法。`
-        };
-      },
-      visual: model => visual(meter, model),
-      updateVisual: Reading.patch,
-      formatMetric: (value, index) => index === 2 ? (value ? String(value) : "待读出") : String(value),
-      recognition: model => `${meter.menuTitle}｜第 ${model.p1} 题`,
+      act: (s, action, value, question) => act(meter, s, action, value, question),
+      ready: (s, question) => s.power === "closed" && wiring(meter, question, s).code === "ok",
+      mistake: (s, question, read) => mistake(meter, question, read),
+      describe: (s, question) => ({
+        value: `${question.truth} ${meter.unit}`,
+        solution: solution(meter, question),
+        facts: [["测量范围", `0～${question.range.max} ${meter.unit}`], ["分度值", `${question.range.division} ${meter.unit}`]],
+        detail: `${question.range.division} ${meter.unit} × ${question.ticks} = ${question.truth} ${meter.unit}`
+      }),
+      stage: (s, question, place) => stage(meter, s, question, place),
+      panel: s => panel(meter, s),
+      readStep: 3,
+      intro: `先选接线柱，再闭合开关，自己读出${meter.name}的示数。`,
+      how: "示数 = 分度值 × 小格数", howDetail: "看接线柱定测量范围，算出分度值，再数小格",
+      teach: "接线", after: meter.after, hint: "提示：两个大刻度之间有 10 个小格。", same: meter.same,
       copy: model => ({
         steps: [
-          ["连接电路", `${meter.name}和${meter === METERS.ammeter ? "被测用电器串联" : "被测部分并联"}，电流从红色接线柱流进，从“－”接线柱流出`, meter === METERS.ammeter ? "电流表不允许直接接到电源两极。" : "“－”接线柱靠近电源的负极。"],
+          ["连接电路", `${meter.name}和${series ? "被测用电器串联" : "被测部分并联"}，电流从红色接线柱流进，从“－”接线柱流出`, series ? "电流表不允许直接接到电源两极。" : "“－”接线柱靠近电源的负极。"],
           ["选测量范围", "不知道大小时先试触，或先用较大的测量范围", `被测${meter.quantity}不能超过所选的最大测量值。`],
           ["读出示数", model.formulaDetail, "先看接的是哪个接线柱、该读哪一排，再确定分度值，最后数小格。"],
           ["比较示数", model.s.solved ? model.conclusion : meter.placeNote, "记录时写上单位。"]
         ],
-        mentor: meter === METERS.ammeter ? "闭合开关前，为什么要先<strong>试触</strong>？" : "两排刻度，该读<strong>哪一排</strong>？",
+        mentor: series ? "闭合开关前，为什么要先<strong>试触</strong>？" : "两排刻度，该读<strong>哪一排</strong>？",
         hint: "小提示：先看接的是哪个<strong>接线柱</strong>，它决定测量范围和分度值。",
         challenge: `试试看：读对以后换“${meter.placeLabel}”，看<strong>示数</strong>变不变。`
       })
-    };
-  }
-
-  const list = {};
-  for (const meter of Object.values(METERS)) {
-    list[meter.id] = template(meter);
-    Reading.labs[meter.id] = Object.freeze({ act: (action, value, p1, p2) => act(meter, action, value, p1, p2) });
+    });
   }
   kit.register(list);
   window.MasterLabMeters = Object.freeze({ METERS, puzzle, wiring, mistake });

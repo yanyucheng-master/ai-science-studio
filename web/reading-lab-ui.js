@@ -4,6 +4,7 @@
   const Reading = window.MasterLabReading;
   if (!Reading) return;
   let timer = 0;
+  let playing = 0;
   const active = () => state.hasGenerated ? Reading.labs[activeGenericId()] : null;
   const isHere = element => Boolean(element.closest?.(".reading-lab"));
 
@@ -21,12 +22,26 @@
     clearTimeout(timer);
     const outcome = lab.act(action, value, p1, p2) || {};
     refresh(Boolean(outcome.full));
+    if (outcome.animate) animate(lab);
     if (outcome.later) {
       timer = setTimeout(() => {
         if (active() !== lab || state.p1 !== p1 || state.p2 !== p2) return;
         run(lab, outcome.later, "");
       }, outcome.delay || 900);
     }
+  }
+  // 需要实时走动的仪器（秒表）：每帧只改指针的样式；离开这道题就停下
+  function animate(lab) {
+    const p1 = state.p1, p2 = state.p2, ticket = ++playing;
+    const step = () => {
+      if (ticket !== playing) return;
+      if (active() !== lab || state.p1 !== p1 || state.p2 !== p2) { lab.leave(p1, p2); return; }
+      const styles = lab.frame(p1, p2);
+      if (!styles) return;
+      for (const [name, style] of Object.entries(styles)) document.querySelector(`.reading-lab [data-part="${name}"]`)?.setAttribute("style", style);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
   function nextQuestion() {
     const range = elements.ranges[0];
@@ -49,7 +64,35 @@
     const lab = active();
     if (!lab) return;
     const form = event.target;
-    run(lab, "answer", { text: form.elements.reading.value, unit: form.elements.unit.value });
+    const values = Object.fromEntries([...form.querySelectorAll('input[name^="reading-"]')].map(input => [input.name.slice(8), input.value]));
+    run(lab, "answer", { text: form.elements.reading?.value, unit: form.elements.unit?.value, values });
+  });
+  document.addEventListener("input", event => {
+    const range = event.target.closest?.("[data-reading-range]");
+    const lab = range && isHere(range) ? active() : null;
+    if (lab) run(lab, range.dataset.readingRange, Number(range.value));
+  });
+  // 直接拖动画面里的刻度尺、游码；数值和操作区的滑杆是同一个
+  document.addEventListener("pointerdown", event => {
+    const handle = event.target.closest?.("[data-reading-drag]");
+    const lab = handle && isHere(handle) && event.isPrimary && event.button === 0 ? active() : null;
+    const range = lab && document.querySelector(`.reading-lab [data-reading-range="${handle.dataset.readingDrag}"]`);
+    if (!range || range.disabled) return;
+    const svg = handle.ownerSVGElement;
+    const unit = svg.viewBox.baseVal.width / svg.getBoundingClientRect().width / Number(handle.dataset.dragStep);
+    const from = event.clientX, start = Number(range.value), step = Number(range.step) || 1;
+    svg.setPointerCapture?.(event.pointerId);
+    const move = next => {
+      const raw = start + (next.clientX - from) * unit * step;
+      const value = Math.min(Number(range.max), Math.max(Number(range.min), Math.round(raw / step) * step));
+      if (value === Number(range.value)) return;
+      range.value = String(value);
+      run(lab, handle.dataset.readingDrag, value);
+    };
+    const end = () => { svg.removeEventListener("pointermove", move); svg.removeEventListener("pointerup", end); svg.removeEventListener("pointercancel", end); };
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
   });
   // 主程序的“重置”同时清掉这道题的作答
   document.querySelector("#resetButton")?.addEventListener("click", () => {

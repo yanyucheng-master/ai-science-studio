@@ -81,7 +81,7 @@ test('错因：看错一排、小数点、差一格、分度值、单位；没�
   assert.match(say(0.28), /差一个小格/);
   assert.match(say(0.23), /分度值/); // 0.2 + 3×0.01
   assert.match(say(0.34), /方向反了/); // 到右边大刻度有 7 格，却从 0.2 往上加 7 格
-  assert.match(say(0.2), /不是正好指在大刻度/);
+  assert.match(say(0.2), /不是正好在大刻度/);
   assert.match(say(0.5), /分度值/); // 把每小格当成 0.1A
   assert.match(say(0.55), /对不上/);
   assert.match(Meters.mistake(meter, { range: large, ticks: 13, truth: 1.3 }, 0.26), /另一排刻度/);
