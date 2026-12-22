@@ -6652,5 +6652,151 @@
  "target": "solidDensity",
  "level": "junior",
  "note": "给的是体积差，不是两次读数"
+},
+{
+ "q": "用电流表测量电流",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "ammeterReading",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "示数由题号决定"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "用电流表测量通过小灯泡的电流",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "ammeterReading",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "闭合开关"
+ ],
+ "note": "课本实验 3"
+},
+{
+ "q": "练习用电流表测量电流，第 12 题，电流表接在小灯泡和电源负极之间",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "ammeterReading",
+ "level": "junior",
+ "answer": {
+  "p1": 12,
+  "p2": 2
+ },
+ "show": [
+  "换一题"
+ ],
+ "note": "指定题号和位置"
+},
+{
+ "q": "用电压表测量电压",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "voltmeterReading",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "示数由题号决定"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "练习用电压表测量小灯泡两端的电压，第 5 题",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "voltmeterReading",
+ "level": "junior",
+ "answer": {
+  "p1": 5,
+  "p2": 1
+ },
+ "show": [
+  "闭合开关"
+ ],
+ "note": "指定题号"
+},
+{
+ "q": "练习用电压表测量电源两端的电压",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "voltmeterReading",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 2
+ },
+ "show": [
+  "换一题"
+ ],
+ "note": "课本实验 3 的第二次测量"
+},
+{
+ "q": "为什么电流表不能直接接在电源两极？",
+ "expect": "ai",
+ "target": "ammeterReading",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "使用电流表前要注意什么？",
+ "expect": "ai",
+ "target": "ammeterReading",
+ "level": "junior",
+ "note": "问使用规则"
+},
+{
+ "q": "电流表选用 0～0.6A 量程，指针偏转 15 小格，示数是多少？",
+ "expect": "ai",
+ "target": "ammeterReading",
+ "level": "junior",
+ "note": "题目给了指针位置，不是练习"
+},
+{
+ "q": "练习用电流表测量电流，第 41 题",
+ "expect": "ai",
+ "target": "ammeterReading",
+ "level": "junior",
+ "note": "题号超出范围"
+},
+{
+ "q": "用电流表测量并联电路干路和支路的电流",
+ "expect": "ai",
+ "target": "ammeterReading",
+ "level": "junior",
+ "note": "并联规律，不是单个用电器"
+},
+{
+ "q": "用电压表测量一节干电池的电压",
+ "expect": "ai",
+ "target": "voltmeterReading",
+ "level": "junior",
+ "note": "被测对象固定为 1.5V 左右，不能随机给示数"
+},
+{
+ "q": "用电压表测量电压时指针反向偏转，原因是什么？",
+ "expect": "ai",
+ "target": "voltmeterReading",
+ "level": "junior",
+ "note": "问故障原因"
+},
+{
+ "q": "用电流表和电压表测量定值电阻的阻值",
+ "expect": "ai",
+ "target": "voltmeterReading",
+ "level": "junior",
+ "note": "伏安法"
 }
 ]

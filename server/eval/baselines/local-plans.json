@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "aa46870a4b52468c",
- "total": 695,
- "local": 329,
+ "bankHash": "aca913a1a089aed1",
+ "total": 709,
+ "local": 335,
  "items": [
   {
    "index": 1,
@@ -11926,6 +11926,238 @@
    "templateId": "",
    "message": "当前浮力模板需要识别排液体积和液体密度，例如：排开300mL，液体密度1000kg/m³。",
    "planHash": "97b618cdb7014b41"
+  },
+  {
+   "index": 696,
+   "q": "用电流表测量电流",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "ammeterReading",
+   "message": "",
+   "planHash": "9e8c05b83b93622b",
+   "render": {
+    "subject": "物理",
+    "template": "ammeterReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "5ddaf76d47f11329",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 分度值 × 小格数 结果 示数待读出 1 已完成 连接电路 电流表和被测用电器串联，电流从红色接线柱流进，从“－”接线柱流出 2 已完成 选测量范围 不知道大小时先试触，或先用较大的测量范围 3 已完成 读出示数 看接线柱定测量范围，算出分度值，再数小格 4 当前步骤 比较示数 换一个位置再测一次，比较两次示数",
+    "errors": []
+   }
+  },
+  {
+   "index": 697,
+   "q": "用电流表测量通过小灯泡的电流",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "ammeterReading",
+   "message": "",
+   "planHash": "9e8c05b83b93622b",
+   "render": {
+    "subject": "物理",
+    "template": "ammeterReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "befd7f7dd400bce2",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 分度值 × 小格数 结果 示数待读出 1 已完成 连接电路 电流表和被测用电器串联，电流从红色接线柱流进，从“－”接线柱流出 2 已完成 选测量范围 不知道大小时先试触，或先用较大的测量范围 3 已完成 读出示数 看接线柱定测量范围，算出分度值，再数小格 4 当前步骤 比较示数 换一个位置再测一次，比较两次示数",
+    "errors": []
+   }
+  },
+  {
+   "index": 698,
+   "q": "练习用电流表测量电流，第 12 题，电流表接在小灯泡和电源负极之间",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "ammeterReading",
+   "message": "",
+   "planHash": "f606c9ae7dc664ba",
+   "render": {
+    "subject": "物理",
+    "template": "ammeterReading",
+    "p1": 12,
+    "p2": 2,
+    "sliders": [
+     12,
+     2
+    ],
+    "textHash": "52811120755688bb",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 分度值 × 小格数 结果 示数待读出 1 已完成 连接电路 电流表和被测用电器串联，电流从红色接线柱流进，从“－”接线柱流出 2 已完成 选测量范围 不知道大小时先试触，或先用较大的测量范围 3 已完成 读出示数 看接线柱定测量范围，算出分度值，再数小格 4 当前步骤 比较示数 换一个位置再测一次，比较两次示数",
+    "errors": []
+   }
+  },
+  {
+   "index": 699,
+   "q": "用电压表测量电压",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "voltmeterReading",
+   "message": "",
+   "planHash": "2ff189f4c4e90980",
+   "render": {
+    "subject": "物理",
+    "template": "voltmeterReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "47d7e0086c253672",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 分度值 × 小格数 结果 示数待读出 1 已完成 连接电路 电压表和被测部分并联，电流从红色接线柱流进，从“－”接线柱流出 2 已完成 选测量范围 不知道大小时先试触，或先用较大的测量范围 3 已完成 读出示数 看接线柱定测量范围，算出分度值，再数小格 4 当前步骤 比较示数 先测小灯泡两端，再测电源两端，比较两次示数",
+    "errors": []
+   }
+  },
+  {
+   "index": 700,
+   "q": "练习用电压表测量小灯泡两端的电压，第 5 题",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "voltmeterReading",
+   "message": "",
+   "planHash": "81477fe6f47b9a67",
+   "render": {
+    "subject": "物理",
+    "template": "voltmeterReading",
+    "p1": 5,
+    "p2": 1,
+    "sliders": [
+     5,
+     1
+    ],
+    "textHash": "ef50d9fe7de5861c",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 分度值 × 小格数 结果 示数待读出 1 已完成 连接电路 电压表和被测部分并联，电流从红色接线柱流进，从“－”接线柱流出 2 已完成 选测量范围 不知道大小时先试触，或先用较大的测量范围 3 已完成 读出示数 看接线柱定测量范围，算出分度值，再数小格 4 当前步骤 比较示数 先测小灯泡两端，再测电源两端，比较两次示数",
+    "errors": []
+   }
+  },
+  {
+   "index": 701,
+   "q": "练习用电压表测量电源两端的电压",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "voltmeterReading",
+   "message": "",
+   "planHash": "ebca536402def8c9",
+   "render": {
+    "subject": "物理",
+    "template": "voltmeterReading",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "deab545720c89c05",
+    "reasoning": "解题路径 4 / 4 读数练习 示数 = 分度值 × 小格数 结果 示数待读出 1 已完成 连接电路 电压表和被测部分并联，电流从红色接线柱流进，从“－”接线柱流出 2 已完成 选测量范围 不知道大小时先试触，或先用较大的测量范围 3 已完成 读出示数 看接线柱定测量范围，算出分度值，再数小格 4 当前步骤 比较示数 先测小灯泡两端，再测电源两端，比较两次示数",
+    "errors": []
+   }
+  },
+  {
+   "index": 702,
+   "q": "为什么电流表不能直接接在电源两极？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
+   "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 703,
+   "q": "使用电流表前要注意什么？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
+   "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 704,
+   "q": "电流表选用 0～0.6A 量程，指针偏转 15 小格，示数是多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
+   "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 705,
+   "q": "练习用电流表测量电流，第 41 题",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
+   "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 706,
+   "q": "用电流表测量并联电路干路和支路的电流",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "并联模板需要明确给出电源电压。",
+   "planHash": "3c02abcab1e7f867"
+  },
+  {
+   "index": 707,
+   "q": "用电压表测量一节干电池的电压",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
+   "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 708,
+   "q": "用电压表测量电压时指针反向偏转，原因是什么？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
+   "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 709,
+   "q": "用电流表和电压表测量定值电阻的阻值",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
+   "planHash": "ea8eb42a3476c89c"
   }
  ]
 }

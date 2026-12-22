@@ -1,0 +1,90 @@
+/* 仪器读数练习（2026-12-22）：左边仪器和电路，右边操作与填写；手机上依次排成一列 */
+.scene.subject-generic-physics:has(.reading-lab) { height: auto; min-height: 0; background: var(--surface); box-shadow: none; }
+.scene.subject-generic-physics:has(.reading-lab)::before { content: none; }
+.experiment-card:is(:fullscreen, .immersive-mode) .scene.subject-generic-physics:has(.reading-lab) { flex: 0 0 auto; }
+.generic-physics-stage:has(.reading-lab) { position: relative; inset: auto; }
+.generic-physics-lab:has(.reading-lab) { position: relative; inset: auto; display: block; margin: 16px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.generic-physics-visual:has(.reading-lab) { height: auto; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.generic-physics-lab:has(.reading-lab) .generic-physics-readout { margin-top: 12px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.generic-physics-lab:has(.reading-lab[data-solved="false"]) .generic-physics-readout { display: none; }
+
+.reading-lab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 20px; color: var(--ink); line-height: 1.6; text-align: left; }
+.reading-lab * { box-sizing: border-box; }
+.reading-lab svg { display: block; width: 100%; height: auto; stroke: none; }
+.reading-lab svg text { stroke: none; }
+.reading-lab h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.rl-stage { min-width: 0; }
+.rl-circuit { max-width: 360px; margin: 8px auto 0; }
+.rl-panel { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.rl-panel [role="status"]:not(:has(.rl-note)) { display: none; }
+
+.rl-case { fill: #dfe7f2; stroke: #9fb1c9; stroke-width: 2; }
+.rl-face { fill: #fff; stroke: #c4d1e3; stroke-width: 1.5; }
+.rl-arc, .rl-major, .rl-minor { fill: none; stroke: #17365f; }
+.rl-arc { stroke-width: 1.6; }
+.rl-major { stroke-width: 2.8; }
+.rl-minor { stroke-width: 1.5; }
+.rl-scale text { font-size: 21px; font-weight: 600; fill: #17365f; }
+.rl-letter { font-size: 34px; font-weight: 700; fill: #17365f; }
+.rl-pointer { fill: none; stroke: #d9412f; stroke-width: 2.6; stroke-linecap: round; }
+.rl-pointer-group { transform-box: view-box; transform-origin: 280px 272px; transition: transform .55s cubic-bezier(.3, 1.25, .5, 1); }
+.rl-hub { fill: #17365f; }
+.rl-post { stroke: #17365f; stroke-width: 2; }
+.rl-post.is-negative { fill: #2b3444; }
+.rl-post.is-positive { fill: #d9412f; }
+.rl-post-text { font-size: 22px; font-weight: 700; fill: var(--ink); }
+.rl-lead { fill: none; stroke-width: 6; stroke-linecap: round; }
+path.rl-lead-in { stroke: #d9412f; }
+path.rl-lead-out { stroke: #2b3444; }
+.rl-lead-text { font-size: 19px; }
+text.rl-lead-in { fill: #b83224; }
+text.rl-lead-out { fill: #2b3444; }
+.rl-wire { fill: none; stroke: #17365f; stroke-width: 2.4; }
+.rl-symbol { fill: #fff; stroke: #17365f; stroke-width: 2.4; }
+.rl-symbol-line { fill: none; stroke: #17365f; stroke-width: 2.4; stroke-linecap: round; }
+.rl-battery { fill: none; stroke: #17365f; stroke-width: 6; }
+.rl-symbol-text { font-size: 19px; font-weight: 600; fill: #17365f; }
+.rl-node { fill: #17365f; }
+.rl-gap { fill: #fff; }
+.rl-glow { fill: rgba(255, 190, 50, .45); }
+
+.rl-help { margin: 0 0 8px; font-size: 14px; color: #55647f; }
+.rl-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.rl-row > span { flex: 0 0 4.4em; font-size: 14px; }
+.rl-choices, .rl-actions { display: flex; flex: 1; gap: 8px; min-width: 0; }
+.reading-lab button, .rl-field input { min-height: 44px; border: 1px solid #c9d8ee; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+.reading-lab button { flex: 1; padding: 8px 12px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+.reading-lab button[aria-pressed="true"] { border-color: var(--blue); background: #e8f0ff; color: var(--deep-blue); }
+.reading-lab button.rl-primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+.reading-lab :is(button, input, fieldset):disabled { opacity: .5; cursor: not-allowed; }
+.reading-lab :is(button, .rl-field input):focus-visible, .rl-units input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.reading-lab form { display: flex; align-items: center; gap: 8px; }
+.rl-field { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 0; }
+.rl-field > span { flex: none; font-weight: 600; }
+.rl-field input { width: 100%; min-width: 0; padding: 8px 10px; }
+.rl-units { display: flex; flex: none; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.rl-units legend, .rl-units input { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.rl-units label { position: relative; display: block; cursor: pointer; }
+.rl-units span { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 8px; border: 1px solid #c9d8ee; border-radius: 10px; background: #fff; font-weight: 600; }
+.rl-units input:checked + span { border-color: var(--blue); background: #e8f0ff; color: var(--deep-blue); }
+.rl-answer [data-part="form"]:empty { display: none; }
+.reading-lab form button { flex: none; }
+.rl-note { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; background: #eef4ff; }
+.rl-note[data-tone="good"] { background: #e6f7ef; color: #14583d; }
+.rl-note[data-tone="bad"] { background: #fff0ec; color: #8f2c1c; }
+.rl-note + button { margin-top: 8px; }
+.rl-footer { display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.rl-footer button { flex: none; }
+.rl-tally { font-size: 13px; color: #55647f; }
+
+@media (max-width: 820px) {
+  .reading-lab { display: flex; flex-direction: column; gap: 14px; }
+  .generic-physics-lab:has(.reading-lab) { margin: 10px; }
+  /* 表盘固定在上方，往下滚着填数时一直看得到；电路图放到操作后面 */
+  :root body .experiment-card:has(.reading-lab) { overflow: clip; } /* hidden 会让里面的 sticky 失效 */
+  .rl-stage { display: contents; }
+  .rl-meter { position: sticky; top: 0; z-index: 2; order: 1; flex: none; max-width: 420px; margin: 0 auto; background: #fff; }
+  .rl-panel { order: 2; }
+  .rl-circuit { order: 3; width: 100%; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rl-pointer-group { transition: none; } }

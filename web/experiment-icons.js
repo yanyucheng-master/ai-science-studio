@@ -32,6 +32,8 @@
     gravityMass: "<rect x='8' y='2.5' width='8' height='9' rx='1.4'/><path d='M10.5 5.5h3M10.5 8h3M12 11.5v2.3'/><rect x='9' y='13.8' width='6' height='2.8' rx='.5'/><rect x='9' y='17.6' width='6' height='2.8' rx='.5'/><path d='M20 9v9m-2-2 2 2 2-2'/>",
     buoyancyFactors: "<path d='M3 9.5v10A1.5 1.5 0 0 0 4.5 21h9a1.5 1.5 0 0 0 1.5-1.5v-10M3 13h12'/><path d='M9 2.5v6.5'/><rect x='6.6' y='9' width='4.8' height='7.5' rx='.6'/><path d='M20 18V7m-2.3 2.3L20 7l2.3 2.3'/>",
     lightReflection: "<path d='M2.5 18.5h19M5 21l2-2.5M10 21l2-2.5M15 21l2-2.5'/><path d='m4.5 6 7.5 12.5L19.5 6'/><path d='m17.8 6.4 1.7-.4.4 1.8'/><path d='M12 18V4.5' stroke-dasharray='2 2'/>",
+    ammeterReading: "<path d='M3 17.5a9 9 0 0 1 18 0Z'/><path d='m12 17.5 4-6.2M5.6 12.6l1.3.9M12 8.5v1.7M18.4 12.6l-1.3.9'/><path d='M6 21h.01M12 21h.01M18 21h.01'/>",
+    voltmeterReading: "<path d='M3 17.5a9 9 0 0 1 18 0Z'/><path d='m12 17.5 4-6.2M5.6 12.6l1.3.9M12 8.5v1.7M18.4 12.6l-1.3.9'/><path d='M7 21h10'/>",
     seriesLaws: "<path d='M3.5 7H6M11 7h2M18 7h2.5v11H14M10 18H3.5V7'/><circle cx='8.5' cy='7' r='2.5'/><path d='m6.8 5.3 3.4 3.4m0-3.4L6.8 8.7'/><circle cx='15.5' cy='7' r='2.5'/><path d='m13.8 5.3 3.4 3.4m0-3.4-3.4 3.4'/><path d='M10 15.6v4.8M14 16.6v2.8'/>",
     parallelLaws: "<path d='M4.5 4v14.5h6M13.5 18.5h6V4M4.5 4H9.5M14.5 4h5M4.5 11.5h5M14.5 11.5h5'/><circle cx='12' cy='4' r='2.5'/><path d='m10.3 2.3 3.4 3.4m0-3.4-3.4 3.4'/><circle cx='12' cy='11.5' r='2.5'/><path d='m10.3 9.8 3.4 3.4m0-3.4-3.4 3.4'/><path d='M10.5 16.1v4.8M13.5 17.1v2.8'/>",
     // ---------- 化学 ----------
