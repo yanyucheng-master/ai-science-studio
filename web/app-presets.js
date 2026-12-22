@@ -82,7 +82,7 @@ function hidePhysicsPresetDropdown() {
 function currentPhysicsPresetKey() {
   if (state.subject !== "物理") return "";
   const questionText = $("#questionInput")?.value || "";
-  if (state.physicsTemplate === "solenoid" || /螺线管|电磁铁|磁极|安培定则|线圈|匝|铁芯|磁感线/.test(questionText)) return "solenoid";
+  if (state.physicsTemplate === "solenoid" || isSolenoidQuestion(questionText)) return "solenoid";
   if (state.physicsTemplate === "boardSlider" || isPhysicsBoardSliderQuestion(questionText)) return "boardSlider";
   if (state.physicsTemplate === "projectile" || /平抛|水平抛|水平速度|水平位移|落地|抛出|平台/.test(questionText)) return "projectile";
   if (isExtraPhysicsTemplate()) return state.physicsTemplate;

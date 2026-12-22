@@ -176,6 +176,12 @@ function planLocalExperiment(question, context = {}) {
   return ordinary;
 }
 
+// 只提磁极、磁感线而说的是条形、蹄形磁体时，不是螺线管题，交给通用模板
+function isSolenoidQuestion(question) {
+  return /螺线管|电磁铁|安培定则|线圈|匝|铁芯/.test(question)
+    || (/磁极|磁感线/.test(question) && !/(?:条形|蹄形)磁(?:体|铁)|磁(?:体|铁)周围/.test(question));
+}
+
 function planStandardExperiment(question, detected, strictSubject, gradeLevel, templateContext) {
   const failures = [];
   const attempt = (kind, parse, extra = {}) => {
@@ -186,7 +192,7 @@ function planStandardExperiment(question, detected, strictSubject, gradeLevel, t
 
   if (detected === "物理") {
     const boardSliderCandidate = isPhysicsBoardSliderQuestion(question);
-    const solenoidCandidate = /螺线管|电磁铁|磁极|安培定则|线圈|匝|铁芯|磁感线/.test(question);
+    const solenoidCandidate = isSolenoidQuestion(question);
     const projectileCandidate = /平抛|水平抛|水平速度|水平位移|落地|抛出|平台/.test(question);
     const circuitCandidate = /欧姆|电压|电阻|电流|纯电阻|电路|Ω|V\b/.test(question);
     const brakeCandidate = /刹车|制动|停车|停下|停止距离|极限位移|(?:f|F)(?:阻)?\s*(?:=|＝)\s*-?\s*k\s*v/i.test(question);

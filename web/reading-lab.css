@@ -14,7 +14,9 @@
 .reading-lab :is(.rl-meter, .rl-circuit) { display: block; width: 100%; height: auto; }
 .reading-lab svg text { stroke: none; }
 .reading-lab h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
-.rl-stage { min-width: 0; }
+/* 往下操作时装置一直看得到；外面两层的 overflow: hidden 会让 sticky 失效 */
+:root body :is(.experiment-card, .experiment-card .scene):has(.reading-lab) { overflow: clip; }
+.rl-stage { position: sticky; top: 12px; align-self: start; min-width: 0; }
 .rl-circuit { max-width: 360px; margin: 8px auto 0; }
 .rl-panel { display: grid; align-content: start; gap: 14px; min-width: 0; }
 .rl-panel [role="status"]:not(:has(.rl-note)) { display: none; }
@@ -178,6 +180,81 @@ path.rl-hit { fill: none; stroke-width: 18; }
 .rl-state { margin: 8px 0 0; color: var(--ink); font-weight: 600; }
 .rl-submit { margin-top: 10px; }
 
+/* 探究实验：记录表、水沸腾、磁场、感应电流、平衡、变阻器 */
+.rl-table-wrap { overflow-x: auto; }
+.rl-record { width: 100%; border-collapse: collapse; font-size: 14px; text-align: center; }
+.rl-record :is(th, td) { padding: 6px 8px; border: 1px solid #d5e0f0; white-space: nowrap; }
+.rl-record th { background: #f1f6ff; font-weight: 600; }
+.rl-record-wide { font-size: 13px; }
+.rl-record-wide :is(th, td) { padding: 5px 3px; min-width: 26px; }
+.rl-row-wrap { flex-wrap: wrap; gap: 6px 10px; }
+.rl-row-wrap > span { flex: 1 0 100%; }
+.rl-row-wrap .rl-choices { flex: 1 0 100%; flex-wrap: wrap; }
+.reading-lab .rl-row-wrap button { flex: 1 1 auto; padding-inline: 8px; }
+.rl-grid { fill: none; stroke: #dbe5f3; stroke-width: 1; }
+.rl-axis { fill: none; stroke: #17365f; stroke-width: 2; }
+.rl-axis-text { font-size: 14px; fill: #44546e; }
+.rl-axis-mark { font-weight: 700; fill: #b83224; }
+.rl-plot { fill: none; stroke: #2f6fed; stroke-width: 2.6; stroke-linejoin: round; }
+.rl-plot-dot { fill: none; stroke: #d9412f; stroke-width: 2.2; }
+.rl-plot-mark { fill: none; stroke: #d9412f; stroke-width: 1.6; stroke-dasharray: 6 5; }
+.rl-stand-rod { fill: none; stroke: #7d8da3; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.rl-gauze { fill: none; stroke: #6b7a90; stroke-width: 5; stroke-dasharray: 5 3; }
+.rl-burner { fill: #b9d4f2; stroke: #6a89ad; stroke-width: 2; }
+.rl-flame { fill: #ff9f2e; }
+.rl-flame-core { fill: #ffe08a; }
+.rl-bubble { fill: #fff; stroke: #6aa6dd; stroke-width: 1.4; transform-box: fill-box; transform-origin: center; }
+.rl-bubble.is-small { animation: rl-bubble-small 1.7s linear infinite both; }
+.rl-bubble.is-big { animation: rl-bubble-big 1.2s ease-in infinite both; }
+@keyframes rl-bubble-small { from { transform: translateY(0) scale(1); opacity: 1; } 80% { opacity: 1; } to { transform: translateY(var(--rise)) scale(.2); opacity: 0; } }
+@keyframes rl-bubble-big { from { transform: translateY(0) scale(.6); opacity: 1; } 92% { opacity: 1; } to { transform: translateY(var(--rise)) scale(2.1); opacity: 0; } }
+.rl-north { fill: #d9412f; stroke: #9c2a1c; stroke-width: 1.6; }
+.rl-south { fill: #2f6fed; stroke: #1d49a4; stroke-width: 1.6; }
+.rl-yoke { fill: #8d99ab; stroke: #5c6a7e; stroke-width: 1.6; }
+.rl-pole-text { font-size: 28px; font-weight: 700; fill: #fff; }
+.rl-filings { fill: none; stroke: #55606f; stroke-width: 1.5; stroke-linecap: round; opacity: .75; }
+.rl-field-line { fill: none; stroke: #1c8f63; stroke-width: 1.8; }
+.rl-flow-soft { fill: #1c8f63; }
+.rl-compass { fill: #fff; stroke: #17365f; stroke-width: 2; }
+.rl-needle-n { fill: #d9412f; }
+.rl-needle-s { fill: #2f6fed; }
+.rl-needle-swing { transform: rotate(var(--to)); animation: rl-swing 1.2s ease-out both; }
+@keyframes rl-swing { from { transform: rotate(var(--from)); } 45% { transform: rotate(calc(var(--to) + 24deg)); } 68% { transform: rotate(calc(var(--to) - 12deg)); } 85% { transform: rotate(calc(var(--to) + 5deg)); } to { transform: rotate(var(--to)); } }
+.rl-spot { cursor: pointer; outline: none; touch-action: manipulation; }
+.rl-spot-ring { fill: rgba(255, 255, 255, .9); stroke: #2f6fed; stroke-width: 2; stroke-dasharray: 4 3; }
+.rl-spot-plus { fill: none; stroke: #2f6fed; stroke-width: 2.4; }
+.rl-spot:is(:hover, :focus-visible) :is(.rl-spot-ring, .rl-compass) { stroke: #2f6fed; stroke-width: 3; }
+.rl-quiz-dot { fill: #b06a00; stroke: #fff; stroke-width: 2; }
+.rl-quiz-text { fill: #8a5200; paint-order: stroke; stroke: #fff; stroke-width: 4; }
+.rl-rod { fill: none; stroke: #b06a00; stroke-width: 9; stroke-linecap: round; }
+.rl-rod-lead { fill: none; stroke: #17365f; stroke-width: 2.6; }
+.rl-glide { transform-box: view-box; transition: transform .8s linear; }
+.rl-kick { transform-box: view-box; transition: transform .22s ease-out; }
+.rl-lever-small { transform-origin: -18px 0; }
+.rl-lever-small .rl-lever { stroke-width: 4; }
+.rl-table-top { fill: #f3ead9; stroke: #c9b48c; stroke-width: 1.5; }
+.rl-table-leg { fill: none; stroke: #8a6d47; stroke-width: 6; }
+.rl-string { fill: none; stroke: #44546e; stroke-width: 1.8; }
+.rl-pulley { fill: #e6edf6; stroke: #7189a9; stroke-width: 2.4; }
+.rl-cart { fill: #5b8ede; stroke: #2f5ea8; stroke-width: 1.8; }
+.rl-wheel { fill: #333c4a; }
+.rl-cart-move { transform-box: view-box; transition: transform .9s cubic-bezier(.45, 0, .7, 1); }
+.rl-force { fill: none; stroke: #d9412f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rl-force-text { font-size: 17px; font-weight: 700; fill: #b83224; }
+.rl-lever-beam { fill: #f2d7a0; stroke: #a9761a; stroke-width: 1.6; }
+.rl-beam-text { font-size: 15px; font-weight: 600; fill: #44546e; }
+.rl-fulcrum { fill: #17365f; }
+.rl-tip-move { transform-box: view-box; transform-origin: 0 0; transition: transform .35s ease-out; }
+.rl-tube-body { fill: #eef2f8; stroke: #8d99ab; stroke-width: 1.6; }
+.rl-coil { fill: none; stroke: #a5b0bf; stroke-width: 4.5; }
+.rl-coil.is-on { stroke: #d9412f; }
+.rl-metal { fill: none; stroke: #8d99ab; stroke-width: 7; stroke-linecap: round; }
+.rl-metal-thin { stroke-width: 4; }
+.rl-slider-block { fill: #17365f; }
+.rl-slider-leg { fill: none; stroke: #17365f; stroke-width: 5; }
+path.rl-strand { stroke: #2f6fed; }
+.rl-strand-open { stroke-dasharray: 5 6; }
+
 .rl-wrap { flex-wrap: wrap; }
 .rl-wrap button { flex: 1 1 calc(50% - 4px); }
 .rl-weights { margin-top: 8px; flex-wrap: wrap; }
@@ -191,10 +268,9 @@ path.rl-hit { fill: none; stroke-width: 18; }
   .reading-lab { display: flex; flex-direction: column; gap: 14px; }
   .generic-physics-lab:has(.reading-lab) { margin: 10px; }
   /* 表盘固定在上方，往下滚着填数时一直看得到；电路图放到操作后面 */
-  :root body .experiment-card:has(.reading-lab) { overflow: clip; } /* hidden 会让里面的 sticky 失效 */
   .rl-stage { display: contents; }
   .rl-meter { position: sticky; top: 0; z-index: 2; order: 1; flex: none; max-width: 420px; margin: 0 auto; background: #fff; }
   .rl-panel { order: 2; }
   .rl-circuit { order: 3; width: 100%; margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .rl-pointer-group, .rl-move { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rl-pointer-group, .rl-move, .rl-glide, .rl-kick, .rl-cart-move, .rl-tip-move { transition: none; } .rl-needle-swing { animation: none; } .rl-bubble:is(.is-small, .is-big) { animation: none; transform: translateY(calc(var(--rise) * var(--at))) scale(var(--size)); } }

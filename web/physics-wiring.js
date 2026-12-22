@@ -2,14 +2,15 @@
    教材依据：人教版九年级全一册第十五章第3节 51 页：按电路图连接；先确认连接无误再闭合开关；
    串联时把开关改接到不同位置，并联时依次断开干路、支路开关，看各开关控制哪盏灯；标出电流方向。
    第二种并联电路取自 52 页“练习与应用”第 2 题：两个开关分别控制两盏灯。
-   操作：点一个接线柱再点另一个，连上一根导线。作答记录、局部更新和按钮沿用 reading-lab.js。 */
+   操作：点一个接线柱再点另一个，连上一根导线。流程用 explore-lab.js 的 define。 */
 (() => {
   "use strict";
   const kit = window.MasterLabTemplateKit;
   const Reading = window.MasterLabReading;
-  if (!kit || !Reading) return;
-  const { n2, miss, fact } = kit.helpers;
-  const { part, button, row, note, feedback, footer } = Reading.ui;
+  const Explore = window.MasterLabExplore;
+  if (!kit || !Explore) return;
+  const { n2 } = kit.helpers;
+  const { part, button, row } = Reading.ui;
   const LAMPS = ["L1", "L2"];
   const isLamp = name => name[0] === "L";
   const isSwitch = name => name[0] === "S";
@@ -265,7 +266,7 @@
   };
   const initial = () => ({ wires: [], colors: [], pick: "", wire: -1, mark: [], checked: false, closed: {}, seen: {}, picks: {} });
 
-  function act(target, position, s, action, value) {
+  function act({ s, p1: position, setup: { target } }, action, value) {
     const switches = target.parts.filter(isSwitch);
     const changed = text => { s.checked = false; s.closed = {}; s.seen = {}; s.picks = {}; s.mark = []; s.feedback = null; s.note = text ? { text } : null; };
     if (switches.includes(action)) {
@@ -300,119 +301,48 @@
       const result = inspect(target, position, s.wires);
       s.pick = ""; s.wire = -1; s.checked = result.ok; s.mark = result.mark;
       s.note = { tone: result.ok ? "good" : "bad", text: result.text };
-    } else if (action.startsWith("say-")) {
-      s.picks = { ...s.picks, [action.slice(4)]: value };
-      s.feedback = null;
     }
-  }
-  const waiting = (target, s) => target.parts.filter(name => isSwitch(name) && !s.seen[name]);
-  function judge(target, s) {
-    const names = target.parts.filter(isSwitch);
-    if (names.some(name => !s.picks[name])) return { counted: false, message: "每个开关都要选。" };
-    const wrong = names.find(name => s.picks[name] !== say(target.controls[name]));
-    if (!wrong) return { counted: true, ok: true, message: "" };
-    return { counted: true, ok: false, message: names.length === 1 ? `再断开、闭合一次 ${wrong}，看哪盏灯跟着变。` : `${wrong} 不对。让别的开关都闭合，只断开 ${wrong}，看哪盏灯熄灭。` };
-  }
-
-  function visual(lab, model) {
-    const { s, target, position, layout, p1, p2 } = model;
-    const now = live(target, s), switches = target.parts.filter(isSwitch), left = waiting(target, s);
-    const locked = !s.checked || left.length > 0;
-    return `<section class="reading-lab" data-lab="${lab.id}" data-key="${p1}:${p2}" data-solved="${s.solved}" aria-label="${lab.menuTitle}">
-      <div class="rl-stage">${board(target, layout, s, now)}</div>
-      <div class="rl-panel">
-        <div><h4>1. 按电路图连线</h4>${diagram(target, position, s.solved)}<p class="rl-help rl-tip">点一个接线柱，再点另一个，连上一根导线。点两次导线可以拆掉它。</p>
-        ${part("wiring", `<div class="rl-actions">${button("check", s.checked ? "已检查，连接无误" : "检查电路", { primary: !s.checked && s.wires.length > 0, disabled: s.checked || s.solved })}${button("clear", "全部拆掉", { disabled: !s.wires.length || s.solved })}</div>`)}</div>
-        <div role="status">${part("note", note(s.note))}</div>
-        ${part("switches", `<h4>2. 闭合开关，观察灯泡</h4>${switches.map(name => row(name, `开关 ${name}`, [["open", "断开"], ["closed", "闭合"]], s.closed[name] ? "closed" : "open", !s.checked)).join("")}${s.checked ? `<p class="rl-help rl-state">${stateText(target, s)}</p>` : ""}`)}
-        <div class="rl-answer">${part("form", `<h4>3. 说出开关的控制作用</h4>${s.checked && left.length ? `<p class="rl-help">先看清${left.join("、")} 断开和闭合时，哪盏灯跟着变。</p>` : ""}${switches.map(name => row(`say-${name}`, `${name} 控制`, [["L1", "L1"], ["L2", "L2"], [both, both]], s.solved ? say(target.controls[name]) : s.picks[name], locked || s.solved)).join("")}${s.solved ? "" : `<div class="rl-actions rl-submit">${button("answer", "核对", { primary: true, disabled: locked })}</div>`}`)}</div>
-        <div role="status">${part("feedback", feedback(s, { solution: s.solved ? lab.solution(model) : "", hint: "", praise: "答对了。" }))}</div>
-        ${part("footer", footer(s, "换一题：换电路，或者换器材的摆法", "做对"), "div", 'class="rl-footer"')}
-      </div>
-    </section>`;
   }
 
   function make(lab) {
-    const kind = lab.kind, choices = lab.choices.length, layouts = LAYOUTS[kind].length;
-    const clamp = (value, max) => Math.min(max, Math.max(1, Math.round(value) || 1));
-    const open = (p1, p2) => {
-      const position = clamp(p1, choices), placed = clamp(p2, layouts);
-      return { p1: position, p2: placed, position, layout: LAYOUTS[kind][placed - 1], target: TARGETS[kind](position), s: Reading.session(lab.id, position, placed, initial) };
-    };
-    Reading.labs[lab.id] = Object.freeze({
-      act(action, value, p1, p2) {
-        const { s, target, position, p1: first, p2: second } = open(p1, p2);
-        if (action === "redo") {
-          if (!s.solved) return {};
-          Reading.clear(lab.id, first, second);
-          open(p1, p2).s.again = true;
-          return { full: true };
-        }
-        if (action === "reveal") {
-          if (s.solved || s.tries < 2) return {};
-          Reading.reveal(s);
-          return { full: true };
-        }
-        if (action === "answer") {
-          if (s.solved || !s.checked || waiting(target, s).length) return {};
-          return { full: Reading.submit(s, judge(target, s)) };
-        }
-        act(target, position, s, action, value);
-        return {};
+    const { kind } = lab, layouts = LAYOUTS[kind];
+    return Explore.define({
+      ...lab,
+      block: "电学", badge: "连接电路", footnote: "换一题：换电路，或者换器材的摆法",
+      textbook: [{ book: "人教版 物理 九年级全一册", chapter: "第十五章 电流和电路", section: "第3节 串联电路和并联电路", pages: lab.pages }],
+      params: [{ label: lab.choiceLabel, desc: lab.choiceDesc, options: lab.choices }, { label: "器材摆法", desc: "器材换个位置，电路图不变", options: layouts.map((_, index) => `摆法 ${index + 1}`) }],
+      setup: (p1, p2) => ({ target: TARGETS[kind](p1), layout: layouts[p2 - 1] }),
+      initial, act,
+      of(source) {
+        const placed = [...source.matchAll(/摆法\s*(\d+)/g)].map(match => Number(match[1]));
+        return placed.length > 1 ? null : [lab.of(source), placed[0] ?? 1];
       },
-      frame: () => null,
-      leave() {},
-      // “换一题”：先换电路，再换摆法
-      next: (p1, p2) => p1 < choices ? [p1 + 1, p2] : [1, p2 < layouts ? p2 + 1 : 1]
+      ask: (p1, p2) => `${lab.ask(p1)}（器材摆法 ${p2}）`,
+      waiting({ s, setup: { target } }) {
+        const left = target.parts.filter(name => isSwitch(name) && !s.seen[name]);
+        return !s.checked ? "先把电路连好、检查无误，再操作开关。" : left.length ? `先看清${left.join("、")} 断开和闭合时，哪盏灯跟着变。` : "";
+      },
+      questions({ setup: { target } }) {
+        const names = target.parts.filter(isSwitch);
+        return names.map(name => ({
+          key: name, label: `${name} 控制`, options: [["L1", "L1"], ["L2", "L2"], [both, both]], answer: say(target.controls[name]),
+          hint: names.length === 1 ? `再断开、闭合一次 ${name}，看哪盏灯跟着变。` : `${name} 不对。让别的开关都闭合，只断开 ${name}，看哪盏灯熄灭。`
+        }));
+      },
+      questionTitle: "3. 说出开关的控制作用",
+      stage: ({ s, setup: { target, layout } }) => board(target, layout, s, live(target, s)),
+      panel({ s, p1, setup: { target } }) {
+        const switches = target.parts.filter(isSwitch);
+        return `<div><h4>1. 按电路图连线</h4>${diagram(target, p1, s.solved)}<p class="rl-help rl-tip">点一个接线柱，再点另一个，连上一根导线。点两次导线可以拆掉它。</p>
+        ${part("wiring", `<div class="rl-actions">${button("check", s.checked ? "已检查，连接无误" : "检查电路", { primary: !s.checked && s.wires.length > 0, disabled: s.checked || s.solved })}${button("clear", "全部拆掉", { disabled: !s.wires.length || s.solved })}</div>`)}</div>
+        ${Explore.noteBox(s)}
+        ${part("switches", `<h4>2. 闭合开关，观察灯泡</h4>${switches.map(name => row(name, `开关 ${name}`, [["open", "断开"], ["closed", "闭合"]], s.closed[name] ? "closed" : "open", !s.checked)).join("")}${s.checked ? `<p class="rl-help rl-state">${stateText(target, s)}</p>` : ""}`)}`;
+      },
+      solution: c => lab.solution({ ...c, all: lab.choices.every((_, index) => layouts.some((__, at) => Reading.peek(lab.id, index + 1, at + 1)?.solved)) }),
+      readout: "电路连接无误",
+      facts: () => [["连接方式", kind === "series" ? "串联" : "并联"]],
+      context: ({ s, p1, setup: { target } }) => `学生在实物图上连接${kind === "series" ? "串联" : "并联"}电路，已连 ${s.wires.length} 根导线。程序检查结果：${inspect(target, p1, s.wires).text}`
     });
-    const need = `${lab.menuTitle}：可以直接写“${lab.menuTitle}”，也可以写明${lab.example}。`;
-    return {
-      id: lab.id, subject: "物理", level: "junior", menuTitle: lab.menuTitle, menuMeta: lab.menuMeta, stage: "初中核心", block: "电学", title: lab.title,
-      textbook: [{ edition: "2024 年审核通过", book: "人教版 物理 九年级全一册", chapter: "第十五章 电流和电路", section: "第3节 串联电路和并联电路", pages: lab.pages }],
-      defaults: [1, 1],
-      keywords: lab.keywords,
-      params: [
-        { label: lab.choiceLabel, desc: lab.choiceDesc, unit: "", min: 1, max: choices, step: 1, value: 1, valueText: value => lab.choices[clamp(value, choices) - 1], control: "select", options: lab.choices.map((label, index) => ({ value: index + 1, label })) },
-        { label: "器材摆法", desc: "器材换个位置，电路图不变", unit: "", min: 1, max: layouts, step: 1, value: 1, valueText: value => `摆法 ${clamp(value, layouts)}`, control: "select", options: LAYOUTS[kind].map((_, index) => ({ value: index + 1, label: `摆法 ${index + 1}` })) }
-      ],
-      strict: {
-        intent: { require: lab.require, forbid: [lab.forbid] },
-        sameConditions: true,
-        values(source, tokens) {
-          if (tokens.length) return miss(need);
-          const placed = [...source.matchAll(/摆法\s*(\d+)/g)].map(match => Number(match[1]));
-          if (placed.length > 1 || placed.some(value => value < 1 || value > layouts)) return miss(need);
-          return { ok: true, p1: lab.of(source), p2: placed[0] ?? 1 };
-        },
-        used: () => [],
-        asks: { supported: lab.supported }
-      },
-      failMessage: need,
-      question: (p1, p2) => `${lab.ask(clamp(p1, choices))}（器材摆法 ${clamp(p2, layouts)}）。`,
-      given: (p1, p2) => `${lab.choices[clamp(p1, choices) - 1]}；器材摆法 ${clamp(p2, layouts)}`,
-      model(p1, p2) {
-        const base = open(p1, p2), { s, target, position } = base;
-        const all = s.solved && lab.choices.every((_, index) => LAYOUTS[kind].some((__, at) => Reading.peek(lab.id, index + 1, at + 1)?.solved));
-        const model = { ...base, all, visual: "visual-reading" };
-        const check = inspect(target, position, s.wires);
-        return Object.assign(model, {
-          metrics: [position, base.p2, s.checked ? 1 : 0],
-          metricUnit: "",
-          facts: [fact("电路", s.solved ? "已连好" : "待连接"), fact("连接方式", kind === "series" ? "串联" : "并联")],
-          conclusion: s.solved ? lab.solution(model) : lab.intro,
-          formula: lab.how,
-          formulaDetail: lab.howDetail,
-          readout: s.solved ? "电路连接无误" : "电路待连接",
-          badge: "连接电路",
-          contextParameters: `学生在实物图上连接${kind === "series" ? "串联" : "并联"}电路，已连 ${s.wires.length} 根导线。程序检查结果：${check.text}${s.solved ? "学生已说出各开关的控制作用。" : "学生还没有说出各开关控制哪盏灯，不要直接告诉他，只引导他操作开关、观察灯泡。"}`
-        });
-      },
-      visual: model => visual(lab, model),
-      updateVisual: Reading.patch,
-      formatMetric: (value, index) => index === 2 ? (value ? "已连好" : "待连接") : String(value),
-      recognition: model => `${lab.menuTitle}｜${lab.choices[model.p1 - 1]}`,
-      copy: lab.copy
-    };
   }
 
   const ASK = "如图|为什么|怎样|如何|怎么|什么|哪些|哪个|注意|规则|区别|不同|能否|是否|判断|故障|断路|熄灭|不亮|规律|关系|特点|电流表|电压表|电压|电阻|阻值|定值|变阻器|功率|家庭|楼道|光控|声控|电动机|铃|三盏|三个|三只|R1|R2|R₁|R₂|\\d+(?:\\.\\d+)?\\s*(?:Ω|欧|V|伏|A|安|W|瓦|mA|kΩ)";
@@ -451,7 +381,7 @@
     example: "开关的接法，例如“连接并联电路，两个开关分别控制两个小灯泡”",
     of: source => /分别控制/.test(source) && !/干路/.test(source) ? 2 : 1,
     ask: choice => choice === 2 ? "连接并联电路：小灯泡 L1、L2 并联，开关 S1、S2 分别控制 L1、L2" : "连接并联电路：小灯泡 L1、L2 并联，开关 S 接在干路上，S1、S2 分别接在两条支路上",
-    solution: ({ position }) => position === 2
+    solution: ({ p1 }) => p1 === 2
       ? "S1 只控制 L1，S2 只控制 L2，断开一个，另一盏灯照样亮。支路开关只能控制它所在支路的用电器。"
       : "干路开关 S 控制两盏灯；支路开关 S1 只控制 L1，S2 只控制 L2。并联电路中，干路开关可以控制所有用电器，支路开关只能控制其所在支路的用电器。",
     intro: "先按电路图连好导线，检查无误后再闭合开关。",

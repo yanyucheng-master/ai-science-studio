@@ -6794,10 +6794,18 @@
 },
 {
  "q": "用电流表和电压表测量定值电阻的阻值",
- "expect": "ai",
- "target": "voltmeterReading",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "resistanceMeasure",
  "level": "junior",
- "note": "伏安法"
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "选测量范围"
+ ],
+ "note": "伏安法；2026-12-22 起由新实验接住"
 },
 {
  "q": "用刻度尺测量长度",
@@ -6985,10 +6993,18 @@
 },
 {
  "q": "用温度计测量水沸腾时温度的变化",
- "expect": "ai",
- "target": "thermometerReading",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "waterBoiling",
  "level": "junior",
- "note": "沸腾规律"
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "看记录和图像"
+ ],
+ "note": "沸腾规律；2026-12-22 起由新实验接住"
 },
 {
  "q": "体温计和实验室用温度计有哪些不同？",
@@ -7303,5 +7319,349 @@
  "target": "parallelWiring",
  "level": "junior",
  "note": "用电器不是两盏灯"
+},
+{
+ "q": "探究水在沸腾前后温度变化的特点",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "waterBoiling",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "点燃酒精灯"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "观察水的沸腾，记录温度并画出图像，水多一些，当地大气压比标准大气压低",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "waterBoiling",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 2
+ },
+ "show": [
+  "水沸腾了"
+ ],
+ "note": "指定水量和气压"
+},
+{
+ "q": "水沸腾后继续加热，水温为什么不再升高？",
+ "expect": "ai",
+ "target": "waterBoiling",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "探究水的沸腾时，把水从 90℃ 加热到沸腾用了 8min，怎样缩短时间？",
+ "expect": "ai",
+ "target": "waterBoiling",
+ "level": "junior",
+ "note": "给了数据，问改进办法"
+},
+{
+ "q": "比较水和酒精沸腾时温度变化有哪些不同",
+ "expect": "ai",
+ "target": "waterBoiling",
+ "level": "junior",
+ "note": "还有别的液体"
+},
+{
+ "q": "研究磁体周围磁场的方向",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "magneticField",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "撒铁屑"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "研究蹄形磁铁周围的磁场分布，用小磁针和铁屑",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "magneticField",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 1
+ },
+ "show": [
+  "画磁感线"
+ ],
+ "note": "指定磁体"
+},
+{
+ "q": "在条形磁体周围放小磁针，观察 N 极的指向，画出磁感线",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "magneticField",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "放小磁针"
+ ],
+ "note": "课本步骤"
+},
+{
+ "q": "条形磁体周围某点的小磁针静止时 N 极指向哪里？",
+ "expect": "ai",
+ "target": "magneticField",
+ "level": "junior",
+ "note": "没有图，问指向"
+},
+{
+ "q": "通电螺线管周围的磁场和条形磁体相似，怎样判断它的磁极？",
+ "expect": "ai",
+ "target": "magneticField",
+ "level": "junior",
+ "note": "螺线管"
+},
+{
+ "q": "为什么说地球周围存在磁场？",
+ "expect": "ai",
+ "target": "magneticField",
+ "level": "junior",
+ "note": "地磁场"
+},
+{
+ "q": "探究导体在磁场中运动时产生感应电流的条件",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "inductionCurrent",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "左右运动"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "探究产生感应电流的条件，用强磁体，S 极在上",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "inductionCurrent",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 2
+ },
+ "show": [
+  "选电路状态"
+ ],
+ "note": "指定磁极和磁体"
+},
+{
+ "q": "导体棒在磁场中运动但没有产生感应电流，可能是什么原因？",
+ "expect": "ai",
+ "target": "inductionCurrent",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "手摇发电机是利用电磁感应工作的吗？",
+ "expect": "ai",
+ "target": "inductionCurrent",
+ "level": "junior",
+ "note": "发电机"
+},
+{
+ "q": "闭合线圈的磁通量变化时产生感应电流，求感应电动势",
+ "expect": "ai",
+ "target": "inductionCurrent",
+ "level": "junior",
+ "note": "高中内容"
+},
+{
+ "q": "探究二力平衡的条件",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "twoForceBalance",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "放手"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "用小车探究二力平衡的条件，左盘放 3 个钩码",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "twoForceBalance",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 1
+ },
+ "show": [
+  "右盘钩码"
+ ],
+ "note": "指定钩码数"
+},
+{
+ "q": "探究二力平衡的条件时，为什么要用轻质卡片代替木块？",
+ "expect": "ai",
+ "target": "twoForceBalance",
+ "level": "junior",
+ "note": "换了装置，问原因"
+},
+{
+ "q": "放在水平桌面上的书受到的重力和支持力是一对平衡力吗？",
+ "expect": "ai",
+ "target": "twoForceBalance",
+ "level": "junior",
+ "note": "判断平衡力"
+},
+{
+ "q": "探究杠杆的平衡条件",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "leverBalance",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "调平衡螺母"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "用钩码探究杠杆的平衡条件，左侧挂 3 个钩码，第 4 格",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "leverBalance",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 2
+ },
+ "show": [
+  "记录这一组"
+ ],
+ "note": "指定左侧"
+},
+{
+ "q": "探究杠杆的平衡条件时，为什么要使杠杆在水平位置平衡？",
+ "expect": "ai",
+ "target": "leverBalance",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "探究杠杆的平衡条件，改用弹簧测力计斜向下拉，示数怎样变化？",
+ "expect": "ai",
+ "target": "leverBalance",
+ "level": "junior",
+ "note": "斜拉"
+},
+{
+ "q": "练习使用滑动变阻器",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "rheostatUse",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "选两个接线柱"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "用滑动变阻器改变小灯泡的亮度，滑片向左移时灯变亮",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "rheostatUse",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 1
+ },
+ "show": [
+  "接通电路"
+ ],
+ "note": "指定移动方向"
+},
+{
+ "q": "滑动变阻器为什么要串联在电路中？",
+ "expect": "ai",
+ "target": "rheostatUse",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "滑动变阻器上标有“20Ω 2A”，表示什么意思？",
+ "expect": "ai",
+ "target": "rheostatUse",
+ "level": "junior",
+ "note": "问铭牌"
+},
+{
+ "q": "用伏安法测电阻",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "resistanceMeasure",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "记录这一组"
+ ],
+ "note": "实验简称"
+},
+{
+ "q": "用电流表和电压表测量电阻器丙的电阻，电源用四节干电池",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "resistanceMeasure",
+ "level": "junior",
+ "answer": {
+  "p1": 3,
+  "p2": 2
+ },
+ "show": [
+  "算出电阻"
+ ],
+ "note": "指定电阻器和电源"
+},
+{
+ "q": "用伏安法测小灯泡的电阻，为什么每次算出的电阻不同？",
+ "expect": "ai",
+ "target": "resistanceMeasure",
+ "level": "junior",
+ "note": "小灯泡电阻随温度变化"
+},
+{
+ "q": "只用一个电流表和一个已知阻值的电阻，怎样测出未知电阻？",
+ "expect": "ai",
+ "target": "resistanceMeasure",
+ "level": "junior",
+ "note": "缺表测电阻"
 }
 ]

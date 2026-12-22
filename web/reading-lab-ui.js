@@ -25,7 +25,7 @@
     if (outcome.animate) animate(lab);
     if (outcome.later) {
       timer = setTimeout(() => {
-        if (active() !== lab || state.p1 !== p1 || state.p2 !== p2) return;
+        if (active() !== lab || state.p1 !== p1 || state.p2 !== p2) { lab.leave(p1, p2); return; }
         run(lab, outcome.later, "");
       }, outcome.delay || 900);
     }

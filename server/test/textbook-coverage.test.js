@@ -60,7 +60,7 @@ test('mistakes in the data are reported', () => {
     [d => { find(d, '8B-28').by = ['noSuchTemplate']; }, /没有编号为 noSuchTemplate/],
     [d => { find(d, '8B-28').by = ['lever']; }, /模板 lever 的 textbook 里没有/],
     [d => { delete find(d, '8B-28').by; }, /要写 by/],
-    [d => { delete find(d, '8B-105').note; }, /要写清差在哪里/],
+    [d => { delete d.items.find(item => item.state === 'partial').note; }, /要写清差在哪里/],
     [d => { d.items.find(item => item.state === 'gap').by = ['lens']; }, /缺口不写 by/],
     [d => { find(d, '8A-13').state = 'done'; }, /state 要是/],
     [d => { find(d, '8A-13').column = '实 验'; }, /没有对应的层级/],

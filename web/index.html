@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="biology-population.css?v=20261108-diagram-fixes-1">
   <link rel="stylesheet" href="biology-genetics.css?v=20261206-polish-1">
   <link rel="stylesheet" href="joule-heating.css?v=20261216-joule-1">
-  <link rel="stylesheet" href="reading-lab.css?v=20261222-wiring-1">
+  <link rel="stylesheet" href="reading-lab.css?v=20261222-explore-1">
   <link rel="stylesheet" href="biology-leaf-disks.css?v=20261102-leaf-disks-1">
   <link rel="stylesheet" href="photosynthesis-learning.css?v=20261117-manual-steps-1">
   <link rel="stylesheet" href="instant-experiment.css?v=20261018-instant-1">
@@ -210,6 +210,22 @@
               <span>用电压表测量电压</span>
               <small>选接线柱 · 试触 · 自己读示数</small>
             </button>
+            <button class="preset-option" type="button" data-preset="rheostatUse" data-subject="物理" data-level="junior" data-block="电学">
+              <span>练习使用滑动变阻器</span>
+              <small>选接线柱 · 移滑片 · 看灯的亮暗</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="resistanceMeasure" data-subject="物理" data-level="junior" data-block="电学">
+              <span>用电流表和电压表测量电阻</span>
+              <small>选量程 · 多测几组 · 求平均值</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="magneticField" data-subject="物理" data-level="junior" data-block="电磁学">
+              <span>研究磁体周围磁场的方向</span>
+              <small>放小磁针 · 撒铁屑 · 画磁感线</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="inductionCurrent" data-subject="物理" data-level="junior" data-block="电磁学">
+              <span>探究产生感应电流的条件</span>
+              <small>让导线动起来 · 看电流表</small>
+            </button>
             <button class="preset-option" type="button" data-preset="seriesLaws" data-subject="物理" data-level="junior" data-block="电学">
               <span>串联电路的电流与电压</span>
               <small>电流处处相等 · U = U₁ + U₂</small>
@@ -221,6 +237,10 @@
             <button class="preset-option" type="button" data-preset="thermometerReading" data-subject="物理" data-level="junior" data-block="热学">
               <span>用温度计测量温度</span>
               <small>放温度计 · 等稳定 · 自己读示数</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="waterBoiling" data-subject="物理" data-level="junior" data-block="热学">
+              <span>探究水沸腾前后温度变化</span>
+              <small>看气泡 · 记温度 · 画图像</small>
             </button>
             <button class="preset-option" type="button" data-preset="heatBalance" data-subject="物理" data-level="junior" data-block="热学">
               <span>比热容与热平衡计算</span>
@@ -249,6 +269,14 @@
             <button class="preset-option" type="button" data-preset="springScaleReading" data-subject="物理" data-level="junior" data-block="力学">
               <span>用弹簧测力计测量力</span>
               <small>认小格 · 调零 · 自己读拉力</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="twoForceBalance" data-subject="物理" data-level="junior" data-block="力学">
+              <span>探究二力平衡的条件</span>
+              <small>加钩码 · 扭转小车 · 放手看</small>
+            </button>
+            <button class="preset-option" type="button" data-preset="leverBalance" data-subject="物理" data-level="junior" data-block="力学">
+              <span>探究杠杆的平衡条件</span>
+              <small>调平 · 挂钩码 · 记几组数据</small>
             </button>
             <button class="preset-option" type="button" data-preset="cartSpeed" data-subject="物理" data-level="junior" data-block="力学">
               <span>测量小车的平均速度</span>
@@ -1256,7 +1284,7 @@
   <script src="biology-leaf-disks.js?v=20261117-manual-steps-1"></script>
   <script src="photosynthesis-learning.js?v=20261117-manual-steps-1"></script>
   <script src="biology-cell-3d.js?v=20261204-cell-highlight-1"></script>
-  <script src="experiment-icons.js?v=20261222-wiring-1"></script>
+  <script src="experiment-icons.js?v=20261222-explore-1"></script>
   <script src="joule-heating-core.js?v=20261216-joule-1"></script>
   <script src="joule-heating-questions.js?v=20261219-joule-winding-1"></script>
   <script src="joule-heating.js?v=20261220-joule-1"></script>
@@ -1264,15 +1292,20 @@
   <script src="physics-density.js?v=20261221-junior-lab-1"></script>
   <script src="physics-circuit-laws.js?v=20261222-conditions-1"></script>
   <script src="physics-reflection.js?v=20261221-junior-lab-1"></script>
-  <script src="reading-lab.js?v=20261222-wiring-1"></script>
-  <script src="physics-meters.js?v=20261222-reading-2"></script>
+  <script src="reading-lab.js?v=20261222-explore-1"></script>
+  <script src="explore-lab.js?v=20261222-explore-1"></script>
+  <script src="physics-meters.js?v=20261222-explore-1"></script>
   <script src="physics-measure-length-time.js?v=20261222-reading-2"></script>
   <script src="physics-measure-temperature.js?v=20261222-reading-2"></script>
   <script src="physics-measure-mass-force.js?v=20261222-reading-2"></script>
-  <script src="physics-wiring.js?v=20261222-wiring-1"></script>
+  <script src="physics-wiring.js?v=20261222-explore-1"></script>
+  <script src="physics-boiling.js?v=20261222-explore-1"></script>
+  <script src="physics-magnetism.js?v=20261222-explore-1"></script>
+  <script src="physics-balance-labs.js?v=20261222-explore-1"></script>
+  <script src="physics-resistance-labs.js?v=20261222-explore-1"></script>
   <script src="app-format.js?v=20261214-split-16"></script>
   <script src="app-question-checks.js?v=20261214-split-16"></script>
-  <script src="app-template-dispatch.js?v=20261214-split-16"></script>
+  <script src="app-template-dispatch.js?v=20261222-explore-1"></script>
   <script src="app-favorites.js?v=20261214-split-16"></script>
   <script src="app-exp-mechanics.js?v=20261214-split-16"></script>
   <script src="app-exp-electric.js?v=20261214-split-16"></script>
@@ -1282,14 +1315,14 @@
   <script src="app-scene.js?v=20261214-split-16"></script>
   <script src="app-playback.js?v=20261214-split-16"></script>
   <script src="app-generation.js?v=20261214-split-16"></script>
-  <script src="app-presets.js?v=20261214-split-16"></script>
+  <script src="app-presets.js?v=20261222-explore-1"></script>
   <script src="app-ai-context.js?v=20261214-split-16"></script>
   <script src="app-layout.js?v=20261214-split-16"></script>
   <script src="app-grade-level.js?v=20261214-split-16"></script>
   <script src="app.js?v=20261214-split-16"></script>
   <script src="short-share-config.js?v=20261128-render-share-1"></script>
   <script src="joule-heating-ui.js?v=20261216-joule-1"></script>
-  <script src="reading-lab-ui.js?v=20261222-wiring-1"></script>
+  <script src="reading-lab-ui.js?v=20261222-explore-1"></script>
   <script src="experiment-share.js?v=20261222-conditions-1"></script>
   <script src="vendor/katex/katex.min.js?v=0.19.0"></script>
   <script src="vendor/katex/mhchem.min.js?v=0.19.0"></script>

@@ -223,5 +223,5 @@
     });
   }
   kit.register(list);
-  window.MasterLabMeters = Object.freeze({ METERS, puzzle, wiring, mistake });
+  window.MasterLabMeters = Object.freeze({ METERS, puzzle, wiring, mistake, dial, SWEEP });
 })();

@@ -109,7 +109,7 @@ test('先检查、再闭合开关；看过每个开关的作用才能作答；�
   act('wire', '0'); assert.equal(s().wires.length, 7); act('wire', '0'); assert.equal(s().wires.length, 6);
   assert.equal(s().checked, false); assert.deepEqual({ ...s().closed }, {}); // 拆线后开关回到断开
   connect([['E.+', 'S.a']]); act('check'); for (const name of ['S1', 'S2', 'S']) act(name, 'closed'); act('S1', 'open'); act('S1', 'closed'); act('S2', 'open');
-  act('say-S', 'L1'); act('say-S1', 'L1'); act('answer'); assert.match(s().feedback.text, /每个开关都要选/); assert.equal(s().tries, 0);
+  act('say-S', 'L1'); act('say-S1', 'L1'); act('answer'); assert.match(s().feedback.text, /每一项都要选/); assert.equal(s().tries, 0);
   act('say-S2', 'L2'); act('answer'); assert.match(s().feedback.text, /S 不对/); assert.equal(s().tries, 1);
   assert.match(t.model(1, 1).contextParameters, /不要直接告诉他/); assert.doesNotMatch(t.model(1, 1).conclusion, /只控制/);
   act('say-S', '两盏灯'); act('answer'); assert.equal(s().solved, true);
