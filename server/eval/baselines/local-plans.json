@@ -1037,7 +1037,7 @@
    "kind": "extra",
    "templateId": "buoyancy",
    "message": "",
-   "planHash": "d20bfa3a298f574c",
+   "planHash": "51205167928d1b6a",
    "render": {
     "subject": "物理",
     "template": "buoyancy",
@@ -2733,7 +2733,7 @@
    "kind": "extra",
    "templateId": "buoyancy",
    "message": "",
-   "planHash": "4885dd773b85a20f",
+   "planHash": "1d383e246597a331",
    "render": {
     "subject": "物理",
     "template": "buoyancy",

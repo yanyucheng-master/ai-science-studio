@@ -118,6 +118,20 @@ test('consistency rules: generated questions must parse back; model fields are r
   assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: nanText }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('C2'));
 });
 
+test('dropdown parameters: options match the slider ticks and stay on them when a question is precise (C4)', () => {
+  const select = options => exampleTemplate.replace('min: 10, max: 1000, step: 10, value: 100 }',
+    `min: 100, max: 200, step: 100, value: 100, control: "select", options: [${options.map(value => `{ value: ${value}, label: "${value} cm²" }`).join(', ')}] }`);
+  assert.notEqual(select([100, 200]), exampleTemplate);
+  const errors = template => rulesOf(checkTemplates({ root: makeRoot({ template }), focus: focus('solidPressure') }), 'solidPressure').errors;
+  assert.ok(!errors(select([100, 200])).includes('C4'));
+  assert.ok(errors(select([100])).includes('C4'));
+  assert.ok(errors(select([100, 150, 200])).includes('C4'));
+  // 2026-12-22：preciseParams 曾把“g 的取值”的刻度从 0.2 细分成 0.1，会停在 9.9 上
+  const { registry } = loadTemplateRegistry();
+  assert.equal(registry.gravityMass.content(0.25, 9.8, {}).params[1].step, 0.2);
+  assert.equal(registry.gravityMass.content(0.25, 9.8, {}).params[0].step, 0.01);
+});
+
 test('routing rules: keywords must reach the template; templates must not take each other’s questions (K1, X1, B3)', () => {
   const narrow = exampleTemplate.replace('keywords: /压强|受力面积/', 'keywords: /固体压强/');
   assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: narrow }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('K1'));
@@ -139,6 +153,48 @@ test('menu and eval bank rules (M1, B1, B2, B4)', () => {
   assert.ok(rulesOf(checkTemplates({ root: makeRoot({ bank: unparseable }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('B1'));
   const accepted = exampleBank.map((item, index) => index === 2 ? { ...item, q: '一个物体静止在桌面上，对桌面的压力为 40N，受力面积为 400cm²，求物体对桌面的压强。' } : item);
   assert.ok(rulesOf(checkTemplates({ root: makeRoot({ bank: accepted }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('B2'));
+});
+
+test('a regenerated question keeps the conditions of the original one (B6)', () => {
+  // 示例模板没有固定条件；加一个“地面 / 桌面”的条件，但重新出题时漏掉它
+  const surface = exampleTemplate
+    .replace('return { ok: true, p1: forces[0].value, p2: areas[0].value * 1e4 };',
+      "return { ok: true, p1: forces[0].value, p2: areas[0].value * 1e4, fixed: { ground: /地面/.test(source) } };");
+  assert.notEqual(surface, exampleTemplate);
+  assert.ok(rulesOf(checkTemplates({ root: makeRoot({ template: surface }), focus: focus('solidPressure') }), 'solidPressure').errors.includes('B6'));
+});
+
+test('sliders keep the numbers and wording of named objects consistent (2026-12-22)', () => {
+  const { registry } = loadTemplateRegistry();
+  const again = (id, q, p1, p2) => {
+    const template = registry[id];
+    const parsed = template.parseQuestion(q, { gradeLevel: 'junior' });
+    assert.equal(parsed.ok, true, parsed.message);
+    const question = template.question(p1, p2, template.fixedWithDefaults(parsed.fixed));
+    const reparsed = template.parseQuestion(question, { gradeLevel: 'junior' });
+    assert.equal(reparsed.ok, true, `${question}：${reparsed.message}`);
+    return { template, question, fixed: template.fixedWithDefaults(parsed.fixed), refixed: template.fixedWithDefaults(reparsed.fixed) };
+  };
+  // 铁块的物重随体积变：800cm³ 时 7900×10×800×10⁻⁶ = 63.2N（原来停在原题的 39.5N）
+  const iron = again('buoyancy', '体积为 500cm³ 的铁块浸没在酒精中，g 取 10N/kg，求铁块受到的浮力。（ρ酒精=0.8×10³kg/m³）', 800, 800);
+  assert.match(iron.question, /800cm³ 的铁块浸没/);
+  assert.deepEqual({ ...iron.refixed }, { ...iron.fixed });
+  const buoyancy = iron.template.model(800, 800, iron.fixed);
+  assert.ok(Math.abs(buoyancy.objectWeight - 63.2) < 1e-9);
+  assert.match(buoyancy.conclusion, /铁块重 G = ρ铁gV = 63\.2N.*示数 F示 = 56\.8N/);
+  // 铭牌只在额定电压下等于当前读数
+  const lamp = again('lampPower', '标有“2.5V 0.3A”字样的小灯泡正常发光时，它的电功率是多少？', 3.5, 0.35);
+  assert.doesNotMatch(lamp.template.given(3.5, 0.35, lamp.fixed), /铭牌/);
+  assert.match(lamp.template.given(2.5, 0.35, lamp.fixed), /铭牌：额定电压 2\.5V、额定电流 0\.35A/);
+  assert.match(again('lampPower', '标有“2.5V 0.3A”字样的小灯泡正常发光时，它的电功率是多少？', 2.5, 0.35).question, /标有“2\.5V 0\.35A”/);
+  assert.doesNotMatch(again('lampPower', '小灯泡两端电压为 3V，通过的电流为 0.32A，求小灯泡的实际功率。', 3.5, 0.35).question, /额定/);
+  const pulley = again('efficiency', '用滑轮组把重 500N 的物体提升 2m，拉力为 200N，绳子自由端移动 6m，求机械效率。', 510, 201);
+  assert.deepEqual({ ...pulley.refixed }, { ...pulley.fixed });
+  for (const id of ['seriesLaws', 'parallelLaws']) {
+    const word = id === 'seriesLaws' ? '串联' : '并联';
+    const law = again(id, `探究${word}电路中${id === 'seriesLaws' ? '各处电流' : '干路电流与各支路电流'}的关系。`, 11, 6);
+    assert.equal(law.refixed.focus, 'current');
+  }
 });
 
 test('the example candidate file in the guide passes the static candidate checks', async () => {

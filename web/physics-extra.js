@@ -374,7 +374,8 @@
     const [capMin, capMax] = template.strict.caps[index];
     const min = value < param.min ? Math.max(capMin, niceBound(value, false)) : param.min;
     const max = value > param.max ? Math.min(capMax, niceBound(value * 1.25, true)) : param.max;
-    const step = template.strict.preciseParams
+    // 下拉参数只有选项里的那几个值，刻度不随题目精度细分
+    const step = template.strict.preciseParams && param.control !== "select"
       ? Math.min(param.step, 10 ** -Math.max(exactPlaces(value) ?? 4, exactPlaces(min) ?? 4)) : param.step;
     return { ...param, min, max, step, value };
   };
@@ -574,9 +575,13 @@
 
   function buoyancyDiagram(volumeMl, density, force, weight, reading, weightSource = "assumed") {
     const surface = 250;
-    const blockH = 80;
-    const immersed = blockH * clamp(volumeMl / 800, 0, 1);
-    const blockTop = surface + immersed - blockH;
+    // 点名的金属块是浸没的（V物 = V排）：按体积改变大小，整块画在水面以下；其他物体大小不变，按排液体积改变浸入深度
+    const submerged = weightSource === "material";
+    const size = submerged ? Math.cbrt(clamp(volumeMl / 800, 0.02, 1)) : 1;
+    const blockH = n2(80 * size);
+    const blockW = n2(90 * size);
+    const blockX = n2(330 - blockW / 2);
+    const blockTop = submerged ? surface + 16 : surface + blockH * clamp(volumeMl / 800, 0, 1) - blockH;
     const scaleTop = 42;
     // 测力计量程随物重放大（15、30、45……N），指针不会跑出刻度
     const dialMax = [15, 30, 45, 60, 75, 90, 150].find(max => max >= weight - 1e-9) ?? 150;
@@ -608,8 +613,8 @@
       <text class="dg-label" x="262" y="${scaleTop + 48}" text-anchor="end">弹簧测力计</text>
       <text class="dg-value-text" x="262" y="${scaleTop + 80}" text-anchor="end">F示 ${eq(reading)} ${fmt(reading, 2)} N</text>
       <path class="dg-liquid" style="fill:${liquid}" d="M254 ${surface}H406V366H254Z"/>
-      <rect class="dg-object-block" x="285" y="${n2(blockTop)}" width="90" height="${blockH}" rx="4"/>
-      <path class="dg-liquid-front" style="fill:${liquid}" d="M285 ${surface}H375V${n2(Math.max(surface, blockTop + blockH))}H285Z"/>
+      <rect class="dg-object-block" x="${blockX}" y="${n2(blockTop)}" width="${blockW}" height="${blockH}" rx="4"/>
+      <path class="dg-liquid-front" style="fill:${liquid}" d="M${blockX} ${n2(Math.max(surface, blockTop))}h${blockW}V${n2(Math.max(surface, blockTop + blockH))}h${-blockW}Z"/>
       <path class="dg-glass" d="M250 150V370H410V${surface - 4}L470 ${surface + 26}"/>
       <path class="dg-glass" d="M410 ${surface + 8}L466 ${surface + 36}"/>
       <path class="dg-drip" d="M468 ${surface + 32}Q478 ${surface + 52} 486 ${surface + 60}"/>
@@ -1479,25 +1484,28 @@
             return miss("当前浮力模板只能把写明的物重作为 G；弹簧测力计示数或拉力需要按称重法另行分析。");
           }
           const fixed = { g: gravity.value, weightSource: forces.length ? "given" : "assumed" };
-          // 题目点名的金属块（浸没时 V物 = V排）按教材密度表算出物重，演示与题中物体一致
+          // 题目点名的金属块（浸没时 V物 = V排）按教材密度表算出物重，演示与题中物体一致；
+          // 物重在 model 里按当前体积算，拖动体积后才不会停在原题的物重上
           const metal = source.match(/(铝|铁|钢|铜|铅)(?:块|球|柱|锭|片|圆柱体|立方体|制|质)/);
           if (metal && fixed.weightSource === "assumed") {
             if (/空心/.test(source)) return miss("空心物体的重力无法由体积求出。");
             if (!/浸没|全部浸入|完全浸入/.test(source)) return miss("金属块没有完全浸没时，物体体积与排开液体的体积不同，模板无法求出物重。");
             const rho = { 铝: 2700, 铁: 7900, 钢: 7900, 铜: 8900, 铅: 11300 }[metal[1]];
-            Object.assign(fixed, { weightSource: "material", material: metal[1], materialDensity: rho, weight: rho * gravity.value * volumes[0].value * 1e-6 });
+            Object.assign(fixed, { weightSource: "material", material: metal[1], materialDensity: rho });
           }
           return { ok: true, p1: volumes[0].value, p2: density, fixed };
         },
-        used: (volumeMl, density, fixed) => [{ cls: "volume", value: volumeMl }, { cls: "density", value: density }, { cls: "g", value: fixed.g }, { cls: "force", value: fixed.weight }],
+        used: (volumeMl, density, fixed) => [{ cls: "volume", value: volumeMl }, { cls: "density", value: density }, { cls: "g", value: fixed.g }, fixed.weightSource === "given" && { cls: "force", value: fixed.weight }],
         asks: { supported: /浮力|F浮|阿基米德|排开(?:的)?(?:液体|水)?(?:的)?(?:重力|重)|G排/, unsupported: /密度|质量|示数|拉力|物重|体积/ }
       },
       failMessage: "当前浮力模板需要识别排液体积和液体密度，例如：排开300mL，液体密度1000kg/m³。",
-      question: (p1, p2, fixed = {}) => `一个物体浸入液体后排开 ${fmtInput(p1)}mL 液体，液体密度为 ${fmtInput(p2)}kg/m³${gravityClause(fixed)}。请计算浮力并验证阿基米德原理。`,
+      question: (p1, p2, fixed = {}) => fixed.weightSource === "material"
+        ? `体积为 ${fmtInput(p1)}cm³ 的${fixed.material}块浸没在液体中，液体密度为 ${fmtInput(p2)}kg/m³${gravityClause(fixed)}。求${fixed.material}块受到的浮力。`
+        : `一个${fixed.weightSource === "given" ? `重 ${fmtInput(fixed.weight)}N 的` : ""}物体浸入液体后排开 ${fmtInput(p1)}mL 液体，液体密度为 ${fmtInput(p2)}kg/m³${gravityClause(fixed)}。请计算浮力并验证阿基米德原理。`,
       model: (volumeMl, density, fixed = {}) => {
         const g = fixed.g ?? G;
         const force = density * g * volumeMl * 1e-6;
-        const objectWeight = fixed.weight ?? 12;
+        const objectWeight = fixed.weightSource === "material" ? fixed.materialDensity * g * volumeMl * 1e-6 : fixed.weight ?? 12;
         const apparent = objectWeight - force;
         return {
           visual: "visual-buoyancy",
@@ -1638,6 +1646,7 @@
       strict: {
         intent: { require: [/灯泡|小灯/], forbid: [/两(?:个|只|盏)|并联|电能|消耗|时间|分钟|小时|秒|电热|焦耳|千瓦时|kW/] },
         fixedDefaults: { rated: 2.5, ratedStated: true },
+        labelOnly: ["nameplate"],
         values(source, tokens) {
           const volts = tokensOf(tokens, "voltage");
           const amps = tokensOf(tokens, "current");
@@ -1668,7 +1677,10 @@
         asks: { supported: /功率|亮度|亮暗|明暗|发光|亮/, unsupported: /电阻|电能|电流(?:是|为)?多|电压(?:是|为)?多/ }
       },
       failMessage: "当前小灯泡功率模板需要识别电压和电流，例如：电压2.5V，电流0.3A。",
-      question: (p1, p2) => `测量额定电压为 2.5V 的小灯泡电功率时，电压表示数为 ${fmtInput(p1)}V，电流表示数为 ${fmtInput(p2)}A。求小灯泡实际功率，并判断亮度变化。`,
+      question: (p1, p2, fixed = {}) => fixed.ratedStated === false
+        ? `小灯泡两端电压为 ${fmtInput(p1)}V，通过的电流为 ${fmtInput(p2)}A，求小灯泡的实际功率。`
+        : fixed.nameplate && Math.abs(p1 - 2.5) <= 1e-9 ? `标有“2.5V ${fmtInput(p2)}A”字样的小灯泡正常发光时，它的电功率是多少？`
+        : `测量额定电压为 2.5V 的小灯泡电功率时，电压表示数为 ${fmtInput(p1)}V，电流表示数为 ${fmtInput(p2)}A。求小灯泡实际功率，并判断亮度变化。`,
       model: (u, i, fixed = {}) => {
         const power = u * i;
         const ratedVoltage = fixed.rated ?? 2.5;
@@ -2111,7 +2123,9 @@
         asks: { supported: /机械效率|效率|η/, unsupported: /有用功|总功|额外功|功率|动滑轮|拉力(?:是|为)?多|速度|时间|物重(?:是|为)?多/ }
       },
       failMessage: "当前机械效率模板需要识别物重和绳端拉力，例如：物重30N，拉力12N。",
-      question: (p1, p2) => `用三段绳承担重物的滑轮组提升物体，物重 ${fmtInput(p1)}N，绳端拉力 ${fmtInput(p2)}N。求机械效率。`,
+      question: (p1, p2, fixed = {}) => Number.isFinite(fixed.h) && Number.isFinite(fixed.s)
+        ? `用滑轮组把重 ${fmtInput(p1)}N 的物体提升 ${fmtInput(fixed.h)}m，绳端拉力为 ${fmtInput(p2)}N，绳子自由端移动 ${fmtInput(fixed.s)}m。求机械效率。`
+        : `用三段绳承担重物的滑轮组提升物体，物重 ${fmtInput(p1)}N，绳端拉力 ${fmtInput(p2)}N。求机械效率。`,
       model: (load, force) => {
         const n = 3;
         const rawEta = load / (n * force);
@@ -2193,7 +2207,8 @@
   const gText = fixed => `g 取 ${fmtInput(fixed.g ?? G)}N/kg`;
   templates.lever.given = (p1, p2) => `左侧 F₁ = ${fmtInput(p1)}N，l₁ = ${fmtInput(p2)}cm；右侧 F₂ = 6N，l₂ = 20cm`;
   templates.buoyancy.given = (v, rho, fixed) => `V排 = ${fmtInput(v)}cm³，ρ液 = ${fmtInput(rho)}kg/m³，${gText(fixed)}${fixed.weightSource === "material" ? `；${fixed.material}块浸没（查表 ρ${fixed.material} = ${sci(fixed.materialDensity)}kg/m³）` : fixed.weightSource === "given" ? `；物重 G = ${fmtInput(fixed.weight)}N` : ""}`;
-  templates.lampPower.given = (u, i, fixed) => fixed.nameplate
+  // 铭牌上写的是额定值，只有灯泡在额定电压下工作时才等于当前读数
+  templates.lampPower.given = (u, i, fixed) => fixed.nameplate && Math.abs(u - (fixed.rated ?? 2.5)) <= 1e-9
     ? `铭牌：额定电压 ${fmtInput(u)}V、额定电流 ${fmtInput(i)}A；正常发光时 U = ${fmtInput(u)}V，I = ${fmtInput(i)}A`
     : `U = ${fmtInput(u)}V，I = ${fmtInput(i)}A${fixed.ratedStated === false ? "（未给出额定电压）" : `，额定电压 ${fmtInput(fixed.rated ?? 2.5)}V`}`;
   templates.seriesCircuit.given = (u, r2, fixed) => `电源电压 U = ${fmtInput(u)}V，R₁ = ${fmtInput(fixed.r1 ?? 4)}Ω，R₂ = ${fmtInput(r2)}Ω`;

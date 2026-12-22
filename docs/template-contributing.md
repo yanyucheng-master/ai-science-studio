@@ -159,9 +159,9 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 | `strict.values(source, tokens, context)` | 是 | 从题目取两个参数：成功返回 `{ ok: true, p1, p2, fixed? }`，否则 `miss("缺什么")`（S4）。 |
 | `strict.used(p1, p2, fixed)` | 是 | 列出本模板用掉的题目数值 `[{ cls, value }…]`，单位与 tokens 相同；题中有没用掉的量，模板就不接（S4）。 |
 | `strict.asks` | 是 | `{ supported: 正则, unsupported: 正则 }` 或函数：能回答 / 不能回答的问法（S4）。 |
-| `strict` 其他 | 否 | `fixedDefaults`（固定条件默认值）、`checkFixed`（固定条件不符时的提示）、`caps`（题中数值允许超出滑块范围的上限）、`sameConditions`、`preciseParams`、`rangeFor`、`originalText`、`ignore`：用法看现有模板。 |
+| `strict` 其他 | 否 | `fixedDefaults`（固定条件默认值）、`labelOnly`（只影响文字、分享时不核对的固定条件名）、`checkFixed`（固定条件不符时的提示）、`caps`（题中数值允许超出滑块范围的上限）、`sameConditions`、`preciseParams`、`rangeFor`、`originalText`、`ignore`：用法看现有模板。 |
 | `failMessage` | 建议 | 条件不全时的提示，说清缺什么并给一个能接的问法（S6）。 |
-| `question(p1, p2, fixed)` | 是 | 按参数出题。生成的题必须能被本模板解析回同样的数值（C1）。 |
+| `question(p1, p2, fixed)` | 是 | 按参数出题。生成的题必须能被本模板解析回同样的数值（C1）。学生拖动滑块后，页面用原题的 `fixed` 重新出题，所以 `fixed` 里的条件和所问内容都要写进题目（B6）；由参数算出来的量（如金属块的物重）在 `model` 里算，不要存进 `fixed`。 |
 | `model(p1, p2, fixed)` | 是 | 计算，返回 `metrics`（两个参数 + 主要结果）、`metricUnit`、`facts`（第一项是主要结果）、`formula`、`formulaDetail`、`conclusion`、`readout`、`badge`（C2）。 |
 | `recognition(model)` | 是 | 识别提示一行字（C2）。 |
 | `visual(model)`、`copy`、`given`、`parameter`、`graph` 等 | 否 | 示意图、文案替换等，用法看现有模板（如 `physics-extra.js` 的 `lever`、`math-extra.js`）。 |
@@ -207,6 +207,7 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 | C1 | 默认值、最小值、最大值、示例处出的题能解析回同样的数值；用解析出的固定条件重新出题，结果仍不变（分享链接和拖动滑块都这样出题） |
 | C2 | 上述各点 `model()` 字段齐全，`recognition()` 正常，文字里没有 NaN、undefined、Infinity |
 | C3 | 实验卡内容的学科、学段正确，文字里没有 NaN、undefined、Infinity |
+| C4 | 下拉参数（`control: "select"`）的选项与 `min`、`max`、`step` 的刻度一一对应，每个选项出的题都能解析回来 |
 | X1 | 本模板的示例题不会被别的模板接住，别的模板的示例题本模板也不接 |
 | M1 | 预设菜单有且只有一个同编号按钮，学科、学段、板块一致 |
 | B1 | 评测集里标给本模板的“走本地”题本模板都接得住 |
@@ -214,6 +215,7 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 | B3 | 本模板不接评测集里标给别的模板、专用实验或标为交给 AI 的题。若本来就想接（新模板覆盖了原来交给 AI 的题），在同一个 PR 里把这些题改成 `local` 并逐题说明 |
 | B4 | 评测集里至少 2 道走本地、2 道边界题 |
 | B5 | 评测集的 `expect`、`kind`、`templateId`、`target` 都合法 |
+| B6 | 评测集里走本地的每道题，用解析出的固定条件重新出题（`question(p1, p2, fixed)`），解析结果不变。学生拖动滑块后页面就是这样出题的；所问内容或固定条件丢了，题目会和实验对不上，也不能分享 |
 | R1–R3 | （`--browser`）真实页面里：示例题在每个学段都由本模板接住；评测集走本地的题由本模板接住；边界题交给 AI |
 | W1 | 有同名图标（可选） |
 

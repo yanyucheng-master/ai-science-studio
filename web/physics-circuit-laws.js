@@ -54,7 +54,9 @@
     { label: "灯泡 L₁ 电阻", desc: "换用不同规格的小灯泡", unit: "Ω", min: 2, max: 20, step: 1, value: 10 },
     { label: "灯泡 L₂ 电阻", desc: "换用不同规格的小灯泡", unit: "Ω", min: 2, max: 20, step: 1, value: 5 }
   ];
-  const lawQuestion = word => (r1, r2, fixed = {}) => `探究${word}电路中电流、电压的规律：把 ${fmtInput(r1)}Ω 的小灯泡 L1 和 ${fmtInput(r2)}Ω 的小灯泡 L2 ${word}接在 ${fmtInput(fixed.u ?? 3)}V 电源上，比较${FOCUS[fixed.focus || "both"]}。`;
+  // 题目开头要跟着所问内容变：写死“电流、电压”会让只问电流的题在拖动滑块后变成两个都问，分享链接就恢复不了
+  const TOPIC = { current: "电流", voltage: "电压", both: "电流、电压" };
+  const lawQuestion = word => (r1, r2, fixed = {}) => `探究${word}电路中${TOPIC[fixed.focus || "both"]}的规律：把 ${fmtInput(r1)}Ω 的小灯泡 L1 和 ${fmtInput(r2)}Ω 的小灯泡 L2 ${word}接在 ${fmtInput(fixed.u ?? 3)}V 电源上，比较${FOCUS[fixed.focus || "both"]}。`;
   const lawGiven = word => (r1, r2, fixed = {}) => `小灯泡 L₁ ${fmtInput(r1)}Ω、L₂ ${fmtInput(r2)}Ω ${word}，电源电压 U = ${fmtInput(fixed.u ?? 3)}V（灯泡按定值电阻模拟）`;
   const amp = value => `${mark(value)}${fmt(value, 3)} A`;
   const volt = value => `${mark(value)}${fmt(value, 2)} V`;

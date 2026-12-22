@@ -161,6 +161,10 @@ export function checkTemplates({ root = repoRoot, focus = null } = {}) {
     (t.examples || []).forEach((example, index) => {
       if (index > 0) points.push([`示例 ${index + 1}`, example.p1, example.p2, true]);
     });
+    t.params.forEach((param, index) => {
+      if (param.control !== 'select') return;
+      for (const option of param.options || []) points.push([`选项“${option.label}”`, index ? a.value : option.value, index ? option.value : b.value, true]);
+    });
     for (const [name, p1, p2, mustGenerate] of points) {
       // 第一轮：按模板自己的默认讲法出题（与登记时生成示例题相同，不传固定条件），再解析回来
       let question;
@@ -212,6 +216,16 @@ export function checkTemplates({ root = repoRoot, focus = null } = {}) {
         const text = typeof content[key] === 'string' ? content[key] : JSON.stringify(content[key]) || '';
         if (BAD_TEXT.test(text)) { error(id, 'C3', `${name}（${p1}, ${p2}）实验卡 ${key} 里出现“${text.match(BAD_TEXT)[0]}”。`); break; }
       }
+      // 下拉参数：底层滑块的每一格都要正好是一个选项，否则会停在选项之外的数值上，分享链接也恢复不了
+      (content.params || []).forEach((param, index) => {
+        if (param?.control !== 'select') return;
+        const values = (param.options || []).map(option => option.value);
+        const count = Math.round((param.max - param.min) / param.step);
+        const ticks = count >= 0 && count <= 200 ? Array.from({ length: count + 1 }, (_, tick) => param.min + tick * param.step) : [];
+        if (ticks.length !== values.length || !ticks.every(tick => values.some(value => near(value, tick)))) {
+          error(id, 'C4', `${name}（${p1}, ${p2}）第 ${index + 1} 个参数“${param.label}”是下拉选项，选项（${values.join('、')}）要和 ${param.min}–${param.max}、步长 ${param.step} 的刻度一一对应。`);
+        }
+      });
     }
   }
 
@@ -289,11 +303,26 @@ export function checkTemplates({ root = repoRoot, focus = null } = {}) {
   for (const t of templates) {
     if (!inFocus(t)) continue;
     const levelsFor = item => item.level ? [item.level] : templateLevels(t);
+    // 双学段模板的“学段锁定”由分享链接单独保存，不靠题目文字恢复
+    const shared = fixed => t.level === 'both' ? { ...fixed, levelLocked: undefined } : fixed;
     for (const item of localOf.get(t.id)) {
       if (!accepts(t, item.q, levelsFor(item))) {
         let message = '';
         try { message = t.parseQuestion(item.q, { gradeLevel: levelsFor(item)[0] }).message; } catch (problem) { message = problem.message; }
         error(t.id, 'B1', `评测集标给本模板的“${short(item.q)}”本模板接不住：${message}`);
+        continue;
+      }
+      // 学生拖动滑块后，页面用解析出的固定条件重新出题；所问内容、固定条件丢了，分享链接就恢复不了
+      for (const level of levelsFor(item)) {
+        const parsed = safeParse(t, item.q, level);
+        if (!parsed.ok) continue;
+        let again;
+        try { again = t.question(parsed.p1, parsed.p2, parsed.fixed); } catch (problem) { error(t.id, 'B6', `“${short(item.q)}”重新出题时出错：${problem.message}`); continue; }
+        const reparsed = safeParse(t, again, level);
+        if (!reparsed.ok) error(t.id, 'B6', `“${short(item.q)}”重新出的题解析失败：“${short(again)}” → ${reparsed.message}`);
+        else if (!near(reparsed.p1, parsed.p1) || !near(reparsed.p2, parsed.p2) || !sameFixed(shared(reparsed.fixed), shared(parsed.fixed))) {
+          error(t.id, 'B6', `“${short(item.q)}”重新出题后条件变了：（${reparsed.p1}, ${reparsed.p2}）${JSON.stringify(reparsed.fixed)}，原为（${parsed.p1}, ${parsed.p2}）${JSON.stringify(parsed.fixed)}`);
+        }
       }
     }
     for (const item of boundaryOf.get(t.id)) {

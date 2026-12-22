@@ -278,6 +278,11 @@
           delete original[key];
         }
       }
+      // 只影响文字的标记（如小灯泡的“铭牌”），离开原题条件后不再出现在题目里
+      for (const key of generic.strict?.labelOnly || []) {
+        delete current[key];
+        delete original[key];
+      }
       matches = same(current, original);
     }
     else if (template === "brake") matches = (state.brakeMode !== "friction" || same(state.brakeGravity, parse.gravity || 9.8))
