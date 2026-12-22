@@ -43,20 +43,30 @@
     };
     requestAnimationFrame(step);
   }
-  function nextQuestion() {
-    const range = elements.ranges[0];
-    const next = Number(range.value) >= Reading.COUNT ? 1 : Number(range.value) + 1;
-    range.value = String(next);
-    range.dispatchEvent(new Event("input", { bubbles: true }));
-    range.dispatchEvent(new Event("change", { bubbles: true }));
+  function nextQuestion(lab) {
+    const targets = lab.next?.(state.p1, state.p2) || [state.p1 >= Reading.COUNT ? 1 : state.p1 + 1];
+    targets.forEach((value, index) => {
+      const range = elements.ranges[index];
+      if (Number(range.value) === value) return;
+      range.value = String(value);
+      range.dispatchEvent(new Event("input", { bubbles: true }));
+      range.dispatchEvent(new Event("change", { bubbles: true }));
+    });
   }
 
   document.addEventListener("click", event => {
     const button = event.target.closest?.("[data-reading-action]");
     const lab = button && isHere(button) && !button.disabled ? active() : null;
     if (!lab) return;
-    if (button.dataset.readingAction === "next") nextQuestion();
+    if (button.dataset.readingAction === "next") nextQuestion(lab);
     else run(lab, button.dataset.readingAction, button.dataset.value ?? "");
+  });
+  // 图里的接线柱和导线是 SVG 图形，不会自己响应键盘
+  document.addEventListener("keydown", event => {
+    const target = event.key === "Enter" || event.key === " " ? event.target.closest?.('g[role="button"][data-reading-action]') : null;
+    if (!target || !isHere(target)) return;
+    event.preventDefault();
+    target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
   document.addEventListener("submit", event => {
     if (!event.target.matches?.("[data-reading-form]")) return;

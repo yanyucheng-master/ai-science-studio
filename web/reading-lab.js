@@ -115,15 +115,15 @@
   // 一行选项：左边说明，右边几个按钮；current 是已选的值
   const row = (action, label, options, current, disabled = false) => `<div class="rl-row"><span>${label}</span><div class="rl-choices" role="group" aria-label="${escapeHtml(label)}">${options.map(([value, text]) => choice(action, value, text, current === value, disabled)).join("")}</div></div>`;
   const slider = (action, label, { min, max, step = 1, value, disabled = false }) => `<label class="rl-slide"><span>${label}</span><input type="range" data-reading-range="${action}" min="${min}" max="${max}" step="${step}" value="${value}"${disabled ? " disabled" : ""}></label>`;
-  function feedback(record, { solution, hint }) {
+  function feedback(record, { solution, hint, praise = "读对了。" }) {
     const result = record.feedback;
     if (!result) return "";
-    if (result.kind === "ok") return `<p class="rl-note" data-tone="good"><strong>读对了。</strong>${solution}</p>`;
+    if (result.kind === "ok") return `<p class="rl-note" data-tone="good"><strong>${praise}</strong>${solution}</p>`;
     if (result.kind === "revealed") return `<p class="rl-note" data-tone="info"><strong>解析：</strong>${solution}</p>`;
     if (result.kind === "ask") return `<p class="rl-note" data-tone="info">${result.text}</p>`;
     return `<p class="rl-note" data-tone="bad"><strong>再看一看。</strong>${result.text}${record.tries >= 2 && hint ? `<br>${hint}` : ""}</p>${record.tries >= 2 ? button("reveal", "看解析") : ""}`;
   }
-  const footer = (record, about = "示数由题号决定，同一题号示数相同") => `${button("next", "换一题", { primary: record.solved })}${record.solved ? button("redo", "重做本题") : ""}<span class="rl-tally">${tally.solved ? `已读对 ${tally.solved} 题，一次读对 ${tally.first} 题` : about}</span>`;
+  const footer = (record, about = "示数由题号决定，同一题号示数相同", done = "读对") => `${button("next", "换一题", { primary: record.solved })}${record.solved ? button("redo", "重做本题") : ""}<span class="rl-tally">${tally.solved ? `已${done} ${tally.solved} 题，一次${done} ${tally.first} 题` : about}</span>`;
 
   // 用新的 HTML 更新已有画面；仪器没换时保留外框。返回 true 表示已处理，主程序不再整块重写
   function patch(container, html) {

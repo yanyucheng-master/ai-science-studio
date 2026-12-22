@@ -1,4 +1,4 @@
-/* 仪器读数练习（2026-12-22）：左边仪器（电表另有电路），右边操作与填写；手机上依次排成一列 */
+/* 仪器读数练习和连接电路（2026-12-22）：左边仪器（电表另有电路），右边操作与填写；手机上依次排成一列 */
 .scene.subject-generic-physics:has(.reading-lab) { height: auto; min-height: 0; background: var(--surface); box-shadow: none; }
 .scene.subject-generic-physics:has(.reading-lab)::before { content: none; }
 .experiment-card:is(:fullscreen, .immersive-mode) .scene.subject-generic-physics:has(.reading-lab) { flex: 0 0 auto; }
@@ -140,6 +140,43 @@ text.rl-lead-out { fill: #2b3444; }
 .rl-bag-line { fill: none; stroke: #dce8fb; stroke-width: 2; }
 .rl-table { fill: none; stroke: #8a6d47; stroke-width: 5; }
 .rl-arrow { fill: none; stroke: #17365f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 连接电路 */
+.rl-cell { fill: #f6d77a; stroke: #a9761a; stroke-width: 1.6; }
+.rl-cell-tip { fill: #8d99ab; }
+.rl-cell-text { font-size: 24px; font-weight: 700; fill: #4a3408; }
+.rl-stand { fill: #e6edf6; stroke: #7189a9; stroke-width: 1.6; }
+.rl-lamp-stem { fill: #a8b5c7; stroke: #7189a9; stroke-width: 1.2; }
+.rl-lug { fill: none; stroke: #8d99ab; stroke-width: 6; }
+.rl-part-name { font-size: 18px; font-weight: 700; fill: var(--ink); }
+.rl-bulb-glow { fill: rgba(255, 196, 48, .55); transition: opacity .25s; }
+.rl-bulb-glass { fill: #f7fafe; stroke: #7189a9; stroke-width: 1.8; }
+.rl-bulb-glass.is-lit { fill: #ffe28a; stroke: #d79a12; }
+.rl-bulb-wire { fill: none; stroke: #6b7a90; stroke-width: 1.6; stroke-linejoin: round; }
+.rl-clip { fill: #b06a00; }
+.rl-pin { fill: #17365f; }
+.rl-lever { fill: none; stroke: #b06a00; stroke-width: 6; stroke-linecap: round; }
+.rl-knob { fill: #17365f; }
+.rl-lever-group { transform-box: view-box; transform-origin: -28px -12px; transition: transform .25s ease-out; }
+.rl-hit { fill: transparent; stroke: transparent; }
+path.rl-hit { fill: none; stroke-width: 18; }
+.rl-lead-wire, .rl-tap { cursor: pointer; outline: none; touch-action: manipulation; }
+.rl-halo { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+.rl-strand { fill: none; stroke-width: 4; stroke-linecap: round; }
+.rl-lead-wire.is-picked .rl-strand { stroke-width: 7; stroke-dasharray: 10 8; }
+.rl-lead-wire:focus-visible .rl-halo { stroke: #9cc0ff; stroke-width: 12; }
+.rl-flow { fill: #17365f; stroke: #fff; stroke-width: 1.5; }
+.rl-ring { fill: none; stroke: transparent; stroke-width: 3; }
+.rl-post-dot { fill: #fff; stroke: #17365f; stroke-width: 3; }
+.rl-tap.is-used .rl-post-dot { fill: #17365f; }
+.rl-tap:hover .rl-ring { stroke: #b8cdf2; }
+.rl-tap.is-picked .rl-ring, .rl-tap:focus-visible .rl-ring { stroke: var(--blue); }
+.rl-tap.is-picked .rl-post-dot { fill: var(--blue); stroke: var(--blue); }
+.rl-tap.is-marked .rl-ring { stroke: #d9412f; }
+.rl-panel .rl-circuit { max-width: 330px; margin: 0 auto; }
+.rl-tip { margin-top: 4px; }
+.rl-state { margin: 8px 0 0; color: var(--ink); font-weight: 600; }
+.rl-submit { margin-top: 10px; }
 
 .rl-wrap { flex-wrap: wrap; }
 .rl-wrap button { flex: 1 1 calc(50% - 4px); }

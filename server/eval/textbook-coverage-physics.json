@@ -343,7 +343,7 @@
   {"id": "9-44", "column": "想想做做", "name": "让小灯泡、小电动机、蜂鸣器工作起来", "type": "steps", "state": "gap"},
   {"id": "9-45", "column": "想想做做", "name": "用发光二极管判断电流方向", "type": "steps", "state": "gap"},
   {"id": "9-48", "column": "演示", "name": "小灯泡被短路", "type": "model", "state": "gap"},
-  {"id": "9-51", "column": "实验", "name": "连接串联电路和并联电路", "type": "model", "state": "gap"},
+  {"id": "9-51", "column": "实验", "name": "连接串联电路和并联电路", "type": "model", "state": "covered", "by": ["seriesWiring", "parallelWiring"], "note": "学生在实物图上点接线柱连线，检查后闭合开关、说出控制作用；电流方向由程序标出，没有让学生自己画"},
   {"id": "9-56", "column": "实验", "name": "用电流表测量电流", "type": "model", "state": "covered", "by": ["ammeterReading"], "note": "接线、试触、读数都由学生操作；没有画实物连线"},
   {"id": "9-60", "column": "实验", "name": "探究串联电路中各处电流的关系", "type": "calc", "state": "covered", "by": ["seriesLaws", "seriesCircuit"]},
   {"id": "9-61", "column": "实验", "name": "探究并联电路中干路电流与各支路电流的关系", "type": "calc", "state": "covered", "by": ["parallelLaws", "parallelCircuit"]},

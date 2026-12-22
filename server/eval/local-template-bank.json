@@ -7142,5 +7142,166 @@
  "target": "springScaleReading",
  "level": "junior",
  "note": "相互作用力"
+},
+{
+ "q": "连接串联电路",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesWiring",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "检查电路"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "连接串联电路和并联电路",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesWiring",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "全部拆掉"
+ ],
+ "note": "课本实验全名，先从串联开始"
+},
+{
+ "q": "练习连接串联电路，开关接在两个灯泡之间",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesWiring",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 1
+ },
+ "show": [
+  "说出开关的控制作用"
+ ],
+ "note": "指定开关位置"
+},
+{
+ "q": "用一个电源、一个开关把两个小灯泡连成串联电路，开关接在灯泡和电源负极之间，器材摆法 3",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesWiring",
+ "level": "junior",
+ "answer": {
+  "p1": 3,
+  "p2": 3
+ },
+ "show": [
+  "换一题"
+ ],
+ "note": "指定位置和摆法"
+},
+{
+ "q": "怎样判断两个用电器是不是串联？",
+ "expect": "ai",
+ "target": "seriesWiring",
+ "level": "junior",
+ "note": "问判断方法"
+},
+{
+ "q": "连接串联电路时，闭合开关后两个灯泡都不亮，可能是什么原因？",
+ "expect": "ai",
+ "target": "seriesWiring",
+ "level": "junior",
+ "note": "故障分析"
+},
+{
+ "q": "把 5Ω 和 10Ω 的电阻连接成串联电路，求总电阻",
+ "expect": "ai",
+ "target": "seriesWiring",
+ "level": "junior",
+ "note": "计算题"
+},
+{
+ "q": "连接串联电路，用电流表测量各处的电流",
+ "expect": "ai",
+ "target": "seriesWiring",
+ "level": "junior",
+ "note": "电流规律实验"
+},
+{
+ "q": "连接并联电路",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "parallelWiring",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "检查电路"
+ ],
+ "note": "课本实验名称"
+},
+{
+ "q": "练习连接并联电路，干路开关 S，支路开关 S1、S2，器材摆法 2",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "parallelWiring",
+ "level": "junior",
+ "answer": {
+  "p1": 1,
+  "p2": 2
+ },
+ "show": [
+  "全部拆掉"
+ ],
+ "note": "课本图中的三个开关"
+},
+{
+ "q": "用两个开关分别控制两个小灯泡，连接电路",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "parallelWiring",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 1
+ },
+ "show": [
+  "说出开关的控制作用"
+ ],
+ "note": "课本练习与应用第 2 题"
+},
+{
+ "q": "并联电路中，干路开关和支路开关的控制作用有什么不同？",
+ "expect": "ai",
+ "target": "parallelWiring",
+ "level": "junior",
+ "note": "问结论"
+},
+{
+ "q": "教室里的电灯是串联还是并联？说出理由。",
+ "expect": "ai",
+ "target": "parallelWiring",
+ "level": "junior",
+ "note": "生活电路判断"
+},
+{
+ "q": "连接一个并联电路，用电压表测量各支路两端的电压",
+ "expect": "ai",
+ "target": "parallelWiring",
+ "level": "junior",
+ "note": "电压规律实验"
+},
+{
+ "q": "用一个开关控制电动机和电铃，连接成并联电路",
+ "expect": "ai",
+ "target": "parallelWiring",
+ "level": "junior",
+ "note": "用电器不是两盏灯"
 }
 ]

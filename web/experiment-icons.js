@@ -37,6 +37,8 @@
     thermometerReading: "<path d='M9.5 14.5V4.8a2.5 2.5 0 0 1 5 0v9.7a4 4 0 1 1-5 0Z'/><path d='M12 9v7'/><circle cx='12' cy='17.7' r='1.5' fill='black'/><path d='M17.5 5h2.5M17.5 8.5H20M17.5 12H20'/>",
     balanceReading: "<path d='M12 5v14M7.5 20.5h9M4.5 8h15'/><path d='M1.8 13h5.4a2.7 2.7 0 0 1-5.4 0ZM16.8 13h5.4a2.7 2.7 0 0 1-5.4 0Z'/><path d='M4.5 8v5M19.5 8v5'/><circle cx='12' cy='4' r='1.2' fill='black'/>",
     springScaleReading: "<rect x='8' y='4.5' width='8' height='12' rx='1.5'/><path d='M12 2v2.5M12 16.5v2.2a1.7 1.7 0 1 1-1.7 1.7'/><path d='M10 7.5h1.5M10 10h1.5M10 12.5h1.5M13 11.2h2'/>",
+    seriesWiring: "<path d='M3 18V6h6M12 6h9v12h-4.5M3 18h2.5M11.5 18h1'/><path d='M9 3.5v5M12 4.8v2.4'/><circle cx='8.5' cy='18' r='3'/><path d='m6.4 15.9 4.2 4.2m0-4.2-4.2 4.2'/><path d='m12.8 18 3.6-3'/><circle cx='17' cy='18' r='.8' fill='black'/>",
+    parallelWiring: "<path d='M3 4h6M12 4h9M9 1.8v4.4M12 2.8v2.4'/><path d='M3 4v15h5.5M21 4v15h-5.5M3 11.5h5.5M15.5 11.5H21'/><circle cx='12' cy='11.5' r='2.9'/><path d='m10 9.5 4 4m0-4-4 4'/><circle cx='12' cy='19' r='2.9'/><path d='m10 17 4 4m0-4-4 4'/>",
     ammeterReading: "<path d='M3 17.5a9 9 0 0 1 18 0Z'/><path d='m12 17.5 4-6.2M5.6 12.6l1.3.9M12 8.5v1.7M18.4 12.6l-1.3.9'/><path d='M6 21h.01M12 21h.01M18 21h.01'/>",
     voltmeterReading: "<path d='M3 17.5a9 9 0 0 1 18 0Z'/><path d='m12 17.5 4-6.2M5.6 12.6l1.3.9M12 8.5v1.7M18.4 12.6l-1.3.9'/><path d='M7 21h10'/>",
     seriesLaws: "<path d='M3.5 7H6M11 7h2M18 7h2.5v11H14M10 18H3.5V7'/><circle cx='8.5' cy='7' r='2.5'/><path d='m6.8 5.3 3.4 3.4m0-3.4L6.8 8.7'/><circle cx='15.5' cy='7' r='2.5'/><path d='m13.8 5.3 3.4 3.4m0-3.4-3.4 3.4'/><path d='M10 15.6v4.8M14 16.6v2.8'/>",

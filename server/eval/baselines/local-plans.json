@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "c7d570aaafe10be4",
- "total": 741,
- "local": 350,
+ "bankHash": "f999b80289a529ba",
+ "total": 756,
+ "local": 357,
  "items": [
   {
    "index": 1,
@@ -12705,6 +12705,262 @@
    "templateId": "",
    "message": "用弹簧测力计测量力：可以直接写“用弹簧测力计测量力”，也可以指定题号（1～40），例如“练习用弹簧测力计测量力，第 5 题”。",
    "planHash": "923a6d5fa5b548c1"
+  },
+  {
+   "index": 742,
+   "q": "连接串联电路",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "seriesWiring",
+   "message": "",
+   "planHash": "d3203c03c5b833db",
+   "render": {
+    "subject": "物理",
+    "template": "seriesWiring",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "dbeb063befa6717e",
+    "reasoning": "解题路径 4 / 4 连接电路 从正极出发，依次相连，回到负极 结果 电路待连接 1 已完成 看懂电路图 从电源正极出发，看电流依次经过哪些元件 2 已完成 连接导线 从电源正极开始，一个接一个连到负极 3 已完成 检查后闭合开关 先确认电路连接无误，然后才能闭合开关 4 当前步骤 说出控制作用 断开、闭合开关，看两盏灯怎样变",
+    "errors": []
+   }
+  },
+  {
+   "index": 743,
+   "q": "连接串联电路和并联电路",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "seriesWiring",
+   "message": "",
+   "planHash": "d3203c03c5b833db",
+   "render": {
+    "subject": "物理",
+    "template": "seriesWiring",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "4313c0dac7e813e9",
+    "reasoning": "解题路径 4 / 4 连接电路 从正极出发，依次相连，回到负极 结果 电路待连接 1 已完成 看懂电路图 从电源正极出发，看电流依次经过哪些元件 2 已完成 连接导线 从电源正极开始，一个接一个连到负极 3 已完成 检查后闭合开关 先确认电路连接无误，然后才能闭合开关 4 当前步骤 说出控制作用 断开、闭合开关，看两盏灯怎样变",
+    "errors": []
+   }
+  },
+  {
+   "index": 744,
+   "q": "练习连接串联电路，开关接在两个灯泡之间",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "seriesWiring",
+   "message": "",
+   "planHash": "54e4a9c407ffdaae",
+   "render": {
+    "subject": "物理",
+    "template": "seriesWiring",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "5160a31d6f81e1b4",
+    "reasoning": "解题路径 4 / 4 连接电路 从正极出发，依次相连，回到负极 结果 电路待连接 1 已完成 看懂电路图 从电源正极出发，看电流依次经过哪些元件 2 已完成 连接导线 从电源正极开始，一个接一个连到负极 3 已完成 检查后闭合开关 先确认电路连接无误，然后才能闭合开关 4 当前步骤 说出控制作用 断开、闭合开关，看两盏灯怎样变",
+    "errors": []
+   }
+  },
+  {
+   "index": 745,
+   "q": "用一个电源、一个开关把两个小灯泡连成串联电路，开关接在灯泡和电源负极之间，器材摆法 3",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "seriesWiring",
+   "message": "",
+   "planHash": "b6590c6afb4c04ae",
+   "render": {
+    "subject": "物理",
+    "template": "seriesWiring",
+    "p1": 3,
+    "p2": 3,
+    "sliders": [
+     3,
+     3
+    ],
+    "textHash": "bea5c99ae4619f9f",
+    "reasoning": "解题路径 4 / 4 连接电路 从正极出发，依次相连，回到负极 结果 电路待连接 1 已完成 看懂电路图 从电源正极出发，看电流依次经过哪些元件 2 已完成 连接导线 从电源正极开始，一个接一个连到负极 3 已完成 检查后闭合开关 先确认电路连接无误，然后才能闭合开关 4 当前步骤 说出控制作用 断开、闭合开关，看两盏灯怎样变",
+    "errors": []
+   }
+  },
+  {
+   "index": 746,
+   "q": "怎样判断两个用电器是不是串联？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联电路模板需要电源电压以及 R₁、R₂ 的阻值。",
+   "planHash": "ec7dcaaa7002df03"
+  },
+  {
+   "index": 747,
+   "q": "连接串联电路时，闭合开关后两个灯泡都不亮，可能是什么原因？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“两个”，超出“测量小灯泡电功率”模板的建模范围。",
+   "planHash": "73c1e57296d15d09"
+  },
+  {
+   "index": 748,
+   "q": "把 5Ω 和 10Ω 的电阻连接成串联电路，求总电阻",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联电路模板需要电源电压以及 R₁、R₂ 的阻值。",
+   "planHash": "ec7dcaaa7002df03"
+  },
+  {
+   "index": 749,
+   "q": "连接串联电路，用电流表测量各处的电流",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联电路模板需要电源电压以及 R₁、R₂ 的阻值。",
+   "planHash": "ec7dcaaa7002df03"
+  },
+  {
+   "index": 750,
+   "q": "连接并联电路",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "parallelWiring",
+   "message": "",
+   "planHash": "298306c637726171",
+   "render": {
+    "subject": "物理",
+    "template": "parallelWiring",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "b17721bd73c6d0cb",
+    "reasoning": "解题路径 4 / 4 连接电路 两盏灯的两端分别连在一起，再接到电源 结果 电路待连接 1 已完成 看懂电路图 找出干路和两条支路 2 已完成 连接导线 先连好一条支路，再把另一条支路接到同样的两点上 3 已完成 检查后闭合开关 先确认电路连接无误，然后才能闭合开关 4 当前步骤 说出控制作用 让开关都闭合，再依次断开，看哪盏灯熄灭",
+    "errors": []
+   }
+  },
+  {
+   "index": 751,
+   "q": "练习连接并联电路，干路开关 S，支路开关 S1、S2，器材摆法 2",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "parallelWiring",
+   "message": "",
+   "planHash": "d20fa7cc42d520e0",
+   "render": {
+    "subject": "物理",
+    "template": "parallelWiring",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "5b46101ca2f2fe6c",
+    "reasoning": "解题路径 4 / 4 连接电路 两盏灯的两端分别连在一起，再接到电源 结果 电路待连接 1 已完成 看懂电路图 找出干路和两条支路 2 已完成 连接导线 先连好一条支路，再把另一条支路接到同样的两点上 3 已完成 检查后闭合开关 先确认电路连接无误，然后才能闭合开关 4 当前步骤 说出控制作用 让开关都闭合，再依次断开，看哪盏灯熄灭",
+    "errors": []
+   }
+  },
+  {
+   "index": 752,
+   "q": "用两个开关分别控制两个小灯泡，连接电路",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "parallelWiring",
+   "message": "",
+   "planHash": "e46fccd32e7936c1",
+   "render": {
+    "subject": "物理",
+    "template": "parallelWiring",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "a0978876450d6a20",
+    "reasoning": "解题路径 4 / 4 连接电路 两盏灯的两端分别连在一起，再接到电源 结果 电路待连接 1 已完成 看懂电路图 找出干路和两条支路 2 已完成 连接导线 先连好一条支路，再把另一条支路接到同样的两点上 3 已完成 检查后闭合开关 先确认电路连接无误，然后才能闭合开关 4 当前步骤 说出控制作用 让开关都闭合，再依次断开，看哪盏灯熄灭",
+    "errors": []
+   }
+  },
+  {
+   "index": 753,
+   "q": "并联电路中，干路开关和支路开关的控制作用有什么不同？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“开关”，超出“并联电路电流与电阻”模板的建模范围。",
+   "planHash": "2a276594de63c319"
+  },
+  {
+   "index": 754,
+   "q": "教室里的电灯是串联还是并联？说出理由。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“串联”，超出“并联电路电流与电阻”模板的建模范围。",
+   "planHash": "dea2c6c5390a7ff1"
+  },
+  {
+   "index": 755,
+   "q": "连接一个并联电路，用电压表测量各支路两端的电压",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "并联模板需要明确给出电源电压。",
+   "planHash": "3c02abcab1e7f867"
+  },
+  {
+   "index": 756,
+   "q": "用一个开关控制电动机和电铃，连接成并联电路",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“开关”，超出“并联电路电流与电阻”模板的建模范围。",
+   "planHash": "2a276594de63c319"
   }
  ]
 }
