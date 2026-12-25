@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sanitizeTutorChatRequest, validateTutorChatResponse } from '../src/protocol.js';
-import { DeepSeekClient, KimiClient, MiniMaxClient, CHAT_SYSTEM_PROMPT_V2 } from '../src/deepseek-client.js';
+import { DeepSeekClient, GrokClient, KimiClient, MiniMaxClient, CHAT_SYSTEM_PROMPT_V2 } from '../src/deepseek-client.js';
 
 const figure = { kind: 'space', step: 3, title: '三个向量两两正交', axes: ['x₁', 'x₃', 'x₂'],
   points: [['O', 0, 0, 0], ['', 1, 1, 0], ['', 1, -1, 0], ['', 0, 0, 1]], arrows: [['O', 1, 'ξ₁'], ['O', 2, 'ξ₂'], ['O', 3, 'ξ₃']] };
@@ -32,10 +32,10 @@ test('gateway v2: flagged requests receive validated figures and tables, never f
   assert.equal(validateTutorChatResponse({ mode: 'refusal', summary: '我可以帮你解答理科学习问题。', figures: [figure] }, v2).figures, undefined);
 });
 
-for (const [name, Client] of [['DeepSeek', DeepSeekClient], ['Kimi', KimiClient], ['MiniMax', MiniMaxClient]]) {
+for (const [name, Client] of [['DeepSeek', DeepSeekClient], ['Kimi', KimiClient], ['MiniMax', MiniMaxClient], ['Grok', GrokClient]]) {
   test(`gateway v2: ${name} uses the v2 prompt only for flagged requests`, async () => {
     const systems = [];
-    const client = new Client({ apiKey: 'test-only', timeoutMs: 1000, fetchImpl: async (_url, options) => {
+    const client = new Client({ apiKey: 'test-only', endsAt: Infinity, timeoutMs: 1000, fetchImpl: async (_url, options) => {
       const body = JSON.parse(options.body);
       systems.push(body.messages[0].content);
       return { ok: true, status: 200, async json() {

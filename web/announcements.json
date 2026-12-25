@@ -2,6 +2,17 @@
   "version": 1,
   "announcements": [
     {
+      "id": "20261225-public-grok",
+      "revision": 1,
+      "date": "2026-12-25",
+      "title": "公益 AI 新增 Grok 4.7，限时免费",
+      "summary": "AI 导师可以选用 Grok 4.7 了，限时免费，不需要自己的密钥。",
+      "details": [
+        "打开“AI 模型”（手机上是“公益 AI”），选择“Grok 4.7”即可提问。活动结束后它会自动从列表中消失。",
+        "每天的名额有限，由所有用户共用。名额用完或 Grok 暂不可用时，本次提问会自动改由公益 DeepSeek 回答，并给出提示。"
+      ]
+    },
+    {
       "id": "20261223-senior-physics-labs",
       "revision": 1,
       "date": "2026-12-23",

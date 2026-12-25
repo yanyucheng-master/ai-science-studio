@@ -96,7 +96,7 @@ async function fresh({ width, height, mobile }, { legacyKey = '' } = {}) {
   return { context, page, errors, platform };
 }
 
-const nativeOptions = page => page.evaluate(() => [...document.querySelector('#publicAiModel').options].map(option => ({
+const nativeOptions = page => page.evaluate(() => [...document.querySelector('#publicAiModel').options].filter(option => !option.hidden).map(option => ({
   value: option.value, text: option.textContent, group: option.parentElement.tagName === 'OPTGROUP' ? option.parentElement.label : '' })));
 const storage = page => page.evaluate(() => ({ list: JSON.parse(localStorage.getItem('masterLab.customAiModels.v1') || '[]'),
   active: localStorage.getItem('masterLab.activeAiModel.v1'), legacy: localStorage.getItem('masterLab.deepseekApiKey') }));

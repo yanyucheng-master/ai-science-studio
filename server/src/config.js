@@ -36,8 +36,15 @@ export const MINIMAX_PUBLIC_MODEL = Object.freeze({
   reasoningEffort: 'medium'
 });
 
+// Grok 4.7 accepts low / medium / high / xhigh; thinking cannot be turned off (xAI docs, 2026-12-25).
+export const GROK_PUBLIC_MODEL = Object.freeze({
+  id: 'grok-4.7',
+  reasoningEffort: 'medium'
+});
+
 const kimiEndsAt = (process.env.PUBLIC_KIMI_END_AT || '').trim();
 const minimaxEndsAt = (process.env.PUBLIC_MINIMAX_END_AT || '').trim();
+const grokEndsAt = (process.env.PUBLIC_GROK_END_AT || '').trim();
 
 export const config = Object.freeze({
   port: integerFromEnv('PORT', 10000, 1, 65535),
@@ -56,6 +63,11 @@ export const config = Object.freeze({
   publicMinimaxEndsAt: minimaxEndsAt ? Date.parse(minimaxEndsAt) : Infinity,
   // Keys from the mainland platform (platform.minimaxi.com) only work on this host.
   publicMinimaxBaseUrl: (process.env.PUBLIC_MINIMAX_BASE_URL || 'https://api.minimaxi.com/v1').replace(/\/$/, ''),
+  // Grok is a limited-time offer paid from a small prepaid balance, so it has a site-wide daily limit.
+  publicGrokApiKey: (process.env.PUBLIC_GROK_API_KEY || '').trim(),
+  // An invalid end time gives NaN, which keeps Grok closed.
+  publicGrokEndsAt: grokEndsAt ? Date.parse(grokEndsAt) : Infinity,
+  publicGrokDailyLimit: integerFromEnv('PUBLIC_GROK_DAILY_LIMIT', 35, 1, 1000),
   // 0 disables address-based quotas; upstream concurrency remains bounded.
   rateLimitMax: integerFromEnv('RATE_LIMIT_MAX', 0, 0, 500),
   rateLimitWindowMs: integerFromEnv('RATE_LIMIT_WINDOW_MS', 600000, 60000, 3600000),

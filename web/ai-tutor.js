@@ -11,12 +11,16 @@
   const PUBLIC_KIMI_MODEL = "kimi-k3.1-pro-highspeed";
   const PUBLIC_KIMI_LABEL = "Kimi K3.1 Pro Highspeed";
   const PUBLIC_MINIMAX_MODEL = "MiniMax-M4";
+  const PUBLIC_GROK_MODEL = "grok-4.7";
   // 限时免费的公益模型（由网关调用，密钥在网关）：网关 /health 报告可用时才能选择，失败时自动转用公益 DeepSeek
   const PUBLIC_LIMITED_MODELS = Object.freeze([
     { id: PUBLIC_KIMI_MODEL, label: PUBLIC_KIMI_LABEL, short: "Kimi", source: "kimi",
       reply: "大师 · Kimi Highspeed", health: "publicKimiModel", limitCode: "PUBLIC_KIMI_LIMIT" },
     { id: PUBLIC_MINIMAX_MODEL, label: "MiniMax M4", short: "MiniMax", source: "minimax",
-      reply: "大师 · MiniMax M4", health: "publicMinimaxModel", limitCode: "" }
+      reply: "大师 · MiniMax M4", health: "publicMinimaxModel", limitCode: "" },
+    // 临时活动模型：只在网关报告可用时列出，关闭后自动从列表消失
+    { id: PUBLIC_GROK_MODEL, label: "Grok 4.7", short: "Grok", source: "grok",
+      reply: "大师 · Grok 4.7", health: "publicGrokModel", limitCode: "PUBLIC_GROK_LIMIT", limitPeriod: "今天", promo: true }
   ].map(item => Object.freeze(item)));
   const publicLimitedModel = id => PUBLIC_LIMITED_MODELS.find(item => item.id === id) || null;
   // 个人模型（2026-12-11 起）：用户自己添加的 OpenAI 兼容模型，可以添加多个。密钥只存在本机浏览器，
@@ -349,7 +353,7 @@
     const payload = softValidateChat(value.payload, level, { context, message: text(value.question) });
     if (!payload) return null;
     // Persist display data only. Never restore executable patches or provider reasoning.
-    payload.source = ["kimi", "minimax", "local_fallback"].includes(value.payload.source) ? value.payload.source : "saved";
+    payload.source = ["kimi", "minimax", "grok", "local_fallback"].includes(value.payload.source) ? value.payload.source : "saved";
     const message = text(value.question).slice(0, 2000);
     const sceneQuestion = text(value.sceneQuestion).slice(0, 2000);
     const validated = value.scene && window.MasterLabInstantScene?.validateDiagram(value.scene, sceneQuestion);
@@ -860,6 +864,7 @@
     const limited = PUBLIC_LIMITED_MODELS.map(item => {
       const option = new Option(item.label, item.id);
       option.disabled = select.querySelector(`option[value="${item.id}"]`)?.disabled ?? true;
+      option.hidden = Boolean(item.promo && option.disabled);
       return option;
     });
     if (state.modelDialogPhone) {
@@ -916,7 +921,11 @@
     const select = elements.publicAiModel;
     const { model } = personalRequestConfig();
     renderModelOptions();
-    PUBLIC_LIMITED_MODELS.forEach(item => { select.querySelector(`option[value="${item.id}"]`).disabled = true; });
+    PUBLIC_LIMITED_MODELS.forEach(item => {
+      const option = select.querySelector(`option[value="${item.id}"]`);
+      option.disabled = true;
+      option.hidden = Boolean(item.promo);
+    });
     const initial = !phone && model && !state.publicTutorModel ? model.entryId : DEEPSEEK_MODEL;
     select.value = initial;
     state.modelSelection = initial;
@@ -953,10 +962,12 @@
     const available = PUBLIC_LIMITED_MODELS.filter(item => health?.[item.health] === item.id);
     PUBLIC_LIMITED_MODELS.forEach(item => {
       const option = select.querySelector(`option[value="${item.id}"]`);
-      if (option) option.disabled = !available.includes(item);
+      if (!option) return;
+      option.disabled = !available.includes(item);
+      option.hidden = Boolean(item.promo && option.disabled);
     });
     const names = list => list.map(item => item.short).join("、");
-    const closed = PUBLIC_LIMITED_MODELS.filter(item => !available.includes(item));
+    const closed = PUBLIC_LIMITED_MODELS.filter(item => !item.promo && !available.includes(item));
     // 电脑端在标题旁写明哪些模型限时免费；手机端位置窄，只写“限时免费”
     elements.publicAiOffer.textContent = phone ? "限时免费" : `${names(available)} 限时免费`;
     elements.publicAiOffer.hidden = !available.length;
@@ -3800,7 +3811,7 @@
         if (route.apiKey || limited) {
           fallbackNotice = route.apiKey ? personalFallbackNotice(error, route.model)
             : limited.limitCode && error?.code === limited.limitCode
-              ? `公益 ${limited.short} 已达到本小时用量上限，本次改用公益 AI · DeepSeek。`
+              ? `公益 ${limited.short} 已达到${limited.limitPeriod || "本小时"}用量上限，本次改用公益 AI · DeepSeek。`
               : `公益 ${limited.short} 暂不可用，本次改用公益 AI · DeepSeek。`;
           route = { apiKey: "" };
           clearPendingPreview();

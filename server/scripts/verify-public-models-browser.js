@@ -1,4 +1,4 @@
-// 2026-12-18 公益模型（DeepSeek、Kimi、MiniMax M4）浏览器回归：
+// 2026-12-18 公益模型（DeepSeek、Kimi、MiniMax M4，2026-12-25 起加限时免费的 Grok 4.7）浏览器回归：
 // 网关 /health 报告哪些限时免费模型可用、下拉与“限时免费”标记、选 MiniMax M4 后问答带 publicModel、
 // 回答署名、MiniMax 失败时自动转用公益 DeepSeek、未开放时的提示、手机端标记。
 // 只用本地静态服务和模拟网关，不调用真实 AI，不使用真实密钥。
@@ -22,7 +22,7 @@ const answer = {
   formulas: [], finalAnswer: '末速度为 6 m/s。', checks: ['已代回'], followUp: '', suggestedQuestions: [], parameterPatch: null, warnings: []
 };
 // 模拟网关：health 内容和 MiniMax 是否失败由每个场景设置
-const gateway = { health: {}, minimaxFails: false, chats: [] };
+const gateway = { health: {}, minimaxFails: false, grokLimited: false, chats: [] };
 const server = createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://local').pathname);
   if (path === '/health') {
@@ -35,6 +35,11 @@ const server = createServer(async (req, res) => {
     for await (const chunk of req) chunks.push(chunk);
     const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     gateway.chats.push(body);
+    if (body.publicModel === 'grok-4.7') {
+      res.writeHead(gateway.grokLimited ? 429 : 200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(gateway.grokLimited ? { error: 'PUBLIC_GROK_LIMIT' } : { ...answer, source: 'grok', model: 'grok-4.7' }));
+      return;
+    }
     res.writeHead(body.publicModel === 'MiniMax-M4' && gateway.minimaxFails ? 503 : 200, { 'Content-Type': 'application/json' });
     if (body.publicModel === 'MiniMax-M4') {
       res.end(JSON.stringify(gateway.minimaxFails ? { error: 'AI_UPSTREAM_ERROR' } : { ...answer, source: 'minimax', model: 'MiniMax-M4' }));
@@ -84,7 +89,7 @@ async function openDialog(page) {
   await page.waitForSelector('#publicAiDialog[open]');
   await page.waitForFunction(() => !document.querySelector('#publicAiStatus').textContent.includes('正在检查'));
 }
-const optionState = page => page.evaluate(() => Object.fromEntries([...document.querySelector('#publicAiModel').options]
+const optionState = page => page.evaluate(() => Object.fromEntries([...document.querySelector('#publicAiModel').options].filter(option => !option.hidden)
   .map(option => [option.textContent, option.disabled])));
 const dialogText = page => page.evaluate(() => ({
   offer: document.querySelector('#publicAiOffer').hidden ? '' : document.querySelector('#publicAiOffer').textContent,
@@ -158,6 +163,38 @@ async function ask(page, question) {
   const text = await dialogText(page);
   check(text.offer === '' && text.status === '公益 Kimi、MiniMax 暂未开放，可直接使用 DeepSeek。', '都未开放时隐藏标记并提示', text);
   check(errors.length === 0, '都未开放时无控制台错误', errors);
+  await context.close();
+}
+
+// ---------- 桌面、手机：Grok 4.7 限时免费 ----------
+for (const size of [{ width: 1366, height: 900, mobile: false }, { width: 390, height: 844, mobile: true }]) {
+  const place = size.mobile ? '手机端' : '桌面端';
+  gateway.health = { publicKimiModel: 'kimi-k3.1-pro-highspeed', publicMinimaxModel: 'MiniMax-M4',
+    publicGrokModel: 'grok-4.7' };
+  gateway.grokLimited = false;
+  gateway.chats = [];
+  const { context, page, errors } = await fresh(size);
+  await openDialog(page);
+  const options = await optionState(page);
+  check(options['Grok 4.7'] === false, `${place}开放期间列出 Grok 4.7`, options);
+  const text = await dialogText(page);
+  check(text.offer === (size.mobile ? '限时免费' : 'Kimi、MiniMax、Grok 限时免费') && text.status === '', `${place}标记为“限时免费”`, text);
+  if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/grok-${size.width}.png` });
+  await pick(page, 'Grok 4.7');
+  if (!size.mobile) {
+    await page.locator('#publicAiApply').click();
+    await page.waitForSelector('#publicAiDialog:not([open])', { state: 'attached' });
+    const reply = await ask(page, '小车从静止以 2 m/s² 匀加速 3 s，求末速度。');
+    check(gateway.chats[0]?.publicModel === 'grok-4.7' && reply.includes('大师 · Grok 4.7'), 'Grok 问答带 publicModel 并署名');
+    gateway.grokLimited = true;
+    gateway.chats = [];
+    const fallback = await ask(page, '再问一次：末速度是多少？');
+    check(gateway.chats.length === 2 && !gateway.chats[1].publicModel &&
+      fallback.includes('公益 Grok 已达到今天用量上限，本次改用公益 AI · DeepSeek。'), 'Grok 当天名额用完后改由 DeepSeek 回答');
+  } else {
+    check(await page.locator('#publicAiModel').inputValue() === 'grok-4.7', '手机端可以选中 Grok 4.7');
+  }
+  check(errors.length === 0, `${place} Grok 流程无控制台错误`, errors);
   await context.close();
 }
 

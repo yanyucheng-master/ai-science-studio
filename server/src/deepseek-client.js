@@ -1,6 +1,6 @@
 import TutorDiagram from '../../web/tutor-diagram.js';
 import TutorFigures from '../../web/tutor-figures.js';
-import { config, DEEPSEEK_OFFICIAL_MODEL, KIMI_PUBLIC_MODEL, MINIMAX_PUBLIC_MODEL } from './config.js';
+import { config, DEEPSEEK_OFFICIAL_MODEL, GROK_PUBLIC_MODEL, KIMI_PUBLIC_MODEL, MINIMAX_PUBLIC_MODEL } from './config.js';
 import { latestTutorQuestion, isTargetedTutorFollowUp as isTargetedFollowUp } from './protocol.js';
 import { parseModelJson } from './model-json.js';
 
@@ -503,6 +503,33 @@ export class MiniMaxClient extends ChatCompletionsClient {
   }
 
   get configured() {
+    return super.configured && Date.now() < this.endsAt;
+  }
+}
+
+export class GrokClient extends ChatCompletionsClient {
+  constructor(options = {}) {
+    super({
+      model: GROK_PUBLIC_MODEL,
+      historyAsContext: true,
+      // One paid attempt per question; the browser falls back to DeepSeek.
+      maxAttempts: 1,
+      requestParameters: {
+        max_tokens: 8192,
+        reasoning_effort: GROK_PUBLIC_MODEL.reasoningEffort
+      }
+    }, {
+      ...options,
+      apiKey: options.apiKey ?? config.publicGrokApiKey,
+      baseUrl: 'https://api.x.ai/v1',
+      timeoutMs: options.timeoutMs ?? 120000,
+      maxConcurrentRequests: 2
+    });
+    this.endsAt = options.endsAt ?? config.publicGrokEndsAt;
+  }
+
+  get configured() {
+    // False as well when the end time is invalid (NaN).
     return super.configured && Date.now() < this.endsAt;
   }
 }

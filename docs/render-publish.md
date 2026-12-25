@@ -40,7 +40,7 @@ GitHub 推送成功与公网更新成功是两个验收步骤。手动部署也�
 - 服务：`masterlab-harmony-ai-2026`，服务 ID `srv-daue6cflot8c73aq28l0`，地址 <https://masterlab-harmony-ai-2026.onrender.com>，新加坡区。
 - 监听分支 `codex/harmony-flash-max`，**自动部署关闭**，部署都是手动触发。
 - Root Directory 留空（仓库根目录），构建 `npm ci --prefix server`，启动 `npm start --prefix server`，健康检查 `/health`。服务端从仓库内引用 `web/tutor-figures.js`、`web/tutor-diagram.js`、`web/instant-scene.js`，所以不能把根目录改成 `server`。
-- 已设置的环境变量（只列名称）：`ALLOWED_ORIGINS`、`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MAX_TOKENS`、`MAX_CONCURRENT_AI_REQUESTS`、`NODE_VERSION`、`PUBLIC_KIMI_API_KEY`、`PUBLIC_KIMI_END_AT`、`PUBLIC_MINIMAX_API_KEY`（2026-12-18 起，用户在 Render 上自行添加；可选 `PUBLIC_MINIMAX_END_AT`、`PUBLIC_MINIMAX_BASE_URL`）、`RATE_LIMIT_MAX`、`RATE_LIMIT_WINDOW_MS`、`THINKING_TIMEOUT_MS`。未设置的项使用 `server/src/config.js` 的默认值。
+- 已设置的环境变量（只列名称）：`ALLOWED_ORIGINS`、`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MAX_TOKENS`、`MAX_CONCURRENT_AI_REQUESTS`、`NODE_VERSION`、`PUBLIC_KIMI_API_KEY`、`PUBLIC_KIMI_END_AT`、`PUBLIC_MINIMAX_API_KEY`（2026-12-18 起，用户在 Render 上自行添加；可选 `PUBLIC_MINIMAX_END_AT`、`PUBLIC_MINIMAX_BASE_URL`）、`PUBLIC_GROK_API_KEY`（2026-12-25 起，需用户自行添加；可选 `PUBLIC_GROK_END_AT`、`PUBLIC_GROK_DAILY_LIMIT`）、`RATE_LIMIT_MAX`、`RATE_LIMIT_WINDOW_MS`、`THINKING_TIMEOUT_MS`。未设置的项使用 `server/src/config.js` 的默认值。
 - `render.yaml` 里的 `master-lab-api` 条目是旧网关的说明，没有任何 Blueprint 使用该文件，也不代表线上网关的配置。旧网关 `master-lab-api` 已不在 Render 工作区中。
 
 2026-12-11 起 `server/` 以线上网关（`58e85ec`）为准并入 `master`，网关分支与公网分支一样只作发布指针：
@@ -88,4 +88,5 @@ GitHub 推送成功与公网更新成功是两个验收步骤。手动部署也�
 - DeepSeek V4.1 Flash（max 思考）、Kimi K3.1 Pro Highspeed（high 思考，Kimi 只有 low / high / max 三档，high 为中档）、MiniMax M4（`MiniMax-M4`，medium 思考）。后两个在网页上标“限时免费”，网关 `/health` 的 `publicKimiModel`、`publicMinimaxModel` 不为 null 时网页才允许选择；调用失败时网页本次自动改用公益 DeepSeek。
 - MiniMax 不设每小时上限，只受它自己的并发上限（2）约束；Kimi 仍为 `PUBLIC_KIMI_HOURLY_LIMIT`。
 - MiniMax 国内平台（platform.minimaxi.com）的密钥只能在 `https://api.minimaxi.com/v1` 使用，国际平台密钥要把 `PUBLIC_MINIMAX_BASE_URL` 设为 `https://api.minimax.io/v1`。
+- Grok 4.7（`grok-4.7`，medium 思考，2026-12-25 加入）限时免费，付费额度很小。设置 `PUBLIC_GROK_API_KEY` 后开放，网页才列出它；可选 `PUBLIC_GROK_END_AT`（带时区的 ISO 8601 时间），到期或时间无效就关闭，不填则一直开放到删除密钥。全站每 24 小时最多 `PUBLIC_GROK_DAILY_LIMIT` 次（默认 35），计数在内存里，服务重启会清零，所以真正的花费上限是 xAI 的预付余额，不要开自动充值。名额用完或调用失败时网页本次改用公益 DeepSeek。
 - 密钥只放 Render 环境变量，仓库是公开的，不得写进代码或文档。
