@@ -7999,5 +7999,43 @@
  "target": "tapeVelocity",
  "level": "senior",
  "note": "概念辨析"
+},
+{
+ "q": "用新鲜紫色洋葱鳞片叶外表皮制成清水临时装片，先用低倍显微镜观察。向盖玻片一侧滴加0.3 g/mL蔗糖溶液，在另一侧用吸水纸引流，重复几次至浸润后观察。再用清水同样引流并观察。比较中央液泡、原生质层位置和细胞大小，并解释质壁分离与复原。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "plantPlasmolysis",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "note": "洋葱活细胞定性观察"
+},
+{
+ "q": "用新鲜紫色洋葱鳞片叶外表皮制成清水临时装片，先用低倍显微镜观察。向盖玻片一侧滴加300 g/L蔗糖溶液，在另一侧用吸水纸引流，重复几次至浸润后观察。再用清水同样引流并观察。说明两次引流的目的。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "plantPlasmolysis",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "note": "洋葱活细胞定性观察"
+},
+{
+ "q": "怎样测定紫色洋葱细胞发生质壁分离的临界蔗糖浓度？",
+ "expect": "ai",
+ "level": "senior",
+ "target": "plantPlasmolysis",
+ "note": "实测浓度"
+},
+{
+ "q": "不同温度下的质壁分离复原速率如何计算？",
+ "expect": "ai",
+ "level": "senior",
+ "target": "plantPlasmolysis",
+ "note": "未给实测数据且超出定性流程"
 }
 ]

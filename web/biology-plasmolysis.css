@@ -1,0 +1,167 @@
+.scene.subject-generic-physics:has(.pl-lab) {
+  height: auto;
+  min-height: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+.scene.subject-generic-physics:has(.pl-lab)::before {
+  content: none;
+}
+.generic-physics-stage:has(.pl-lab) {
+  position: relative;
+  inset: auto;
+}
+.generic-physics-lab:has(.pl-lab) {
+  position: relative;
+  inset: auto;
+  display: block;
+  margin: clamp(8px, 1vw, 16px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.generic-physics-visual:has(.pl-lab) {
+  height: auto;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.experiment-card:has(.scene.subject-generic-physics .pl-lab) .parameters {
+  display: none !important;
+}
+.experiment-card:is(:fullscreen, .immersive-mode) .scene.subject-generic-physics:has(.pl-lab) {
+  flex: 0 0 auto;
+}
+.pl-lab {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.pl-lab :is(button, select, input:not([type="radio"])) {
+  font: inherit;
+  min-width: 0;
+  min-height: 40px;
+  color: var(--ink);
+  border: 1px solid #cddcea;
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 6px 8px;
+}
+.pl-lab button {
+  cursor: pointer;
+}
+.pl-lab :is([aria-current="step"], [aria-pressed="true"], [data-bio-check]) {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.pl-lab :focus-visible {
+  outline: 3px solid #ed982e;
+  outline-offset: 1px;
+}
+.pl-lab :is(h3, p) {
+  margin: 4px 0;
+  font-size: inherit;
+}
+.pl-lab svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  height: auto;
+}
+.pl-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@container (max-width:570px) {
+  .pl-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+.pl-lab nav,
+.pl-bio-toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0 0 14px;
+}
+.pl-lab nav button,
+.pl-bio-toolbar button {
+  font-size: 13px;
+  padding: 5px 1px;
+}
+.pl-legend,
+.pl-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 4px;
+  margin: 6px 0;
+}
+.pl-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.pl-label {
+  fill: var(--ink);
+}
+.pl-prediction,
+.pl-observation,
+.pl-feedback {
+  padding: 10px 12px;
+  background: #f2f7fc;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.pl-prediction label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 10px;
+  min-height: 36px;
+}
+.pl-record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  gap: 4px;
+  font-size: 13px;
+}
+.pl-record select {
+  width: 60%;
+}
+.pl-lab .pl-small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.pl-lab [data-record-reference] {
+  color: var(--blue);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pl-lab [data-cell] > * {
+    transition:
+      x 0.55s,
+      y 0.55s,
+      width 0.55s,
+      height 0.55s,
+      cx 0.55s,
+      cy 0.55s;
+  }
+}
