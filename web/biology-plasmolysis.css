@@ -70,7 +70,7 @@
   margin: 4px 0;
   font-size: inherit;
 }
-.pl-lab svg {
+.pl-lab svg.pl-svg {
   display: block;
   width: 100%;
   margin: auto;
@@ -164,4 +164,27 @@
       cx 0.55s,
       cy 0.55s;
   }
+}
+.pl-lab .pl-svg text {
+  stroke: none !important;
+  fill: var(--ink);
+}
+.pl-lab .pl-record .menu-select {
+  min-width: 0;
+  width: 62%;
+}
+.pl-lab .pl-record .menu-select-arrow {
+  width: 12px !important;
+  height: 12px !important;
+  flex: none;
+}
+.pl-lab .pl-record select {
+  height: 42px;
+  max-height: 44px;
+  background-size: 14px 14px;
+  appearance: auto;
+}
+.pl-lab button:is([aria-current="step"], [aria-pressed="true"], [data-bio-check]) {
+  color: white !important;
+  background: var(--blue) !important;
 }

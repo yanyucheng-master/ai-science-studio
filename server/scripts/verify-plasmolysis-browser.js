@@ -89,6 +89,19 @@ async function exercise(width, height) {
       i,
     );
   };
+  assert.ok(
+    await p
+      .locator(".pl-record")
+      .evaluateAll((rows) => rows.length === 3 && rows.every((el) => el.getBoundingClientRect().height <= 60)),
+    "每行记录应保持紧凑，避免全局 SVG 样式放大下拉箭头",
+  );
+  assert.equal(
+    await p
+      .locator(".pl-svg text")
+      .first()
+      .evaluate((el) => getComputedStyle(el).stroke),
+    "none",
+  );
   const empty = async (page) => {
     assert.deepEqual(await page.locator("[data-bio-record]").evaluateAll((els) => els.map((el) => el.value)), [
       "",
