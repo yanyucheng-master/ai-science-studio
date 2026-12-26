@@ -7999,5 +7999,43 @@
  "target": "tapeVelocity",
  "level": "senior",
  "note": "概念辨析"
+},
+{
+ "q": "在平面直角坐标系中，椭圆的中心为原点，焦点在x轴上，半长轴a=5、半焦距c=3，长度采用坐标单位。求标准方程、焦点和动点到两焦点的距离和，说明定长绳如何确定该轨迹。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "ellipseDefinition",
+ "level": "senior",
+ "answer": {
+  "p1": 5,
+  "p2": 3
+ },
+ "note": "定长绳"
+},
+{
+ "q": "椭圆的焦点为(−2,0)、(2,0)，经过点(5/2,−3/2)，求标准方程。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "ellipseDefinition",
+ "level": "senior",
+ "answer": {
+  "p1": 10,
+  "p2": 2
+ },
+ "note": "教材例题以 a² 保存精确常数"
+},
+{
+ "q": "已知椭圆两焦点和离心率，如何确定长轴长？",
+ "expect": "ai",
+ "level": "senior",
+ "target": "ellipseDefinition",
+ "note": "离心率反求"
+},
+{
+ "q": "求椭圆与直线交点的弦长。",
+ "expect": "ai",
+ "level": "senior",
+ "target": "ellipseDefinition",
+ "note": "直线与椭圆联合"
 }
 ]

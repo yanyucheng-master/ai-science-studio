@@ -1,0 +1,194 @@
+.scene.subject-generic-physics:has(.ell-lab) {
+  height: auto;
+  min-height: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+.scene.subject-generic-physics:has(.ell-lab)::before {
+  content: none;
+}
+.generic-physics-stage:has(.ell-lab) {
+  position: relative;
+  inset: auto;
+}
+.generic-physics-lab:has(.ell-lab) {
+  position: relative;
+  inset: auto;
+  display: block;
+  margin: clamp(8px, 1vw, 16px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.generic-physics-visual:has(.ell-lab) {
+  height: auto;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.experiment-card:has(.scene.subject-generic-physics .ell-lab) .parameters {
+  display: none !important;
+}
+.experiment-card:is(:fullscreen, .immersive-mode) .scene.subject-generic-physics:has(.ell-lab) {
+  flex: 0 0 auto;
+}
+.ell-lab {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ell-lab :is(button, select, input:not([type="radio"])) {
+  font: inherit;
+  min-width: 0;
+  min-height: 40px;
+  color: var(--ink);
+  border: 1px solid #cddcea;
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 6px 8px;
+}
+.ell-lab button {
+  cursor: pointer;
+}
+.ell-lab :is([aria-current="step"], [aria-pressed="true"]) {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.ell-lab :focus-visible {
+  outline: 3px solid #ed982e;
+  outline-offset: 1px;
+}
+.ell-lab :is(h3, p) {
+  margin: 4px 0;
+  font-size: inherit;
+}
+.ell-lab svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  height: auto;
+}
+.ell-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@container (max-width:570px) {
+  .ell-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+.ell-lab nav,
+.ell-tools,
+.ell-position,
+.ell-lab [data-edit]:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.ell-lab nav button {
+  font-size: 13px;
+  padding: 4px 6px;
+}
+.ell-label {
+  font-size: 16px;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 4px;
+}
+.ell-lab [data-drag] {
+  touch-action: none;
+  cursor: grab;
+}
+.ell-position input[type="range"] {
+  flex: 1;
+  accent-color: var(--blue);
+  padding: 0;
+  touch-action: none;
+}
+.ell-position output {
+  width: 50px;
+  text-align: right;
+}
+.ell-lab [data-equation] {
+  display: block;
+  color: var(--blue);
+  font-size: 19px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.ell-lengths {
+  padding: 12px;
+  background: #eef5ff;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ell-lab [data-edit] label {
+  flex: 1;
+  min-width: 65px;
+}
+.ell-lab [data-length] {
+  width: 100%;
+  font-size: 16px;
+  display: block;
+}
+.ell-lab [data-apply] {
+  align-self: end;
+  background: var(--blue);
+  color: white;
+}
+.ell-lab [role="status"] {
+  color: #9b3b21;
+}
+.ell-lab [data-rule] {
+  color: var(--muted);
+}
+.ell-tools[hidden] {
+  display: none;
+}
+body.subject-math-active.subject-generic-template-active:not(.awaiting-generation)
+  .experiment-card:has(.ell-lab)
+  .transport {
+  display: flex;
+}
+.ell-lab svg [data-drag],
+.ell-lab svg rect {
+  stroke: none !important;
+}
+.ell-lab svg text {
+  stroke: white !important;
+  stroke-width: 3px !important;
+  paint-order: stroke;
+  fill: var(--ink);
+  font-size: 15px;
+}
+.ell-lab svg [data-ellipse] {
+  stroke: #81a5ec;
+  fill: none;
+}
+.ell-lab svg polyline {
+  stroke: #2262f3;
+  fill: none;
+}
+.ell-lab button[aria-pressed="true"] {
+  background: var(--blue) !important;
+  color: white !important;
+}
+.ell-lab button[data-apply] {
+  background: var(--blue);
+  color: white;
+}
