@@ -222,6 +222,7 @@ async function exercise(width, height) {
     ]);
     assert.equal(await page.locator("[data-bio-prediction]:checked").count(), 0);
   };
+  assert.doesNotMatch(await p.locator(".reasoning-card").innerText(), /净失水|净吸水|失水观察|液泡变[大小]/);
   await empty(p);
   await step(0);
   await hit("[data-bio-prediction]");

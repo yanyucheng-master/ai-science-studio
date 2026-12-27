@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "07b808015a5bba4c",
- "total": 820,
- "local": 388,
+ "bankHash": "4a3ea7e60cf9df37",
+ "total": 866,
+ "local": 399,
  "items": [
   {
    "index": 1,
@@ -14068,6 +14068,655 @@
    "templateId": "",
    "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
    "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 821,
+   "q": "用新鲜紫色洋葱鳞片叶外表皮制成清水临时装片，先用低倍显微镜观察。向盖玻片一侧滴加0.3 g/mL蔗糖溶液，在另一侧用吸水纸引流，重复几次至浸润后观察。再用清水同样引流并观察。比较中央液泡、原生质层位置和细胞大小，并解释质壁分离与复原。",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "plantPlasmolysis",
+   "message": "",
+   "planHash": "ee507360820ffc5b",
+   "render": {
+    "subject": "生物",
+    "template": "brake",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "cc65eef5515bf9a7",
+    "reasoning": "解题路径 1 / 6 植物细胞的吸水和失水 清水 → 蔗糖溶液 → 清水 结果 同一张装片 · 两次换液 · 三次观察 1 当前步骤 制作装片 在清水中展平新鲜紫色洋葱鳞片叶外表皮，盖上盖玻片。 2 待探索 清水基线 低倍镜下观察液泡、原生质层和细胞壁。 3 待探索 蔗糖引流 一侧滴入 0.3 g/mL 蔗糖溶液，另一侧用吸水纸引流，重复几次。 4 待探索 蔗糖处理后观察 低倍观察，与初始清水基线比较。 5 待探索 清水引流 换清水，同样从一侧滴入，另一侧吸引，重复几次。 6 待探索 换水后观察 低倍观察，与刚经历蔗糖处理的状态比较。",
+    "errors": []
+   }
+  },
+  {
+   "index": 822,
+   "q": "用新鲜紫色洋葱鳞片叶外表皮制成清水临时装片，先用低倍显微镜观察。向盖玻片一侧滴加300 g/L蔗糖溶液，在另一侧用吸水纸引流，重复几次至浸润后观察。再用清水同样引流并观察。说明两次引流的目的。",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "plantPlasmolysis",
+   "message": "",
+   "planHash": "3e8a6dc3178e8bdb",
+   "render": {
+    "subject": "生物",
+    "template": "brake",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "1f97f1dcca8e9572",
+    "reasoning": "解题路径 1 / 6 植物细胞的吸水和失水 清水 → 蔗糖溶液 → 清水 结果 同一张装片 · 两次换液 · 三次观察 1 当前步骤 制作装片 在清水中展平新鲜紫色洋葱鳞片叶外表皮，盖上盖玻片。 2 待探索 清水基线 低倍镜下观察液泡、原生质层和细胞壁。 3 待探索 蔗糖引流 一侧滴入 0.3 g/mL 蔗糖溶液，另一侧用吸水纸引流，重复几次。 4 待探索 蔗糖处理后观察 低倍观察，与初始清水基线比较。 5 待探索 清水引流 换清水，同样从一侧滴入，另一侧吸引，重复几次。 6 待探索 换水后观察 低倍观察，与刚经历蔗糖处理的状态比较。",
+    "errors": []
+   }
+  },
+  {
+   "index": 823,
+   "q": "怎样测定紫色洋葱细胞发生质壁分离的临界蔗糖浓度？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前化学演示支持铁与硫酸铜的定量反应题：给出铁和硫酸铜的用量，或给出其中一种、另一种足量。",
+   "planHash": "e8e8921c1eaf065a"
+  },
+  {
+   "index": 824,
+   "q": "不同温度下的质壁分离复原速率如何计算？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前题目没有匹配到本地实验模板。",
+   "planHash": "c9fd73de94187b76"
+  },
+  {
+   "index": 825,
+   "q": "在平面直角坐标系中，椭圆的中心为原点，焦点在x轴上，半长轴a=5、半焦距c=3，长度采用坐标单位。求标准方程、焦点和动点到两焦点的距离和，说明定长绳如何确定该轨迹。",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "ellipseDefinition",
+   "message": "",
+   "planHash": "e7aa5b6cfa3ce2a3",
+   "render": {
+    "subject": "数学",
+    "template": "brake",
+    "p1": 5,
+    "p2": 3,
+    "sliders": [
+     5,
+     3
+    ],
+    "textHash": "85181f718fddedbd",
+    "reasoning": "解题路径 4 / 4 定长绳与双焦点 x 2 25 + y 2 16 = 1 结果 x 2 25 + y 2 16 = 1 1 已完成 确定两个焦点 中心在原点，焦点 (±3, 0)，焦距 2c = 6。 2 已完成 绷紧绳子 两段绳长之和 2a = 10，大于焦距。移动 M，观察一段变长、另一段变短。 3 已完成 由定义建方程 √ (x + c) 2 + y 2 + √ (x − c) 2 + y 2 = 2a。移项平方得到 a √ (x − c) 2 + y 2 = a 2 − cx。再平方整理得 (a 2 − c 2 )x 2 + a 2 y 2 = a 2 (a 2 − c 2 )。 4 当前步骤 核对所问 x 2 25 + y 2 16 = 1，焦点 (±3, 0)，距离和 10。绳长固定且大于焦距，绷紧时笔尖的轨迹就是椭圆。",
+    "errors": []
+   }
+  },
+  {
+   "index": 826,
+   "q": "椭圆的焦点为(−2,0)、(2,0)，经过点(5/2,−3/2)，求标准方程。",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "ellipseDefinition",
+   "message": "",
+   "planHash": "0b1b37eb02983c2e",
+   "render": {
+    "subject": "数学",
+    "template": "brake",
+    "p1": 10,
+    "p2": 2,
+    "sliders": [
+     10,
+     2
+    ],
+    "textHash": "95454349bc14a117",
+    "reasoning": "解题路径 4 / 4 定长绳与双焦点 x 2 10 + y 2 6 = 1 结果 x 2 10 + y 2 6 = 1 1 已完成 确定两个焦点 中心在原点，焦点 (±2, 0)，焦距 2c = 4。 2 已完成 绷紧绳子 题给点到左右焦点的距离分别是 √ 45 2 = 3 √ 10 2 和 √ 5 2 = √ 10 2 。所以 2a = 2 √ 10 ，a 2 = 10。 3 已完成 由定义建方程 √ (x + c) 2 + y 2 + √ (x − c) 2 + y 2 = 2a。移项平方得到 a √ (x − c) 2 + y 2 = a 2 − cx。再平方整理得 (a 2 − c 2 )x 2 + a 2 y 2 = a 2 (a 2 − c 2 )。 4 当前步骤 核对所问 x 2 10 + y 2 6 = 1",
+    "errors": []
+   }
+  },
+  {
+   "index": 827,
+   "q": "已知椭圆两焦点和离心率，如何确定长轴长？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前题目没有匹配到本地实验模板。",
+   "planHash": "c9fd73de94187b76"
+  },
+  {
+   "index": 828,
+   "q": "求椭圆与直线交点的弦长。",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前题目没有匹配到本地实验模板。",
+   "planHash": "c9fd73de94187b76"
+  },
+  {
+   "index": 829,
+   "q": "一个纯电阻，电阻10Ω，电流恒定为2 A，通电10 s，求产生的热量。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "jouleHeating",
+   "message": "",
+   "planHash": "1da111795b08445d",
+   "render": {
+    "subject": "物理",
+    "template": "jouleHeating",
+    "p1": 2,
+    "p2": 10,
+    "sliders": [
+     2,
+     10
+    ],
+    "textHash": "34333c726804b558",
+    "reasoning": "解题路径 1 / 4 人教九年级 · 本地确定性计算 Q = I 2 Rt 结果 热量 400 J 1 当前步骤 核对对象与条件 只计算题给指定电阻。固定I=2A，t=10s；指定电阻R=10Ω。 2 待探索 统一时间单位 10s = 10s 3 待探索 选择并代入公式 t=10s=10s；I=2 A，R=10 Ω；Q=400 J 4 待探索 回答所问 指定电阻在10s内产生热量400 J。",
+    "errors": []
+   }
+  },
+  {
+   "index": 830,
+   "q": "一个纯电阻，电阻为10Ω，电流恒定为2 A，通电10 s，求产生的热量。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "jouleHeating",
+   "message": "",
+   "planHash": "1da111795b08445d",
+   "render": {
+    "subject": "物理",
+    "template": "jouleHeating",
+    "p1": 2,
+    "p2": 10,
+    "sliders": [
+     2,
+     10
+    ],
+    "textHash": "e082aef869ddf23a",
+    "reasoning": "解题路径 1 / 4 人教九年级 · 本地确定性计算 Q = I 2 Rt 结果 热量 400 J 1 当前步骤 核对对象与条件 只计算题给指定电阻。固定I=2A，t=10s；指定电阻R=10Ω。 2 待探索 统一时间单位 10s = 10s 3 待探索 选择并代入公式 t=10s=10s；I=2 A，R=10 Ω；Q=400 J 4 待探索 回答所问 指定电阻在10s内产生热量400 J。",
+    "errors": []
+   }
+  },
+  {
+   "index": 831,
+   "q": "恒定电流2 A通过阻值不变的2 Ω电阻丝，通电1 min，求该电阻丝产生的热量。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "jouleHeating",
+   "message": "",
+   "planHash": "768b07415f6f32dc",
+   "render": {
+    "subject": "物理",
+    "template": "jouleHeating",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "3c6cc4fdf124f057",
+    "reasoning": "解题路径 1 / 4 人教九年级 · 本地确定性计算 Q = I 2 Rt 结果 热量 480 J 1 当前步骤 核对对象与条件 只计算题给指定电阻。固定I=2A，t=60s；指定电阻R=2Ω。 2 待探索 统一时间单位 1min = 60s 3 待探索 选择并代入公式 t=1min=60s；I=2 A，R=2 Ω；Q=480 J 4 待探索 回答所问 指定电阻在60s内产生热量480 J。",
+    "errors": []
+   }
+  },
+  {
+   "index": 832,
+   "q": "把接在12 V恒压电源两端的8 Ω纯电阻换成16 Ω纯电阻。换好后才开始计时，通电20 s，求换入电阻产生的热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "目前只计算一个固定电阻的一段通电过程，暂不支持换阻前后的情境。请单独给出换入电阻的阻值、换后电流或端电压及换后通电时间。",
+   "planHash": "fb337727d57f1f02"
+  },
+  {
+   "index": 833,
+   "q": "恒定电流2 A通过阻值不变的5 Ω纯电阻，通电60 s，求热量、电压？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前只计算指定电阻产生的热量。题目还含其他所问，请把联合所问拆开提交。",
+   "planHash": "482c032b0ab64fb4"
+  },
+  {
+   "index": 834,
+   "q": "恒定电流2 A通过阻值不变的5 Ω纯电阻，通电60 s，求热量。电压=？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前只计算指定电阻产生的热量。题目还含其他所问，请把联合所问拆开提交。",
+   "planHash": "482c032b0ab64fb4"
+  },
+  {
+   "index": 835,
+   "q": "恒定电流1.5 A通过阻值不变的4 Ω纯电阻，求该电阻产生的热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "缺少通电时间及秒/分钟单位，不能使用默认演示时间。",
+   "planHash": "e44a2c036370b351"
+  },
+  {
+   "index": 836,
+   "q": "一个阻值不变的6 Ω纯电阻通电45 s，求该电阻产生的热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "缺少恒定电流或指定纯电阻两端电压及单位。",
+   "planHash": "17bfe06135143e04"
+  },
+  {
+   "index": 837,
+   "q": "一台直流电动机稳定转动时端电压为18 V，电流恒为2.5 A，持续40 s。求绕组产生的热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "电动机的端电压、电流和时间只能确定整机输入电能。求绕组发热还缺绕组电阻等条件，并需确认通过该绕组的电流。",
+   "planHash": "daf318fe7aea3ca4"
+  },
+  {
+   "index": 838,
+   "q": "一台直流电动机稳定转动时端电压为18 V，电流恒为2.5 A，持续40 s。已知所问绕组的电阻恒为3.2 Ω，通过该绕组的电流也恒为2.5 A。求该绕组在这40 s内产生的热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "本实验仅支持单个恒定电阻，暂不处理电动机绕组题。绕组发热取决于该绕组的电流、电阻和通电时间，整机输入电能不能直接当作绕组热量。",
+   "planHash": "9d8e5ca114adec33"
+  },
+  {
+   "index": 839,
+   "q": "课堂展板介绍了电热现象。一个纯电阻两端电压为7.2 V，电阻为9 Ω，求通过该电阻的电流。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“电热”，超出欧姆定律模板的建模范围。",
+   "planHash": "76135a9ddc28db84"
+  },
+  {
+   "index": 840,
+   "q": "课堂展板介绍了电热现象。小灯泡工作时两端电压为2.4 V，通过的电流为0.35 A，求小灯泡的实际功率。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“电热”，超出“测量小灯泡电功率”模板的建模范围。",
+   "planHash": "9628dd4059dc2bf7"
+  },
+  {
+   "index": 841,
+   "q": "电流2A，电阻10²Ω，通电10s，求热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目含上标或幂。请先核实数值，改用普通十进制填写并保留单位。",
+   "planHash": "a9085a80368f5d7d"
+  },
+  {
+   "index": 842,
+   "q": "电流2A，电阻100Ω，通电10s，求热量。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "jouleHeating",
+   "message": "",
+   "planHash": "cf9d2e35b4e77776",
+   "render": {
+    "subject": "物理",
+    "template": "jouleHeating",
+    "p1": 2,
+    "p2": 100,
+    "sliders": [
+     2,
+     100
+    ],
+    "textHash": "33f1edbf30ef9c4e",
+    "reasoning": "解题路径 1 / 4 人教九年级 · 本地确定性计算 Q = I 2 Rt 结果 热量 4000 J 1 当前步骤 核对对象与条件 只计算题给指定电阻。固定I=2A，t=10s；指定电阻R=100Ω。 2 待探索 统一时间单位 10s = 10s 3 待探索 选择并代入公式 t=10s=10s；I=2 A，R=100 Ω；Q=4000 J 4 待探索 回答所问 指定电阻在10s内产生热量4000 J。",
+    "errors": []
+   }
+  },
+  {
+   "index": 843,
+   "q": "电流2A，电阻1Ω，通电10²s，求热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目含上标或幂。请先核实数值，改用普通十进制填写并保留单位。",
+   "planHash": "a9085a80368f5d7d"
+  },
+  {
+   "index": 844,
+   "q": "电流2A，电阻1Ω，通电100s，求热量。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "jouleHeating",
+   "message": "",
+   "planHash": "966c5b348bec2bf5",
+   "render": {
+    "subject": "物理",
+    "template": "jouleHeating",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "936462d0a4f9b732",
+    "reasoning": "解题路径 1 / 4 人教九年级 · 本地确定性计算 Q = I 2 Rt 结果 热量 400 J 1 当前步骤 核对对象与条件 只计算题给指定电阻。固定I=2A，t=100s；指定电阻R=1Ω。 2 待探索 统一时间单位 100s = 100s 3 待探索 选择并代入公式 t=100s=100s；I=2 A，R=1 Ω；Q=400 J 4 待探索 回答所问 指定电阻在100s内产生热量400 J。",
+    "errors": []
+   }
+  },
+  {
+   "index": 845,
+   "q": "恒定电流２A通过１０₂Ω纯电阻，通电１０s，求产生的热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目中的下标含义不明确。请核实数值并用普通十进制填写，保留单位。",
+   "planHash": "e5eb49a738829952"
+  },
+  {
+   "index": 846,
+   "q": "恒定电流２A通过１０Ω纯电阻，通电１０s，求产生的热量。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "jouleHeating",
+   "message": "",
+   "planHash": "1da111795b08445d",
+   "render": {
+    "subject": "物理",
+    "template": "jouleHeating",
+    "p1": 2,
+    "p2": 10,
+    "sliders": [
+     2,
+     10
+    ],
+    "textHash": "65e4ea1bbefb3065",
+    "reasoning": "解题路径 1 / 4 人教九年级 · 本地确定性计算 Q = I 2 Rt 结果 热量 400 J 1 当前步骤 核对对象与条件 只计算题给指定电阻。固定I=2A，t=10s；指定电阻R=10Ω。 2 待探索 统一时间单位 10s = 10s 3 待探索 选择并代入公式 t=10s=10s；I=2 A，R=10 Ω；Q=400 J 4 待探索 回答所问 指定电阻在10s内产生热量400 J。",
+    "errors": []
+   }
+  },
+  {
+   "index": 847,
+   "q": "电阻为１Ω，电流恒为２A，通电１０₂s，求热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目中的下标含义不明确。请核实数值并用普通十进制填写，保留单位。",
+   "planHash": "e5eb49a738829952"
+  },
+  {
+   "index": 848,
+   "q": "电阻为１Ω，电流恒为２A，通电１０s，求热量。",
+   "level": "junior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "jouleHeating",
+   "message": "",
+   "planHash": "9f834221d5ca1867",
+   "render": {
+    "subject": "物理",
+    "template": "jouleHeating",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "6701f6828e6c1138",
+    "reasoning": "解题路径 1 / 4 人教九年级 · 本地确定性计算 Q = I 2 Rt 结果 热量 40 J 1 当前步骤 核对对象与条件 只计算题给指定电阻。固定I=2A，t=10s；指定电阻R=1Ω。 2 待探索 统一时间单位 10s = 10s 3 待探索 选择并代入公式 t=10s=10s；I=2 A，R=1 Ω；Q=40 J 4 待探索 回答所问 指定电阻在10s内产生热量40 J。",
+    "errors": []
+   }
+  },
+  {
+   "index": 849,
+   "q": "小灯泡两端的电压保持在 3 V，通过它的电流稳定在 0.32 A。小灯泡消耗 48 J 电能需要多长时间？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“消耗”，超出“测量小灯泡电功率”模板的建模范围。",
+   "planHash": "6acb2954c9f62428"
+  },
+  {
+   "index": 850,
+   "q": "一只小灯泡的额定电压为 2.5 V。测得它两端的电压为 2 V 时，通过它的电流为 0.28 A。能否据此确定小灯泡的额定功率？如果不能，还需测量什么？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "实际电压不等于额定电压时，模板不能直接给出额定功率。",
+   "planHash": "0116f60f516148d0"
+  },
+  {
+   "index": 851,
+   "q": "定值电阻 R₁ 与滑动变阻器 R₂ 串联，电源电压为 6 V。当 R₂ 接入电路的阻值为 8 Ω 时，电路中的电流为 0.4 A。求 R₁ 的阻值。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联电路模板需要电源电压以及 R₁、R₂ 的阻值。",
+   "planHash": "ec7dcaaa7002df03"
+  },
+  {
+   "index": 852,
+   "q": "电源电压恒为 9 V，定值电阻 R₁ = 5 Ω 与 R₂ = 10 Ω 串联。开关 S 与 R₁ 并联，起初断开。忽略导线和闭合开关的电阻。闭合 S 后，通过电源的电流增加了多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“串联”，超出“并联电路电流与电阻”模板的建模范围。",
+   "planHash": "dea2c6c5390a7ff1"
+  },
+  {
+   "index": 853,
+   "q": "将 100 g、80 ℃ 的热水与一些 20 ℃ 的冷水混合，达到热平衡时水温为 44 ℃。不计热量损失，求加入的冷水质量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前热平衡模板需要热水和冷水各自的质量与初温。",
+   "planHash": "863eeb1e96961768"
+  },
+  {
+   "index": 854,
+   "q": "将 100 g、85 ℃ 的热水与 200 g、20 ℃ 的冷水混合。达到热平衡前，两份水共向外界散失了 2100 J 热量。不考虑蒸发，水的比热容取 4200 J/(kg·℃)。求热平衡温度和热水放出的热量。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“散失”，超出“比热容与热平衡计算”模板的建模范围。",
+   "planHash": "325a0a62adeada37"
+  },
+  {
+   "index": 855,
+   "q": "轻质杠杆右侧挂着重 6 N 的物体，阻力臂为 20 cm。在支点左侧竖直向下拉杠杆，拉力为 4 N。要使杠杆在水平位置平衡，拉力的力臂应为多少厘米？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前杠杆模板需要左右两侧的力和力臂。",
+   "planHash": "c86c54692b9d8ede"
+  },
+  {
+   "index": 856,
+   "q": "用手托住轻质杠杆，使它在水平位置静止。在支点右侧 20 cm 处挂上重 6 N 的物体，在支点左侧 30 cm 处用 5 N 的力斜向下拉。支点到拉力作用线的垂直距离为 18 cm。保持拉力不变，撤去托住杠杆的手，哪一端开始下沉？请计算两侧力与力臂的乘积并说明理由。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“斜向”，超出“杠杆平衡条件探究”模板的建模范围。",
+   "planHash": "ff2862c04fef45cb"
+  },
+  {
+   "index": 857,
+   "q": "用细线吊着一个体积为 500 cm³ 的实心铁块，使它有一半体积浸在酒精中，静止且不接触容器。酒精密度为 800 kg/m³，g 取 10 N/kg。求酒精对铁块的浮力。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“一半”，超出“浮力与阿基米德原理验证”模板的建模范围。",
+   "planHash": "650ee53211375371"
+  },
+  {
+   "index": 858,
+   "q": "质量为 180 g 的木块上放着一枚 60 g 的砝码。木块静止漂浮在水面上，砝码没有接触水。水的密度为 1000 kg/m³，g 取 10 N/kg。求木块受到的浮力和排开水的体积。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“漂浮”，超出“浮力与阿基米德原理验证”模板的建模范围。",
+   "planHash": "77dc136cb784e49f"
+  },
+  {
+   "index": 859,
+   "q": "把压强计探头放入静止的水中，测得该处水产生的压强为 2940 Pa。水的密度为 1000 kg/m³，g 取 9.8 N/kg。探头在水面下多少厘米？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前液体压强模板需要一个深度值。",
+   "planHash": "b0280824f08538bf"
+  },
+  {
+   "index": 860,
+   "q": "水平薄板的上表面面积为 50 cm²，起初在水下 12 cm 处，后来降到水下 32 cm 处，始终保持水平。两次测量时水均静止，取 ρ水 = 1000 kg/m³，g = 10 N/kg。水对薄板上表面的压强和向下的压力分别增加了多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“面积”，超出“液体压强与深度关系”模板的建模范围。",
+   "planHash": "87bf5a016b5c081d"
+  },
+  {
+   "index": 861,
+   "q": "用滑轮组匀速提升重 36 N 的货箱。货箱每升高 0.50 m，绳子自由端就沿拉力方向移动 1.50 m。这次提升的机械效率为 80%，绳端拉力保持不变。求绳端拉力的大小。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前机械效率模板需要物重和绳端拉力。",
+   "planHash": "2ed70153d8e1f483"
+  },
+  {
+   "index": 862,
+   "q": "水桶和桶内的水共重 45 N。工人沿绳子自由端的移动方向施加 18 N 的恒力，用滑轮组将水桶和水一起匀速提升 0.40 m，绳子自由端移动了 1.20 m。若提升水桶和水的功都算作有用功，这次做了多少额外功？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "“机械效率实验”模板不能直接回答“这次做了多少额外功”。",
+   "planHash": "e9751976723a72ee"
+  },
+  {
+   "index": 863,
+   "q": "在光具座上用焦距为 15 cm 的凸透镜给发光字母成像。光屏上出现了清晰、倒立且比字母大的像。物体位置的刻度被遮住了。物距在哪个范围内？请用厘米表示，并说明两个端点能否取到。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前凸透镜模板需要物距和焦距。",
+   "planHash": "e51002ee63afe5dd"
+  },
+  {
+   "index": 864,
+   "q": "焦距为 10 cm 的凸透镜固定不动。将同一个发光箭头沿主光轴从透镜前 30 cm 处移到 15 cm 处，同时调节光屏使像始终清晰。像的大小与箭头本身相比依次怎样变化？像与箭头等大时，物距是多少？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前凸透镜模板需要物距和焦距。",
+   "planHash": "e51002ee63afe5dd"
+  },
+  {
+   "index": 865,
+   "q": "扬声器在温度为 15 ℃ 的空气中持续发出单一频率的声音，声波的波长为 0.85 m。取空气中的声速 v = 340 m/s，已知声速、波长和频率的关系为 v = λf。求这列声波的频率。",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前声音模板需要频率和以百分比表示的振幅。",
+   "planHash": "1739a86ea8387d11"
+  },
+  {
+   "index": 866,
+   "q": "把同一把薄钢尺压紧在桌边，先让它伸出桌面 6 cm，再改为 9 cm。两次都以相同的小振幅拨动，均能听到清晰的声音。两段录像的顺序被打乱了，每段都对应实际的 0.10 s，甲中钢尺完整振动 27 次，乙中完整振动 12 次。两次的振动频率各是多少？哪段对应伸出 9 cm 的情形？伸出长度增加后，音调怎样变化？",
+   "level": "junior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“钢”，超出“声音的传播与音调响度”模板的建模范围。",
+   "planHash": "8db01ab88ec39903"
   }
  ]
 }
