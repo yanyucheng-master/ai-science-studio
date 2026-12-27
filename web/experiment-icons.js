@@ -64,6 +64,7 @@
     quadratic: "<path d='M4 3v18M2.5 15h19'/><path d='M7.5 4c2 10.5 4 14 6.5 14s4.5-3.5 6.5-14'/><circle cx='14' cy='18' r='1.1' fill='black'/>",
     linearSystem: "<path d='M4 3v17h17'/><path d='M6 17 20 5M6 7l14 9'/><circle cx='12.7' cy='11.3' r='1.3' fill='black'/>",
     pythagoras: "<path d='M9 13h6L9 8.5z'/><path d='M9 13v6h6v-6M9 8.5H4.5V13H9'/><path d='m9 8.5 4.5-6 6 4.5L15 13'/>",
+    ellipseDefinition: "<ellipse cx='12' cy='12' rx='10' ry='6'/><path d='M5 12 12 6l7 6'/><circle cx='5' cy='12' r='1'/><circle cx='19' cy='12' r='1'/>",
     unitCircle: "<path d='M2 12h20M12 2v20'/><circle cx='12' cy='12' r='7.5'/><path d='m12 12 5.75-4.82'/><circle cx='17.75' cy='7.18' r='1.2' fill='black'/><path d='M15 12a3 3 0 0 0-.7-1.93'/>",
     tangent: "<path d='M4 6Q12 28 20 6'/><path d='M12.5 19.1 20.5 8.1'/><circle cx='16' cy='14.25' r='1.15' fill='black'/>",
     // ---------- 生物 ----------
