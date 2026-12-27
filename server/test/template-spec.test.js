@@ -51,7 +51,7 @@ const rulesOf = (report, id) => {
 };
 const focus = (...ids) => new Set(ids);
 
-test('the 1.4 inventory and jouleHeating all pass; the original gap lists are unchanged', () => {
+test('the 1.4 inventory and jouleHeating all pass; exemptions match the remaining gaps', () => {
   const report = checkTemplates();
   // 新模板会不断加进来，这里只要求登记过的模板都被检查到、原有的一个不少，不写死总数
   const ids = report.templates.map(item => item.id);
@@ -66,7 +66,9 @@ test('the 1.4 inventory and jouleHeating all pass; the original gap lists are un
   assert.equal(physics.length, 12);
   assert.deepEqual([...EXEMPT.textbook].sort(), EXISTING_AT_1_4.filter(id => !physics.includes(id)).sort());
   assert.deepEqual([...EXEMPT.bankLocal].sort(), ['geneticsFamily', 'geneticsPeas']);
-  assert.equal(EXEMPT.bankBoundary.length, 15);
+  assert.deepEqual(EXEMPT.bankBoundary, [
+    'geneticsFamily', 'geneticsXR', 'geneticsAuto', 'geneticsXD', 'geneticsPeas', 'geneticsCombined'
+  ]);
   // 豁免只针对确有缺口的模板：补齐后检查会提示删掉，所以现在不应有“可以删”的警告
   assert.equal(report.summary.warnings, 0);
 });

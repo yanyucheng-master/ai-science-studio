@@ -30,7 +30,7 @@ export const EXEMPT = Object.freeze({
   // 评测集里“走本地”的题少于 2 道
   bankLocal: ['geneticsFamily', 'geneticsPeas'],
   // 评测集里靠近本模板的边界题少于 2 道
-  bankBoundary: ['lever', 'buoyancy', 'liquidPressure', 'efficiency', 'lampPower', 'seriesCircuit', 'lens', 'heatBalance', 'sound',
+  bankBoundary: [
     'geneticsFamily', 'geneticsXR', 'geneticsAuto', 'geneticsXD', 'geneticsPeas', 'geneticsCombined']
 });
 // 设计如此、不是缺口：遗传 6 个模板由遗传面板进入，由 biology-genetics-questions.js 自己的规划接题（不靠 keywords），
