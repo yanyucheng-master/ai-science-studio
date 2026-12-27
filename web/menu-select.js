@@ -367,6 +367,14 @@
   }
 
   doc.querySelectorAll("select[data-menu-select]").forEach(enhance);
+  // 动态实验卡重建后释放已脱离页面的菜单及全局监听。
+  new MutationObserver(() => {
+    for (let i = instances.length - 1; i >= 0; i--) {
+      if (instances[i].select.isConnected) continue;
+      instances[i].close();
+      instances.splice(i, 1);
+    }
+  }).observe(body, { childList: true, subtree: true });
 
   // 鸿蒙兼容模式可能在本脚本之后才加上：只在模式真正切换时处理
   let compatState = compat();

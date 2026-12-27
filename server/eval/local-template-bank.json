@@ -7999,5 +7999,975 @@
  "target": "tapeVelocity",
  "level": "senior",
  "note": "概念辨析"
-}
+},
+{
+ "q": "用新鲜紫色洋葱鳞片叶外表皮制成清水临时装片，先用低倍显微镜观察。向盖玻片一侧滴加0.3 g/mL蔗糖溶液，在另一侧用吸水纸引流，重复几次至浸润后观察。再用清水同样引流并观察。比较中央液泡、原生质层位置和细胞大小，并解释质壁分离与复原。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "plantPlasmolysis",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "note": "洋葱活细胞定性观察"
+},
+{
+ "q": "用新鲜紫色洋葱鳞片叶外表皮制成清水临时装片，先用低倍显微镜观察。向盖玻片一侧滴加300 g/L蔗糖溶液，在另一侧用吸水纸引流，重复几次至浸润后观察。再用清水同样引流并观察。说明两次引流的目的。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "plantPlasmolysis",
+ "level": "senior",
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "note": "洋葱活细胞定性观察"
+},
+{
+ "q": "怎样测定紫色洋葱细胞发生质壁分离的临界蔗糖浓度？",
+ "expect": "ai",
+ "level": "senior",
+ "target": "plantPlasmolysis",
+ "note": "实测浓度"
+},
+{
+ "q": "不同温度下的质壁分离复原速率如何计算？",
+ "expect": "ai",
+ "level": "senior",
+ "target": "plantPlasmolysis",
+ "note": "未给实测数据且超出定性流程"
+},
+{
+ "q": "在平面直角坐标系中，椭圆的中心为原点，焦点在x轴上，半长轴a=5、半焦距c=3，长度采用坐标单位。求标准方程、焦点和动点到两焦点的距离和，说明定长绳如何确定该轨迹。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "ellipseDefinition",
+ "level": "senior",
+ "answer": {
+  "p1": 5,
+  "p2": 3
+ },
+ "note": "定长绳"
+},
+{
+ "q": "椭圆的焦点为(−2,0)、(2,0)，经过点(5/2,−3/2)，求标准方程。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "ellipseDefinition",
+ "level": "senior",
+ "answer": {
+  "p1": 10,
+  "p2": 2
+ },
+ "note": "教材例题以 a² 保存精确常数"
+},
+{
+ "q": "已知椭圆两焦点和离心率，如何确定长轴长？",
+ "expect": "ai",
+ "level": "senior",
+ "target": "ellipseDefinition",
+ "note": "离心率反求"
+},
+{
+ "q": "求椭圆与直线交点的弦长。",
+ "expect": "ai",
+ "level": "senior",
+ "target": "ellipseDefinition",
+ "note": "直线与椭圆联合"
+},
+ {
+  "q": "一个纯电阻，电阻10Ω，电流恒定为2 A，通电10 s，求产生的热量。",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "jouleHeating",
+  "answer": {
+   "p1": 2,
+   "p2": 10
+  },
+  "show": [
+   "400 J"
+  ],
+  "level": "junior",
+  "note": "候选 JH-01：电流恒定且给出了电阻和通电时间，由本地 jouleHeating 计算发热量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JH-01"
+ },
+ {
+  "q": "一个纯电阻，电阻为10Ω，电流恒定为2 A，通电10 s，求产生的热量。",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "jouleHeating",
+  "answer": {
+   "p1": 2,
+   "p2": 10
+  },
+  "show": [
+   "400 J"
+  ],
+  "level": "junior",
+  "note": "候选 JH-02：电流恒定且给出了电阻和通电时间，由本地 jouleHeating 计算发热量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JH-02"
+ },
+ {
+  "q": "恒定电流2 A通过阻值不变的2 Ω电阻丝，通电1 min，求该电阻丝产生的热量。",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "jouleHeating",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "480 J"
+  ],
+  "level": "junior",
+  "note": "候选 JH-03：电流恒定且给出了电阻和通电时间，由本地 jouleHeating 计算发热量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   },
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     124
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JH-03"
+ },
+ {
+  "q": "把接在12 V恒压电源两端的8 Ω纯电阻换成16 Ω纯电阻。换好后才开始计时，通电20 s，求换入电阻产生的热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JH-04：换阻前后有两个状态，需明确换入电阻的条件。未生成本地计算方案，页面预检会先提示原因。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121,
+     122
+    ]
+   },
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     122,
+     123
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JH-04"
+ },
+ {
+  "q": "恒定电流2 A通过阻值不变的5 Ω纯电阻，通电60 s，求热量、电压？",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JM-01：同时求热量和电压，需要拆问。未生成本地计算方案，页面预检会先提示原因。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   },
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十七章 欧姆定律",
+    "section": "第2节 欧姆定律",
+    "pages": [
+     98
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JM-01"
+ },
+ {
+  "q": "恒定电流2 A通过阻值不变的5 Ω纯电阻，通电60 s，求热量。电压=？",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JM-02：同时求热量和电压，需要拆问。未生成本地计算方案，页面预检会先提示原因。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   },
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十七章 欧姆定律",
+    "section": "第2节 欧姆定律",
+    "pages": [
+     98
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JM-02"
+ },
+ {
+  "q": "恒定电流1.5 A通过阻值不变的4 Ω纯电阻，求该电阻产生的热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JM-03：缺少通电时间和单位。未生成本地计算方案，页面预检会先提示原因。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JM-03"
+ },
+ {
+  "q": "一个阻值不变的6 Ω纯电阻通电45 s，求该电阻产生的热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JM-04：缺少恒定电流或指定电阻两端的电压。未生成本地计算方案，页面预检会先提示原因。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   },
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121,
+     122
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JM-04"
+ },
+ {
+  "q": "一台直流电动机稳定转动时端电压为18 V，电流恒为2.5 A，持续40 s。求绕组产生的热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JN-01：缺少绕组电阻，且需确认绕组电流。未生成本地计算方案，页面预检会先提示原因。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121,
+     122
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JN-01"
+ },
+ {
+  "q": "一台直流电动机稳定转动时端电压为18 V，电流恒为2.5 A，持续40 s。已知所问绕组的电阻恒为3.2 Ω，通过该绕组的电流也恒为2.5 A。求该绕组在这40 s内产生的热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JN-02：已知绕组条件，但电动机绕组超出单电阻模板的范围。未生成本地计算方案，页面预检会先提示原因。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121,
+     122
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JN-02"
+ },
+ {
+  "q": "课堂展板介绍了电热现象。一个纯电阻两端电压为7.2 V，电阻为9 Ω，求通过该电阻的电流。",
+  "expect": "ai",
+  "future": "circuit",
+  "level": "junior",
+  "note": "候选 JN-03：按当前主线的全题面规则，“电热”会拦截此本地模板。该背景本身不改变题目所问。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十七章 欧姆定律",
+    "section": "第2节 欧姆定律",
+    "pages": [
+     98
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JN-03"
+ },
+ {
+  "q": "课堂展板介绍了电热现象。小灯泡工作时两端电压为2.4 V，通过的电流为0.35 A，求小灯泡的实际功率。",
+  "expect": "ai",
+  "future": "lampPower",
+  "level": "junior",
+  "note": "候选 JN-04：按当前主线的全题面规则，“电热”会拦截此本地模板。该背景本身不改变题目所问。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级 全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第2节 电功率",
+    "pages": [
+     114,
+     116,
+     117
+    ]
+   }
+  ],
+  "from": "physics-joule-candidates.json#JN-04"
+ },
+ {
+  "q": "电流2A，电阻10²Ω，通电10s，求热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JPR-01：依据教材公式自编。独立答案按幂计算。限普通十进制输入时应明确提示改写，不能拼接数字。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-numeric-candidates.json#JPR-01"
+ },
+ {
+  "q": "电流2A，电阻100Ω，通电10s，求热量。",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "jouleHeating",
+  "answer": {
+   "p1": 2,
+   "p2": 100
+  },
+  "show": [
+   "4000 J"
+  ],
+  "level": "junior",
+  "note": "候选 JPR-02：依据教材公式自编。用普通十进制数核对题给条件和热量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-numeric-candidates.json#JPR-02"
+ },
+ {
+  "q": "电流2A，电阻1Ω，通电10²s，求热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JPT-01：依据教材公式自编。独立答案按幂计算。限普通十进制输入时应明确提示改写，不能拼接数字。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-numeric-candidates.json#JPT-01"
+ },
+ {
+  "q": "电流2A，电阻1Ω，通电100s，求热量。",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "jouleHeating",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "400 J"
+  ],
+  "level": "junior",
+  "note": "候选 JPT-02：依据教材公式自编。用普通十进制数核对题给条件和热量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-numeric-candidates.json#JPT-02"
+ },
+ {
+  "q": "恒定电流２A通过１０₂Ω纯电阻，通电１０s，求产生的热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JSR-01：依据教材公式自编。下标含义未定义，需先确认数值。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-numeric-candidates.json#JSR-01"
+ },
+ {
+  "q": "恒定电流２A通过１０Ω纯电阻，通电１０s，求产生的热量。",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "jouleHeating",
+  "answer": {
+   "p1": 2,
+   "p2": 10
+  },
+  "show": [
+   "400 J"
+  ],
+  "level": "junior",
+  "note": "候选 JSR-02：依据教材公式自编。用普通十进制数核对题给条件和热量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-numeric-candidates.json#JSR-02"
+ },
+ {
+  "q": "电阻为１Ω，电流恒为２A，通电１０₂s，求热量。",
+  "expect": "ai",
+  "future": "jouleHeating",
+  "level": "junior",
+  "note": "候选 JST-01：依据教材公式自编。下标含义未定义，需先确认数值。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-numeric-candidates.json#JST-01"
+ },
+ {
+  "q": "电阻为１Ω，电流恒为２A，通电１０s，求热量。",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "jouleHeating",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "40 J"
+  ],
+  "level": "junior",
+  "note": "候选 JST-02：依据教材公式自编。用普通十进制数核对题给条件和热量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第4节 焦耳定律",
+    "pages": [
+     121
+    ]
+   }
+  ],
+  "from": "physics-joule-numeric-candidates.json#JST-02"
+ },
+ {
+  "q": "小灯泡两端的电压保持在 3 V，通过它的电流稳定在 0.32 A。小灯泡消耗 48 J 电能需要多长时间？",
+  "expect": "ai",
+  "target": "lampPower",
+  "level": "junior",
+  "note": "候选 ELP-01：自编变式。实测电压和电流只能先求出功率，还需结合给定电能反求通电时间。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第2节 电功率",
+    "pages": [
+     114
+    ]
+   }
+  ],
+  "from": "physics-electric-thermal-boundary-candidates.json#ELP-01"
+ },
+ {
+  "q": "一只小灯泡的额定电压为 2.5 V。测得它两端的电压为 2 V 时，通过它的电流为 0.28 A。能否据此确定小灯泡的额定功率？如果不能，还需测量什么？",
+  "expect": "ai",
+  "target": "lampPower",
+  "level": "junior",
+  "note": "候选 ELP-02：自编变式。已知非额定工况，所问为额定功率的可确定性。数值栏留空，避免把实际功率当作额定功率。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十八章 电功率",
+    "section": "第2节 电功率",
+    "pages": [
+     114,
+     116
+    ]
+   },
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十七章 欧姆定律",
+    "section": "第3节 电阻的测量",
+    "pages": [
+     104
+    ]
+   }
+  ],
+  "from": "physics-electric-thermal-boundary-candidates.json#ELP-02"
+ },
+ {
+  "q": "定值电阻 R₁ 与滑动变阻器 R₂ 串联，电源电压为 6 V。当 R₂ 接入电路的阻值为 8 Ω 时，电路中的电流为 0.4 A。求 R₁ 的阻值。",
+  "expect": "ai",
+  "target": "seriesCircuit",
+  "level": "junior",
+  "note": "候选 ESC-01：自编变式。给定电流反求未知的定值电阻，不能用演示电路的默认阻值补足条件。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十七章 欧姆定律",
+    "section": "第4节 欧姆定律在串、并联电路中的应用",
+    "pages": [
+     105,
+     106
+    ]
+   }
+  ],
+  "from": "physics-electric-thermal-boundary-candidates.json#ESC-01"
+ },
+ {
+  "q": "电源电压恒为 9 V，定值电阻 R₁ = 5 Ω 与 R₂ = 10 Ω 串联。开关 S 与 R₁ 并联，起初断开。忽略导线和闭合开关的电阻。闭合 S 后，通过电源的电流增加了多少？",
+  "expect": "ai",
+  "target": "seriesCircuit",
+  "level": "junior",
+  "note": "候选 ESC-02：自编变式。开关改变了接入电路的电阻，不能按始终串联的同一状态计算电流增量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十七章 欧姆定律",
+    "section": "第4节 欧姆定律在串、并联电路中的应用",
+    "pages": [
+     105,
+     106
+    ]
+   }
+  ],
+  "from": "physics-electric-thermal-boundary-candidates.json#ESC-02"
+ },
+ {
+  "q": "将 100 g、80 ℃ 的热水与一些 20 ℃ 的冷水混合，达到热平衡时水温为 44 ℃。不计热量损失，求加入的冷水质量。",
+  "expect": "ai",
+  "target": "heatBalance",
+  "level": "junior",
+  "note": "候选 THB-01：自编变式。已知平衡温度，反求冷水质量。不能把冷水质量当作已知量再求末温。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十三章 内能",
+    "section": "第1节 热量 比热容",
+    "pages": [
+     4,
+     6
+    ]
+   },
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十四章 内能的利用",
+    "section": "第1节 能量的转化与守恒",
+    "pages": [
+     21,
+     22
+    ]
+   }
+  ],
+  "from": "physics-electric-thermal-boundary-candidates.json#THB-01"
+ },
+ {
+  "q": "将 100 g、85 ℃ 的热水与 200 g、20 ℃ 的冷水混合。达到热平衡前，两份水共向外界散失了 2100 J 热量。不考虑蒸发，水的比热容取 4200 J/(kg·℃)。求热平衡温度和热水放出的热量。",
+  "expect": "ai",
+  "target": "heatBalance",
+  "level": "junior",
+  "note": "候选 THB-02：自编变式。显式给出热损失，不能把热水放出的热量全部计作冷水吸收的热量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十三章 内能",
+    "section": "第1节 热量 比热容",
+    "pages": [
+     4,
+     6
+    ]
+   },
+   {
+    "book": "人教版 物理 九年级全一册",
+    "chapter": "第十四章 内能的利用",
+    "section": "第1节 能量的转化与守恒",
+    "pages": [
+     21,
+     22
+    ]
+   }
+  ],
+  "from": "physics-electric-thermal-boundary-candidates.json#THB-02"
+ },
+ {
+  "q": "轻质杠杆右侧挂着重 6 N 的物体，阻力臂为 20 cm。在支点左侧竖直向下拉杠杆，拉力为 4 N。要使杠杆在水平位置平衡，拉力的力臂应为多少厘米？",
+  "expect": "ai",
+  "target": "lever",
+  "level": "junior",
+  "note": "候选 MLV-01：自编变式。已知杠杆平衡，需反求左侧力臂。当前模板要求先给出左右两侧的力和力臂。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十二章 简单机械",
+    "section": "第1节 杠杆",
+    "pages": [
+     106
+    ]
+   }
+  ],
+  "from": "physics-mechanics-boundary-candidates.json#MLV-01"
+ },
+ {
+  "q": "用手托住轻质杠杆，使它在水平位置静止。在支点右侧 20 cm 处挂上重 6 N 的物体，在支点左侧 30 cm 处用 5 N 的力斜向下拉。支点到拉力作用线的垂直距离为 18 cm。保持拉力不变，撤去托住杠杆的手，哪一端开始下沉？请计算两侧力与力臂的乘积并说明理由。",
+  "expect": "ai",
+  "target": "lever",
+  "level": "junior",
+  "note": "候选 MLV-02：自编变式。斜拉时同时给出作用点距离和有效力臂。把 30 cm 当作力臂会把下沉方向判反。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十二章 简单机械",
+    "section": "第1节 杠杆",
+    "pages": [
+     104,
+     106
+    ]
+   }
+  ],
+  "from": "physics-mechanics-boundary-candidates.json#MLV-02"
+ },
+ {
+  "q": "用细线吊着一个体积为 500 cm³ 的实心铁块，使它有一半体积浸在酒精中，静止且不接触容器。酒精密度为 800 kg/m³，g 取 10 N/kg。求酒精对铁块的浮力。",
+  "expect": "ai",
+  "target": "buoyancy",
+  "level": "junior",
+  "note": "候选 MBU-01：自编变式。给出总体积和浸入比例，须先求排液体积。直接按浸没计算会得到 4 N。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十章 浮力",
+    "section": "第2节 阿基米德原理",
+    "pages": [
+     70,
+     71
+    ]
+   }
+  ],
+  "from": "physics-mechanics-boundary-candidates.json#MBU-01"
+ },
+ {
+  "q": "质量为 180 g 的木块上放着一枚 60 g 的砝码。木块静止漂浮在水面上，砝码没有接触水。水的密度为 1000 kg/m³，g 取 10 N/kg。求木块受到的浮力和排开水的体积。",
+  "expect": "ai",
+  "target": "buoyancy",
+  "level": "junior",
+  "note": "候选 MBU-02：自编变式。给出载物漂浮条件，须先按总重求浮力，再反求排水体积。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十章 浮力",
+    "section": "第3节 物体的浮沉条件及应用",
+    "pages": [
+     75
+    ]
+   },
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十章 浮力",
+    "section": "第2节 阿基米德原理",
+    "pages": [
+     70,
+     71
+    ]
+   },
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第七章 力",
+    "section": "第3节 重力",
+    "pages": [
+     13
+    ]
+   }
+  ],
+  "from": "physics-mechanics-boundary-candidates.json#MBU-02"
+ },
+ {
+  "q": "把压强计探头放入静止的水中，测得该处水产生的压强为 2940 Pa。水的密度为 1000 kg/m³，g 取 9.8 N/kg。探头在水面下多少厘米？",
+  "expect": "ai",
+  "target": "liquidPressure",
+  "level": "junior",
+  "note": "候选 MLP-01：自编变式。给出水产生的压强，反求深度，交换了原模板的已知量和所求量。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第九章 压强",
+    "section": "第2节 液体的压强",
+    "pages": [
+     47
+    ]
+   }
+  ],
+  "from": "physics-mechanics-boundary-candidates.json#MLP-01"
+ },
+ {
+  "q": "水平薄板的上表面面积为 50 cm²，起初在水下 12 cm 处，后来降到水下 32 cm 处，始终保持水平。两次测量时水均静止，取 ρ水 = 1000 kg/m³，g = 10 N/kg。水对薄板上表面的压强和向下的压力分别增加了多少？",
+  "expect": "ai",
+  "target": "liquidPressure",
+  "level": "junior",
+  "note": "候选 MLP-02：自编变式。要比较两次的压强，再结合上表面面积求压力的变化。只报一个深度的压强无法回答这两问。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第九章 压强",
+    "section": "第2节 液体的压强",
+    "pages": [
+     47,
+     48
+    ]
+   },
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第九章 压强",
+    "section": "第1节 压强",
+    "pages": [
+     41
+    ]
+   }
+  ],
+  "from": "physics-mechanics-boundary-candidates.json#MLP-02"
+ },
+ {
+  "q": "用滑轮组匀速提升重 36 N 的货箱。货箱每升高 0.50 m，绳子自由端就沿拉力方向移动 1.50 m。这次提升的机械效率为 80%，绳端拉力保持不变。求绳端拉力的大小。",
+  "expect": "ai",
+  "target": "efficiency",
+  "level": "junior",
+  "note": "候选 MEF-01：自编变式。绳端移动距离是货箱提升高度的 3 倍，已知机械效率，需反求绳端拉力。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十二章 简单机械",
+    "section": "第4节 机械效率",
+    "pages": [
+     118,
+     120
+    ]
+   },
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十一章 功和机械能",
+    "section": "第1节 功",
+    "pages": [
+     84,
+     85
+    ]
+   }
+  ],
+  "from": "physics-optics-sound-boundary-candidates.json#MEF-01"
+ },
+ {
+  "q": "水桶和桶内的水共重 45 N。工人沿绳子自由端的移动方向施加 18 N 的恒力，用滑轮组将水桶和水一起匀速提升 0.40 m，绳子自由端移动了 1.20 m。若提升水桶和水的功都算作有用功，这次做了多少额外功？",
+  "expect": "ai",
+  "target": "efficiency",
+  "level": "junior",
+  "note": "候选 MEF-02：自编变式。给全物重、拉力及两段距离，求总功中用于克服摩擦、提升动滑轮等的部分，结果用焦耳表示。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十二章 简单机械",
+    "section": "第4节 机械效率",
+    "pages": [
+     118,
+     120
+    ]
+   },
+   {
+    "book": "人教版 物理 八年级下册",
+    "chapter": "第十一章 功和机械能",
+    "section": "第1节 功",
+    "pages": [
+     84,
+     85
+    ]
+   }
+  ],
+  "from": "physics-optics-sound-boundary-candidates.json#MEF-02"
+ },
+ {
+  "q": "在光具座上用焦距为 15 cm 的凸透镜给发光字母成像。光屏上出现了清晰、倒立且比字母大的像。物体位置的刻度被遮住了。物距在哪个范围内？请用厘米表示，并说明两个端点能否取到。",
+  "expect": "ai",
+  "target": "lens",
+  "level": "junior",
+  "note": "候选 OLN-01：自编变式。由观察到的成像性质反推开区间，答案是范围，题意不要求唯一物距。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级上册",
+    "chapter": "第五章 透镜及其应用",
+    "section": "第3节 凸透镜成像的规律",
+    "pages": [
+     123,
+     124
+    ]
+   },
+   {
+    "book": "人教版 物理 八年级上册",
+    "chapter": "第五章 透镜及其应用",
+    "section": "第1节 透镜",
+    "pages": [
+     116
+    ]
+   },
+   {
+    "book": "人教版 物理 八年级上册",
+    "chapter": "第四章 光现象",
+    "section": "第4节 光的折射",
+    "pages": [
+     104
+    ]
+   }
+  ],
+  "from": "physics-optics-sound-boundary-candidates.json#OLN-01"
+ },
+ {
+  "q": "焦距为 10 cm 的凸透镜固定不动。将同一个发光箭头沿主光轴从透镜前 30 cm 处移到 15 cm 处，同时调节光屏使像始终清晰。像的大小与箭头本身相比依次怎样变化？像与箭头等大时，物距是多少？",
+  "expect": "ai",
+  "target": "lens",
+  "level": "junior",
+  "note": "候选 OLN-02：自编变式。物体移动时跨过二倍焦距，需判断沿途像的变化并找出等大位置，单次静态成像不足以回答。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级上册",
+    "chapter": "第五章 透镜及其应用",
+    "section": "第3节 凸透镜成像的规律",
+    "pages": [
+     123,
+     124
+    ]
+   }
+  ],
+  "from": "physics-optics-sound-boundary-candidates.json#OLN-02"
+ },
+ {
+  "q": "扬声器在温度为 15 ℃ 的空气中持续发出单一频率的声音，声波的波长为 0.85 m。取空气中的声速 v = 340 m/s，已知声速、波长和频率的关系为 v = λf。求这列声波的频率。",
+  "expect": "ai",
+  "target": "sound",
+  "level": "junior",
+  "note": "候选 SND-01：自编变式。由波长反求频率。v = λf 是题面给出的拓展关系，所引初中教材页用于声速取值、频率概念和单位。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级上册",
+    "chapter": "第二章 声现象",
+    "section": "第1节 声音的产生与传播",
+    "pages": [
+     34,
+     35
+    ]
+   },
+   {
+    "book": "人教版 物理 八年级上册",
+    "chapter": "第二章 声现象",
+    "section": "第2节 声音的特性",
+    "pages": [
+     38
+    ]
+   }
+  ],
+  "from": "physics-optics-sound-boundary-candidates.json#SND-01"
+ },
+ {
+  "q": "把同一把薄钢尺压紧在桌边，先让它伸出桌面 6 cm，再改为 9 cm。两次都以相同的小振幅拨动，均能听到清晰的声音。两段录像的顺序被打乱了，每段都对应实际的 0.10 s，甲中钢尺完整振动 27 次，乙中完整振动 12 次。两次的振动频率各是多少？哪段对应伸出 9 cm 的情形？伸出长度增加后，音调怎样变化？",
+  "expect": "ai",
+  "target": "sound",
+  "level": "junior",
+  "note": "候选 SND-02：自编变式。给出打乱顺序的振动记录，先算频率，再匹配钢尺伸出长度并解释音调变化。长度和计数均为自编题设数据。",
+  "textbook": [
+   {
+    "book": "人教版 物理 八年级上册",
+    "chapter": "第二章 声现象",
+    "section": "第2节 声音的特性",
+    "pages": [
+     37,
+     38
+    ]
+   }
+  ],
+  "from": "physics-optics-sound-boundary-candidates.json#SND-02"
+ }
 ]
