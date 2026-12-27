@@ -39,6 +39,110 @@ async function open(width, height, url = site.base) {
   await page.evaluate(() => clearTimeout(state.autoDemoTimer));
   return page;
 }
+const generatePath = "/api/v1/experiment/generate";
+const boundary = "怎样测定紫色洋葱细胞发生质壁分离的临界蔗糖浓度？";
+const independent = [
+  boundary,
+  "请说明" + boundary,
+  "将洋葱表皮细胞浸入一系列不同浓度的蔗糖溶液中，观察质壁分离比例，怎样估算细胞液浓度？",
+  "不同温度下的质壁分离复原速率如何计算？",
+  "观察洋葱表皮时，为什么原生质层的伸缩性比细胞壁大？",
+  "请比较不同质量分数的蔗糖溶液中洋葱细胞发生质壁分离的比例。",
+];
+async function clickAndMeasure(page, question) {
+  const input = page.locator("#questionInput");
+  await input.fill(question);
+  const plan = await page.evaluate((q) => {
+    const p = planLocalExperiment(q);
+    return p.ok ? p.templateId : p.localOnly ? "blocked" : "fallback";
+  }, question);
+  const start = calls.length;
+  await page.locator("#generateButton").click();
+  await page.waitForFunction(
+    () =>
+      !experimentConditionsPending &&
+      !aiHandoffPending &&
+      !state.generating &&
+      !document.querySelector("#generateButton").classList.contains("loading") &&
+      getComputedStyle(document.querySelector("#generationOverlay")).opacity === "0",
+  );
+  const posts = calls.slice(start);
+  const feedback = await page.locator("#parseFeedback").textContent();
+  console.log(JSON.stringify({ question, plan, posts, feedback }));
+  return { plan, posts, feedback };
+}
+async function seniorBiology() {
+  const page = await open(1366, 900);
+  await page.locator('.grade-switch:visible [data-grade="senior"]').first().click();
+  await page.locator('.subject-tab[data-subject="生物"]').click();
+  return page;
+}
+async function routing() {
+  // 由真实的生成按钮发起；open() 中的本地拦截器记录 POST 并返回 503。
+  // 失败的规划既可能是本地澄清，也可能继续请求 AI，二者必须分开核对。
+  const page = await seniorBiology();
+  const normal = await page.evaluate(() => MASTER_LAB_TEMPLATES.plantPlasmolysis.question(1, 1));
+  const operations = normal.slice(0, normal.indexOf("比较中央液泡"));
+  for (const question of [...independent, operations + boundary, boundary + operations]) {
+    const result = await clickAndMeasure(page, question);
+    assert.equal(result.plan, "fallback", question);
+    assert.deepEqual(result.posts, [generatePath], question);
+    assert.match(result.feedback, /AI.*暂/);
+    assert.doesNotMatch(result.feedback, /请选用新鲜|请明确使用/);
+  }
+  for (const [ask, question] of [
+    ["flow", operations + "说明两次引流的目的。"],
+    ["layer", operations + "说明原生质层的组成和质壁分离的原因。"],
+    ["compare", normal],
+  ]) {
+    const valid = await clickAndMeasure(page, question);
+    assert.equal(valid.plan, id);
+    assert.deepEqual(valid.posts, []);
+    assert.equal(await page.evaluate(() => state.extraFixed.plantPlasmolysis.ask), ask);
+    assert.equal(await page.evaluate(() => state.generatedQuestion), question);
+  }
+  await page.waitForSelector(".pl-lab");
+  await page.locator('.pl-lab [data-experiment-step="3"]').click();
+  const record = page.locator('[data-bio-record="vacuole"]');
+  await record.selectOption("变小");
+  const snapshot = () =>
+    page.evaluate(() => ({
+      template: activeGenericId(),
+      generated: state.generatedQuestion,
+      time: state.time,
+      step: document.querySelector(".pl-lab [aria-current=step]").dataset.experimentStep,
+      diagram: document.querySelector(".pl-svg").outerHTML,
+      record: document.querySelector('[data-bio-record="vacuole"]').value,
+    }));
+  const before = await snapshot();
+  assert.equal(before.template, id);
+  assert.equal(before.generated, normal);
+  assert.equal(before.step, "3");
+  assert.equal(before.record, "变小");
+  for (const [question, reason] of [
+    [normal.replace("0.3", "0.5"), /0\.3 g\/mL/],
+    [normal.replace("新鲜", "煮熟"), /活细胞/],
+    [normal.replace("再用清水同样引流并观察。", ""), /换回清水/],
+    [normal.replace("另一侧", "同一侧"), /另一侧/],
+    [normal + "再求失水体积。", /失水体积/],
+    [operations, /请单独提出/],
+  ]) {
+    const result = await clickAndMeasure(page, question);
+    assert.equal(result.plan, "blocked", question);
+    assert.deepEqual(result.posts, [], question);
+    assert.match(result.feedback, reason);
+    assert.equal(await page.locator("#questionInput").inputValue(), question);
+    assert.deepEqual(await snapshot(), before, question);
+  }
+  // 已有观察时再问独立问题，模拟服务失败后也不能把记录覆盖成新结果。
+  const followUp = await clickAndMeasure(page, independent[1]);
+  assert.equal(followUp.plan, "fallback");
+  assert.deepEqual(followUp.posts, [generatePath]);
+  assert.deepEqual(await snapshot(), before);
+  await page.context().close();
+  console.log("独立问答、完整流程、非法或缺项流程三类按钮分流通过");
+}
+
 async function exercise(width, height) {
   const p = await open(width, height);
   const hit = async (s) => (width < 1000 ? p.locator(s).first().tap() : p.locator(s).first().click());
@@ -194,7 +298,9 @@ try {
     calls.filter((s) => /experiment|tutor|chat/.test(s)),
     [],
   );
-  console.log("页面无异常，生成或导师请求为零");
+  console.log("六步交互页面无异常，生成或导师请求为零");
+  await routing();
+  assert.deepEqual(errors, []);
 } finally {
   await site.close();
 }
