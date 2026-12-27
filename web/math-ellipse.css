@@ -103,13 +103,6 @@
   font-size: 13px;
   padding: 4px 6px;
 }
-.ell-label {
-  font-size: 16px;
-  pointer-events: none;
-  paint-order: stroke;
-  stroke: white;
-  stroke-width: 4px;
-}
 .ell-lab [data-drag] {
   touch-action: none;
   cursor: grab;
@@ -169,12 +162,15 @@ body.subject-math-active.subject-generic-template-active:not(.awaiting-generatio
 .ell-lab svg rect {
   stroke: none !important;
 }
-.ell-lab svg text {
+.ell-lab .ell-label {
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
   stroke: white !important;
   stroke-width: 3px !important;
   paint-order: stroke;
   fill: var(--ink);
-  font-size: 15px;
+  font-size: 16px;
 }
 .ell-lab svg [data-ellipse] {
   stroke: #81a5ec;

@@ -61,6 +61,9 @@
     if (source.replace(/\)[:、,]?(?:和)?\(/, ")、(") === cleanText(example))
       return { ok: true, p1: 10, p2: 2, fixed: { kind: "book", axis: "x", ask: "equation" } };
     const reject = (message) => ({ ok: false, message });
+    // 预检发生在全站分流之前。只有整题属于本模板、且数值条件确实有误时才能拦截。
+    // 例如给长短轴、用根式给参、改求离心率都只是此模板不支持。
+    let parameterError = "";
     if (/切线|斜率|交点|面积|离心率/.test(source))
       return reject("本实验仅求标准方程、焦点和距离和，不包含切线、离心率或交点等其他问题。");
     const parts = source.split(/[,、。；;：]/);
@@ -89,11 +92,18 @@
       }
       const given = item.match(/^(半长轴a?|a|半焦距c?|c)(?:=|＝|为)(.+)$/);
       if (given) {
-        if (!num.test(given[2])) return reject(invalid);
-        const major = /长轴|a/.test(given[1]);
-        if ((major ? a : c) !== undefined) return reject("同一参数不能重复给出。");
-        if (major) a = Number(given[2]);
-        else c = Number(given[2]);
+        const [, role, literal] = given;
+        if (!/^-?\d+(?:\.\d+)?$/.test(literal)) return reject(failMessage);
+        const major = /长轴|a/.test(role);
+        const previous = major ? a : c;
+        const value = Number(literal);
+        if (!num.test(literal)) parameterError = invalid;
+        if (previous !== undefined) {
+          if (value === previous) return reject("同一参数不能重复给出。");
+          parameterError = "同一参数给出了不同数值，请核对。";
+        }
+        if (major) a = value;
+        else c = value;
         continue;
       }
       if (!units && item === "长度采用坐标单位") {
@@ -116,8 +126,14 @@
     }
     if (!center || !axis || a === undefined || c === undefined || !eq || full !== explain) return reject(failMessage);
     const fixed = { ...base, axis, ask: full ? "full" : "equation" };
-    const message = issue(fixed, a, c);
-    return message ? reject(message) : { ok: true, p1: a, p2: c, fixed };
+    const message = parameterError || issue(fixed, a, c);
+    return message ? { ok: false, message, invalidParameter: true } : { ok: true, p1: a, p2: c, fixed };
+  }
+
+  function inputProblem(text) {
+    if (!text.includes("椭圆")) return "";
+    const result = parse(text);
+    return result.invalidParameter ? result.message : "";
   }
   const round = (n) => Number(n.toFixed(4));
   const fmt = (n) => String(Number(n.toFixed(3)));
@@ -236,31 +252,229 @@
       F2 = axis === "x" ? [c, 0] : [0, c];
     return { ...s, x, y, F1, F2, d1: Math.hypot(x - F1[0], y - F1[1]), d2: Math.hypot(x - F2[0], y - F2[1]) };
   }
+  // 在 viewBox 中为文字预留空间。按 16px 字体留白，避免在每一帧强制浏览器测量布局。
+  // 只移动文字和引线；点、绳端、命中区域始终使用真实的投影坐标。
+  function labelLayout(axis, origin, left, right, point, given) {
+    const horizontal = axis === "x";
+    const occupied = [origin, left, right, point, given].filter(Boolean).map(([x, y]) => ({ x, y, w: 11, h: 11 }));
+    const labels = [];
+    const leaders = [];
+    function put(name, anchor, offsets, color = "var(--ink)") {
+      const [x0, y0] = anchor;
+      const w = name === "题给点" ? 30 : 13;
+      const h = 16;
+      function free([dx, dy]) {
+        const x = x0 + dx,
+          y = y0 + dy;
+        return (
+          x >= w + 5 &&
+          x <= 415 - w &&
+          y >= h + 5 &&
+          y <= 335 - h &&
+          occupied.every((r) => Math.abs(x - r.x) >= w + r.w || Math.abs(y - r.y) >= h + r.h)
+        );
+      }
+      // 优先使用与该点相邻且朝图外的一侧。动点靠近其他标记时再换边。
+      const candidates = offsets.concat([
+        [0, -31],
+        [0, 31],
+        [-32, 0],
+        [32, 0],
+        [-30, -27],
+        [30, -27],
+        [-30, 27],
+        [30, 27],
+      ]);
+      let delta = candidates.find(free);
+      for (let distance = 44; !delta && distance <= 92; distance += 16) {
+        delta = [
+          [distance, 0],
+          [-distance, 0],
+          [0, distance],
+          [0, -distance],
+          [distance, distance],
+          [-distance, distance],
+          [distance, -distance],
+          [-distance, -distance],
+        ].find(free);
+      }
+      // 极端拥挤时在视口两侧留白内寻找位置，搜索有界，不影响动画循环。
+      if (!delta) {
+        const edge = x0 < 210 ? 40 : 380;
+        delta = [48, 88, 128, 168, 208, 248, 288].map((y) => [edge - x0, y - y0]).find(free);
+      }
+      const [dx, dy] = delta;
+      const x = x0 + dx,
+        y = y0 + dy;
+      occupied.push({ x, y, w, h });
+      const focus = name === "F₁" || name === "F₂";
+      if (focus || Math.hypot(dx, dy) > 40) {
+        // 焦点极近时两条引线分别指向自己的焦点，不把焦点人为拉开。
+        leaders.push(`<line x1="${x0}" y1="${y0}" x2="${x0 + dx * 0.62}" y2="${y0 + dy * 0.62}"
+          stroke="#7c91ad" stroke-width="1" />`);
+      }
+      labels.push(`<text class="ell-label" x="${x}" y="${y}" style="fill:${color}">${name}</text>`);
+    }
+
+    put("x", [388, 146], [[0, 0]]);
+    put("y", [246, 23], [[0, 0]]);
+    put(
+      "O",
+      origin,
+      horizontal
+        ? [
+            [0, 29],
+            [0, -29],
+          ]
+        : [
+            [-29, 0],
+            [29, 0],
+          ],
+    );
+    put(
+      "F₁",
+      left,
+      horizontal
+        ? [
+            [-23, -28],
+            [-28, 20],
+          ]
+        : [
+            [28, 19],
+            [-28, 19],
+          ],
+    );
+    put(
+      "F₂",
+      right,
+      horizontal
+        ? [
+            [23, -28],
+            [28, 20],
+          ]
+        : [
+            [28, -19],
+            [-28, -19],
+          ],
+    );
+    if (given)
+      put(
+        "题给点",
+        given,
+        [
+          [12, 31],
+          [45, 0],
+          [-13, 34],
+        ],
+        "#9d6119",
+      );
+    const side = point[0] < origin[0] ? -1 : 1;
+    const up = point[1] <= origin[1] ? -1 : 1;
+    put(
+      "M",
+      point,
+      [
+        [side * 26, up * 19],
+        [side * 26, -up * 19],
+        [0, up * 30],
+      ],
+      "#2262f3",
+    );
+    return { leaders: leaders.join(""), labels: labels.join("") };
+  }
+
   function drawing(s, g) {
     const k = 126 / (s.a + 1),
       cx = 210,
-      cy = 165,
-      X = (x) => cx + k * x,
-      Y = (y) => cy - k * y,
-      pt = (x, y) => `${X(x)},${Y(y)}`,
-      f1 = pt(...g.F1),
-      f2 = pt(...g.F2),
-      m = pt(g.x, g.y),
-      major = s.axis === "x" ? [s.a, g.b] : [g.b, s.a],
-      text = (x, y, t, color = "var(--ink)") =>
-        `<text x="${x}" y="${y}" class="pe-label" style="fill:${color}">${t}</text>`;
-    return `<svg id="ellipse-svg" class="ell-svg ell-plot" viewBox="0 0 420 340" role="img" aria-label="焦点在${s.axis}轴上的椭圆，可选择拖动对象"><defs><pattern id="ell-grid" width="${k}" height="${k}" patternUnits="userSpaceOnUse" x="${cx}" y="${cy}"><path d="M ${k} 0 L0 0 0 ${k}" fill="none" stroke="#e7edf8" stroke-width=".7"/></pattern></defs><rect x="12" y="14" width="396" height="308" rx="12" fill="url(#ell-grid)"/><path d="M25 ${cy} H395 M${cx} 22 V312" stroke="#95a5bf" stroke-width="1.2"/>${text(388, cy - 9, "x")}${text(cx + 32, 32, "y")}${text(cx - 20, cy + 23, "O")}${s.trace ? `<ellipse data-ellipse fill="none" rx="${major[0] * k}" ry="${major[1] * k}" cx="${cx}" cy="${cy}" stroke="#81a5ec" stroke-width="2"/>` : ""}<path data-rope d="M${f1} L${m} L${f2}" stroke="#dc9c47" stroke-width="3" fill="none"/><line x1="${X(g.F1[0])}" y1="${Y(g.F1[1])}" x2="${X(g.F2[0])}" y2="${Y(g.F2[1])}" stroke="#a7b7d3" stroke-dasharray="4 5"/><circle cx="${X(g.F1[0])}" cy="${Y(g.F1[1])}" r="4" fill="#647a9e"/><circle cx="${X(g.F2[0])}" cy="${Y(g.F2[1])}" r="4" fill="#647a9e"/>${s.kind === "rope" ? `<circle data-drag="focus" pointer-events="${s.dragTarget === "focus" ? "all" : "none"}" cx="${X(g.F2[0])}" cy="${Y(g.F2[1])}" r="32" fill="transparent"/>` : ""}${text(X(g.F1[0]) - 29, Y(g.F1[1]) + 26, "F₁")}${text(X(g.F2[0]) + 18, Y(g.F2[1]) + 23, "F₂")}<circle data-drag="point" pointer-events="${s.dragTarget === "point" ? "all" : "none"}" cx="${X(g.x)}" cy="${Y(g.y)}" r="32" fill="transparent"/><circle cx="${X(g.x)}" cy="${Y(g.y)}" r="7" fill="#2262f3" pointer-events="none"/>${s.dragTarget === "focus" ? `<circle cx="${X(g.F2[0])}" cy="${Y(g.F2[1])}" r="10" fill="none" stroke="#2262f3" stroke-width="2" pointer-events="none"/>` : ""}${text(Math.min(382, Math.max(16, X(g.x) + (g.x < 0 ? -32 : 13))), Math.min(315, Math.max(25, Y(g.y) + (Y(g.y) > cy + 30 ? 25 : -18))), "M", "#2262f3")}${s.kind === "book" ? `<circle cx="${X(2.5)}" cy="${Y(-1.5)}" r="4" fill="#d38235"/><text x="${X(2.5) - 42}" y="${Y(-1.5) + 27}" style="font-size:15px;fill:#b0752e;stroke:none">题给点</text>` : ""}</svg>`;
+      cy = 165;
+    const project = ([x, y]) => [cx + k * x, cy - k * y];
+    const f1 = project(g.F1),
+      f2 = project(g.F2),
+      m = project([g.x, g.y]);
+    const given = s.kind === "book" ? project([2.5, -1.5]) : null;
+    const [rx, ry] = s.axis === "x" ? [s.a, g.b] : [g.b, s.a];
+    const { leaders, labels } = labelLayout(s.axis, [cx, cy], f1, f2, m, given);
+    const orbit = s.trace
+      ? `
+      <ellipse data-ellipse fill="none" rx="${rx * k}" ry="${ry * k}"
+        cx="${cx}" cy="${cy}" stroke="#81a5ec" stroke-width="2" />`
+      : "";
+    const bookMarker = given
+      ? `
+      <circle cx="${given[0]}" cy="${given[1]}" r="4" fill="#d38235" />`
+      : "";
+    const ring =
+      s.dragTarget === "focus"
+        ? `
+      <circle cx="${f2[0]}" cy="${f2[1]}" r="10" fill="none" stroke="#2262f3" stroke-width="2" />`
+        : "";
+    const handle = (target, [x, y]) => `
+      <circle data-drag="${target}" pointer-events="${s.dragTarget === target ? "all" : "none"}"
+        cx="${x}" cy="${y}" r="32" fill="transparent" />`;
+    return `
+      <svg id="ellipse-svg" data-no-formula class="ell-svg ell-plot" viewBox="0 0 420 340" role="img"
+        aria-label="焦点在${s.axis}轴上的椭圆，${given ? "可拖动 M" : "可选择拖动 M 或 F₂"}">
+        <defs>
+          <pattern id="ell-grid" width="${k}" height="${k}" patternUnits="userSpaceOnUse" x="${cx}" y="${cy}">
+            <path d="M ${k} 0 L0 0 0 ${k}" fill="none" stroke="#e7edf8" stroke-width=".7" />
+          </pattern>
+        </defs>
+        <g pointer-events="none">
+          <rect x="12" y="14" width="396" height="308" rx="12" fill="url(#ell-grid)" />
+          <path d="M25 ${cy} H395 M${cx} 22 V312" stroke="#95a5bf" stroke-width="1.2" />
+          ${orbit}
+          <line x1="${f1[0]}" y1="${f1[1]}" x2="${f2[0]}" y2="${f2[1]}" stroke="#a7b7d3" stroke-dasharray="4 5" />
+          <path data-rope d="M${f1} L${m} L${f2}" stroke="#dc9c47" stroke-width="3" fill="none" />
+          ${leaders}
+          <circle data-focus="1" cx="${f1[0]}" cy="${f1[1]}" r="4" fill="#647a9e" />
+          <circle data-focus="2" cx="${f2[0]}" cy="${f2[1]}" r="4" fill="#647a9e" />
+          <circle data-moving cx="${m[0]}" cy="${m[1]}" r="7" fill="#2262f3" />
+          ${bookMarker}
+          ${ring}
+          ${labels}
+        </g>
+        ${s.kind === "rope" ? handle("focus", f2) : ""}
+        ${handle("point", m)}
+      </svg>`;
   }
+
   function visual() {
-    return `<section class="ell-lab" aria-label="定长绳画椭圆">
- <nav aria-label="切换例题"><button type="button" data-example="x">焦点在 x 轴</button><button type="button" data-example="y">焦点在 y 轴</button><button type="button" data-example="book">教材例 1</button></nav>
- <div class="ell-pair"><div>
- <div class="ell-tools" role="group" aria-label="选择拖动对象">拖动对象<button type="button" data-math-drag="point">M 动点</button><button type="button" data-math-drag="focus">F₂ 焦点</button></div><div class="ell-plotbox"></div>
- <label class="ell-position">M 的位置 <input type="range" min="0" max="100" step="0.1" aria-label="动点位置"><output></output></label>
- </div><div><strong data-equation></strong><p data-coordinates></p><div class="ell-lengths"></div>
- <div data-edit><label>半长轴 a<input type="text" inputmode="decimal" data-length="a"></label><label>半焦距 c<input type="text" inputmode="decimal" data-length="c"></label><button type="button" data-apply>应用</button></div>
- <div role="status"></div><p data-rule></p><p>橙线是绷紧的绳。位置百分比表示参数角在一周中的进度，图上小数为近似读数。</p>
- </div></div></section>`;
+    return `
+      <section class="ell-lab" aria-label="定长绳画椭圆">
+        <nav aria-label="切换例题">
+          <button type="button" data-example="x">焦点在 x 轴</button>
+          <button type="button" data-example="y">焦点在 y 轴</button>
+          <button type="button" data-example="book">教材例 1</button>
+        </nav>
+        <div class="ell-pair">
+          <div>
+            <div class="ell-tools" role="group" aria-label="选择拖动对象">
+              拖动对象
+              <button type="button" data-math-drag="point">M 动点</button>
+              <button type="button" data-math-drag="focus">F₂ 焦点</button>
+            </div>
+            <div class="ell-plotbox"></div>
+            <label class="ell-position">
+              M 的位置
+              <input type="range" min="0" max="100" step="0.1" aria-label="动点位置">
+              <output></output>
+            </label>
+          </div>
+          <div>
+            <strong data-equation></strong>
+            <p data-coordinates></p>
+            <div class="ell-lengths"></div>
+            <div data-edit>
+              <label>半长轴 a<input type="text" inputmode="decimal" data-length="a"></label>
+              <label>半焦距 c<input type="text" inputmode="decimal" data-length="c"></label>
+              <button type="button" data-apply>应用</button>
+            </div>
+            <div role="status"></div>
+            <p data-rule></p>
+            <p>橙线是绷紧的绳。位置百分比表示参数角在一周中的进度，图上小数为近似读数。</p>
+          </div>
+        </div>
+      </section>`;
   }
   function bind(box) {
     const find = (q) => box.querySelector(q);
@@ -433,10 +647,7 @@
       ],
       parameter: (p, i, f) =>
         f?.kind === "book" ? { ...p, label: i ? "半焦距 c" : "半长轴平方 a²", locked: true, lockText: "教材例 1" } : p,
-      inputProblem: (text) =>
-        /椭圆/.test(text) && /半长轴|半焦距|焦点|标准方程/.test(text) && /求|说明|判断|计算/.test(text)
-          ? parse(text).message
-          : "",
+      inputProblem,
       strict: {
         intent: { require: [/椭圆/] },
         originalText: true,

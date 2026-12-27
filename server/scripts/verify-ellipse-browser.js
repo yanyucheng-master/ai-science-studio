@@ -39,6 +39,192 @@ async function open(width, height, url = site.base) {
   await page.evaluate(() => clearTimeout(state.autoDemoTimer));
   return page;
 }
+const boundary = "已知椭圆两焦点和离心率，如何确定长轴长？";
+const outside = [
+  boundary,
+  boundary.replace("确定", "求"),
+  "已知椭圆中心在原点，焦点在x轴，长轴长10，短轴长8，求标准方程。",
+  "椭圆的中心为原点，焦点在x轴上，半长轴a=5、半焦距c=3，求离心率。",
+  "求椭圆与直线交点的弦长。",
+  "椭圆的中心为原点，焦点在y轴上，半长轴a=5、半焦距c=3，求标准方程及面积。",
+  "已知椭圆的焦点为(−2,0)、(2,0)，经过点(3,1)，求标准方程。",
+  "椭圆的中心为原点，焦点在x轴上，半长轴a=5、焦距2c=6，求标准方程。",
+];
+async function clickAndMeasure(page, question) {
+  await page.locator("#questionInput").fill(question);
+  const issue = await page.evaluate(
+    (q) => window.MasterLabQuestionConditions.templateInputIssue(q)?.code || "",
+    question,
+  );
+  const start = calls.length;
+  await page.locator("#generateButton").click();
+  await page.waitForFunction(
+    () =>
+      !experimentConditionsPending &&
+      !aiHandoffPending &&
+      !state.generating &&
+      !document.querySelector("#generateButton").classList.contains("loading") &&
+      getComputedStyle(document.querySelector("#generationOverlay")).opacity === "0",
+  );
+  const feedback = await page.locator("#parseFeedback").textContent();
+  const posts = calls.slice(start);
+  console.log(JSON.stringify({ question, issue, posts, feedback }));
+  return { issue, posts, feedback };
+}
+async function seniorMath() {
+  const p = await open(1366, 900);
+  await p.locator('.grade-switch:visible [data-grade="senior"]').first().click();
+  await p.locator('.subject-tab[data-subject="数学"]').click();
+  return p;
+}
+async function checkRouting() {
+  const page = await seniorMath();
+  for (const question of outside) {
+    const { issue, posts, feedback } = await clickAndMeasure(page, question);
+    assert.equal(issue, "", question);
+    assert.deepEqual(posts, ["/api/v1/experiment/generate"], question);
+    assert.match(feedback, /AI.*暂/);
+  }
+  const q = "椭圆的中心为原点，焦点在x轴上，半长轴a=5、半焦距c=3，求标准方程。";
+  const valid = await clickAndMeasure(page, q);
+  assert.equal(valid.issue, "");
+  assert.deepEqual(valid.posts, []);
+  await page.waitForSelector(".ell-lab");
+  assert.equal(await page.locator("[data-equation]").getAttribute("aria-label"), "x²/25 + y²/16 = 1");
+  await page.locator(".ell-position input").fill("25");
+  const snapshot = () =>
+    page.evaluate(() => ({
+      template: activeGenericId(),
+      original: state.generatedQuestion,
+      time: state.time,
+      values: [state.p1, state.p2],
+      svg: document.querySelector(".ell-plot").outerHTML,
+    }));
+  const before = await snapshot();
+  assert.equal(before.template, id);
+  assert.equal(before.original, q);
+  assert.ok(before.time > 0);
+  for (const [from, to] of [
+    ["c=3", "c=5"],
+    ["c=3", "c=7"],
+    ["c=3", "c=0"],
+    ["a=5", "a=-1"],
+    ["a=5", "a=10.01"],
+    ["c=3", "c=2.001"],
+    ["c=3", "c=2、c=3"],
+  ]) {
+    const text = q.replace(from, to);
+    const { issue, posts, feedback } = await clickAndMeasure(page, text);
+    assert.equal(issue, "INVALID_TEMPLATE_INPUT", text);
+    assert.deepEqual(posts, [], text);
+    assert.match(feedback, /c < a|不同数值/);
+    assert.equal(await page.locator("#questionInput").inputValue(), text);
+    assert.deepEqual(await snapshot(), before, text);
+  }
+  const alternate = await clickAndMeasure(page, q.replace("求标准方程", "求离心率"));
+  assert.deepEqual(alternate.posts, ["/api/v1/experiment/generate"]);
+  assert.deepEqual(await snapshot(), before);
+  await page.context().close();
+}
+
+// 用渲染后的字形边界检查画布内部。观察器在指针移动、切换例题和播放更新后取样。
+// 另用滑块遍历完整一周，避免只在一帧碰巧没有交叠。
+function installLabelChecks() {
+  const report = { frames: 0, errors: [] };
+  const inspect = () => {
+    const lab = document.querySelector(".ell-lab");
+    const svg = lab?.querySelector(".ell-plot");
+    if (!svg || svg.getBoundingClientRect().width === 0) return;
+    report.frames++;
+    const fail = (message) => {
+      if (report.errors.length < 5)
+        report.errors.push({
+          message,
+          axis: lab.current.axis,
+          a: lab.current.a,
+          c: lab.current.c,
+          probe: lab.probe,
+        });
+    };
+    const text = Array.from(svg.querySelectorAll("text"));
+    const book = lab.current.kind === "book";
+    const names = ["x", "y", "O", "M", "F₁", "F₂"];
+    if (book) names.push("题给点");
+    if (text.length !== names.length || !names.every((n) => text.some((t) => t.textContent === n)))
+      fail("标签缺失或重复");
+    const boxes = text.map((t) => {
+      const b = t.getBBox();
+      const style = getComputedStyle(t);
+      if (
+        !t.classList.contains("ell-label") ||
+        !b.width ||
+        !b.height ||
+        style.visibility === "hidden" ||
+        style.display === "none" ||
+        Number(style.opacity) === 0
+      )
+        fail("不可见 " + t.textContent);
+      const pad = parseFloat(style.strokeWidth) / 2;
+      return {
+        name: t.textContent,
+        x: b.x - pad,
+        y: b.y - pad,
+        right: b.x + b.width + pad,
+        bottom: b.y + b.height + pad,
+      };
+    });
+    for (let i = 0; i < boxes.length; i++) {
+      const b = boxes[i];
+      if (b.x < 0 || b.y < 0 || b.right > 420 || b.bottom > 340) fail("越界 " + b.name);
+      for (const other of boxes.slice(i + 1)) {
+        if (other.x < b.right && other.right > b.x && other.y < b.bottom && other.bottom > b.y)
+          fail("相交 " + b.name + " / " + other.name);
+      }
+      for (const circle of svg.querySelectorAll("circle:not([data-drag])")) {
+        const dx = Math.max(b.x - circle.cx.baseVal.value, 0, circle.cx.baseVal.value - b.right);
+        const dy = Math.max(b.y - circle.cy.baseVal.value, 0, circle.cy.baseVal.value - b.bottom);
+        if (Math.hypot(dx, dy) < circle.r.baseVal.value) fail("压住标记 " + b.name);
+      }
+    }
+    // 焦点不能因避让标签而移动；用 SVG 的长半轴反推投影比例，独立核对两轴及动点。
+    const { a, c, axis } = lab.current;
+    const orbit = svg.querySelector("[data-ellipse]");
+    const k = Number(orbit.getAttribute(axis === "x" ? "rx" : "ry")) / a;
+    const coords = (el) => [(Number(el.getAttribute("cx")) - 210) / k, (165 - Number(el.getAttribute("cy"))) / k];
+    for (const sign of [-1, 1]) {
+      const [x, y] = coords(svg.querySelector('[data-focus="' + (sign < 0 ? 1 : 2) + '"]'));
+      const [u, v] = axis === "x" ? [x, y] : [y, x];
+      if (Math.abs(u - sign * c) > 1e-9 || Math.abs(v) > 1e-9) fail("焦点偏移");
+    }
+    const [x, y] = coords(svg.querySelector("[data-moving]"));
+    const [u, v] = axis === "x" ? [x, y] : [y, x];
+    if (Math.abs(Math.hypot(u + c, v) + Math.hypot(u - c, v) - 2 * a) > 1e-9) fail("定长绳长度不符");
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some((r) => r.target.classList?.contains("ell-plotbox"))) inspect();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  inspect();
+  window.labelChecks = { report, inspect };
+}
+async function sweep(page, axis, a, c) {
+  const result = await page.evaluate(() => {
+    const { report, inspect } = window.labelChecks;
+    const lab = document.querySelector(".ell-lab");
+    const slider = lab.querySelector("input[type=range]");
+    const start = report.frames;
+    for (let percent = 0; percent <= 100; percent++) {
+      slider.value = String(percent);
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+      if (Math.abs(lab.probe - percent) > 1e-6) throw new Error("滑块未更新画面");
+      inspect();
+    }
+    const { axis, a, c } = lab.current;
+    return { axis, a, c, count: report.frames - start, errors: report.errors };
+  });
+  assert.deepEqual(result, { axis, a, c, count: 101, errors: [] });
+}
+
 async function exercise(width, height) {
   const p = await open(width, height);
   const hit = async (s) => (width < 1000 ? p.locator(s).first().tap() : p.locator(s).first().click());
@@ -85,6 +271,8 @@ async function exercise(width, height) {
   const eq = (page) => page.locator("[data-equation]").getAttribute("aria-label");
   const initial = async (page) => assert.equal(await eq(page), "x²/25 + y²/16 = 1");
   await initial(p);
+  await p.evaluate(installLabelChecks);
+  const sampleOrbit = width === 1366 || width === 390;
   const waitEq = async (expected) =>
     p.waitForFunction((s) => document.querySelector("[data-equation]")?.getAttribute("aria-label") === s, expected);
   const choose = async (name, result) => {
@@ -94,6 +282,7 @@ async function exercise(width, height) {
     await fits();
   };
   await choose("book", "x²/10 + y²/6 = 1");
+  if (sampleOrbit) await sweep(p, "x", Math.sqrt(10), 2);
   assert.match(await p.locator(".ell-lengths").textContent(), /2√10/);
   assert.equal(await p.locator("[data-apply]").isVisible(), false);
   await choose("y", "x²/16 + y²/25 = 1");
@@ -107,6 +296,21 @@ async function exercise(width, height) {
     assert.ok(await c.evaluate((el) => el === el.ownerDocument.activeElement));
     await hit("[data-apply]");
   }
+  if (sampleOrbit) {
+    for (const axis of ["x", "y"]) {
+      if (axis === "y") await choose("y", "x²/16 + y²/25 = 1");
+      for (const [A, C] of [
+        [5, 0.01],
+        [1, 0.01],
+        [10, 9.99],
+        [5, 3],
+      ]) {
+        await apply(String(A), String(C));
+        await sweep(p, axis, A, C);
+      }
+    }
+    await choose("x", "x²/25 + y²/16 = 1");
+  }
   await apply("5", "5");
   await initial(p);
   assert.match(await p.locator(scene + " [role=status]").textContent(), /c < a/);
@@ -114,6 +318,13 @@ async function exercise(width, height) {
   await waitEq("x²/100 + y²/0.1999 = 1");
   await slider.fill("0");
   async function drag(start, end) {
+    const before = await p.evaluate(() => window.labelChecks.report.frames);
+    await movePointer(start, end);
+    const report = await p.evaluate(() => window.labelChecks.report);
+    assert.deepEqual(report.errors, []);
+    assert.ok(report.frames - before > 1, "拖动过程中未采到连续画面");
+  }
+  async function movePointer(start, end) {
     if (width === 1366) {
       await p.mouse.move(start.x, start.y);
       await p.mouse.down();
@@ -174,6 +385,9 @@ async function exercise(width, height) {
   assert.equal(ai.originalQuestion, q);
   assert.ok(JSON.stringify(ai).includes("32"));
   await fits();
+  const report = await p.evaluate(() => window.labelChecks.report);
+  assert.deepEqual(report.errors, []);
+  console.log(width, "SVG 标签、点位与距离和检查帧数", report.frames);
   await hit("#favoriteButton");
   await hit("#shareButton");
   await p.waitForFunction(() => window.copyURL?.startsWith(location.origin));
@@ -212,7 +426,10 @@ try {
     calls.filter((s) => /experiment|tutor|chat/.test(s)),
     [],
   );
-  console.log("页面无异常，生成或导师请求为零");
+  console.log("页面无异常，本地交互路径生成或导师请求为零");
+  await checkRouting();
+  assert.deepEqual(errors, []);
+  console.log("真实按钮，本地成功、非法参数和范围外模拟回退均符合预期");
 } finally {
   await site.close();
 }
