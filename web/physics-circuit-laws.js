@@ -22,10 +22,10 @@
   const closedSwitch = (x, y) => `<rect x="${x - 24}" y="${y - 6}" width="48" height="12" fill="#f3f8fe"/><circle cx="${x - 24}" cy="${y}" r="4" fill="#fff" stroke="#17365f" stroke-width="2.2"/><circle cx="${x + 24}" cy="${y}" r="4" fill="#fff" stroke="#17365f" stroke-width="2.2"/><path d="M${x - 20} ${y}L${x + 20} ${y - 3}" stroke="#17365f" stroke-width="2.6"/><text class="dg-small" x="${x}" y="${y + 28}" text-anchor="middle">S</text>`;
   const volts = (x1, x2, y, text) => `<path class="dg-extension" d="M${x1} ${y}V${y + 16}M${x2} ${y}V${y + 16}" fill="none"/>${dimension(x1, y, x2, y, "", 0, 0)}<text class="dg-label dg-green" x="${(x1 + x2) / 2}" y="${y - 10}" text-anchor="middle">${text}</text>`;
 
-  // 只接“探究规律”的题：不给数值，或写明两只小灯泡的电阻和电源电压；数值计算题仍由原来的串联、并联实验接
+  // 只接写明两只小灯泡的电阻和电源电压、比较各处示数的题；数值计算题仍由原来的串联、并联实验接
   const lawValues = (word, need) => (source, tokens) => {
     const focus = /电压/.test(source) && !/电流/.test(source) ? "voltage" : /电流/.test(source) && !/电压(?!为)/.test(source.replace(/电源电压/g, "")) ? "current" : "both";
-    if (!tokens.length) return { ok: true, p1: 10, p2: 5, fixed: { u: 3, focus } };
+    if (!tokens.length) return miss(need); // 不给数值的“探究……”由 physics-circuit-law-labs.js 动手做
     const ohms = tokensOf(tokens, "resistance");
     const u = tokensOf(tokens, "voltage");
     if (ohms.length !== 2 || u.length !== 1 || !/灯/.test(source)) return miss(need);
@@ -62,7 +62,7 @@
   const volt = value => `${mark(value)}${fmt(value, 2)} V`;
 
   /* ---------- 串联 ---------- */
-  const SERIES_NEED = "探究串联电路规律时可以不给数值，例如：探究串联电路中各处电流的关系。要给数值就写清两只小灯泡 L1、L2 的电阻和电源电压。";
+  const SERIES_NEED = "要写清串联的两只小灯泡 L1、L2 的电阻和电源电压。不给数值时，可以直接写：探究串联电路中各处电流的关系。";
   function seriesDiagram(model) {
     const { current, v1, v2, u } = model;
     return diagram("dg-series-laws", `两只小灯泡串联：A、B、C 三处电流都是 ${fmt(current, 3)} 安；L1 两端 ${fmt(v1, 2)} 伏，L2 两端 ${fmt(v2, 2)} 伏，电源两端 ${fmt(u, 2)} 伏`, `
@@ -84,7 +84,7 @@
     menuMeta: "电流处处相等 · U = U₁ + U₂",
     stage: "初中核心",
     block: "电学",
-    title: "探究串联电路中电流、电压的规律",
+    title: "串联电路中各处的电流和电压",
     textbook: refs,
     defaults: [10, 5],
     keywords: /串联/,
@@ -127,7 +127,7 @@
   };
 
   /* ---------- 并联 ---------- */
-  const PARALLEL_NEED = "探究并联电路规律时可以不给数值，例如：探究并联电路中干路电流与各支路电流的关系。要给数值就写清两只小灯泡 L1、L2 的电阻和电源电压。";
+  const PARALLEL_NEED = "要写清并联的两只小灯泡 L1、L2 的电阻和电源电压。不给数值时，可以直接写：探究并联电路中干路电流与各支路电流的关系。";
   function parallelDiagram(model) {
     const { i1, i2, current, u } = model;
     return diagram("dg-parallel-laws", `两只小灯泡并联：支路电流 ${fmt(i1, 3)} 安和 ${fmt(i2, 3)} 安，干路电流 ${fmt(current, 3)} 安；各支路两端电压都等于电源电压 ${fmt(u, 2)} 伏`, `
@@ -150,7 +150,7 @@
     menuMeta: "干路电流等于支路电流之和 · U₁ = U₂ = U",
     stage: "初中核心",
     block: "电学",
-    title: "探究并联电路中电流、电压的规律",
+    title: "并联电路中各处的电流和电压",
     textbook: refs,
     defaults: [10, 5],
     keywords: /并联/,

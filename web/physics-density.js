@@ -58,7 +58,7 @@
     Object.freeze({ name: "干松木块", rho: 0.5, fill: "#dcb877", edge: "#8a6a3a", top: 60 })
   ]);
   const solidOf = index => SOLIDS[clamp(Math.round(Number(index) || 1), 1, SOLIDS.length) - 1];
-  const RATIO_NEED = "这个实验用铝块、铁块或干松木块，体积 10–100cm³，例如：探究同种物质的质量与体积的关系。";
+  const RATIO_NEED = "这个实验用铝块、铁块或干松木块，体积 10–100cm³，例如：探究质量与体积的关系，取体积为 60cm³ 的铝块，求它的质量。";
 
   function ratioDiagram(model) {
     const [volume, , mass] = model.metrics;
@@ -92,11 +92,11 @@
     id: "massVolume",
     subject: "物理",
     level: "junior",
-    menuTitle: "质量与体积的关系",
+    menuTitle: "质量与体积之比",
     menuMeta: "m–V 图像 · 同种物质的比值不变",
     stage: "初中核心",
     block: "力学",
-    title: "探究物质的质量与体积的关系",
+    title: "质量与体积之比：m / V",
     textbook: book("第2节 密度", [144, 145, 146]),
     defaults: [40, 1],
     keywords: /质量.{0,6}体积|体积.{0,6}质量/,
@@ -109,7 +109,7 @@
       sameConditions: true,
       values(source, tokens) {
         const named = SOLIDS.filter(item => source.includes(item.name.replace("块", "").replace("干", "")));
-        if (!tokens.length) return named.length > 1 || !/关系/.test(source) ? miss(RATIO_NEED) : { ok: true, p1: 40, p2: named.length ? SOLIDS.indexOf(named[0]) + 1 : 1 };
+        if (!tokens.length) return miss(RATIO_NEED); // 不给数值的“探究……”由 physics-inquiry-labs.js 动手做
         const volumes = tokensOf(tokens, "volume");
         if (volumes.length !== 1 || named.length !== 1) return miss(RATIO_NEED);
         return { ok: true, p1: volumes[0].value, p2: SOLIDS.indexOf(named[0]) + 1 };

@@ -192,7 +192,7 @@ test('sliders keep the numbers and wording of named objects consistent (2026-12-
   assert.deepEqual({ ...pulley.refixed }, { ...pulley.fixed });
   for (const id of ['seriesLaws', 'parallelLaws']) {
     const word = id === 'seriesLaws' ? '串联' : '并联';
-    const law = again(id, `探究${word}电路中${id === 'seriesLaws' ? '各处电流' : '干路电流与各支路电流'}的关系。`, 11, 6);
+    const law = again(id, `把 10Ω 的小灯泡 L1 和 5Ω 的小灯泡 L2 ${word}接在 3V 电源上，比较${id === 'seriesLaws' ? '各处的电流' : '干路电流与各支路电流的关系'}。`, 11, 6);
     assert.equal(law.refixed.focus, 'current');
   }
 });

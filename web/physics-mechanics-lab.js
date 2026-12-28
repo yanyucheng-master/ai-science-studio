@@ -233,8 +233,7 @@
   };
 
   /* ---------- 重力跟质量的关系（八年级下册 12–13 页） ---------- */
-  const GRAVITY_NEED = "探究重力跟质量的关系需要物体的质量和 g 的取值，例如：质量为 0.2kg 的钩码，g 取 9.8N/kg，求它所受的重力。";
-  const GRAVITY_INQUIRY = /探究|实验|关系/;
+  const GRAVITY_NEED = "算重力需要物体的质量和 g 的取值，例如：质量为 0.2kg 的钩码，g 取 9.8N/kg，求它所受的重力。";
 
   function gravityDiagram(model) {
     const [m, , G] = model.metrics;
@@ -269,11 +268,11 @@
     id: "gravityMass",
     subject: "物理",
     level: "junior",
-    menuTitle: "重力跟质量的关系",
+    menuTitle: "重力的计算",
     menuMeta: "G = mg · 钩码与弹簧测力计",
     stage: "初中核心",
     block: "力学",
-    title: "探究重力的大小跟质量的关系",
+    title: "重力的大小：G = mg",
     textbook: book("第七章 力", "第3节 重力", [12, 13]),
     defaults: [0.2, 9.8],
     keywords: /重力|物重|钩码/,
@@ -293,8 +292,6 @@
       preciseParams: true,
       caps: [[0.01, 2], [9.8, 10]],
       values(source, tokens) {
-        // 课本探究题不给数值：用 4 个钩码、g = 9.8N/kg 开始演示
-        if (!tokens.length && GRAVITY_INQUIRY.test(source)) return { ok: true, p1: 0.2, p2: 9.8 };
         const masses = tokensOf(tokens, "mass");
         const g = window.MasterLabQuestionGuard.gravityOf(source).value;
         if (masses.length !== 1 || ![9.8, 10].includes(g)) return miss(GRAVITY_NEED);
@@ -381,11 +378,11 @@
     id: "buoyancyFactors",
     subject: "物理",
     level: "junior",
-    menuTitle: "浮力大小的影响因素",
+    menuTitle: "不同深度的浮力",
     menuMeta: "浸在液体中的体积 · 液体密度 · 深度",
     stage: "初中核心",
     block: "力学",
-    title: "探究浮力的大小与哪些因素有关",
+    title: "圆柱体在不同深度、不同液体中的浮力",
     textbook: book("第十章 浮力", "第1节 浮力", [66]),
     defaults: [5, 1],
     keywords: /浮力/,
@@ -403,8 +400,9 @@
       },
       sameConditions: true,
       values(source, tokens) {
-        // 课本探究题不给数值；只问“浸没以后再下沉”时从浸没状态开始
-        if (!tokens.length) return { ok: true, p1: /浸没/.test(source) && /深度/.test(source) ? 12 : 5, p2: /盐水/.test(source) && !/水和盐水|换/.test(source) ? 2 : 1 };
+        // 不给数值的“探究……”由 physics-inquiry-labs.js 动手做；这里只接问“浸没以后再下沉”的，从浸没状态开始
+        if (!tokens.length && !(/浸没/.test(source) && /深度/.test(source))) return miss(BUOYANCY_NEED);
+        if (!tokens.length) return { ok: true, p1: 12, p2: /盐水/.test(source) && !/水和盐水|换/.test(source) ? 2 : 1 };
         const lengths = tokensOf(tokens, "length").map(token => ({ ...token, cm: token.value * 100 }));
         const depth = lengths.filter(token => /深度/.test(lastLabel(source, token, /高|深度/, 10)));
         const height = lengths.filter(token => /高/.test(lastLabel(source, token, /高|深度/, 10)));
