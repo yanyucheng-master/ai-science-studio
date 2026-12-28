@@ -123,6 +123,13 @@
   stroke-width: 5;
   fill: none;
 }
+.joule-lab .jl-flow {
+  fill: #2f6fed;
+}
+.joule-lab .diagram-demo {
+  position: static;
+  margin: 6px 0 10px;
+}
 .jl-note {
   color: var(--muted);
   font-size: 12px;

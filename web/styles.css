@@ -11722,3 +11722,16 @@ input, textarea, [contenteditable=""], [contenteditable="true"] {
 :root body .experiment-card .mendel-punnett td { font-size: 18px; }
 :root body .experiment-card .microscope-results dd { font-size: 16px; }
 :root body .experiment-card .cell-detail-title strong { font-size: 19px; }
+
+/* 教材图示的演示按钮（scene-demo.js，2026-12-28） */
+.diagram-demo { position: absolute; z-index: 12; left: 14px; bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.diagram-demo button { min-height: 36px; padding: 0 16px; border: 1px solid #b9cff0; border-radius: 999px; color: #1a56d6; background: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.diagram-demo button:hover { background: #eef4ff; }
+.diagram-demo button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.diagram-demo span { color: #4f6482; font-size: 13px; }
+.generic-physics-visual:has(> .diagram-demo) .diagram-pan-viewport { bottom: 52px; }
+.edu-diagram .dg-air.is-watched { fill: #d9412f; r: 4px; }
+@media (max-width: 560px) {
+  .generic-physics-visual > .diagram-demo { left: 8px; bottom: 8px; }
+  .diagram-demo button { min-height: 40px; }
+}

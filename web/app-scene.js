@@ -15,6 +15,11 @@ function renderGenericVisual(content = buildGenericContent()) {
   renderDiagramVisual(content);
 }
 
+// 演示按钮：模板写了 demo 才有，播放见 scene-demo.js
+function demoBar(demo) {
+  return demo ? `<div class="diagram-demo"><button type="button" data-demo-play>${demo.label}</button><span data-demo-note role="status"></span></div>` : "";
+}
+
 function renderDiagramVisual(content) {
   if (!content || !elements.genericPhysicsVisual) return;
   const html = content.visualHtml || "";
@@ -37,7 +42,7 @@ function renderDiagramVisual(content) {
     } else if (!retained) {
       elements.genericPhysicsVisual.innerHTML = diagramId
         ? `<div class="diagram-mobile-toolbar"><span>放大后左右滑动看全图</span><button type="button" class="diagram-zoom-toggle" aria-pressed="false">放大图示</button></div>
-           <div class="diagram-pan-viewport" role="region" aria-label="教材图示，放大后可左右滚动查看" tabindex="0">${html}</div>`
+           <div class="diagram-pan-viewport" role="region" aria-label="教材图示，放大后可左右滚动查看" tabindex="0">${html}</div>${demoBar(activeGenericTemplate()?.demo)}`
         : html;
     }
     elements.genericPhysicsVisual._visualHtml = html;

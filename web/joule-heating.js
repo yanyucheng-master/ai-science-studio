@@ -138,9 +138,10 @@
       return `<svg viewBox="0 0 550 200" role="img" aria-label="指定纯电阻的课堂理想电路">
       <path d="M70 65H245M305 65H480V150H282M268 150H70V65" class="jl-wire"/>
       <path d="M268 133V166M282 139V160" class="jl-wire"/>
+      <path data-demo="route" d="M268 150H70V65H480V150H282" fill="none"/><g data-demo="flow"></g>
       <rect x="245" y="55" width="60" height="20" class="jl-glass"/>
       ${txt(275, 36, `指定电阻R=${n(m.R)}Ω`)}
-      ${txt(275, 110, `${m.holds}`)}
+      <text data-demo="count" x="275" y="110" text-anchor="middle">${m.holds}</text>
       ${txt(275, 190, "纯电阻、阻值不变；不模拟温升")}</svg>`;
     const g = m.pair,
       o = (learning.observed || step === 3) && m.seconds > 0,
@@ -160,6 +161,42 @@
           : txt(260, 111, "同一串联回路")
       }</svg>`;
   }
+  // 通电发热的演示（只用于指定电阻的计算题）：把通电时间压缩到 3 秒，热量随时间均匀增加
+  const FILM = 3,
+    DOTS = 8;
+  const heatAt = (m, time) => m.I * m.I * m.R * Math.min(time, m.seconds);
+  const demo = {
+    label: "通电",
+    again: "再通电一次",
+    total: (m) => m.seconds,
+    rate: (m) => m.seconds / FILM || 1,
+    note: (m) => `把 ${n(m.seconds)} s 压缩到 ${FILM} 秒演示`,
+    position: heatAt,
+    draw(svg, m, time) {
+      const route = svg.querySelector('[data-demo="route"]'),
+        flow = svg.querySelector('[data-demo="flow"]'),
+        count = svg.querySelector('[data-demo="count"]');
+      if (!route || !flow || !count) return;
+      const done = time >= m.seconds,
+        length = route.getTotalLength(),
+        heat = heatAt(m, time);
+      // 光点只表示电流方向和相对快慢，与其他电路实验同一算法
+      const ran = m.seconds ? (time / m.seconds) * FILM * window.ScienceMotion.currentSpeed(m.I) : 0;
+      if (flow.childElementCount !== DOTS)
+        flow.innerHTML = '<circle r="4" class="jl-flow"/>'.repeat(DOTS);
+      [...flow.children].forEach((dot, i) => {
+        const p = route.getPointAtLength((ran + (i * length) / DOTS) % length);
+        dot.setAttribute("cx", p.x.toFixed(1));
+        dot.setAttribute("cy", p.y.toFixed(1));
+        dot.style.display = m.I > 0 && !done ? "" : "none";
+      });
+      const part = (value) => (value < 10 ? value.toFixed(1) : String(Math.round(value)));
+      count.textContent = done
+        ? `t = ${n(m.seconds)} s，Q ${C.fmt(m.Q).approx ? "≈" : "="} ${n(m.Q)} J`
+        : `t = ${part(time)} s，Q ≈ ${part(heat)} J`;
+    },
+  };
+
   function visual(m) {
     const sig = JSON.stringify([m.drive, m.R, m.constraint, m.time, m.unit, m.view]);
     if (learning.signature !== sig) {
@@ -186,7 +223,11 @@
         <button type="button" data-joule-case="stove">电炉原题</button>
       </div>
       <div class="jl-conditions"><b>保持：</b>${esc(m.holds)}<br><b>比较：</b>${esc(m.changes)}</div>
-      <div data-joule-diagram>${diagram(m)}</div>
+      <div data-joule-diagram>${diagram(m)}</div>${
+        m.view === "calculation" && m.seconds > 0
+          ? `<div class="diagram-demo"><button type="button" data-demo-play>${demo.label}</button><span data-demo-note role="status"></span></div>`
+          : ""
+      }
       <p class="jl-note">${note}</p>${
         m.view !== "calculation"
           ? `<fieldset class="jl-prediction"><legend>我的预测</legend>${[
@@ -266,6 +307,7 @@
   }
   const frame = (p) => ({ step: Math.min(3, Math.floor(Math.max(0, Math.min(1, p)) * 4)) });
   const t = {
+    demo,
     id: "jouleHeating",
     subject: "物理",
     level: "junior",

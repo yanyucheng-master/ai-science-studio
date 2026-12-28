@@ -87,7 +87,7 @@
     const mid = from + (to - from) * (model.s2 / model.s1);
     const cart = (u, ghost) => {
       const p = at(u);
-      return `<g transform="translate(${n2(p.x)} ${n2(p.y)}) rotate(${n2(angle)})"${ghost ? ' opacity="0.35"' : ""}>
+      return `<g${ghost ? "" : ' data-demo="cart"'} transform="translate(${n2(p.x)} ${n2(p.y)}) rotate(${n2(angle)})"${ghost ? ' opacity="0.35"' : ""}>
         <rect x="-50" y="-31" width="50" height="19" rx="4" fill="#4f86d9" stroke="#2a5296" stroke-width="1.6"/>
         <circle cx="-39" cy="-7" r="6.5" fill="#fff" stroke="#37475f" stroke-width="2.4"/><circle cx="-11" cy="-7" r="6.5" fill="#fff" stroke="#37475f" stroke-width="2.4"/></g>`;
     };
@@ -102,8 +102,8 @@
       return `<circle cx="${cx}" cy="${cy}" r="37" fill="#fff" stroke="#37475f" stroke-width="2.6"${dashed ? ' stroke-dasharray="5 4"' : ""}/>
         <path d="M${cx - 7} ${cy - 45}H${cx + 7}V${cy - 37}H${cx - 7}Z" fill="#37475f"/>
         ${Array.from({ length: 12 }, (_, index) => { const a = (index * Math.PI) / 6; return `<line x1="${n2(cx + 31 * Math.sin(a))}" y1="${n2(cy - 31 * Math.cos(a))}" x2="${n2(cx + 35 * Math.sin(a))}" y2="${n2(cy - 35 * Math.cos(a))}" stroke="#7f93ad" stroke-width="1.4"/>`; }).join("")}
-        <line x1="${cx}" y1="${cy}" x2="${n2(cx + 27 * Math.sin(turn))}" y2="${n2(cy - 27 * Math.cos(turn))}" stroke="#d9412f" stroke-width="2.4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#d9412f"/>
-        <text class="dg-label" x="${cx}" y="${cy + 62}" text-anchor="middle">${name} ${eq(seconds)} ${fmt(seconds, 2)} s</text>`;
+        <line data-demo="hand-${name}" x1="${cx}" y1="${cy}" x2="${n2(cx + 27 * Math.sin(turn))}" y2="${n2(cy - 27 * Math.cos(turn))}" stroke="#d9412f" stroke-width="2.4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#d9412f"/>
+        <text class="dg-label" data-demo="time-${name}" x="${cx}" y="${cy + 62}" text-anchor="middle">${name} ${eq(seconds)} ${fmt(seconds, 2)} s</text>`;
     };
     const line = (y, name, v, note) => `<text class="dg-label" x="172" y="${y}" text-anchor="end">${name}</text><text class="dg-value-text" x="182" y="${y}">${eq(v)} ${fmt(v, 3)} m/s</text>${note ? `<text class="dg-note" x="330" y="${y}">${note}</text>` : ""}`;
     return diagram("dg-cart-speed", `小车从斜面顶端滑下，用刻度尺测路程、用秒表测时间；全程平均速度${about(model.v1) ? "约" : ""}${fmt(model.v1, 3)}米每秒`, `
@@ -123,7 +123,34 @@
       ${line(414, "上半段 v₂", model.v2, model.given ? "" : "题目没给上半段时间，t₂ 按匀加速下滑模拟")}`, 760, 430);
   }
 
+  // 小车从静止滑下，t 秒末走过的路程占全程的几分之几：按题目的两组数据（上半段、全程）定出越来越快的程度；
+  // 只有全程数据时就是匀加速，指数为 2
+  function rolled(model, time) {
+    const power = Math.log(model.s2 / model.s1) / Math.log(model.t2 / model.t1);
+    return Math.pow(clamp(time / model.t1, 0, 1), power);
+  }
+  const WATCHES = [["t₁", 688, 92], ["t₂", 688, 232]];
+  const cartDemo = {
+    label: "放开小车", again: "再放一次",
+    total: model => model.t1,
+    // 几秒的过程按实际快慢放映；太长或太短时才快放、慢放，并写明
+    rate: model => model.t1 > 6 ? Math.ceil(model.t1 / 5) : model.t1 < 1 ? 0.5 : 1,
+    note: model => model.t1 > 6 ? `快放 ${Math.ceil(model.t1 / 5)} 倍` : model.t1 < 1 ? "慢放 2 倍" : "按实际快慢",
+    position: rolled,
+    draw(svg, model, time) {
+      const cart = svg.querySelector('[data-demo="cart"]'), u = 0.12 + 0.83 * rolled(model, time);
+      cart.setAttribute("transform", `translate(${n2(70 + 490 * u)} ${n2(214 + 102 * u)}) ${cart.getAttribute("transform").match(/rotate.*/)[0]}`);
+      WATCHES.forEach(([name, cx, cy], index) => {
+        const end = index ? model.t2 : model.t1, shown = Math.min(time, end), turn = ((shown % 60) / 60) * 2 * Math.PI;
+        const hand = svg.querySelector(`[data-demo="hand-${name}"]`), text = svg.querySelector(`[data-demo="time-${name}"]`);
+        hand.setAttribute("x2", n2(cx + 27 * Math.sin(turn))); hand.setAttribute("y2", n2(cy - 27 * Math.cos(turn)));
+        text.textContent = `${name} ${shown < end ? "=" : eq(end)} ${shown < end ? shown.toFixed(1) : fmt(end, 2)} s`;
+      });
+    }
+  };
+
   const cartSpeed = {
+    demo: cartDemo,
     id: "cartSpeed",
     subject: "物理",
     level: "junior",
