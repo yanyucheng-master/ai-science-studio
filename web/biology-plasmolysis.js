@@ -140,338 +140,585 @@
     };
   }
 
-  const labels = ["制作装片", "清水观察", "蔗糖引流", "蔗糖处理后观察", "清水引流", "换水后观察"];
-  const fresh = () => ({
-    step: 0,
-    focus: "layer",
-    prediction: "",
-    loss: 0,
-    records: { loss: { vacuole: "", layer: "", cell: "" }, recovery: { vacuole: "", layer: "", cell: "" } },
-  });
+  // 六个步骤名一直显示在预测题旁边，不能写出“失水”“复原”这样的答案。
+  const labels = ["制作装片", "清水观察", "蔗糖引流", "蔗糖后观察", "清水引流", "换水后观察"];
+  // 图旁给操作，右侧只提示本步要留意的问题。教材解释由学生主动展开。
   const lesson = [
-    ["制作装片", "在清水中展平新鲜紫色洋葱鳞片叶外表皮，盖上盖玻片。", "同一装片作自身对照。"],
-    ["清水基线", "低倍镜下观察液泡、原生质层和细胞壁。", "记住这一组细胞的位置。"],
-    ["蔗糖引流", "一侧滴入 0.3 g/mL 蔗糖溶液，另一侧用吸水纸引流，重复几次。", "让新液流过表皮。"],
-    ["蔗糖处理后观察", "低倍观察，与初始清水基线比较。", "逐项记录后核对。"],
-    ["清水引流", "换清水，同样从一侧滴入，另一侧吸引，重复几次。", "保持视野不变。"],
-    ["换水后观察", "低倍观察，与刚经历蔗糖处理的状态比较。", "只讨论仍有活性的细胞。"],
+    [
+      "选材与铺片",
+      "为什么选新鲜外表皮？",
+      "用刀片在新鲜紫色洋葱鳞片叶外表皮划一小方框，用镊子撕取表皮。在载玻片上滴一滴清水，将表皮展平，盖上盖玻片。保持细胞活性是观察复原的前提。",
+    ],
+    [
+      "建立自身对照",
+      "同一视野中要记住哪些结构？",
+      "初始清水基线用于第 4 步比较。紫色主要来自中央液泡中的色素。原生质层包括细胞膜、液泡膜及两者之间的细胞质。",
+    ],
+    [
+      "让溶液流过表皮",
+      "怎样让盖玻片下的液体充分更换？",
+      "在盖玻片的一侧滴入 0.3 g/mL 蔗糖溶液，另一侧用吸水纸吸引。重复几次，直到表皮浸润在蔗糖溶液中。颜色和流动轨迹仅用于指示换液方向。",
+    ],
+    [
+      "比较三个结构",
+      "细胞的内外轮廓变化一样吗？",
+      "与初始清水基线比较。原生质层相当于一层半透膜，水分通过渗透作用进出细胞。外液比细胞液浓时，水通过原生质层净流出。原生质层的伸缩性大于细胞壁，二者可逐渐分离。",
+    ],
+    [
+      "更换外液",
+      "怎样在不换装片的情况下更换溶液？",
+      "改用清水，重复一侧滴加、另一侧用吸水纸引流的操作。让清水充分替换盖玻片下的蔗糖溶液。",
+    ],
+    [
+      "检验能否复原",
+      "两次比较的起点有什么不同？",
+      "与刚经历蔗糖处理的状态比较。清水中，水通过原生质层净进入液泡。保持活性的细胞逐渐复原，受损或死亡的细胞不一定能复原。",
+    ],
   ];
-  function view(s) {
-    function cell(x, y, step, i) {
-      const lost = step === 3 || step === 4,
-        wall = s.loss * 1.2,
-        inset = 6 + s.loss * (19 + (i % 2) * 2);
-      const w = 180,
-        h = 98,
-        highlight = s.focus === "layer" ? "#74519c" : "#9675b0",
-        vw = w - 2 * inset - 13,
-        vh = h - 2 * inset - 8;
-      return `
-        <g data-cell="${i}" data-condition="${lost ? "separated" : "near-wall"}">
-          <rect x="${x + wall}" y="${y + wall}"
-            width="${w - 2 * wall}" height="${h - 2 * wall}" rx="23"
-            fill="#ece3f2" stroke="${s.focus === "wall" ? "#77568c" : "#c3b1d1"}"
-            stroke-width="${s.focus === "wall" ? 2.8 : 1.8}"/>
-          <rect data-layer="${i}" x="${x + inset}" y="${y + inset}"
-            width="${w - 2 * inset}" height="${h - 2 * inset}" rx="${lost ? 19 : 20}"
-            fill="#c9abd8" stroke="${highlight}"
-            stroke-width="${s.focus === "layer" ? 2.3 : 1.3}"/>
-          <rect data-vacuole="${i}" x="${x + inset + 7}" y="${y + inset + 4}"
-            width="${vw}" height="${vh}" rx="16"
-            fill="${s.focus === "vacuole" ? "#934da5" : "#a669b3"}"/>
-          <ellipse cx="${x + inset + 12}" cy="${y + h - inset - 11}" rx="6" ry="4"
-            fill="#e5d8eb" stroke="#9876ad"
-            stroke-width="1"/>
-        </g>`;
-    }
-
-    function treatment(drip) {
-      if (!drip) {
-        return `
-          <text x="200" y="106" text-anchor="middle"
-            style="font-size:14px;fill:#7f7395" class="pl-label">${s.step ? "低倍显微镜观察" : "清水中展平表皮，盖片"}</text>`;
-      }
-      return `
-        <rect data-flow x="66" y="61" height="9" width="265" fill="${s.step === 2 ? "#9565ad" : "#58aadb"}" opacity=".7"/>
-        <path data-drop d="M70 0 C65 8 59 13 59 18 A11 11 0 0 0 81 18 C81 12 74 6 70 0Z"
-          fill="${s.step === 2 ? "#967bba" : "#80bfea"}"/>
-        <path d="M94 52 L122 52 M276 52 L306 52" stroke="#6d99c6"
-          stroke-width="2"
-          marker-end="url(#water-arrow)"/>
-        <path d="M313 10 L330 10 L355 77 L338 77Z"
-          fill="#f4ebd8" stroke="#cbbb98"/>
-        <text x="78" y="104" text-anchor="middle"
-          style="font-size:14px" class="pl-label">${s.step === 2 ? "蔗糖溶液" : "清水"}</text>
-        <text x="335" y="104" text-anchor="middle"
-          style="font-size:14px" class="pl-label">吸水纸</text>`;
-    }
-
-    function svg() {
-      const drip = s.step === 2 || s.step === 4;
-      const lost = s.step === 3 || s.step === 4;
-      const solution = s.step === 2 || s.step === 3 ? "0.3 g/mL蔗糖溶液" : "清水";
-      const cells = [
-        [13, 120],
-        [207, 120],
-        [13, 224],
-        [207, 224],
-      ]
-        .map(([x, y], i) => cell(x, y, s.step, i))
-        .join("");
-      const controls = [
-        ["wall", "细胞壁"],
-        ["layer", "原生质层"],
-        ["vacuole", "中央液泡"],
-      ]
-        .map(
-          ([key, text]) =>
-            `<button type="button" data-bio-focus="${key}" aria-pressed="${s.focus === key}">${text}</button>`,
-        )
-        .join("");
-      return `
-        <div class="pl-legend">
-          <span><i style="background:#baa7c9"></i>细胞壁</span>
-          <span><i style="background:#c9abd8"></i>原生质层</span>
-          <span><i style="background:#9d60ae"></i>中央液泡</span>
-        </div>
-        <div class="pl-bio-view">
-          <svg class="pl-svg" viewBox="0 0 400 330" role="img"
-            aria-label="洋葱外表皮细胞${lost ? "质壁分离" : "贴近细胞壁"}的教学示意">
-            <defs>
-              <marker id="water-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                <path d="M0,0 L6,3 L0,6" fill="#4287c9" />
-              </marker>
-            </defs>
-            <rect data-slide x="65" y="24" width="270" height="57" rx="5"
-              fill="#eaf3fc" stroke="#b7cce3"/>
-            <rect data-cover x="135" y="31" width="130" height="40"
-              fill="${s.step === 2 || s.step === 3 ? "#dbc9ec" : "#cbe6f9"}" stroke="#a3b7d4"/>
-            <text x="200" y="57" text-anchor="middle"
-              style="font-size:14px" class="pl-label">同一张临时装片</text>
-            <g data-treatment>${treatment(drip)}</g>
-            ${cells}
-          </svg>
-        </div>
-        <div class="pl-status">
-          <span>当前处理：<strong>${solution}</strong></span>
-          <span>示意动画，非实测速率</span>
-        </div>
-        <div class="pl-bio-toolbar" aria-label="查看结构">${controls}</div>`;
-    }
-
-    const options = {
-      vacuole: ["变小", "变大", "变化较小"],
-      layer: ["贴近细胞壁", "与细胞壁分离", "逐渐靠近细胞壁"],
-      cell: ["变化较小", "明显变小", "明显变大"],
-    };
-    function activity() {
-      if (!s.step) return `
-        <div class="pl-prediction">
-          <p>预测：外液比细胞液浓时，细胞会怎样？</p>
-          ${["净失水", "净吸水"].map(v => `
-            <label><input type="radio" name="bio-prediction" data-bio-prediction
-              value="${v}" ${s.prediction === v ? "checked" : ""}>${v}</label>`).join("")}
-          <p role="status" data-prediction-result></p>
-        </div>`;
-      if (![3, 5].includes(s.step)) return "";
-      const phase = s.step === 3 ? "loss" : "recovery";
-      const fields = [
-        ["vacuole", "中央液泡"],
-        ["layer", "原生质层位置"],
-        ["cell", "细胞大小"],
-      ]
-        .map(([key, label]) => {
-          const choices = options[key]
-            .map((v) => `<option ${s.records[phase][key] === v ? "selected" : ""}>${v}</option>`)
-            .join("");
-          return `
-          <label class="pl-record">${label}
-            <select data-bio-record="${key}" data-record-phase="${phase}" data-menu-select
-              aria-label="${phase === "loss" ? "蔗糖" : "清水"}处理后的${label}">
-              <option value="">请选择</option>
-              ${choices}
-            </select>
-          </label><div class="pl-small" data-result="${key}" role="status"></div>`;
-        })
-        .join("");
-      return `
-        <div class="pl-observation">
-          <div class="pl-records">${fields}</div>
-          <button type="button" data-bio-check>核对本步</button>
-          <button type="button" data-reference>查看本步答案</button>
-          <button type="button" data-retry>重试</button>
-          <div data-bio-feedback role="status"></div>
-        </div>`;
-    }
-
-    function feedback(task, reveal) {
-      const loss = s.step === 3;
-      const record = s.records[loss ? "loss" : "recovery"];
-      const items = [
-        ["vacuole", "中央液泡", loss ? "变小" : "变大", loss ? "水分净流出液泡。" : "水分重新进入液泡。"],
-        ["layer", "原生质层位置", loss ? "与细胞壁分离" : "逐渐靠近细胞壁",
-          loss ? "原生质层比细胞壁收缩明显。" : "活细胞吸水，原生质层舒展。"],
-        ["cell", "细胞大小", "变化较小", "细胞壁的伸缩性较小。"],
-      ];
-      const missing = [];
-      let wrong = false;
-      for (const [key, name, answer, why] of items) {
-        const value = record[key];
-        if (!value) missing.push(name);
-        else if (value !== answer) wrong = true;
-        const verdict = !value ? "未填写" : value === answer ? "正确" : "错误";
-        task.querySelector(`[data-result="${key}"]`).textContent =
-          !value && !reveal ? `请填写${name}` : `${verdict} · ${answer}。${why}`;
-      }
-      task.querySelector("[data-bio-feedback]").textContent = missing.length
-        ? "尚未填写：" + missing.join("、") : wrong ? "有记录与教材预期不同。" : "本步与教材预期一致。";
-    }
-    return { svg, activity, feedback };
+  const instructions = [
+    "把新鲜洋葱外表皮在清水中展平，盖上盖玻片。",
+    "用低倍镜看清三个结构，记住它们的初始状态。",
+    "左侧滴入 0.3 g/mL 蔗糖溶液，右侧用吸水纸引流，重复几次。",
+    "用低倍镜观察同一视野，记录蔗糖处理后的变化。",
+    "改滴清水，仍从另一侧用吸水纸引流，重复几次。",
+    "再次用低倍镜观察，记录换回清水后的变化。",
+  ];
+  const fields = [
+    ["vacuole", "中央液泡", ["变小", "变大", "变化较小"]],
+    ["layer", "原生质层", ["始终贴近细胞壁", "与细胞壁分离", "逐渐靠近细胞壁"]],
+    ["cell", "细胞大小", ["变化较小", "明显变小", "明显变大"]],
+  ];
+  const observations = {
+    loss: {
+      reference: "初始清水中的状态",
+      vacuole: ["变小", "水分净流出，液泡中的水减少。"],
+      layer: ["与细胞壁分离", "原生质层比细胞壁收缩得多。"],
+      cell: ["变化较小", "细胞壁也略有收缩，但伸缩性较小。"],
+    },
+    recovery: {
+      reference: "刚经历蔗糖处理的状态",
+      vacuole: ["变大", "水分净进入液泡，液泡逐渐充盈。"],
+      layer: ["逐渐靠近细胞壁", "活细胞吸水，原生质层逐渐舒展。"],
+      cell: ["变化较小", "细胞壁仅略微舒展，外轮廓改变很小。"],
+    },
+  };
+  function fresh() {
+    const blank = () => ({ values: { vacuole: "", layer: "", cell: "" }, mode: "" });
+    return { step: -1, focus: "", prediction: "", predicted: false, loss: blank(), recovery: blank() };
   }
   const frame = (progress) => ({ step: Math.min(5, Math.floor(progress * 6)) });
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const smooth = (x) => {
+    const t = clamp01(x);
+    return t * t * (3 - 2 * t);
+  };
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  // 这些进度仅编排演示，不代表渗透压、体积、浓度测量或真实速率。
+  // 外液前沿先沿装片移动，随后才出现中央液泡与原生质层的变化。
+  function phase(step, t) {
+    const rinse = step === 4;
+    const flow = step === 2 || rinse;
+    const pass = 3 * t;
+    const turn = Math.min(2, Math.floor(pass));
+    const cycle = pass - turn;
+    const replaced = (turn + smooth((cycle - 0.27) / 0.73)) / 3;
+    const changed = 0.13 * smooth((replaced - 0.62) / 0.38);
+    const loss = [0, 0, changed, 0.13 + 0.87 * smooth(t), 1 - changed, 0.87 * (1 - smooth(t))][step];
+    return {
+      loss,
+      sugar: flow ? (rinse ? 1 - replaced : replaced) : Number(step === 3),
+      drop: flow && t < 1 ? cycle : -1,
+      flow,
+      rinse,
+      prepare: step === 0 ? t : 1,
+      lens: step === 0 ? 0 : step === 1 ? smooth(t) : 1,
+    };
+  }
+
+  // 细胞壁保持相邻排列。失水时细胞壁较少收缩，内部轮廓从角部逐渐脱离。
+  // 同一组细胞各有一条细胞壁、原生质层和液泡轮廓。
+  const cells = [
+    [-28, 6, 140, 59],
+    [114, 4, 165, 60],
+    [281, 5, 170, 62],
+    [453, 3, 108, 63],
+    [-80, 68, 134, 72],
+    [56, 67, 149, 72],
+    [207, 67, 168, 72],
+    [377, 69, 149, 70],
+    [-26, 142, 150, 67],
+    [126, 141, 167, 66],
+    [295, 142, 158, 68],
+    [455, 141, 110, 66],
+  ];
+  function outline(w, h, r, skew) {
+    return `M${r} 0 Q${w / 2} ${skew} ${w - r} 0
+      Q${w} 0 ${w} ${r} Q${w - skew} ${h / 2} ${w} ${h - r}
+      Q${w} ${h} ${w - r} ${h} Q${w / 2} ${h - skew} ${r} ${h}
+      Q0 ${h} 0 ${h - r} Q${skew} ${h / 2} 0 ${r} Q0 0 ${r} 0Z`;
+  }
+  function cellShape(index, loss) {
+    const [x, y, w, h] = cells[index];
+    const k = clamp01(loss * (1 + (index % 3) * 0.055));
+    const wall = 1.1 * k;
+    const inside = 2.6 + wall + (13 + (index % 4)) * k;
+    const radius = 8 + 12 * k;
+    const width = w - 2 * inside,
+      height = h - 1.44 * inside;
+    const shift = (index % 2 ? 1 : -1) * k * 4;
+    return {
+      wall: outline(w - wall * 2, h - wall * 2, 9, (index % 3) - 1),
+      shell: `translate(${x + wall} ${y + wall})`,
+      layer: outline(width, height, radius, ((index % 3) - 1) * 3),
+      body: `translate(${inside - wall + shift} ${inside * 0.72 - wall})`,
+      vacuole: outline(width - 13, height - 10, Math.min(radius, (height - 10) / 2), index % 2 ? 3 : -2),
+      nucleus: `translate(${width - 7} ${height * 0.54})`,
+    };
+  }
+  function microscopy() {
+    return cells
+      .map(
+        (_, i) => `
+      <g data-cell="${i}">
+        <path class="pl-wall" fill="#fff8fa" stroke="#947386" stroke-width="2.2"/>
+        <g data-pl-body>
+          <path class="pl-layer" fill="#ffe3ee" stroke="#30767a" stroke-width="2.2"/>
+          <g transform="translate(5 5)">
+            <path data-vacuole="${i}" class="pl-vacuole" fill="url(#pl-pigment)" stroke="#a23e82" stroke-width="1"/>
+            <path data-grain fill="url(#pl-grain)"/>
+          </g>
+          <g data-nucleus>
+            <ellipse rx="4.5" ry="6.5" fill="#974478" stroke="#fff1ee" stroke-width="1.5"/>
+            <circle r="1.6" fill="#602852"/>
+          </g>
+        </g>
+      </g>`,
+      )
+      .join("");
+  }
+  function diagram() {
+    return `
+      <svg class="pl-svg" viewBox="0 0 500 334" data-no-formula role="img" aria-label="洋葱表皮临时装片">
+        <defs>
+          <linearGradient id="pl-glass" x2="0.3" y2="1">
+            <stop stop-color="#fff"/><stop offset="1" stop-color="#d2e8f4"/>
+          </linearGradient>
+          <radialGradient id="pl-pigment" cx="40%" cy="32%" r=".78">
+            <stop stop-color="#dd80b3"/><stop offset=".76" stop-color="#c14993"/>
+            <stop offset="1" stop-color="#9e3079"/>
+          </radialGradient>
+          <pattern id="pl-grain" width="25" height="17" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="8" r="1.2" fill="#ffe6fa" opacity=".14"/>
+            <circle cx="12" cy="3" r=".9" fill="#7e2657" opacity=".27"/>
+            <circle cx="20" cy="14" r="1.4" fill="#6e104f" opacity=".065"/>
+          </pattern>
+          <pattern id="pl-tissue" width="28" height="16" patternUnits="userSpaceOnUse">
+            <rect x=".8" y=".8" width="26.4" height="14.4" rx="3" fill="#cd66a3" stroke="#ac4986"/>
+          </pattern>
+          <clipPath id="pl-window"><rect x="12" y="135" width="476" height="187" rx="30"/></clipPath>
+        </defs>
+        <rect width="500" height="334" rx="24" fill="#edf4fc"/>
+        <g data-slide>
+          <rect x="61" y="50" width="378" height="67" rx="6" fill="#adc4d6" opacity=".4"/>
+          <rect x="61" y="45" width="378" height="67" rx="5" fill="url(#pl-glass)" stroke="#799cbf" stroke-width="1.6"/>
+          <path d="M75 48H180L128 108H78Z" fill="#fff" opacity=".48"/>
+          <ellipse data-puddle cx="250" cy="79" rx="69" ry="24" fill="#96dafa" stroke="#4ba2da"/>
+          <g data-specimen>
+            <path d="M195 57 L298 58 L305 95 L202 101 Z" fill="url(#pl-tissue)"/>
+          </g>
+          <g data-cover>
+            <rect x="144" y="42" width="212" height="72" rx="2" fill="#68cdf9" fill-opacity=".2"/>
+            <rect data-liquid x="144" y="42" height="72" fill="#edb057" opacity=".45"/>
+            <rect x="144" y="42" width="212" height="72" rx="2" fill="none" stroke="#5a86ae" stroke-width="2"/>
+            <path d="M148 47H351M148 49V108" stroke="#fff" stroke-width="3" fill="none"/>
+          </g>
+          <g data-flow>
+            <g data-pipette>
+              <path d="M42 0H101Q109 0 109 10Q109 20 101 20H42Z" fill="url(#pl-glass)" stroke="#5f84ae" stroke-width="1.6"/>
+              <path data-dose d="M78 4H104V16H78ZM106 7H135V13H106Z" fill="#5db2ec"/>
+              <path d="M109 6L138 9V11L109 14Z" stroke="#5f84ae" stroke-width="1.5" fill="none"/>
+              <rect x="4" y="-4" width="52" height="28" rx="14" fill="#3c69a7"/>
+              <path d="M14 3H39" stroke="#8eb1e6" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path data-drop d="M0 -11 Q14 7 0 8 Q-14 7 0 -11" stroke="#416492" stroke-width="1"/>
+            <g data-paper>
+              <path d="M358 54H462L470 61V101H358Z" fill="#fff" stroke="#97acc3" stroke-width="1.6"/>
+              <rect data-wick x="359" y="55" height="45" opacity=".64"/>
+              <path d="M386 65H450M386 76H450M386 87H450" stroke="#a0b6cb" stroke-dasharray="3 4" stroke-width="2"/>
+              <text x="411" y="40" text-anchor="middle">吸水纸</text>
+            </g>
+            <g data-stream stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M144 73H351 M144 86H351" stroke-dasharray="9 12"/>
+              <path d="M324 62L343 79L324 96"/>
+            </g>
+          </g>
+          <text data-fluid x="247" y="28" text-anchor="middle"></text>
+          <g data-cover-label text-anchor="middle">
+            <text x="109" y="167">载玻片</text>
+            <text x="246" y="167">盖玻片</text>
+            <text x="391" y="167">洋葱外表皮</text>
+            <path d="M109 104V146 M246 113V146 M293 89L391 135V146" fill="none" stroke="#5c789f" stroke-width="1.6"/>
+            <g fill="#425d88">
+              <circle cx="109" cy="104" r="3"/><circle cx="246" cy="113" r="3"/><circle cx="293" cy="89" r="3"/>
+            </g>
+          </g>
+        </g>
+        <g data-lens>
+          <path d="M181 115L84 136 M318 115L416 136" stroke="#6888ae" stroke-dasharray="4 4" fill="none"/>
+          <g clip-path="url(#pl-window)">
+            <rect x="12" y="135" width="476" height="187" fill="#f5dce9"/>
+            <g transform="translate(0,126)">${microscopy()}</g>
+          </g>
+          <rect x="12" y="135" width="476" height="187" rx="30" fill="none" stroke="#fff" stroke-width="5"/>
+        </g>
+      </svg>`;
+  }
+  function drawCells(image, loss) {
+    image.querySelectorAll("[data-cell]").forEach((node, i) => {
+      const shape = cellShape(i, loss);
+      node.setAttribute("transform", shape.shell);
+      node.querySelector(".pl-wall").setAttribute("d", shape.wall);
+      node.querySelector("[data-pl-body]").setAttribute("transform", shape.body);
+      node.querySelector(".pl-layer").setAttribute("d", shape.layer);
+      node.querySelector("[data-vacuole]").setAttribute("d", shape.vacuole);
+      node.querySelector("[data-grain]").setAttribute("d", shape.vacuole);
+      node.querySelector("[data-nucleus]").setAttribute("transform", shape.nucleus);
+    });
+  }
+  function paint(image, step, t) {
+    const state = phase(step, t);
+    const { flow, prepare, drop, rinse, loss, sugar, lens } = state;
+    const get = (key) => image.querySelector("[data-" + key + "]");
+    const attr = (key, name, value) => get(key).setAttribute(name, value);
+    const show = (key, enabled) => attr(key, "visibility", enabled ? "visible" : "hidden");
+    const squeeze = flow ? drop : prepare * 3;
+    const dripping = (flow && drop >= 0) || (step === 0 && prepare < 0.33);
+    const nozzle = flow ? 136 : 250;
+    const color = step === 2 ? "#dd9326" : "#399cdf";
+    attr("slide", "transform", `translate(0 ${85 * (1 - lens)})`);
+    attr("lens", "opacity", lens);
+    show("cover-label", step === 0 && prepare > 0.94);
+    attr("puddle", "rx", 69 * smooth((prepare - 0.23) / 0.15));
+    attr("specimen", "transform", `translate(0 ${-66 * (1 - smooth((prepare - 0.38) / 0.29))})`);
+    attr("specimen", "opacity", smooth((prepare - 0.36) / 0.14));
+    attr("cover", "opacity", smooth((prepare - 0.65) / 0.14));
+    attr("cover", "transform", `rotate(${-16 * (1 - smooth((prepare - 0.68) / 0.32))} 144 114)`);
+    attr("liquid", "width", 212 * sugar);
+    attr("liquid", "x", rinse ? 356 - 212 * sugar : 144);
+    show("flow", flow || dripping);
+    show("paper", flow);
+    show("stream", flow && (drop > 0.23 || t === 1));
+    show("fluid", !dripping || flow);
+    show("drop", dripping && squeeze < (flow ? 0.32 : 0.77));
+    show("pipette", flow || dripping);
+    attr("pipette", "transform", `translate(${nozzle - 138} 21) rotate(${flow ? 6 : 28} 138 10)`);
+    attr("dose", "fill", color);
+    attr("drop", "fill", color);
+    const fall = clamp01(squeeze / (flow ? 0.32 : 0.77));
+    attr("drop", "transform", `translate(${nozzle} ${33 + fall * fall * 42}) scale(${0.6 + fall * 0.35})`);
+    attr("wick", "width", 95 * (rinse ? 1 - sugar : sugar));
+    attr("wick", "fill", rinse ? "#f6c268" : "#84cdff");
+    attr("stream", "stroke", rinse ? "#1472bb" : "#a2580a");
+    attr("stream", "stroke-dashoffset", -drop * 96);
+    const fluid = step === 2 || step === 3 ? "0.3 g/mL 蔗糖溶液" : "清水";
+    if (get("fluid").textContent !== fluid) get("fluid").textContent = fluid;
+    if (image.loss !== loss) {
+      image.loss = loss;
+      drawCells(image, loss);
+    }
+    image.dataset.loss = loss.toFixed(4);
+    image.dataset.solution = sugar.toFixed(4);
+    image.dataset.progress = t.toFixed(4);
+  }
+  // 每个视野只持有一个可取消的演示。顺行时从当前帧衔接，回看和跨步直接定位。
+  const durations = [2600, 800, 3700, 3000, 3700, 3000];
+  function animate(box, step, previous, replay = false) {
+    const lock = (pending) => {
+      if (![3, 5].includes(step)) return;
+      if (pending) detachMenu(box);
+      box.querySelectorAll(".pl-actions button,select[data-bio-record]").forEach((control) => {
+        control.disabled = pending;
+      });
+    };
+    const image = box.querySelector("[data-pl-image]");
+    const win = box.ownerDocument.defaultView;
+    const reduced = win.matchMedia("(prefers-reduced-motion: reduce)");
+    const interrupted = image.dataset.progress !== undefined && Number(image.dataset.progress) < 1;
+    if (image.raf) win.cancelAnimationFrame(image.raf);
+    image.raf = 0;
+    image.querySelector("svg").setAttribute("aria-label", labels[step] + "，洋葱表皮装片和低倍镜视野示意");
+    const reset = previous === -1 && image.dataset.progress !== undefined;
+    if (reduced.matches || (!replay && (reset || step !== previous + 1 || interrupted))) {
+      paint(image, step, 1);
+      lock(false);
+      return;
+    }
+    let last,
+      elapsed = 0;
+    function tick(now) {
+      if (!box.isConnected) return;
+      const generating = box.ownerDocument.querySelector("#generationOverlay.show");
+      // 手机返回改题后旧装片仍在页面里：离开即停，再进来时直接画好当前步。
+      if (!generating && (!state.hasGenerated || activeGenericId() !== "plantPlasmolysis")) {
+        image.raf = 0;
+        if (box.session) box.session.data.step = -1;
+        return;
+      }
+      // 首次制片从生成遮罩退出后开始。切到后台的时间不记入演示。
+      if (!box.ownerDocument.hidden && !generating) {
+        if (last !== undefined) elapsed += Math.min(80, now - last);
+      }
+      last = now;
+      const t = reduced.matches ? 1 : clamp01(elapsed / durations[step]);
+      paint(image, step, t);
+      if (t === 1) lock(false);
+      image.raf = t < 1 ? win.requestAnimationFrame(tick) : 0;
+    }
+    lock(true);
+    paint(image, step, 0);
+    image.raf = win.requestAnimationFrame(tick);
+  }
   function visual() {
     const buttons = labels
-      .map((name, i) => `<button type="button" data-experiment-step="${i}">${i + 1} ${name}</button>`)
+      .map(
+        (name, i) => `
+      <button type="button" class="pl-step" data-experiment-step="${i}">${i + 1} ${name}</button>`,
+      )
       .join("");
     return `
       <section class="pl-lab" aria-label="同一装片的六步观察">
         <nav aria-label="观察步骤">${buttons}</nav>
-        <button type="button" data-experiment-reset>重置观察与记录</button>
+        <p class="pl-instruction" data-pl-instruction></p>
         <div class="pl-pair">
-          <div data-pl-image></div>
-          <div>
-            <strong data-pl-title></strong>
-            <p data-pl-instruction></p>
+          <figure>
+            <div data-pl-image>${diagram()}</div>
+            <figcaption>
+              <span data-pl-caption></span>
+              <button type="button" data-replay>重看本步</button>
+              <button type="button" data-experiment-reset>重置</button>
+            </figcaption>
+          </figure>
+          <div class="pl-side">
             <div data-pl-task></div>
+            <details data-pl-details>
+              <summary>操作与原理 · 教材依据</summary>
+              <p data-pl-note></p>
+              <p class="pl-source">人教版《分子与细胞》必修 1，第四章第一节，第 64–65 页。图中颜色辅助区分外液，演示时长不表示实测速率。</p>
+            </details>
           </div>
         </div>
-        <details><summary>原理与教材依据</summary>
-          <p>${answers.compare}</p><p>${answers.layer}</p><p>${answers.flow}</p>
-          <p>人教版必修 1《分子与细胞》第 4 章第 1 节，第 64–65 页。</p>
-        </details>
       </section>`;
   }
-  // 练习仅属于当前装片 DOM。重置或重新出题时框架替换固定条件，清空旧记录。
+  function prediction(s) {
+    const options = ["净失水", "净吸水"]
+      .map(
+        (value) => `
+      <label>
+        <input type="radio" name="bio-prediction" data-bio-prediction
+          value="${value}" ${s.prediction === value ? "checked" : ""}>${value}
+      </label>`,
+      )
+      .join("");
+    return `
+      <fieldset class="pl-prediction">
+        <legend>先预测</legend>
+        <p>外液比细胞液浓时，水分怎样进出活细胞？</p>
+        <div>${options}</div>
+        <button type="button" class="pl-primary" data-check-prediction>核对预测</button>
+        <p role="status" data-forecast></p>
+      </fieldset>`;
+  }
+  const structures = [
+    ["wall", "细胞壁"],
+    ["layer", "原生质层"],
+    ["vacuole", "中央液泡"],
+  ];
+  function legend() {
+    return `<div class="pl-legend" aria-label="突出显示结构">${structures
+      .map(([id, name]) => `<button type="button" data-bio-focus="${id}"><i></i>${name}</button>`)
+      .join("")}</div>`;
+  }
+  function focusPart(box, s) {
+    box.querySelector("[data-pl-image]").dataset.highlight = s.focus;
+    box
+      .querySelectorAll("[data-bio-focus]")
+      .forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.bioFocus === s.focus)));
+  }
+  function activity(s, phase) {
+    if (s.step === 0) return prediction(s);
+    if (s.step === 1) return legend();
+    if (!phase)
+      return `
+      <div class="pl-flow-key">
+        <span>滴加${s.step === 2 ? "蔗糖溶液" : "清水"}</span>
+        <span aria-hidden="true">→</span>
+        <span>吸水纸引流</span>
+      </div>`;
+    return `
+      <section aria-label="本步观察记录">
+        <p data-record-reference>与${observations[phase].reference}比较</p>
+        <div data-pl-fields></div>
+        <div class="pl-actions">
+          <button type="button" class="pl-primary" data-bio-check>核对本步</button>
+          <button type="button" data-reference>参考答案</button>
+          <button type="button" data-retry>重试</button>
+        </div>
+        <p role="status" data-bio-feedback></p>
+      </section>`;
+  }
+
+  // menu-select 的注册表会保留每个实例。整个模板仅创建三个下拉框，
+  // 离开观察步骤时关菜单、清值并移出，下一次挂载从本次作答中恢复。
+  let slots;
+  function detachMenu(box) {
+    if (!slots || !box.contains(slots)) return;
+    const open = window.MasterLabMenuSelect?.open;
+    if (open && slots.contains(open.select)) open.close();
+  }
+  function detachFields(box) {
+    if (!slots || !box.contains(slots)) return;
+    detachMenu(box);
+    slots.remove();
+    slots.querySelectorAll("select").forEach((el) => {
+      el.value = "";
+    });
+    slots.querySelectorAll("[data-verdict]").forEach((el) => el.replaceChildren());
+  }
+  function mountFields(box, phase, record) {
+    if (!slots) {
+      slots = box.ownerDocument.createElement("div");
+      slots.className = "pl-records";
+      slots.innerHTML = fields
+        .map(
+          ([key, name, choices]) => `
+        <div class="pl-field">
+          <div class="pl-record">
+            <label for="pl-${key}">${name}</label>
+            <select data-menu-select id="pl-${key}" data-bio-record="${key}" aria-describedby="pl-result-${key}">
+              <option value="">请选择</option>
+              ${choices.map((v) => `<option>${v}</option>`).join("")}
+            </select>
+          </div>
+          <p id="pl-result-${key}" data-verdict="${key}"></p>
+        </div>`,
+        )
+        .join("");
+    }
+    box.querySelector("[data-pl-fields]").append(slots);
+    slots.querySelectorAll("select").forEach((el) => {
+      el.dataset.recordPhase = phase;
+      el.disabled = false;
+      if (!el.dataset.menuSelectReady) window.MasterLabMenuSelect?.enhance(el);
+      el.value = record.values[el.dataset.bioRecord];
+    });
+  }
+  function feedback(box, s, phase) {
+    if (s.step === 0) {
+      const message = !s.prediction
+        ? "请先选择水分进出的方向。"
+        : (s.prediction === "净失水" ? "预测正确。" : "再想一想。") + "外液更浓，水分通过原生质层净流出，细胞净失水。";
+      box.querySelector("[data-forecast]").textContent = s.predicted ? message : "";
+      return;
+    }
+    if (!phase) return;
+    const { values, mode } = s[phase];
+    const reference = mode === "reference";
+    const missing = [];
+    let errors = 0;
+    for (const [key, label] of fields) {
+      const result = box.querySelector('[data-verdict="' + key + '"]');
+      const [correct, reason] = observations[phase][key];
+      const value = values[key];
+      const status = !mode ? "" : reference ? "answer" : !value ? "missing" : value === correct ? "correct" : "wrong";
+      const name = { answer: "参考", correct: "正确", wrong: "不正确", missing: "漏填" + label };
+      result.dataset.outcome = status;
+      result.textContent = mode ? name[status] + " · " + correct + "。" + reason : "";
+      if (!value) missing.push(label);
+      else if (value !== correct) errors++;
+    }
+    const summary = box.querySelector("[data-bio-feedback]");
+    summary.textContent = !mode
+      ? ""
+      : reference
+        ? "参考答案仅供比较，未更改你的记录。"
+        : missing.length
+          ? "请填写" + missing.join("、") + "。"
+          : errors
+            ? "有 " + errors + " 项与教材预期不同。"
+            : "本步记录与教材预期一致。";
+  }
   function renderFrame(root, m, progress) {
     const box = root.querySelector(".pl-lab");
     if (!box) return;
     const key = state.extraFixed.plantPlasmolysis;
     const step = frame(progress).step;
-    if (!box.session || box.session.key !== key) box.session = { key, data: { ...fresh(), step: -1 } };
+    if (!box.session) {
+      // 由共享框架替换实验卡时，也不能让已打开的菜单或绘制任务留在旧装片上。
+      const cleanup = new MutationObserver(() => {
+        if (root.contains(box)) return;
+        cleanup.disconnect();
+        detachFields(box);
+        const image = box.querySelector("[data-pl-image]");
+        if (image?.raf) box.ownerDocument.defaultView.cancelAnimationFrame(image.raf);
+      });
+      cleanup.observe(root, { childList: true });
+    }
+    if (!box.session || box.session.key !== key) box.session = { key, data: fresh() };
     const s = box.session.data;
-    if (step === s.step) return;
-    const forward = step === s.step + 1;
-    cancelAnimationFrame(box.motion);
-    box.motion = null;
+    if (s.step === step) return;
+    const previous = s.step;
+    detachFields(box);
     s.step = step;
-    s.loss = step === 3 || step === 4 ? 1 : 0;
-    const { activity, feedback, svg } = view(s);
+    const phase = step === 3 ? "loss" : step === 5 ? "recovery" : "";
+    box.dataset.stage = step;
     box
       .querySelectorAll("[data-experiment-step]")
-      .forEach((b, i) => b.setAttribute("aria-current", i === step ? "step" : "false"));
-    box.querySelector("[data-pl-title]").textContent = lesson[step][0];
-    box.querySelector("[data-pl-instruction]").textContent = lesson[step][1];
-    const image = box.querySelector("[data-pl-image]");
-    const task = box.querySelector("[data-pl-task]");
-    box.querySelector("[data-pl-instruction]").toggleAttribute("data-record-reference", step === 3 || step === 5);
-    function draw(updateSlide = false) {
-      const nodes = [...image.querySelectorAll("[data-cell]")];
-      const template = image.ownerDocument.createElement("template");
-      template.innerHTML = svg();
-      // 只替换处理器具，保留装片、盖玻片和各个细胞的节点。
-      const prev = image.querySelector("svg");
-      if (!prev) {
-        image.replaceChildren(template.content);
-        return;
-      }
-      const next = template.content.querySelector("svg");
-      if (updateSlide) {
-        prev.setAttribute("aria-label", next.getAttribute("aria-label"));
-        const cover = prev.querySelector("[data-cover]");
-        cover.removeAttribute("style");
-        cover.removeAttribute("transform");
-        cover.setAttribute("fill", next.querySelector("[data-cover]").getAttribute("fill"));
-        prev.querySelector("[data-treatment]").replaceWith(next.querySelector("[data-treatment]"));
-        image.querySelector(".pl-status").replaceWith(template.content.querySelector(".pl-status"));
-      }
-      next.querySelectorAll("[data-cell]").forEach((cell, i) => {
-        const old = nodes[i];
-        old.dataset.condition = cell.dataset.condition;
-        [...cell.children].forEach((part, j) => {
-          for (const a of part.attributes) old.children[j].setAttribute(a.name, a.value);
-        });
-      });
-      image
-        .querySelectorAll("[data-bio-focus]")
-        .forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.bioFocus === s.focus)));
-    }
-    draw(true);
-    // 仅相邻前进时演示连续变化。跳步和回退直接落在对应观察状态。
-    if (forward && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const start = performance.now();
-      const drip = image.querySelector("[data-drop]");
-      const flow = image.querySelector("[data-flow]");
-      const cover = image.querySelector("[data-cover]");
-      const duration = drip ? 2700 : step === 0 ? 750 : 2000;
-      function animate(now) {
-        if (!box.isConnected || box.session.data !== s || s.step !== step) return;
-        box.motion = null;
-        // 手机返回改题后旧装片仍在 DOM 中。离场即停，重进时重绘当前步。
-        if (!state.hasGenerated || activeGenericId() !== "plantPlasmolysis") {
-          s.step = -1;
-          return;
-        }
-        const t = Math.max(0, Math.min(1, (now - start) / duration));
-        if (drip) {
-          const cycle = Math.min(2, Math.floor(t * 3));
-          const u = t * 3 - cycle;
-          drip.setAttribute("transform", `translate(0 ${Math.min(1, u * 3) * 34})`);
-          drip.style.opacity = String(Math.max(0, 1 - (u - 0.3) * 4));
-          flow.setAttribute("width", 265 * Math.max(0, (u - 0.3) / 0.7));
-          const fraction = step === 2 ? t : 1 - t;
-          cover.style.fill = `rgb(${203 + 16 * fraction}, ${230 - 29 * fraction}, ${249 - 13 * fraction})`;
-        } else if (!step) {
-          cover.setAttribute("transform", `rotate(${(t - 1) * 12} 135 71)`);
-        } else {
-          const change = t * t * (3 - 2 * t);
-          s.loss = step === 3 ? change : 1 - change;
-          draw();
-        }
-        if (t < 1) box.motion = requestAnimationFrame(animate);
-      }
-      if (step !== 1) animate(start);
-    }
-    task.innerHTML = activity();
-    task.querySelectorAll("select").forEach(el => window.MasterLabMenuSelect?.enhance(el));
-    function prediction() {
-      const result = task.querySelector("[data-prediction-result]");
-      if (result && s.prediction) result.textContent =
-        (s.prediction === "净失水" ? "正确。" : "再想想。") + "外液较浓时，水通过原生质层净流出细胞。";
-    }
-    prediction();
+      .forEach((btn, i) => btn.setAttribute("aria-current", i === step ? "step" : "false"));
+    box.querySelector("[data-pl-instruction]").textContent = instructions[step];
+    box.querySelector("[data-pl-caption]").textContent = step === 0 ? "临时装片 · 示意" : "低倍视野 · 示意";
+    box.querySelector("[data-pl-note]").textContent = lesson[step][2];
+    box.querySelector("[data-pl-details]").open = false;
+    box.querySelector("[data-pl-task]").innerHTML = activity(s, phase);
+    if (phase) mountFields(box, phase, s[phase]);
+    focusPart(box, s);
+    feedback(box, s, phase);
+    animate(box, step, previous);
     box.onchange = ({ target }) => {
       if (target.hasAttribute("data-bio-prediction")) {
         s.prediction = target.value;
-        prediction();
-      } else if (target.dataset.bioRecord) {
-        s.records[target.dataset.recordPhase][target.dataset.bioRecord] = target.value;
-        task.querySelectorAll("[data-result], [data-bio-feedback]").forEach(el => el.replaceChildren());
-      }
+        s.predicted = false;
+      } else if (phase && target.dataset.bioRecord) {
+        s[phase].values[target.dataset.bioRecord] = target.value;
+        s[phase].mode = "";
+      } else return;
+      feedback(box, s, phase);
     };
     box.onclick = (event) => {
       const button = event.target.closest("button");
       if (!button) return;
+      if (button.hasAttribute("data-replay")) animate(box, step, step, true);
       if (button.dataset.bioFocus) {
-        s.focus = button.dataset.bioFocus;
-        draw();
+        s.focus = s.focus === button.dataset.bioFocus ? "" : button.dataset.bioFocus;
+        focusPart(box, s);
       }
-      if (button.matches("[data-bio-check], [data-reference]")) feedback(task, button.matches("[data-reference]"));
-      if (button.matches("[data-retry]")) {
-        for (const el of task.querySelectorAll("select")) {
+      if (button.hasAttribute("data-check-prediction")) {
+        s.predicted = true;
+        feedback(box, s, phase);
+      }
+      if (!phase) return;
+      if (button.hasAttribute("data-bio-check")) s[phase].mode = "check";
+      else if (button.hasAttribute("data-reference")) s[phase].mode = "reference";
+      else if (button.hasAttribute("data-retry")) {
+        s[phase] = fresh()[phase];
+        slots.querySelectorAll("select").forEach((el) => {
           el.value = "";
-          el.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-      }
+        });
+        slots
+          .querySelector(".menu-select-trigger:not(:disabled), select:not(.menu-select-native)")
+          ?.focus({ preventScroll: true });
+      } else return;
+      feedback(box, s, phase);
     };
   }
   const answers = {
@@ -490,9 +737,9 @@
         fact("换液", "清水 → 蔗糖溶液 → 清水"),
         fact("比较", "与上一次观察对照"),
       ],
-      formula: "清水 → 蔗糖溶液 → 清水",
+      formula: "净失水 → 质壁分离　净吸水 → 复原",
       formulaDetail: "蔗糖溶液比细胞液浓时，水分净流出。原生质层比细胞壁伸缩性大。换回清水，保持活性的细胞可重新吸水。",
-      conclusion: ask === "compare" ? "分别在两次换液后核对观察记录。" : answers[ask],
+      conclusion: answers[ask],
       readout: "同一张装片 · 两次换液 · 三次观察",
       badge: "植物细胞的吸水和失水",
       contextParameters: question(p1, p2, { ask }) + "只作定性预测。未提供实测记录，不能推算真实速率。",
@@ -551,19 +798,17 @@
       formatMetric: String,
       recognition: (m) => m.readout,
       given: () => "同一张洋葱表皮装片，0.3 g/mL 蔗糖溶液和清水",
+      // 只给 AI 导师看，不在页面上显示，所以可以写明是失水还是复原阶段
       stepContext: (p) => {
-        const i = frame(p).step;
-        const topic = i === 3 ? "失水观察" : i === 5 ? "复原观察" : "";
-        return [...lesson[i], topic].filter(Boolean).join("。");
+        const step = frame(p).step;
+        return [labels[step], ...lesson[step], { 3: "失水观察", 5: "复原观察" }[step]].filter(Boolean).join("。");
       },
       copy: (m) => ({
-        description: "观察同一组活细胞在换液前后的变化。",
-        formulaHtml: "先记录，再核对本步。详见装片下方的原理。",
         steps: lesson,
         hint: "关注液泡的边缘与细胞壁之间的距离。",
-        mentor: "怎样判断两种结构的变化程度？",
+        mentor: "你是用哪一次观察作比较的？",
         challenge: "两次换液后，分别应和哪次观察比较？",
-        sceneTip: "选择步骤观察同一张装片，切换结构查看轮廓。",
+        sceneTip: "低倍镜下观察同一组细胞。",
         generationStages: stages("检查装片与溶液", "核对引流顺序", "准备六步观察"),
       }),
     },
