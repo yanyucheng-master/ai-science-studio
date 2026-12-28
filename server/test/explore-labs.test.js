@@ -12,7 +12,9 @@ function load() {
 const seat = ({ registry, Reading }, id, p1, p2) => {
   const lab = Reading.labs[id];
   registry[id].model(p1, p2);
-  return { act: (action, value = '') => lab.act(action, value, p1, p2), s: () => registry[id].model(p1, p2).s, c: () => registry[id].model(p1, p2) };
+  // 二力平衡放手后要等小车停下（settle）才记结果，页面里由计时器接着做，这里直接接上
+  const act = (action, value = '') => { const out = lab.act(action, value, p1, p2); return out?.later === 'settle' ? lab.act('settle', '', p1, p2) : out; };
+  return { act, s: () => registry[id].model(p1, p2).s, c: () => registry[id].model(p1, p2) };
 };
 const eachChoice = (template, run) => { for (let p1 = 1; p1 <= template.params[0].max; p1++) for (let p2 = 1; p2 <= template.params[1].max; p2++) run(p1, p2); };
 const near = (a, b, gap = 1e-6) => Math.abs(a - b) <= gap;

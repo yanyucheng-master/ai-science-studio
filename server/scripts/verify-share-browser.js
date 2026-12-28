@@ -159,6 +159,19 @@ try {
     report.roundTrips.push({ question: item.q, template: expected.template, grade: expected.grade });
   }
   mark(`${report.roundTrips.length} accepted question-bank cases round trip across all local templates`);
+
+  // 2026-12-28 以前，不给数据的“探究……”由计算模板接；当时分享的链接仍要恢复成同一个计算实验和同样的参数
+  for (const [template, question, params, focus] of [
+    ['gravityMass', '探究重力的大小跟质量的关系。', [0.3, 9.8]], ['buoyancyFactors', '探究浮力的大小与哪些因素有关。', [7, 2]],
+    ['massVolume', '探究同种物质的质量与体积的关系。', [60, 3]], ['lightReflection', '探究光的反射定律。', [50, 1]],
+    ['seriesLaws', '探究串联电路中各处电流的关系。', [10, 5], 'current'], ['parallelLaws', '探究并联电路中各支路用电器两端电压与电源两端电压的关系。', [10, 20], 'voltage']
+  ]) {
+    await open(receiver, hash({ v: 1, subject: '物理', question, grade: 'junior', template, params, mode: {} }));
+    const restored = await receiver.evaluate(() => ({ template: activeGenericId(), params: [state.p1, state.p2], focus: state.extraFixed?.[activeGenericId()]?.focus }));
+    assert.deepEqual([restored.template, restored.params], [template, params], question);
+    if (focus) assert.equal(restored.focus, focus, question);
+  }
+  mark('links shared before the hands-on labs still restore the calculation experiment');
   const representatives = new Map();
   for (const item of bank.filter(item => item.expect === 'local')) {
     const key = (item.templateId || item.kind) + '/' + (item.level || 'senior');

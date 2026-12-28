@@ -6069,16 +6069,16 @@
  "q": "探究重力的大小跟质量的关系。",
  "expect": "local",
  "kind": "extra",
- "templateId": "gravityMass",
+ "templateId": "gravityMassLab",
  "level": "junior",
  "answer": {
-  "p1": 0.2,
-  "p2": 9.8
+  "p1": 1,
+  "p2": 1
  },
  "show": [
-  "1.96 N"
+  "记录这一组"
  ],
- "note": "课本探究题不给数值，从 4 个钩码开始"
+ "note": "课本实验名称"
 },
 {
  "q": "质量为 0.3kg 的物体静止挂在弹簧测力计下，g 取 10N/kg，求物体受到的重力。",
@@ -6135,32 +6135,31 @@
  "q": "探究浮力的大小与哪些因素有关。",
  "expect": "local",
  "kind": "extra",
- "templateId": "buoyancyFactors",
+ "templateId": "buoyancyLab",
  "level": "junior",
  "answer": {
-  "p1": 5,
+  "p1": 1,
   "p2": 1
  },
  "show": [
-  "1 N",
-  "5 N"
+  "记下重力 G"
  ],
- "note": "模拟圆柱体在水中深 5cm：V = 100cm³，F浮 = 1 N"
+ "note": "课本实验名称"
 },
 {
  "q": "探究浮力的大小与物体浸在液体中的体积的关系。",
  "expect": "local",
  "kind": "extra",
- "templateId": "buoyancyFactors",
+ "templateId": "buoyancyLab",
  "level": "junior",
  "answer": {
-  "p1": 5,
+  "p1": 1,
   "p2": 1
  },
  "show": [
-  "1 N"
+  "记下重力 G"
  ],
- "note": "控制液体不变"
+ "note": "只问一个因素"
 },
 {
  "q": "物体浸没在水中后，继续增大深度，浮力的大小怎样变化？用实验探究。",
@@ -6217,32 +6216,31 @@
  "q": "探究同种物质的质量与体积的关系。",
  "expect": "local",
  "kind": "extra",
- "templateId": "massVolume",
+ "templateId": "massVolumeLab",
  "level": "junior",
  "answer": {
-  "p1": 40,
+  "p1": 1,
   "p2": 1
  },
  "show": [
-  "108 g",
-  "2.7 g/cm³"
+  "放上天平称"
  ],
- "note": "默认铝块 40cm³"
+ "note": "课本实验名称"
 },
 {
  "q": "探究铁块的质量与体积的关系。",
  "expect": "local",
  "kind": "extra",
- "templateId": "massVolume",
+ "templateId": "massVolumeLab",
  "level": "junior",
  "answer": {
-  "p1": 40,
-  "p2": 2
+  "p1": 2,
+  "p2": 1
  },
  "show": [
-  "316 g"
+  "放上天平称"
  ],
- "note": "铁 7.9g/cm³"
+ "note": "指定先测的物质"
 },
 {
  "q": "探究同种物质的质量与体积的关系：取体积为 60cm³ 的干松木块，求它的质量以及质量与体积之比。",
@@ -6418,32 +6416,31 @@
  "q": "探究串联电路中各处电流的关系。",
  "expect": "local",
  "kind": "extra",
- "templateId": "seriesLaws",
+ "templateId": "seriesLawsLab",
  "level": "junior",
  "answer": {
-  "p1": 10,
-  "p2": 5
+  "p1": 1,
+  "p2": 1
  },
  "show": [
-  "0.2 A"
+  "电流表接"
  ],
- "note": "3V、10Ω、5Ω 的模拟灯泡"
+ "note": "只问电流"
 },
 {
  "q": "探究串联电路中用电器两端电压与电源两端电压的关系。",
  "expect": "local",
  "kind": "extra",
- "templateId": "seriesLaws",
+ "templateId": "seriesLawsLab",
  "level": "junior",
  "answer": {
-  "p1": 10,
-  "p2": 5
+  "p1": 2,
+  "p2": 1
  },
  "show": [
-  "2 V",
-  "1 V"
+  "电压表接"
  ],
- "note": "U = U₁ + U₂"
+ "note": "只问电压"
 },
 {
  "q": "把 8Ω 的小灯泡 L1 和 4Ω 的小灯泡 L2 串联接在 6V 电源上，比较各处的电流以及两只灯泡两端的电压。",
@@ -6480,33 +6477,31 @@
  "q": "探究并联电路中干路电流与各支路电流的关系。",
  "expect": "local",
  "kind": "extra",
- "templateId": "parallelLaws",
+ "templateId": "parallelLawsLab",
  "level": "junior",
  "answer": {
-  "p1": 10,
-  "p2": 5
+  "p1": 1,
+  "p2": 1
  },
  "show": [
-  "0.9 A",
-  "0.3 A",
-  "0.6 A"
+  "电流表接"
  ],
- "note": "I = 0.3 + 0.6"
+ "note": "只问电流"
 },
 {
  "q": "探究并联电路中各支路用电器两端电压与电源两端电压的关系。",
  "expect": "local",
  "kind": "extra",
- "templateId": "parallelLaws",
+ "templateId": "parallelLawsLab",
  "level": "junior",
  "answer": {
-  "p1": 10,
-  "p2": 5
+  "p1": 2,
+  "p2": 1
  },
  "show": [
-  "U₁ = U₂ = 3 V"
+  "电压表接"
  ],
- "note": "电压相等"
+ "note": "只问电压"
 },
 {
  "q": "把 10Ω 的小灯泡 L1 和 20Ω 的小灯泡 L2 并联接在 6V 电源上，比较干路电流与各支路电流的关系。",
@@ -6556,16 +6551,16 @@
  "q": "探究光的反射定律。",
  "expect": "local",
  "kind": "extra",
- "templateId": "lightReflection",
+ "templateId": "reflectionLab",
  "level": "junior",
  "answer": {
-  "p1": 40,
+  "p1": 1,
   "p2": 1
  },
  "show": [
-  "40°"
+  "量出反射角"
  ],
- "note": "默认 40°"
+ "note": "课本实验名称"
 },
 {
  "q": "入射光线与平面镜镜面的夹角为 30°，求反射角。",
@@ -7558,7 +7553,7 @@
   "p2": 2
  },
  "show": [
-  "记录这一组"
+  "调平衡螺母"
  ],
  "note": "指定左侧"
 },
@@ -7999,6 +7994,198 @@
  "target": "tapeVelocity",
  "level": "senior",
  "note": "概念辨析"
+},
+{
+ "q": "用实验研究物体所受重力的大小与质量的关系，用较重的钩码",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "gravityMassLab",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 1
+ },
+ "show": [
+  "记录这一组"
+ ],
+ "note": "指定钩码"
+},
+{
+ "q": "探究重力与质量的关系时，某同学记录了如下数据，表中哪一组数据可能有错误？",
+ "expect": "ai",
+ "target": "gravityMassLab",
+ "level": "junior",
+ "note": "分析给出的数据"
+},
+{
+ "q": "在探究重力跟质量关系的实验中，为什么要多次改变钩码的质量？",
+ "expect": "ai",
+ "target": "gravityMassLab",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "探究水的质量与体积的关系，需要用到哪些器材？",
+ "expect": "ai",
+ "target": "massVolumeLab",
+ "level": "junior",
+ "note": "液体，且问器材"
+},
+{
+ "q": "探究同种物质的质量与体积的关系时，为什么要换用不同的物质再做一次？",
+ "expect": "ai",
+ "target": "massVolumeLab",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "探究质量与体积的关系，取体积为 40cm³ 的铝块，求它的质量以及质量与体积之比。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "massVolume",
+ "level": "junior",
+ "answer": {
+  "p1": 40,
+  "p2": 1
+ },
+ "show": [
+  "108 g",
+  "2.7 g/cm³"
+ ],
+ "note": "铝 2.7g/cm³"
+},
+{
+ "q": "探究浮力的大小与物体的形状是否有关，用橡皮泥做实验。",
+ "expect": "ai",
+ "target": "buoyancyLab",
+ "level": "junior",
+ "note": "不是教材结论里的因素"
+},
+{
+ "q": "探究浮力大小的实验中，为什么要先测物体的重力？",
+ "expect": "ai",
+ "target": "buoyancyLab",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "用实验验证光的反射规律，让光从右侧射入",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "reflectionLab",
+ "level": "junior",
+ "answer": {
+  "p1": 2,
+  "p2": 1
+ },
+ "show": [
+  "量出反射角"
+ ],
+ "note": "指定入射一侧"
+},
+{
+ "q": "探究光的反射定律时，如果纸板没有与平面镜垂直放置，会出现什么现象？",
+ "expect": "ai",
+ "target": "reflectionLab",
+ "level": "junior",
+ "note": "假设情况的分析"
+},
+{
+ "q": "探究光的反射定律的实验中，为什么要用不同颜色的笔描出光路？",
+ "expect": "ai",
+ "target": "reflectionLab",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "实验：探究串联电路中电流和电压的规律",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesLawsLab",
+ "level": "junior",
+ "answer": {
+  "p1": 3,
+  "p2": 1
+ },
+ "show": [
+  "电流表接",
+  "电压表接"
+ ],
+ "note": "两个量都研究"
+},
+{
+ "q": "探究串联电路中电流的规律时，为什么要换用不同规格的灯泡？",
+ "expect": "ai",
+ "target": "seriesLawsLab",
+ "level": "junior",
+ "note": "问原因"
+},
+{
+ "q": "探究串联电路电压规律时，闭合开关后电压表的示数等于电源电压，电路可能出现了什么故障？",
+ "expect": "ai",
+ "target": "seriesLawsLab",
+ "level": "junior",
+ "note": "故障分析"
+},
+{
+ "q": "把 10Ω 的小灯泡 L1 和 5Ω 的小灯泡 L2 串联接在 3V 电源上，比较各处的电流以及两只灯泡两端的电压。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "seriesLaws",
+ "level": "junior",
+ "answer": {
+  "p1": 10,
+  "p2": 5
+ },
+ "show": [
+  "0.2 A"
+ ],
+ "note": "I = 3 ÷ 15"
+},
+{
+ "q": "探究并联电路中电流和电压的特点",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "parallelLawsLab",
+ "level": "junior",
+ "answer": {
+  "p1": 3,
+  "p2": 1
+ },
+ "show": [
+  "电流表接",
+  "电压表接"
+ ],
+ "note": "两个量都研究"
+},
+{
+ "q": "探究并联电路中电流的规律时，两个支路的电流相等，能否说明并联电路各支路电流都相等？",
+ "expect": "ai",
+ "target": "parallelLawsLab",
+ "level": "junior",
+ "note": "评价结论"
+},
+{
+ "q": "探究并联电路中电压的规律，已知电源电压为 6V，求各支路电压。",
+ "expect": "ai",
+ "target": "parallelLawsLab",
+ "level": "junior",
+ "note": "给了数据的计算题"
+},
+{
+ "q": "把 10Ω 的小灯泡 L1 和 5Ω 的小灯泡 L2 并联接在 3V 电源上，比较干路电流与各支路电流的关系。",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "parallelLaws",
+ "level": "junior",
+ "answer": {
+  "p1": 10,
+  "p2": 5
+ },
+ "show": [
+  "0.9 A"
+ ],
+ "note": "0.3 + 0.6"
 },
 {
  "q": "用新鲜紫色洋葱鳞片叶外表皮制成清水临时装片，先用低倍显微镜观察。向盖玻片一侧滴加0.3 g/mL蔗糖溶液，在另一侧用吸水纸引流，重复几次至浸润后观察。再用清水同样引流并观察。比较中央液泡、原生质层位置和细胞大小，并解释质壁分离与复原。",

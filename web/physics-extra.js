@@ -248,6 +248,8 @@
   const about = value => (exactPlaces(value) === null ? "约 " : "");
   const mark = value => (exactPlaces(value) === null ? "≈" : "");
   const fmtInput = value => fmt(value, 3);
+  // 除不尽的结果留三位有效数字、至少两位小数；能写准的照原数
+  const short = value => fmt(value, Math.max(2, 2 - Math.floor(Math.log10(Math.abs(value) || 1))));
   const gravityClause = (fixed = {}) => `（g 取 ${fmtInput(fixed.g ?? G)}N/kg）`;
   const guard = () => window.MasterLabQuestionGuard;
   const tokensOf = (tokens, cls) => tokens.filter(token => token.cls === cls);
@@ -537,11 +539,10 @@
       const xi = lensX + v * s;
       const visible = Math.abs(v) <= 2.6 * base + 0.01 && hImg <= 175;
       if (v > 0 && visible) {
-        const crowded = xi - lensX < 95;
-        const labelX = crowded ? Math.max(xi + 36, lensX + 2 * f * s + 16) : xi;
-        const labelY = crowded ? axisY + 50 : Math.min(axisY + hImg + 30, 386);
+        // 实像在主光轴下方、F 以外；光线过了 F 都在轴的下方，名称写在轴的上方就不会被光线穿过
+        const last = xi > 650;
         image = `<line class="dg-image" x1="${n2(xi)}" y1="${axisY}" x2="${n2(xi)}" y2="${n2(axisY + hImg)}" marker-end="url(#dgArrowBlue)"/>
-          <text class="dg-label dg-blue" x="${n2(labelX)}" y="${n2(labelY)}" text-anchor="${crowded ? "start" : "middle"}">像（实像）</text>`;
+          <text class="dg-label dg-blue" x="${n2(last ? xi + 8 : xi - 8)}" y="${axisY - 14}" text-anchor="${last ? "end" : "start"}">像（实像）</text>`;
       } else if (v < 0 && visible) {
         image = `<line class="dg-image dg-virtual" x1="${n2(xi)}" y1="${axisY}" x2="${n2(xi)}" y2="${n2(axisY - hImg)}" marker-end="url(#dgArrowBlue)"/>
           <text class="dg-label dg-blue" x="${n2(xi - 8)}" y="${n2(axisY - hImg - 8)}" text-anchor="end">像（虚像）</text>`;
@@ -661,29 +662,49 @@
       <text class="dg-small dg-green" x="308" y="108" text-anchor="middle">v（匀速）</text>
       <line class="dg-velocity" x1="260" y1="128" x2="356" y2="128" marker-end="url(#dgArrowGreen)"/>
       <path class="dg-board-surface" d="M40 312${bumps}V332H40Z"/>
+      <g data-demo="pulled">
       <rect class="dg-block" x="250" y="236" width="116" height="76" rx="7"/>
       <path class="dg-friction-woodgrain" d="M264 250H350M264 300H350"/>
       <text class="dg-label dg-friction-block-label" x="308" y="282" text-anchor="middle">木块</text>
       ${weights}
-      ${extra ? `<path class="dg-friction-leader" d="M338 ${229 - (extra - 1) * 10}H354L366 184"/><text class="dg-small" x="374" y="187">砝码</text>` : ""}
+      ${extra ? `<g data-demo="still"><path class="dg-friction-leader" d="M338 ${229 - (extra - 1) * 10}H354L366 184"/><text class="dg-small" x="374" y="187">砝码</text></g>` : ""}
       <line class="dg-string" x1="366" y1="266" x2="426" y2="266"/>
-      <text class="dg-label" x="533" y="194" text-anchor="middle">弹簧测力计 / N</text>
+      <text class="dg-label" data-demo="still" x="533" y="194" text-anchor="middle">弹簧测力计 / N</text>
       <rect class="dg-scale-case" x="426" y="234" width="214" height="62" rx="12"/>
       ${gaugeTicks}
       <path class="dg-friction-pointer-head" d="M${n2(pointerX)} 276l-5 7h10Z"/>
       <path class="dg-pointer" d="M${n2(pointerX)} 283V289"/>
       <line class="dg-string" x1="640" y1="266" x2="652" y2="266"/>
       <line class="dg-force dg-blue-force" x1="652" y1="266" x2="${n2(652 + len)}" y2="266" marker-end="url(#dgArrowBlue)"/>
+      </g>
       <text class="dg-force-text dg-blue" x="720" y="218" text-anchor="end">F ${eq(friction)} ${fmt(friction, 2)} N</text>
+      <g data-demo="still">
       <line class="dg-force" x1="250" y1="266" x2="${n2(250 - len)}" y2="266" marker-end="url(#dgArrowRed)"/>
       <text class="dg-force-text" x="164" y="242" text-anchor="middle">f ${eq(friction)} ${fmt(friction, 2)} N</text>
       <text class="dg-small" x="104" y="292" text-anchor="middle">滑动摩擦力</text>
       <line class="dg-force dg-ink-force" x1="308" y1="312" x2="308" y2="${n2(pressureEnd)}" marker-end="url(#dgArrowInk)"/>
       <text class="dg-force-text dg-ink" x="308" y="423" text-anchor="middle">F压 = ${fmt(pressure)} N</text>
       <text class="dg-note" x="308" y="465" text-anchor="middle">木块对接触面的压力</text>
+      </g>
       <text class="dg-label" x="480" y="385">接触面：${surface || "长木板"}</text>
       <text class="dg-note" x="480" y="415">${surface ? "测力计示数为模拟值" : `动摩擦因数 μ = ${fmt(mu, 2)}`}</text>`, 760, 480);
   }
+
+  // 过程中把标注收起来（data-demo="still"），走到头再放回来
+  const demoPart = (svg, name) => svg.querySelectorAll(`[data-demo="${name}"]`);
+  const holdLabels = (svg, moving) => demoPart(svg, "still").forEach(node => { node.style.opacity = moving ? "0" : ""; });
+  const demoRise = (time, total) => clamp(time / total, 0, 1); // 匀速：走过的比例和时间成正比
+
+  // 从左边匀速拉到图上的位置，测力计示数始终不变
+  const frictionDemo = {
+    label: "拉动木块", again: "再拉一次", note: () => "匀速拉动，示数保持不变",
+    total: () => 2.8, position: (model, time) => demoRise(time, 2.8),
+    draw(svg, model, time) {
+      const part = demoRise(time, 2.8);
+      demoPart(svg, "pulled")[0].setAttribute("transform", `translate(${n2(-196 * (1 - part))} 0)`);
+      holdLabels(svg, part < 1);
+    }
+  };
 
   function pressureDiagram(depthCm, density, pressure) {
     const surface = 84;
@@ -770,25 +791,31 @@
       <line class="dg-line" x1="${m - R / 2}" y1="46" x2="${m - R / 2}" y2="${fixedY - R / 2 - 2}"/>
       <circle class="dg-pulley-wheel" cx="${m - R / 2}" cy="${fixedY}" r="${R / 2}"/><circle class="dg-axle" cx="${m - R / 2}" cy="${fixedY}" r="3"/>
       <text class="dg-small" x="${m - R / 2 - 22}" y="${fixedY + 4}" text-anchor="end">定滑轮</text>
-      <path class="dg-rope" d="M${rope.left} ${rope.bottom}V${fixedY}A${R / 2} ${R / 2} 0 0 1 ${rope.mid} ${fixedY}V${ym - R - 12}"/>
-      <path class="dg-rope" d="M${rope.left} ${ym}A${R} ${R} 0 0 0 ${rope.right} ${ym}V${endNow - 20}"/>
+      <path class="dg-rope" data-demo="rope-top" d="M${rope.left} ${rope.bottom}V${fixedY}A${R / 2} ${R / 2} 0 0 1 ${rope.mid} ${fixedY}V${ym - R - 12}"/>
+      <path class="dg-rope" data-demo="rope-low" d="M${rope.left} ${ym}A${R} ${R} 0 0 0 ${rope.right} ${ym}V${endNow - 20}"/>
+      <g data-demo="lifted">
       <circle class="dg-pulley-wheel" cx="${m}" cy="${ym}" r="${R}"/><circle class="dg-axle" cx="${m}" cy="${ym}" r="3.5"/>
       <path class="dg-frame" d="M${m} ${ym}V${ym - R - 12}M${m} ${ym}V${ym + R + 14}"/>
       <circle class="dg-hook" cx="${m}" cy="${ym - R - 12}" r="3"/>
       <text class="dg-small" x="${m - R - 14}" y="${ym + 4}" text-anchor="end">动滑轮</text>
-      ${label(rope.left - 14, (fixedY + ym) / 2, "1")}${label(rope.mid + 14, (fixedY + ym - R) / 2 + 6, "2")}${label(rope.right + 14, (fixedY + ym) / 2 + 10, "3")}
-      <rect class="dg-ghost" x="${m - 48}" y="${ghostTop}" width="96" height="46" rx="4"/>
       <line class="dg-string" x1="${m}" y1="${ym + R + 14}" x2="${m}" y2="${boxTop}"/>
       <rect class="dg-load" x="${m - 48}" y="${boxTop}" width="96" height="46" rx="4"/>
       <text class="dg-label dg-on-dark" x="${m}" y="${boxTop + 29}" text-anchor="middle">G = ${fmt(load)} N</text>
+      </g>
+      ${label(rope.left - 14, (fixedY + ym) / 2, "1")}${label(rope.mid + 14, (fixedY + ym - R) / 2 + 6, "2")}${label(rope.right + 14, (fixedY + ym) / 2 + 10, "3")}
+      <rect class="dg-ghost" x="${m - 48}" y="${ghostTop}" width="96" height="46" rx="4"/>
+      <circle class="dg-rope-mark dg-ghost-mark" cx="${rope.right}" cy="${endStart}" r="5"/>
+      <g data-demo="still">
       ${dimension(m - 62, ghostTop + 46, m - 62, boxTop + 46, "", 0, 0)}
       <text class="dg-dim-text" x="${m - 70}" y="${boxTop + 46 + liftPx / 2 + 4}" text-anchor="end">h</text>
-      <circle class="dg-rope-mark dg-ghost-mark" cx="${rope.right}" cy="${endStart}" r="5"/>
-      <circle class="dg-rope-mark" cx="${rope.right}" cy="${endNow}" r="5"/>
       ${dimension(rope.right + 40, endStart, rope.right + 40, endNow, "", 0, 0)}
       <text class="dg-dim-text" x="${rope.right + 48}" y="${(endStart + endNow) / 2 + 4}">s = 3h</text>
+      </g>
+      <g data-demo="hauled">
+      <circle class="dg-rope-mark" cx="${rope.right}" cy="${endNow}" r="5"/>
       <line class="dg-force dg-blue-force" x1="${rope.right}" y1="${endNow - 22}" x2="${rope.right}" y2="${endNow - 74}" marker-end="url(#dgArrowBlue)"/>
       <text class="dg-force-text dg-blue" x="${rope.right + 16}" y="${endNow - 58}">F = ${fmt(force)} N</text>
+      </g>
       <g class="dg-table" transform="translate(574 110)">
         <rect width="178" height="230" rx="10"/>
         <text x="12" y="28">W有 = Gh</text>
@@ -797,6 +824,48 @@
         <text x="12" y="166">&#8195;= G / (3F)</text>
         <text class="dg-value-text" x="12" y="216">${invalid ? "= 读数异常" : `${eq(eta)} ${fmt(eta, 1)}%`}</text>
       </g>`, 760, 440);
+  }
+
+  // 重物从虚线位置匀速升高 h，绳子自由端同时移动 3h
+  const LIFT = Object.freeze({ time: 3, height: 36, low: 226, end: 98 });
+  const pulleyDemo = {
+    label: "提升重物", again: "再提一次", note: () => "重物升高 h，绳端移动 3h",
+    total: () => LIFT.time, position: (model, time) => demoRise(time, LIFT.time),
+    draw(svg, model, time) {
+      const part = demoRise(time, LIFT.time), load = LIFT.height * (1 - part), end = 3 * load, ym = LIFT.low + load;
+      demoPart(svg, "lifted")[0].setAttribute("transform", `translate(0 ${n2(load)})`);
+      demoPart(svg, "hauled")[0].setAttribute("transform", `translate(0 ${n2(end)})`);
+      demoPart(svg, "rope-top")[0].setAttribute("d", `M370 ${n2(ym)}V96A15 15 0 0 1 400 96V${n2(ym - 42)}`);
+      demoPart(svg, "rope-low")[0].setAttribute("d", `M370 ${n2(ym)}A30 30 0 0 0 430 ${n2(ym)}V${n2(LIFT.end - 20 + end)}`);
+      holdLabels(svg, part < 1);
+    }
+  };
+
+  // 声波慢放 500 倍。空气质点只在原处来回振动，疏密部分向右传播，速度都是 340 m/s，和频率、振幅无关
+  const SOUND = Object.freeze({ slow: 500, left: 116, right: 744, metres: 2, scopeX: 150, scopeY: 176, scopeW: 540, scopeH: 184 });
+  const airShift = (wavelength, freq, amp, x0, time) => {
+    const perMetre = (SOUND.right - SOUND.left) / SOUND.metres;
+    return (3 + 7 * (amp / 100)) * Math.sin(2 * Math.PI * (freq * time - (x0 - SOUND.left) / perMetre / wavelength));
+  };
+  const soundDemo = {
+    label: "播放声波", loop: true, rate: () => 1 / SOUND.slow,
+    note: () => `慢放 ${SOUND.slow} 倍，红点是一个空气质点`,
+    position: airShift,
+    draw(svg, model, time) {
+      const [freq, amp] = model.metrics, wavelength = 340 / freq;
+      svg.querySelectorAll("circle.dg-air").forEach(dot => dot.setAttribute("cx", n2(Number(dot.dataset.x) + airShift(wavelength, freq, amp, Number(dot.dataset.x), time))));
+      demoPart(svg, "watched")[0].classList.add("is-watched");
+      holdLabels(svg, true);
+      demoPart(svg, "trace")[0].setAttribute("d", soundTrace(freq, amp, time));
+    }
+  };
+  function soundTrace(freq, amp, time = 0) {
+    const { scopeX, scopeY, scopeW, scopeH } = SOUND, cycles = freq / 100, start = freq * time * 2 * Math.PI;
+    return Array.from({ length: 361 }, (_, index) => {
+      const x = scopeX + (index / 360) * scopeW;
+      const y = scopeY + scopeH / 2 - Math.sin((index / 360) * cycles * 2 * Math.PI + start) * (amp / 100) * 75;
+      return `${index ? "L" : "M"}${n2(x)} ${n2(y)}`;
+    }).join("");
   }
 
   function soundDiagram(freq, amp, wavelength) {
@@ -812,13 +881,13 @@
         const x0 = stripLeft + col * 8 + ((row * 37) % 8) * 0.5;
         const x = x0 - disp * Math.sin((2 * Math.PI * (x0 - stripLeft)) / lambdaPx);
         if (x < stripLeft - 2 || x > stripRight) continue;
-        dots.push(`<circle class="dg-air" cx="${n2(x)}" cy="${48 + row * 14 + (col % 2) * 3}" r="2"/>`);
+        dots.push(`<circle class="dg-air"${row === 3 && col === 40 ? ' data-demo="watched"' : ""} data-x="${n2(x0)}" cx="${n2(x)}" cy="${48 + row * 14 + (col % 2) * 3}" r="2"/>`);
       }
     }
     const compressions = [];
     for (let x = stripLeft; x <= stripRight && compressions.length < 6; x += lambdaPx) compressions.push(x);
-    const marks = compressions.slice(0, 1).map(x => `<text class="dg-small" x="${n2(x)}" y="148" text-anchor="middle">密部</text>`).join("")
-      + (lambdaPx / 2 + stripLeft < stripRight ? `<text class="dg-small" x="${n2(stripLeft + lambdaPx / 2)}" y="148" text-anchor="middle">疏部</text>` : "");
+    const marks = compressions.slice(0, 1).map(x => `<text class="dg-small" data-demo="still" x="${n2(x)}" y="148" text-anchor="middle">密部</text>`).join("")
+      + (lambdaPx / 2 + stripLeft < stripRight ? `<text class="dg-small" data-demo="still" x="${n2(stripLeft + lambdaPx / 2)}" y="148" text-anchor="middle">疏部</text>` : "");
     const lambdaDim = lambdaPx + stripLeft < stripRight - 10
       ? dimension(compressions[0], 36, compressions[0] + lambdaPx, 36, `λ ${eq(wavelength)} ${fmt(wavelength, 2)} m`, compressions[0] + lambdaPx / 2, 30)
       : `<text class="dg-dim-text" x="${stripRight}" y="30" text-anchor="end">λ ${eq(wavelength)} ${fmt(wavelength, 2)} m（大于图示范围）</text>`;
@@ -826,13 +895,7 @@
     const scopeY = 176;
     const scopeW = 540;
     const scopeH = 184; // 示波器下方的说明里有分式（1/f），向上多占一行：示波器矮一点，说明才不碰到边框
-    const cycles = freq / 100;
-    const ampPx = (amp / 100) * 75;
-    const wave = Array.from({ length: 361 }, (_, index) => {
-      const x = scopeX + (index / 360) * scopeW;
-      const y = scopeY + scopeH / 2 - Math.sin((index / 360) * cycles * 2 * Math.PI) * ampPx;
-      return `${index ? "L" : "M"}${n2(x)} ${n2(y)}`;
-    }).join("");
+    const wave = soundTrace(freq, amp);
     const grid = [];
     for (let i = 1; i < 10; i += 1) grid.push(`M${scopeX + i * scopeW / 10} ${scopeY}V${scopeY + scopeH}`);
     for (let j = 1; j < 8; j += 1) grid.push(`M${scopeX} ${scopeY + j * scopeH / 8}H${scopeX + scopeW}`);
@@ -846,7 +909,7 @@
       <rect class="dg-scope" x="${scopeX}" y="${scopeY}" width="${scopeW}" height="${scopeH}" rx="6"/>
       <path class="dg-scope-grid" d="${grid.join("")}"/>
       <path class="dg-scope-axis" d="M${scopeX} ${scopeY + scopeH / 2}H${scopeX + scopeW}"/>
-      <path class="dg-scope-wave" d="${wave}"/>
+      <path class="dg-scope-wave" data-demo="trace" d="${wave}"/>
       <text class="dg-small" x="${scopeX - 10}" y="${scopeY + 12}" text-anchor="end">示波器</text>
       <text class="dg-small" x="${scopeX - 10}" y="${scopeY + 38}" text-anchor="end">1 ms/格</text>
       <text class="dg-small" x="${scopeX + scopeW}" y="${scopeY + scopeH + 30}" text-anchor="end">横轴：时间 t　纵轴：振动幅度　周期 T = 1/f ≈ ${fmt(1000 / freq, 2)} ms</text>`);
@@ -901,12 +964,12 @@
         <text class="dg-value-text" x="180" y="150" text-anchor="middle">U = ${fmt(voltage,6)} V</text>
         <text class="dg-label" x="227" y="189" text-anchor="middle">R₁ = ${fmt(r1,6)} Ω</text>
         <text class="dg-label" x="227" y="308" text-anchor="middle">R₂ = ${fmt(r2,6)} Ω</text>
-        <text class="dg-value-text" x="135" y="264" text-anchor="middle">I₁ ${eq(i1)} ${fmt(i1,6)} A</text>
-        <text class="dg-value-text" x="135" y="390" text-anchor="middle">I₂ ${eq(i2)} ${fmt(i2,6)} A</text>
+        <text class="dg-value-text" x="135" y="264" text-anchor="middle">I₁ ${eq(i1)} ${short(i1)} A</text>
+        <text class="dg-value-text" x="135" y="390" text-anchor="middle">I₂ ${eq(i2)} ${short(i2)} A</text>
         ${[32,328].map(x=>`<circle cx="${x}" cy="212" r="4.5" fill="#445a78"/>`).join("")}
         <path d="M280 256H318" opacity="${current>0?1:0}" stroke="#2563c9" stroke-width="${n2(Math.max(.8,5*i1/maxI))}" marker-end="url(#dgArrowBlue)"/>
         <path d="M280 382H318" opacity="${current>0?1:0}" stroke="#1b9270" stroke-width="${n2(Math.max(.8,5*i2/maxI))}" marker-end="url(#dgArrowGreen)"/>
-        <text class="dg-value-text" x="180" y="445" text-anchor="middle">干路 I ${eq(current)} ${fmt(current,6)} A</text>`,360,468);
+        <text class="dg-value-text" x="180" y="445" text-anchor="middle">干路 I ${eq(current)} ${short(current)} A</text>`,360,468);
     }
     return diagram("parallel-diagram", "两个电阻并联：干路电流在节点分流，经两条支路后汇合", `
       ${caption("并联电路 · 分流与汇合",380,32)}
@@ -1179,15 +1242,15 @@
           metrics: [r1, r2, current],
           metricUnit: "A",
           facts: [
-            fact("干路电流", `${mark(current)}${fmt(current, 6)} A`),
-            fact("支路电流", `I₁ ${eq(i1)} ${fmt(i1, 6)} A；I₂ ${eq(i2)} ${fmt(i2, 6)} A`),
-            fact("总电阻", `${mark(equivalentResistance)}${fmt(equivalentResistance, 6)} Ω`)
+            fact("干路电流", `${mark(current)}${short(current)} A`),
+            fact("支路电流", `I₁ ${eq(i1)} ${short(i1)} A；I₂ ${eq(i2)} ${short(i2)} A`),
+            fact("总电阻", `${mark(equivalentResistance)}${short(equivalentResistance)} Ω`)
           ],
           formula: "U₁ = U₂ = U；I = I₁ + I₂；1/R并 = 1/R₁ + 1/R₂",
-          formulaDetail: `I₁ = U/R₁ = ${fmt(voltage, 6)}/${fmt(r1, 6)} ${eq(i1)} ${fmt(i1, 6)} A；I₂ = U/R₂ = ${fmt(voltage, 6)}/${fmt(r2, 6)} ${eq(i2)} ${fmt(i2, 6)} A；I = I₁ + I₂ ${eq(current)} ${fmt(current, 6)} A；R并 = R₁R₂/(R₁ + R₂) ${eq(equivalentResistance)} ${fmt(equivalentResistance, 6)} Ω`,
-          conclusion: `两支路电压均为 ${fmt(voltage, 6)}V；干路电流${about(current)}${fmt(current, 6)}A。电源电压不变时，改变一个支路的阻值，另一支路电流不变；总电阻小于任一支路电阻。`,
+          formulaDetail: `I₁ = U/R₁ = ${fmt(voltage, 6)}/${fmt(r1, 6)} ${eq(i1)} ${short(i1)} A；I₂ = U/R₂ = ${fmt(voltage, 6)}/${fmt(r2, 6)} ${eq(i2)} ${short(i2)} A；I = I₁ + I₂ ${eq(current)} ${short(current)} A；R并 = R₁R₂/(R₁ + R₂) ${eq(equivalentResistance)} ${short(equivalentResistance)} Ω`,
+          conclusion: `两支路电压均为 ${fmt(voltage, 6)}V；干路电流${about(current)}${short(current)}A。电源电压不变时，改变一个支路的阻值，另一支路电流不变；总电阻小于任一支路电阻。`,
           explanation: "模型忽略电源内阻、导线和电流表的电阻。箭头粗细比较两支路电流，光点只示意电流方向，不代表电荷的实际漂移速度。总电阻由并联电压规律、电流规律和欧姆定律推导得出。",
-          readout: `I ${eq(current)} ${fmt(current, 6)}A`,
+          readout: `I ${eq(current)} ${short(current)}A`,
           badge: "并联电路"
         };
       },
@@ -1530,6 +1593,7 @@
     },
 
     friction: {
+      demo: frictionDemo,
       id: "friction",
       subject: "物理",
       // 两个学段：高中按 f = μF压 计算（题目给出压力和动摩擦因数）；初中只讲影响因素与二力平衡，不出现 μ
@@ -2059,6 +2123,7 @@
     },
 
     efficiency: {
+      demo: pulleyDemo,
       id: "efficiency",
       subject: "物理",
       level: "junior",
@@ -2151,6 +2216,7 @@
     },
 
     sound: {
+      demo: soundDemo,
       id: "sound",
       subject: "物理",
       level: "junior",

@@ -85,3 +85,24 @@ test("请求固定操作时缺项或附加子问只作本地澄清", () => {
     assert.equal(a.parsed.fixed.ask, ask);
   }
 });
+test("解题路径只给操作提示，不在学生作答前给出观察表的答案", () => {
+  const rows = t.copy(t.model(1, 1)).steps;
+  assert.equal(rows.length, 6);
+  for (const [title, prompt] of rows) {
+    assert.ok(prompt.length < 22);
+    assert.doesNotMatch(title + prompt, /变大|变小|与细胞壁分离|逐渐靠近细胞壁|净失水|净吸水/);
+  }
+  assert.match(t.stepContext(2 / 6), /0\.3 g\/mL.*另一侧.*吸水纸.*重复/);
+  assert.match(t.stepContext(4 / 6), /清水.*吸水纸/);
+  assert.match(t.stepContext(3 / 6), /渗透作用/);
+});
+test("共用装片、低倍视野和六个入口，动态记录不写入题干", () => {
+  const html = t.visual();
+  assert.equal((html.match(/data-experiment-step=/g) || []).length, 6);
+  assert.equal((html.match(/data-slide\b/g) || []).length, 1);
+  assert.equal((html.match(/data-cell="/g) || []).length, 12);
+  for (const marker of ["data-paper", "data-wick", "data-drop", "data-liquid", "data-replay", "data-experiment-reset"])
+    assert.ok(html.includes(marker));
+  assert.doesNotMatch(html, /data-bio-record=|data-verdict=/);
+  assert.doesNotMatch(t.question(1, 1), /变小|变大|净失水|净吸水/);
+});

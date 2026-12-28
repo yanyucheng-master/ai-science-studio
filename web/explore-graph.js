@@ -34,7 +34,7 @@
       + lines(y, (value, main) => `<path class="${main ? "rl-grid" : "rl-grid-fine"}" d="M${LEFT} ${n2(py(value))}H${RIGHT}"/>${main && value ? `<text class="rl-axis-text" x="${LEFT - 6}" y="${n2(py(value) + 5)}" text-anchor="end">${value.toFixed(y.places)}</text>` : ""}`);
     const reach = slope === null ? null : slope * x.max <= y.max ? [x.max, slope * x.max] : [y.max / slope, y.max];
     const placed = points.map(([a, b]) => [px(a), py(b)]);
-    return `<svg class="rl-paper" viewBox="0 0 360 266" role="img" aria-label="${label}">
+    return `<svg class="rl-paper" viewBox="0 0 360 272" role="img" aria-label="${label}">
       ${grid}<path class="rl-axis" d="M${LEFT} ${TOP - 14}V${BOTTOM}H${RIGHT + 10}M${LEFT - 4} ${TOP - 8}l4 -7 4 7M${RIGHT + 4} ${BOTTOM - 4}l7 4 -7 4"/>
       <text class="rl-axis-text" x="${LEFT + 10}" y="18" data-no-formula>${y.name}</text><text class="rl-axis-text" x="${RIGHT + 10}" y="${BOTTOM + 34}" text-anchor="end" data-no-formula>${x.name}</text><text class="rl-axis-text" x="${LEFT - 6}" y="${BOTTOM + 16}" text-anchor="end">0</text>
       ${reach ? `<path class="rl-plot" d="M${LEFT} ${BOTTOM}L${n2(px(reach[0]))} ${n2(py(reach[1]))}"/>` : ""}${curve && placed.length > 1 ? `<path class="rl-plot" d="${smooth(placed)}"/>` : ""}

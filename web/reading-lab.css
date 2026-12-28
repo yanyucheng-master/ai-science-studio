@@ -18,7 +18,7 @@
 :root body :is(.experiment-card, .experiment-card .scene):has(.reading-lab) { overflow: clip; }
 .rl-stage { position: sticky; top: 12px; align-self: start; min-width: 0; }
 .rl-circuit { max-width: 360px; margin: 8px auto 0; }
-.rl-panel { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.rl-panel { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; min-width: 0; }
 .rl-panel [role="status"]:not(:has(.rl-note)), .rl-panel > [data-part]:empty { display: none; }
 
 .rl-case { fill: #dfe7f2; stroke: #9fb1c9; stroke-width: 2; }
@@ -28,6 +28,8 @@
 .rl-major { stroke-width: 2.8; }
 .rl-minor { stroke-width: 1.5; }
 .rl-scale text { font-size: 21px; font-weight: 600; fill: #17365f; }
+.rl-dial-small .rl-scale text { font-size: 32px; }
+.rl-dial-small .rl-scale text:nth-child(n + 5) { transform: translateY(8px); }
 .rl-letter { font-size: 34px; font-weight: 700; fill: #17365f; }
 .rl-pointer { fill: none; stroke: #d9412f; stroke-width: 2.6; stroke-linecap: round; }
 .rl-pointer-group { transform-box: view-box; transform-origin: 280px 272px; transition: transform .55s cubic-bezier(.3, 1.25, .5, 1); }
@@ -238,7 +240,6 @@ path.rl-hit { fill: none; stroke-width: 18; }
 .rl-pulley { fill: #e6edf6; stroke: #7189a9; stroke-width: 2.4; }
 .rl-cart { fill: #5b8ede; stroke: #2f5ea8; stroke-width: 1.8; }
 .rl-wheel { fill: #333c4a; }
-.rl-cart-move { transform-box: view-box; transition: transform .9s cubic-bezier(.45, 0, .7, 1); }
 .rl-force { fill: none; stroke: #d9412f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .rl-force-text { font-size: 17px; font-weight: 700; fill: #b83224; }
 .rl-lever-beam { fill: #f2d7a0; stroke: #a9761a; stroke-width: 1.6; }
@@ -258,9 +259,10 @@ path.rl-strand { stroke: #2f6fed; }
 /* 高中实验：坐标纸、纸带、弹簧、力的图示 */
 .rl-paper { display: block; width: 100%; max-width: 420px; height: auto; margin: 8px auto 4px; }
 .rl-grid-fine { fill: none; stroke: #eaf1fa; stroke-width: .8; }
+.rl-later { color: #7c8aa0; }
 .rl-counter { align-items: center; }
 .reading-lab .rl-counter button { flex: 0 0 52px; font-size: 20px; line-height: 1; }
-.rl-row + .rl-table-wrap { margin-top: 10px; }
+.rl-row + .rl-table-wrap, .rl-table-wrap + .rl-table-wrap { margin-top: 10px; }
 .rl-counter output { flex: 1; font-size: 15px; font-weight: 600; text-align: center; }
 .reading-lab .rl-step-row { flex-wrap: wrap; }
 .reading-lab .rl-step-row button { flex: 1 1 calc(50% - 4px); }
@@ -278,6 +280,7 @@ path.rl-strand { stroke: #2f6fed; }
 .rl-hand-shape { fill: #f7d3b5; stroke: #b9835a; stroke-width: 1.6; stroke-linejoin: round; }
 .rl-buzz { animation: rl-buzz .12s linear infinite alternate; }
 @keyframes rl-buzz { from { transform: translateY(-1.5px); } to { transform: translateY(2.5px); } }
+.rl-stopper { fill: #8a6d47; }
 .rl-board { transform-box: view-box; transform-origin: 92px 190px; }
 .rl-cart-text { font-size: 15px; font-weight: 700; fill: #fff; }
 .rl-stretch { transform-box: view-box; transform-origin: 0 0; transition: transform .7s cubic-bezier(.3, 1.6, .5, 1); }
@@ -303,6 +306,23 @@ path.rl-strand { stroke: #2f6fed; }
 .rl-slide input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--blue); touch-action: pan-y; }
 .rl-help:last-child { margin: 6px 0 0; }
 
+/* 初中动手探究：重力、质量与体积、浮力、反射、串并联规律（2026-12-28） */
+.rl-alu { fill: #c9d0d9; stroke: #6d7886; stroke-width: 1.6; }
+.rl-iron { fill: #9aa5b3; stroke: #4b5563; stroke-width: 1.6; }
+.rl-wood { fill: #dcb877; stroke: #8a6a3a; stroke-width: 1.6; }
+.rl-sheet-back { fill: #dfe6ef; stroke: #8ea2bb; stroke-width: 1.4; }
+.rl-mirror { fill: none; stroke: #3f86c9; stroke-width: 4; }
+.rl-mirror-back { fill: none; stroke: #9fb1c9; stroke-width: 7; }
+.rl-ray-in, .rl-ray-out { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rl-ray-in { stroke: #d9412f; }
+.rl-ray-out { stroke: #2f6fed; }
+.rl-gap { fill: #fff; }
+.rl-cell-short { fill: none; stroke: #17365f; stroke-width: 5; }
+.rl-meter-dot { fill: #fff; stroke: #17365f; stroke-width: 2.4; }
+.rl-now { fill: #b83224; paint-order: stroke; stroke: #fff; stroke-width: 4; }
+.rl-run { fill: none; stroke: #2f6fed; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 18; animation: rl-run 1s linear infinite; }
+@keyframes rl-run { from { stroke-dashoffset: 18; } to { stroke-dashoffset: 0; } }
+
 @media (max-width: 820px) {
   .reading-lab { display: flex; flex-direction: column; gap: 14px; }
   .generic-physics-lab:has(.reading-lab) { margin: 10px; }
@@ -312,4 +332,4 @@ path.rl-strand { stroke: #2f6fed; }
   .rl-panel { order: 2; }
   .rl-circuit { order: 3; width: 100%; margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .rl-pointer-group, .rl-move, .rl-glide, .rl-kick, .rl-cart-move, .rl-tip-move, .rl-stretch { transition: none; } .rl-buzz { animation: none; } .rl-needle-swing { animation: none; } .rl-bubble:is(.is-small, .is-big) { animation: none; transform: translateY(calc(var(--rise) * var(--at))) scale(var(--size)); } }
+@media (prefers-reduced-motion: reduce) { .rl-pointer-group, .rl-move, .rl-glide, .rl-kick, .rl-tip-move, .rl-stretch { transition: none; } .rl-meter [data-live-style] { transition: none !important; } .rl-buzz, .rl-run { animation: none; } .rl-needle-swing { animation: none; } .rl-bubble:is(.is-small, .is-big) { animation: none; transform: translateY(calc(var(--rise) * var(--at))) scale(var(--size)); } }

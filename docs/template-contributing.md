@@ -164,7 +164,7 @@ npm run check:candidates -- <候选文件>      # 候选题检查（默认含浏
 | `question(p1, p2, fixed)` | 是 | 按参数出题。生成的题必须能被本模板解析回同样的数值（C1）。学生拖动滑块后，页面用原题的 `fixed` 重新出题，所以 `fixed` 里的条件和所问内容都要写进题目（B6）；由参数算出来的量（如金属块的物重）在 `model` 里算，不要存进 `fixed`。 |
 | `model(p1, p2, fixed)` | 是 | 计算，返回 `metrics`（两个参数 + 主要结果）、`metricUnit`、`facts`（第一项是主要结果）、`formula`、`formulaDetail`、`conclusion`、`readout`、`badge`（C2）。 |
 | `recognition(model)` | 是 | 识别提示一行字（C2）。 |
-| `visual(model)`、`copy`、`given`、`parameter`、`graph` 等 | 否 | 示意图、文案替换等，用法看现有模板（如 `physics-extra.js` 的 `lever`、`math-extra.js`）。 |
+| `visual(model)`、`demo`、`copy`、`given`、`parameter`、`graph` 等 | 否 | 示意图、演示（第 6 节“运动怎么写”）、文案替换等，用法看现有模板（如 `physics-extra.js` 的 `lever`、`math-extra.js`）。 |
 
 ### 写法要求
 
@@ -329,7 +329,16 @@ PR #20 的旧格式（`schemaVersion` 1）脚本也认，会自动转换后检�
 - **连线实验**已有连接串联、并联电路（`web/physics-wiring.js`）：点两个接线柱连一根导线，程序按节点判断短路、漏接和接错。流程也用 `explore-lab.js`。要加新的连线实验，先和 Claude 说，把里面的判断和画图提成公用再写。
 - **探究类实验**（先操作、记录现象，看够了再回答结论）共用 `web/explore-lab.js` 的 `define`，字段说明在函数上方。照 `web/physics-balance-labs.js` 里的二力平衡写：一次只改一个条件，自动记下一行；`waiting` 说明还差哪些观察，没看够不能作答；结论在答对以前不能写进结论、步骤和导师的上下文（测试见 `server/test/explore-labs.test.js`）。
 - **要记录数据、描点画线的实验**（2026-12-23 起，高中必修第一册 4 个）也用 `explore-lab.js` 的 `define`，写 `level: "senior"` 和 `stageName`。另有三样共用零件：`web/explore-graph.js` 的坐标纸（`paper` 画图，`slopeOf`、`fit` 判断学生转动的直线画得对不对）；`Explore.calcForm`、`checkCalc`（中途的计算题，算对才往下做，算错说明错因，不计入作答次数）；`noteAt`（操作区很长时，让提示出现在那一步旁边）。照 `web/physics-force-labs.js` 里的弹簧实验写。两个以上的可变量放在操作状态里，不占模板的两个参数。模拟数据要用 `Reading.series` 固定算出，同一条件人人相同，并在画面上写“模拟数据”。
+- **探究题和计算题分开**（2026-12-28 起）：题目给了数据的，由计算模板直接算出结果；只写“探究……”、没有给数据的，走动手实验，先操作后得结论。给计算模板写 `values` 时，缺数据就 `miss`，不要套默认数值。例子：`gravityMass` 和 `gravityMassLab`（`web/physics-inquiry-labs.js`）、`seriesLaws` 和 `seriesLawsLab`（`web/physics-circuit-law-labs.js`）。
+- **步骤一次只展开一步**：用 `Explore.step(标题, 能不能做, 内容, 说明)`，没轮到的步骤只显示标题和一句说明，不摆灰按钮。
 - **化学、生物、数学**：还没有覆盖表。可以做，出处照样要写全。
+
+### 运动怎么写（2026-12-28 起）
+
+画面里的运动必须由这道题的数据按时间算出来，不能用固定时长的 CSS 过渡代替：力大的要明显更快，匀速要等距，越走越快的不能在末段减速。测试见 `server/test/lab-motion.test.js`，新的运动照样补一条。
+
+- **探究实验**：`act` 返回 `{ later, delay, motion: true }`，页面就逐帧调用 `frame(c, 毫秒)`，返回 `{ 零件名: 样式文字 或 { 属性: 值 } }`；返回 `null` 就停。读数、数据和结论放在 `later` 对应的操作里给，不能在运动结束前出现。装置在动时，别的点按返回 `{ keep: true }`，不打断计时。`leave` 里把没做完的运动清掉。系统设了“减少动态效果”时，`motion` 会跳过过程，直接到结果。
+- **给了数据的教材图示**：模板加 `demo: { label, again, note(model), total(model), rate(model), loop, position, draw(svg, model, 秒) }`，图下就有演示按钮（`web/scene-demo.js` 负责播放）。`draw` 只移动图里带 `data-demo` 的零件，播放完要和静止的图一致。放映快慢和实际不同，要在 `note` 里写明。照 `web/physics-mechanics-lab.js` 里的小车写。
 
 ### 认领
 

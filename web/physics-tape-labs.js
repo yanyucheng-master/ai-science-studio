@@ -24,9 +24,17 @@
     // 最快处在 u = 2/3：不能落在 D–G 的正中间，否则 D–G 的平均速度会凑巧更接近 E 点
     { name: "丙", at: u => 26 * u + 34 * 6.75 * (u ** 3 / 3 - u ** 4 / 4), trend: "both" }
   ];
+  /* 纸带上的点按打出的先后排好（cm，时间间隔都是 TICK）。
+     printedAt：经过 ticks 个间隔时，最后打出的是第几个点；movedAt：这时纸带被拉过的距离（两点之间按匀速算） */
+  const printedAt = (list, ticks) => Math.min(list.length - 1, Math.floor(ticks + 1e-6));
+  function movedAt(list, ticks) {
+    const index = printedAt(list, ticks), from = list[index];
+    return from - list[0] + (index < list.length - 1 ? (list[index + 1] - from) * (ticks - index) : 0);
+  }
   const TRENDS = [["up", "越来越大"], ["down", "越来越小"], ["both", "先变大后变小"]];
   const CROWD = [-0.62, -0.46, -0.24]; // 刚启动时挤在一起的几个点，不用
   const PLACES = [{ gap: 5, count: 5, from: 2 }, { gap: 3, count: 6, from: 3 }]; // from：D 是第几个计数点
+  const SLOW = 5, HAND = 92; // 真实过程只有半秒左右，放慢 5 倍演示；拉完时手在图上移动 HAND
   const STRIP = { x: 44, y: 172, scale: 21.5 }, LENS = { y: 226, height: 164, scale: 130, middle: 280 };
 
   const speedLab = {
@@ -56,6 +64,7 @@
     initial: () => ({ under: "", power: false, pulled: false, out: false, at: 0, taken: 1, speed: false, spans: {}, span: "", curve: false }),
     act(c, action, value) {
       const { s, setup } = c, { gap, count, dots } = setup;
+      if (s.out && !s.pulled && action !== "pulled") return { keep: true };
       if (action === "under" && !s.pulled) { s.under = value; s.note = null; return; }
       if (action === "power") {
         s.power = value === "on";
@@ -65,7 +74,7 @@
       if (action === "pull" && !s.pulled && !s.out) {
         if (!s.under) { s.note = { tone: "bad", text: "先把纸带穿过限位孔，选好它和复写纸的上下位置。" }; return; }
         s.out = true; s.note = null;
-        return { later: "pulled", delay: 800 };
+        return { later: "pulled", delay: (CROWD.length + dots.length - 1) * TICK * SLOW * 1000 + 250, motion: true };
       }
       if (action === "pulled" && s.out) {
         if (s.power && s.under === "yes") { s.pulled = true; s.note = { tone: "good", text: "纸带上打出了一行小点。关闭电源，再取下纸带。" }; return; }
@@ -107,6 +116,15 @@
       if (action === "curve" && s.speed) { s.curve = !s.curve; }
     },
     leave(s) { if (s.out && !s.pulled) s.out = false; },
+    // 每隔 0.02 s 打出一个点，手走过的距离和纸带上的点是同一组数
+    frame({ s, setup }, elapsed) {
+      if (!s.out || s.pulled) return null;
+      const list = [...CROWD, ...setup.dots], ticks = elapsed / 1000 / SLOW / TICK, last = printedAt(list, ticks);
+      return {
+        pull: `transform: translate(${n2(movedAt(list, ticks) / (list[list.length - 1] - list[0]) * HAND)}px, 0)`,
+        printed: { width: n2(STRIP.x + list[last] * STRIP.scale + (last === list.length - 1 ? 20 : 4)) }
+      };
+    },
     waiting({ s, setup }) {
       if (!s.pulled) return "先打出一条纸带。";
       if (s.taken <= setup.count) return `先取计数点，还差 ${setup.count + 1 - s.taken} 个。`;
@@ -125,9 +143,10 @@
       const at = value => n2(STRIP.x + value * STRIP.scale), end = at(dots[dots.length - 1]);
       const dot = (value, y, r) => `<circle class="rl-ink" cx="${n2(value)}" cy="${y}" r="${r}"/>`;
       const letters = s.speed ? [["D", mark], ["E", mark + 1], ["F", mark + 3], ["G", mark + 5]] : [];
-      const strip = !s.pulled ? "" : `<rect class="rl-tape" x="14" y="${STRIP.y - 13}" width="${n2(Math.min(546, end + 14) - 14)}" height="26"/>
+      const printing = s.out && !s.pulled && s.power && s.under === "yes"; // 正在打点：点一个一个出现，拉完才标数
+      const strip = !s.pulled && !printing ? "" : `<rect class="rl-tape" x="14" y="${STRIP.y - 13}" width="${n2(Math.min(546, end + 14) - 14)}" height="26"/>
         ${[...CROWD, ...dots].map(value => dot(at(value), STRIP.y, 2.6)).join("")}
-        ${range(s.taken).map(index => `<path class="rl-mark" d="M${at(dots[index * gap])} ${STRIP.y - 24}V${STRIP.y - 5}"/><text class="rl-unit-text" x="${at(dots[index * gap])}" y="${STRIP.y - 28}" text-anchor="middle">${index}</text>`).join("")}
+        ${printing ? "" : range(s.taken).map(index => `<path class="rl-mark" d="M${at(dots[index * gap])} ${STRIP.y - 24}V${STRIP.y - 5}"/><text class="rl-unit-text" x="${at(dots[index * gap])}" y="${STRIP.y - 28}" text-anchor="middle">${index}</text>`).join("")}
         ${letters.map(([name, index]) => `<text class="rl-force-text" x="${at(dots[index])}" y="${STRIP.y + 32}" text-anchor="middle">${name}</text>`).join("")}
         ${s.span ? `<path class="rl-span" d="M${at(dots[mark])} ${STRIP.y - 13}H${at(dots[mark + (s.span === "F" ? 3 : 5)])}V${STRIP.y + 13}H${at(dots[mark])}Z"/>` : ""}`;
       const top = LENS.y + 14, rulerTop = LENS.y + 76, big = value => n2(value * LENS.scale), most = Math.ceil(dots[dots.length - 1]) + 2;
@@ -137,17 +156,18 @@
         ${range(most * 10 + 1).map(index => `<path class="${index % 10 ? "rl-minor" : "rl-major"}" d="M${big(index / 10)} ${rulerTop}v${index % 10 === 0 ? 34 : index % 5 === 0 ? 26 : 18}"/>${index % 10 ? "" : `<text class="rl-scale-text" x="${big(index / 10)}" y="${rulerTop + 58}" text-anchor="middle">${index / 10}${index ? "" : " cm"}</text>`}`).join("")}`;
       return `<svg class="rl-meter" viewBox="0 0 560 400" role="img" aria-label="打点计时器和纸带${p1}。${s.pulled ? `纸带上有 ${dots.length} 个清楚的点，已取 ${s.taken - 1} 个计数点，放大镜对准第 ${s.at} 个点` : "纸带上还没有点"}">
           <clipPath id="tapeLens"><rect x="14" y="${LENS.y}" width="532" height="${LENS.height}" rx="12"/></clipPath>
+          <clipPath id="tapePrinted"><rect data-part="printed" x="0" y="130" width="${printing ? 0 : 560}" height="90"/></clipPath>
           <path class="rl-table" d="M14 118H546"/>
           <rect class="rl-body" x="22" y="58" width="92" height="56" rx="8"/><text class="rl-unit-text" x="68" y="82" text-anchor="middle">电源</text>
           ${part("lamp", `<circle class="${s.power ? "rl-lamp-on" : "rl-lamp-off"}" cx="68" cy="98" r="7"/>`, "g")}<path class="rl-strand" d="M114 70C140 66 146 50 168 50M114 88C140 88 146 68 168 64"/>
           <rect class="rl-body" x="150" y="92" width="190" height="22" rx="4"/><rect class="rl-coil-box" x="164" y="42" width="58" height="50" rx="5"/><text class="rl-caption" x="193" y="73" text-anchor="middle">线圈</text>
-          ${part("pull", part("tape", s.under ? `<path class="rl-tape-side" d="M36 ${s.under === "no" ? 79 : 89}H392"/><path class="rl-hook" d="M392 84h16"/><path class="rl-hand-shape" d="M408 70h34a14 14 0 0 1 0 28h-34a8 8 0 0 1 0-16h8a6 6 0 0 1-8-12Z"/>` : "", "g"), "g", `class="rl-cart-move" data-live-style style="transform: translate(${s.out ? 92 : 0}px, 0)"`)}
+          ${part("pull", part("tape", s.under ? `<path class="rl-tape-side" d="M36 ${s.under === "no" ? 79 : 89}H392"/><path class="rl-hook" d="M392 84h16"/><path class="rl-hand-shape" d="M408 70h34a14 14 0 0 1 0 28h-34a8 8 0 0 1 0-16h8a6 6 0 0 1-8-12Z"/>` : "", "g"), "g", `data-live-style style="transform: translate(${s.pulled ? HAND : 0}px, 0)${s.out ? "" : "; transition: transform .35s ease-out"}"`)}
           <path class="rl-carbon" d="M262 ${s.under === "no" ? 88 : 80}h44"/>
           <path class="rl-metal rl-metal-thin" d="M222 58H284"/><path class="rl-hook${s.power ? " rl-buzz" : ""}" d="M284 58V76"/>
           <path class="rl-post" d="M324 92V74M334 92V74"/>
           <text class="rl-caption" x="284" y="46" text-anchor="middle">振针</text><text class="rl-caption" x="240" y="108" text-anchor="middle">复写纸</text><path class="rl-guide" d="M264 100L278 84"/><text class="rl-caption" x="352" y="60">限位孔</text><path class="rl-guide" d="M350 62L333 74"/>
-          <text class="rl-caption" x="546" y="24" text-anchor="end">模拟数据</text>
-          ${part("strip", strip || `<text class="rl-caption" x="280" y="178" text-anchor="middle">打出的纸带显示在这里</text>`, "g")}
+          <text class="rl-caption" x="546" y="24" text-anchor="end">${part("slow", s.out && !s.pulled ? `慢放 ${SLOW} 倍` : "模拟数据", "tspan")}</text>
+          <g clip-path="url(#tapePrinted)">${part("strip", strip || `<text class="rl-caption" x="280" y="178" text-anchor="middle">打出的纸带显示在这里</text>`, "g")}</g>
           ${part("pointer", part("arrow", s.pulled ? `<path class="rl-pick" d="M0 ${STRIP.y + 6}l-8 14h16Z"/>` : "", "g"), "g", `class="rl-tip-move" data-live-style style="transform: translate(${at(dots[s.at])}px, 0)"`)}
           <g clip-path="url(#tapeLens)"><rect class="rl-lens-back" x="14" y="${LENS.y}" width="532" height="${LENS.height}"/>
             ${part("lens", part("zoom", lens, "g"), "g", `class="rl-tip-move" data-live-style style="transform: translate(${n2(LENS.middle - dots[s.at] * LENS.scale)}px, 0)"`)}</g>
@@ -163,9 +183,9 @@
       const points = s.speed ? marks.slice(1).map(index => [(index - 0.5) * setup.step, dx(index) / 100 / setup.step]) : [];
       return `${part("print", `<h4>1. 打一条纸带</h4>${row("under", "纸带放在", [["yes", "复写纸下面"], ["no", "复写纸上面"]], s.under, s.pulled)}${row("power", "电源", [["on", "接通"], ["off", "关闭"]], s.power ? "on" : "off", s.taken > 1)}<div class="rl-actions rl-submit">${button("pull", s.pulled ? "已打好纸带" : "拉动纸带", { primary: !s.pulled, disabled: s.pulled || s.out })}</div>`)}
         ${Explore.noteBox(s)}
-        ${part("take", `<h4>2. 每 ${gap} 个点取一个计数点</h4><p class="rl-help">从 0 点往后数，时间间隔是 ${gap} × 0.02 s = ${setup.step} s。红色箭头指着的点，下面有放大图。</p>${slider("dot", "移动箭头", { min: 0, max: dots.length - 1, value: s.at, disabled: !s.pulled || s.power || taken })}<div class="rl-actions rl-step-row">${["less", "more"].map(value => `<button type="button" data-reading-action="step" data-value="${value}"${!s.pulled || s.power || taken ? " disabled" : ""}>${value === "less" ? "前一个点" : "后一个点"}</button>`).join("")}${button("mark", taken ? "已取完" : `标为计数点 ${s.taken}`, { primary: s.pulled && !s.power && !taken, disabled: !s.pulled || s.power || taken })}</div>`)}
+        ${part("take", Explore.step(`2. 每 ${gap} 个点取一个计数点`, s.pulled && !s.power, `<p class="rl-help">从 0 点往后数，时间间隔是 ${gap} × 0.02 s = ${setup.step} s。红色箭头指着的点，下面有放大图。</p>${slider("dot", "移动箭头", { min: 0, max: dots.length - 1, value: s.at, disabled: !s.pulled || s.power || taken })}<div class="rl-actions rl-step-row">${["less", "more"].map(value => `<button type="button" data-reading-action="step" data-value="${value}"${!s.pulled || s.power || taken ? " disabled" : ""}>${value === "less" ? "前一个点" : "后一个点"}</button>`).join("")}${button("mark", taken ? "已取完" : `标为计数点 ${s.taken}`, { primary: s.pulled && !s.power && !taken, disabled: !s.pulled || s.power || taken })}</div>`, s.pulled ? "关闭电源，取下纸带以后再取。" : "打好纸带以后再取。"))}
         ${Explore.noteBox(s, "note-take")}
-        ${part("record", `<h4>3. 算出各段的平均速度</h4>${table}`)}
+        ${part("record", Explore.step("3. 算出各段的平均速度", s.taken > 1, table, "取好计数点以后再算。"))}
         ${part("calc", !taken || s.speed ? "" : `<p class="rl-help">算出计数点 ${k - 1} 到 ${k} 这一段的平均速度，保留两位小数。</p>${Explore.calcForm("speed", { label: "v", unit: "m/s" })}`)}
         ${Explore.noteBox(s, "note-calc")}
         ${part("graph", !s.speed ? '<h4>4. 看瞬时速度和 v–t 图像</h4><p class="rl-help">算出速度以后再看。</p>' : `<h4>4. 看瞬时速度和 v–t 图像</h4><p class="rl-help">E 是 D 后面的第一个点。取包含 E 点的一段，用这段的平均速度代表 E 点的瞬时速度。</p>${row("span", "取哪一段", [["G", "D–G"], ["F", "D–F"]], s.span, s.solved)}${Explore.table(["取的一段", "Δx/cm", "Δt/s", "v/(m/s)"], ["G", "F"].filter(name => s.spans[name]).map(name => [`D–${name}`, s.spans[name].dx.toFixed(2), s.spans[name].dt, s.spans[name].v.toFixed(3)]))}
@@ -203,6 +223,20 @@
     const parts = range(4).map(index => round(at((index + 1) * T) - at(index * T), 2)), dots = range(21).map(index => at(index * TICK));
     return { dots, hooks, plus, mass: round(mass, 1), force: round(pull(hooks), 2), parts, a: round((parts[2] + parts[3] - parts[0] - parts[1]) / 4 / 100 / T ** 2, 3) };
   }
+  /* 小车的运动过程。木板上能走 REACH 米，画面上是 SPAN 个单位；放手前先用 BACK 毫秒把小车拿回起点。
+     drawn：画在下面的那段纸带，从 since 秒开始每隔 0.02 s 打一个点（cm） */
+  const REACH = 0.5, SPAN = 110, BACK = 350, PUSH = 0.3, SLOPE = 0.15; // 轻推后的初速度 0.3 m/s；木板每垫高一格，加速度改变 0.15 m/s²
+  const TAPE = { x: 122, scale: 20.4, most: 20.3 };
+  function tripOf({ s, setup }) {
+    if (s.rolling === "run") {
+      const { a, dots } = s.next;
+      return { at: time => a * time * time / 2, total: Math.sqrt(2 * REACH / a), drawn: dots, since: 0.15 / a + 0.2 };
+    }
+    const a = (s.tilt - setup.level) * SLOPE, at = time => PUSH * time + a * time * time / 2;
+    const total = a < 0 && PUSH * PUSH / 2 / -a < REACH ? PUSH / -a : Math.abs(a) < 1e-9 ? REACH / PUSH : (Math.sqrt(PUSH * PUSH + 2 * a * REACH) - PUSH) / a;
+    return { at, total, drawn: range(Math.floor(total / TICK + 1e-6) + 1).map(index => at(index * TICK) * 100).filter(value => value <= TAPE.most), since: 0 };
+  }
+  const tripTime = c => (c.s.rest ? BACK : 0) + tripOf(c).total * 1000;
   const accelLab = {
     id: "accelerationLab", level: "senior", stageName: "高中必修1", menuTitle: "探究加速度与力、质量的关系", menuMeta: "平衡阻力 · 控制变量 · 画图像", block: "力学",
     textbook: [{ book: SOURCE, chapter: "第四章 运动和力的关系", section: "2 实验：探究加速度与力、质量的关系", pages: [88, 89, 90, 91, 92] }],
@@ -223,21 +257,33 @@
     ask: (p1, p2) => p1 === 1 ? `探究加速度与力的关系：小车质量为 ${CARTS[p2 - 1]}kg，保持不变，改变槽码的个数，测出小车的加速度，作出 a–F 图像` : `探究加速度与质量的关系：小车质量为 ${CARTS[p2 - 1]}kg，在小车上逐次增加砝码，保持槽码的个数不变，测出小车的加速度，作出图像`,
     setup: (p1, p2) => ({ cart: CARTS[p2 - 1], level: p2 === 1 ? 4 : 6, most: Math.round(CARTS[p2 - 1] / 10 / HOOK) }),
     noteAt: { accel: "note-calc" },
-    initial: ({ p1 }) => ({ tilt: 0, push: "", hooks: p1 === 1 ? 1 : 4, plus: 0, rolling: "", last: null, first: false, rows: [], axis: p1 === 1 ? "F" : "", turn: Graph.TURN.start }),
+    initial: ({ p1 }) => ({ tilt: 0, push: "", hooks: p1 === 1 ? 1 : 4, plus: 0, rolling: "", rest: 0, trial: null, next: null, last: null, first: false, rows: [], axis: p1 === 1 ? "F" : "", turn: Graph.TURN.start }),
     act(c, action, value) {
       const { s, p1, p2, setup } = c, balanced = s.push === "even";
-      if (s.rolling && action !== "stop") return;
-      if (action === "tilt" && !s.rows.length && !s.last) { s.tilt = value; s.push = ""; s.note = null; return; }
+      if (s.rolling && action !== "stop") return { keep: true };
+      if (action === "tilt" && !s.rows.length && !s.last) { s.tilt = value; s.push = ""; s.note = null; s.trial = null; s.rest = 0; return; }
       if (action === "push" && !s.last) {
-        s.push = s.tilt === setup.level ? "even" : s.tilt < setup.level ? "slow" : "fast";
-        s.rolling = "push";
-        s.note = { slow: { tone: "bad", text: "小车越走越慢，停了下来：点越来越密。木板还要再垫高一些。" }, fast: { tone: "bad", text: "小车越走越快：点越来越疏。木板垫得太高了，要放低一些。" }, even: { tone: "good", text: "纸带上的点均匀分布，小车做匀速运动，阻力已经平衡。挂上槽码，开始测量。" } }[s.push];
-        return { later: "stop", delay: 900 };
+        s.push = ""; s.note = null; s.rolling = "push";
+        s.trial = tripOf(c).drawn;
+        return { later: "stop", delay: tripTime(c) + 200, motion: true };
       }
-      if (action === "stop") { s.rolling = ""; return; }
+      if (action === "stop" && s.rolling === "push") {
+        s.rest = tripOf(c).at(tripOf(c).total) / REACH * SPAN;
+        s.rolling = "";
+        s.push = s.tilt === setup.level ? "even" : s.tilt < setup.level ? "slow" : "fast";
+        if (s.push === "even") s.rest = 0;
+        s.note = { slow: { tone: "bad", text: "小车越走越慢，停了下来：点越来越密。木板还要再垫高一些。" }, fast: { tone: "bad", text: "小车越走越快：点越来越疏。木板垫得太高了，要放低一些。" }, even: { tone: "good", text: "纸带上的点均匀分布，小车做匀速运动，阻力已经平衡。小车放回原处，挂上槽码，开始测量。" } }[s.push];
+        return;
+      }
+      if (action === "stop" && s.rolling === "run") {
+        s.last = s.next; s.next = null; s.rolling = ""; s.rest = SPAN;
+        if (!s.first) s.note = { text: "纸带上每 5 个点取一个计数点，量出了 4 段位移。用它们算出加速度。" };
+        else { keep(s); s.note = { tone: "good", text: `第 ${s.rows.length} 组：a = ${s.last.a.toFixed(3)} m/s²，已记入表中。` }; }
+        return;
+      }
       if (action === "hooks" || action === "plus") {
         s[action] = Math.min(action === "hooks" ? 9 : 5, Math.max(action === "hooks" ? 1 : 0, s[action] + (value === "more" ? 1 : -1)));
-        s.note = null;
+        s.note = null; s.rest = 0;
         return;
       }
       if (action === "run") {
@@ -246,11 +292,9 @@
         const held = s.rows[0];
         if (held && p1 === 1 && s.plus !== held.plus) { s.note = { tone: "bad", text: "研究 a 与 F 的关系时，小车的质量要保持不变。把小车上的砝码改回来。" }; return; }
         if (held && p1 === 2 && s.hooks !== held.hooks) { s.note = { tone: "bad", text: `研究 a 与 m 的关系时，拉力要保持不变。槽码改回 ${held.hooks} 个。` }; return; }
-        s.last = runOnce(p1, p2, s.hooks, s.plus);
-        s.rolling = "run";
-        if (!s.first) s.note = { text: "先接通电源，再放开小车。纸带上每 5 个点取一个计数点，量出了 4 段位移。用它们算出加速度。" };
-        else { keep(s); s.note = { tone: "good", text: `第 ${s.rows.length} 组：a = ${s.last.a.toFixed(3)} m/s²，已记入表中。` }; }
-        return { later: "stop", delay: 900 };
+        s.next = runOnce(p1, p2, s.hooks, s.plus);
+        s.rolling = "run"; s.note = null;
+        return { later: "stop", delay: tripTime(c) + 350, motion: true };
       }
       if (action === "accel" && s.last && !s.first) {
         const [x1, x2, x3, x4] = s.last.parts, near3 = [x2 - x1, x3 - x2, x4 - x3, (x4 - x1) / 3].map(dx => dx / 100 / T ** 2), truth = s.last.a, typed = Reading.readNumber(value?.text);
@@ -269,7 +313,20 @@
       if (action === "axis" && s.rows.length >= NEED) { s.axis = value; s.note = null; return; }
       if (action === "turn") s.turn = value;
     },
-    leave(s) { s.rolling = ""; },
+    leave(s) { s.rolling = ""; s.next = null; s.rest = 0; },
+    // 小车、槽码的位置和纸带上的点都由同一个加速度算出：拉力越大，走完同样的路用时越短
+    frame(c, elapsed) {
+      const { s } = c;
+      if (!s.rolling) return null;
+      const { at, total, drawn, since } = tripOf(c), time = elapsed / 1000 - (s.rest ? BACK / 1000 : 0);
+      const travel = n2(time < 0 ? s.rest * -time * 1000 / BACK : at(Math.min(time, total)) / REACH * SPAN);
+      const last = Math.min(drawn.length - 1, Math.floor((time - since) / TICK + 1e-6));
+      return {
+        cart: `transform: translate(${-travel}px, 0)`,
+        hang: `transform: translate(0, ${travel}px)`,
+        reveal: { width: last < 0 ? 0 : n2(TAPE.x + drawn[last] * TAPE.scale + (last === drawn.length - 1 ? 40 : 4)) }
+      };
+    },
     waiting(c) {
       const { s, p1 } = c;
       if (s.push !== "even") return "先平衡阻力。";
@@ -288,19 +345,22 @@
       { key: "again", label: "给小车加砝码以后", wrap: true, options: [["no", "不用重新平衡阻力"], ["yes", "要重新平衡阻力"]], answer: "no", hint: "质量变大，重力沿木板的分力和阻力都按同样的倍数变大。" }
     ],
     stage(c) {
-      const { s, setup } = c, travel = s.rolling === "run" || (s.rolling === "push" && s.push !== "slow") ? 90 : s.rolling === "push" ? 40 : 0, load = s.push === "even";
-      const parts = s.last?.parts, marks = parts ? parts.reduce((list, item) => [...list, list[list.length - 1] + item], [0]) : [], at = value => n2(114 + value * 21), tilt = `rotate(${n2(-s.tilt * 0.45)}deg)`;
+      const { s, setup } = c, load = s.push === "even", busy = Boolean(s.rolling);
+      // 停着的时候才带过渡：加砝码、换槽码时把小车拿回起点
+      const slide = (x, y) => `transform: translate(${n2(x)}px, ${n2(y)}px)${busy ? "" : "; transition: transform .4s ease-in-out"}`;
+      const drawn = busy ? tripOf(c).drawn : s.last?.dots || s.trial, parts = busy ? null : s.last?.parts, marks = parts ? parts.reduce((list, item) => [...list, list[list.length - 1] + item], [0]) : [], at = value => n2(TAPE.x + value * TAPE.scale), tilt = `rotate(${n2(-s.tilt * 0.45)}deg)`;
       return `<svg class="rl-meter" viewBox="0 62 560 334" role="img" aria-label="一端垫高的长木板，小车后面连着穿过打点计时器的纸带，前面用细绳跨过滑轮挂着 ${load ? `${s.hooks} 个槽码` : "槽码（还没有挂上）"}。${parts ? `纸带上四段位移是 ${parts.join("、")} 厘米` : ""}">
           <path class="rl-table" d="M96 214H546"/><path class="rl-table-leg" d="M130 216V262M520 216V262"/><text class="rl-caption" x="14" y="84">模拟数据</text>
           ${part("wedge", `<path class="rl-weight" d="M470 212V${n2(200 - s.tilt * 3)}H500V212Z"/>`, "g")}
-          ${part("board", `<rect class="rl-table-top" x="104" y="186" width="420" height="14" rx="3"/><circle class="rl-pulley" cx="92" cy="180" r="13"/><path class="rl-stand-rod rl-metal-thin" d="M92 180L108 192"/>`, "g", `class="rl-board" data-live-style style="transform: ${tilt}"`)}
+          ${part("board", `<rect class="rl-table-top" x="104" y="186" width="420" height="14" rx="3"/><circle class="rl-pulley" cx="92" cy="180" r="13"/><path class="rl-stand-rod rl-metal-thin" d="M92 180L108 192"/><rect class="rl-stopper" x="138" y="171" width="8" height="15" rx="1.5"/>`, "g", `class="rl-board" data-live-style style="transform: ${tilt}"`)}
           <clipPath id="cartClip"><rect x="92" y="60" width="468" height="160"/></clipPath><clipPath id="hangClip"><rect x="40" y="180" width="70" height="220"/></clipPath>
-          <g clip-path="url(#cartClip)">${part("cart", `<path class="rl-tape-side" d="M344 162H640"/>${part("string", load ? '<path class="rl-string" d="M0 167H262"/>' : "", "g")}<rect class="rl-cart" x="262" y="148" width="82" height="28" rx="4"/><circle class="rl-wheel" cx="280" cy="179" r="7"/><circle class="rl-wheel" cx="326" cy="179" r="7"/>
-            ${part("extra", `${range(s.plus).map(index => `<rect class="rl-weight" x="${268 + index * 15}" y="130" width="12" height="18" rx="2"/>`).join("")}<text class="rl-cart-text" x="303" y="168" text-anchor="middle">${(setup.cart + s.plus * PLUS).toFixed(1)} kg</text>`, "g")}`, "g", `class="rl-board rl-cart-move" data-live-style style="transform: ${tilt} translate(${-travel}px, 0)"`)}</g>
-          <g clip-path="url(#hangClip)">${part("hang", part("hooks", load ? `<path class="rl-string" d="M79 60V206"/>${range(s.hooks).map(index => `<rect class="rl-weight" x="64" y="${206 + index * 7}" width="30" height="6" rx="1.5"/>`).join("")}` : "", "g"), "g", `class="rl-cart-move" data-live-style style="transform: translate(0, ${travel}px)"`)}</g>
+          <g clip-path="url(#cartClip)">${part("cartTilt", part("cart", `<path class="rl-tape-side" d="M344 162H640"/>${part("string", load ? '<path class="rl-string" d="M0 167H262"/>' : "", "g")}<rect class="rl-cart" x="262" y="148" width="82" height="28" rx="4"/><circle class="rl-wheel" cx="280" cy="179" r="7"/><circle class="rl-wheel" cx="326" cy="179" r="7"/>
+            ${part("extra", `${range(s.plus).map(index => `<rect class="rl-weight" x="${268 + index * 15}" y="130" width="12" height="18" rx="2"/>`).join("")}<text class="rl-cart-text" x="303" y="168" text-anchor="middle">${(setup.cart + s.plus * PLUS).toFixed(1)} kg</text>`, "g")}`, "g", `data-live-style style="${slide(-s.rest, 0)}"`), "g", `class="rl-board" data-live-style style="transform: ${tilt}"`)}</g>
+          <g clip-path="url(#hangClip)">${part("hang", part("hooks", load ? `<path class="rl-string" d="M79 60V206"/>${range(s.hooks).map(index => `<rect class="rl-weight" x="64" y="${206 + index * 7}" width="30" height="6" rx="1.5"/>`).join("")}` : "", "g"), "g", `data-live-style style="${slide(0, s.rest)}"`)}</g>
           ${part("timer", '<rect class="rl-body" x="462" y="146" width="48" height="40" rx="5"/><text class="rl-caption" x="486" y="136" text-anchor="middle">打点计时器</text>', "g", `class="rl-board" data-live-style style="transform: ${tilt}"`)}
           <text class="rl-caption" x="20" y="200">${part("load", load ? "槽码" : "", "tspan")}</text>
-          ${part("tape", parts ? `<rect class="rl-tape" x="96" y="300" width="${n2(at(marks[4]) - 80)}" height="30"/>${s.last.dots.map(value => `<circle class="rl-ink" cx="${at(value)}" cy="315" r="2.4"/>`).join("")}${marks.map((value, index) => `<path class="rl-mark" d="M${at(value)} 290V310"/><text class="rl-unit-text" x="${at(value)}" y="286" text-anchor="middle">${index}</text>`).join("")}${parts.map((item, index) => `<text class="rl-unit-text" x="${n2((at(marks[index]) + at(marks[index + 1])) / 2)}" y="352" text-anchor="middle">${item.toFixed(2)}</text>`).join("")}<text class="rl-caption" x="546" y="384" text-anchor="end">单位：cm，相邻计数点 0.1 s</text>` : '<text class="rl-caption" x="320" y="320" text-anchor="middle">打出的纸带显示在这里</text>', "g")}
+          <clipPath id="tapeReveal"><rect data-part="reveal" x="0" y="270" width="${busy ? 0 : 560}" height="126"/></clipPath>
+          <g clip-path="url(#tapeReveal)">${part("tape", drawn ? `<rect class="rl-tape" x="104" y="300" width="${n2(at(drawn[drawn.length - 1]) - 90)}" height="30"/>${drawn.map(value => `<circle class="rl-ink" cx="${at(value)}" cy="315" r="2.4"/>`).join("")}${!parts ? "" : marks.map((value, index) => `<path class="rl-mark" d="M${at(value)} 290V310"/><text class="rl-unit-text" x="${at(value)}" y="286" text-anchor="middle">${index}</text>`).join("") + parts.map((item, index) => `<text class="rl-unit-text" x="${n2((at(marks[index]) + at(marks[index + 1])) / 2)}" y="352" text-anchor="middle">${item.toFixed(2)}</text>`).join("") + '<text class="rl-caption" x="546" y="384" text-anchor="end">单位：cm，相邻计数点 0.1 s</text>'}` : '<text class="rl-caption" x="320" y="320" text-anchor="middle">打出的纸带显示在这里</text>', "g")}</g>
         </svg>`;
     },
     panel(c) {
@@ -308,14 +368,14 @@
       const plots = enough && s.axis ? plot(c) : null;
       const heads = p1 === 1 ? ["次数", "拉力<br>F/N", "加速度<br>a/(m·s⁻²)"] : ["次数", "质量<br>m/kg", ...(s.axis === "1/m" ? ["1/m<br>/kg⁻¹"] : []), "加速度<br>a/(m·s⁻²)"];
       return `${part("balance", `<h4>1. 平衡阻力</h4><p class="rl-help">先不挂槽码，把木板的一端垫高，轻推小车，看它能不能拖着纸带匀速运动。</p>`)}
-        ${part("tilt", slider("tilt", "垫高木板", { min: 0, max: 10, value: s.tilt, disabled: Boolean(s.last) }))}
+        ${part("tilt", slider("tilt", "垫高木板", { min: 0, max: 10, value: s.tilt, disabled: Boolean(s.last) || busy }))}
         ${part("push", `<div class="rl-actions">${button("push", balanced ? "阻力已平衡" : "轻推小车", { primary: !balanced, disabled: Boolean(s.last) || busy })}</div>`)}
-        ${part("change", `<h4>2. ${p1 === 1 ? "质量不变，改变拉力" : "拉力不变，改变质量"}</h4>${Explore.counter("hooks", "槽码", `${s.hooks} 个（${s.hooks * 10} g）`, { less: s.hooks > 1 && !s.solved, more: s.hooks < 9 && !s.solved })}${Explore.counter("plus", "车上砝码", `${s.plus ? `${s.plus} 个（${(s.plus * PLUS).toFixed(1)} kg）` : "没有"}`, { less: s.plus > 0 && !s.solved, more: s.plus < 5 && !s.solved })}
-          <div class="rl-actions rl-submit">${button("run", "接通电源，放开小车", { primary: balanced && !enough && (s.first || !s.last), disabled: busy || s.solved || Boolean(s.last && !s.first) })}</div>`)}
+        ${part("change", Explore.step(`2. ${p1 === 1 ? "质量不变，改变拉力" : "拉力不变，改变质量"}`, balanced, `${Explore.counter("hooks", "槽码", `${s.hooks} 个（${s.hooks * 10} g）`, { less: s.hooks > 1 && !s.solved && !busy, more: s.hooks < 9 && !s.solved && !busy })}${Explore.counter("plus", "车上砝码", `${s.plus ? `${s.plus} 个（${(s.plus * PLUS).toFixed(1)} kg）` : "没有"}`, { less: s.plus > 0 && !s.solved && !busy, more: s.plus < 5 && !s.solved && !busy })}
+          <div class="rl-actions rl-submit">${button("run", "接通电源，放开小车", { primary: balanced && !enough && (s.first || !s.last), disabled: busy || s.solved || Boolean(s.last && !s.first) })}</div>`, "平衡阻力以后再测。"))}
         ${Explore.noteBox(s)}
         ${part("calc", s.last && !s.first ? `<p class="rl-help">相邻相等时间内的位移差 Δx = aT²，T = 0.1 s。用纸带上的数据算出加速度，保留两位小数。</p>${Explore.calcForm("accel", { label: "a", unit: "m/s²" })}` : "")}
         ${Explore.noteBox(s, "note-calc")}
-        ${part("record", Explore.table(heads, s.rows.map((item, index) => [index + 1, ...(p1 === 1 ? [item.force.toFixed(2)] : [item.mass.toFixed(1), ...(s.axis === "1/m" ? [(1 / item.mass).toFixed(2)] : [])]), item.a.toFixed(3)]), "测得的数据会列在这里。"))}
+        ${part("record", Explore.table(heads, s.rows.map((item, index) => [index + 1, ...(p1 === 1 ? [item.force.toFixed(2)] : [item.mass.toFixed(1), ...(s.axis === "1/m" ? [(1 / item.mass).toFixed(2)] : [])]), item.a.toFixed(3)]), balanced ? "测得的数据会列在这里。" : ""))}
         ${part("graph", !enough ? `<h4>3. 画出图像</h4><p class="rl-help">测够 ${NEED} 组以后再画。</p>` : `<h4>3. 画出图像</h4>${p1 === 1 ? "" : row("axis", "横轴取", [["m", "m"], ["1/m", "1/m"]], s.axis, s.solved)}${plots ? `${plots.svg}<p class="rl-help">${plots.text}</p>` : ""}`)}
         ${part("turn", plots?.fit ? slider("turn", "转动直线", { min: Graph.TURN.min, max: Graph.TURN.max, value: s.turn, disabled: s.solved }) : "")}`;
     },
@@ -357,5 +417,5 @@
   }
 
   kit.register({ [speedLab.id]: Explore.define(speedLab), [accelLab.id]: Explore.define(accelLab) });
-  window.MasterLabTape = Object.freeze({ speed: speedLab, accel: accelLab, runOnce, plot });
+  window.MasterLabTape = Object.freeze({ speed: speedLab, accel: accelLab, runOnce, plot, tripOf });
 })();

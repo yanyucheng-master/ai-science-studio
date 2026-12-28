@@ -30,3 +30,5 @@
 .photo-illustration svg .photo-dark-label{fill:#fff}
 
 @media(max-width:600px){.photo-illustration svg text,.photo-illustration svg .photo-callout{display:none}.photo-caption{font-size:14px;line-height:1.7}}
+/* 没做到冲洗后观察这一步，下方的结论栏先不显示，免得在学生预测之前就给出答案 */
+.generic-physics-lab:has(.biology-photosynthesis-scene:not([data-observation-ready="true"])) .generic-physics-readout { display: none; }

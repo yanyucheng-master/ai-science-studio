@@ -5,6 +5,7 @@
   if (!Reading) return;
   let timer = 0;
   let playing = 0;
+  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   const active = () => state.hasGenerated ? Reading.labs[activeGenericId()] : null;
   const isHere = element => Boolean(element.closest?.(".reading-lab"));
 
@@ -19,29 +20,36 @@
   }
   function run(lab, action, value) {
     const p1 = state.p1, p2 = state.p2;
-    clearTimeout(timer);
     const outcome = lab.act(action, value, p1, p2) || {};
+    // keep：装置还在动，这次点按不影响它，也不能打断它的计时
+    if (!outcome.keep) clearTimeout(timer);
     refresh(Boolean(outcome.full));
-    if (outcome.animate) animate(lab);
+    // motion：运动过程只作演示；系统设为减少动态效果时直接到结果
+    const skip = Boolean(outcome.motion && calm?.matches);
+    if (outcome.animate || (outcome.motion && !skip)) animate(lab);
     if (outcome.later) {
       timer = setTimeout(() => {
         if (active() !== lab || state.p1 !== p1 || state.p2 !== p2) { lab.leave(p1, p2); return; }
         run(lab, outcome.later, "");
-      }, outcome.delay || 900);
+      }, skip ? 60 : outcome.delay || 900);
     }
   }
-  // 需要实时走动的仪器（秒表）：每帧只改指针的样式；离开这道题就停下
+  // 需要实时走动的零件（秒表的指针、小车、纸带）：每帧只改它们的样式或属性；离开这道题就停下。
+  // lab.frame 收到开始以来的毫秒数，返回 { 零件名: 样式文字 或 { 属性: 值 } }，返回 null 就停
   function animate(lab) {
-    const p1 = state.p1, p2 = state.p2, ticket = ++playing;
+    const p1 = state.p1, p2 = state.p2, ticket = ++playing, from = performance.now();
     const step = () => {
       if (ticket !== playing) return;
       if (active() !== lab || state.p1 !== p1 || state.p2 !== p2) { lab.leave(p1, p2); return; }
-      const styles = lab.frame(p1, p2);
-      if (!styles) return;
-      for (const [name, style] of Object.entries(styles)) document.querySelector(`.reading-lab [data-part="${name}"]`)?.setAttribute("style", style);
+      const changes = lab.frame(p1, p2, performance.now() - from);
+      if (!changes) return;
+      for (const [name, change] of Object.entries(changes)) {
+        const element = document.querySelector(`.reading-lab [data-part="${name}"]`);
+        for (const [key, value] of Object.entries(typeof change === "string" ? { style: change } : change)) element?.setAttribute(key, value);
+      }
       requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
+    step();
   }
   function nextQuestion(lab) {
     const targets = lab.next?.(state.p1, state.p2) || [state.p1 >= Reading.COUNT ? 1 : state.p1 + 1];

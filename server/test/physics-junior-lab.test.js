@@ -32,7 +32,7 @@ test('小车平均速度：全程、上半段、下半段', () => {
 });
 
 test('重力跟质量：G = mg，两种 g 都能算；反求和变化量不接', () => {
-  near(run('gravityMass', '探究重力的大小跟质量的关系。').metrics[2], 1.96);
+  near(run('gravityMass', '质量为 0.2kg 的钩码静止挂在弹簧测力计下，g 取 9.8N/kg，求它所受的重力。').metrics[2], 1.96);
   near(run('gravityMass', '质量为 0.3kg 的物体静止挂在弹簧测力计下，g 取 10N/kg，求物体受到的重力。').metrics[2], 3);
   near(run('gravityMass', '一个苹果的质量为 150g，g 取 10N/kg，它所受的重力是多少？').metrics[2], 1.5);
   for (const q of ['一个物体所受的重力为 4.9N，g 取 9.8N/kg，求它的质量。', '物体的质量增加200g，重力增加多少？g取10N/kg', '质量为 0.2kg 的物体在月球上所受的重力是多少？月球上 g 约为 1.6N/kg。', '质量为 0.2kg 的物体受到的重力是多少？']) assert.equal(parse('gravityMass', q).ok, false, q);
@@ -49,8 +49,8 @@ test('浮力的影响因素：浸没前随深度增大，浸没后不变；液�
 });
 
 test('质量与体积、固体密度、盐水密度', () => {
-  near(run('massVolume', '探究同种物质的质量与体积的关系。').metrics[2], 108);
-  near(run('massVolume', '探究铁块的质量与体积的关系。').metrics[2], 316);
+  near(run('massVolume', '探究质量与体积的关系，取体积为 40cm³ 的铝块，求它的质量。').metrics[2], 108);
+  near(run('massVolume', '探究质量与体积的关系，取体积为 40cm³ 的铁块，求它的质量。').metrics[2], 316);
   const stone = run('solidDensity', '用天平测得小石块的质量为 52g，量筒中原有 60mL 水，放入小石块浸没后水面升到 80mL，求小石块的密度。');
   near(stone.volume, 20); near(stone.rho, 2.6);
   near(run('solidDensity', '一个实心物体的质量为 5.4kg，体积为 2dm³，求这个物体的密度。').rho, 2.7);

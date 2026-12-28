@@ -48,11 +48,11 @@
     id: "lightReflection",
     subject: "物理",
     level: "junior",
-    menuTitle: "探究光的反射定律",
+    menuTitle: "反射角的计算",
     menuMeta: "反射角等于入射角 · 三线共面",
     stage: "初中核心",
     block: "光学",
-    title: "探究光的反射定律：入射角与反射角",
+    title: "光的反射：入射角与反射角",
     textbook: [{ book: "人教版 物理 八年级上册", edition: "2024 年审核通过", chapter: "第四章 光现象", section: "第2节 光的反射", pages: [93, 94, 95] }],
     defaults: [40, 1],
     keywords: /反射|入射角/,
@@ -71,7 +71,7 @@
       fixedDefaults: { from: "incidence" },
       values(source, tokens) {
         const board = /折/.test(source) ? 2 : 1;
-        if (!tokens.length) return /探究|实验|定律/.test(source) ? { ok: true, p1: 40, p2: board, fixed: { from: "incidence" } } : miss(NEED);
+        if (!tokens.length) return board === 2 ? { ok: true, p1: 40, p2: board, fixed: { from: "incidence" } } : miss(NEED); // 不给角度的“探究……”由 physics-inquiry-labs.js 动手做，这里只接折纸板的提问
         const angles = tokensOf(tokens, "angle");
         if (angles.length !== 1) return miss(NEED);
         const clause = leadOf(source, angles[0], 24).split(/[，,。；;：:]/).pop();

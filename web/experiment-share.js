@@ -145,6 +145,20 @@
     return [];
   }
 
+  // 2026-12-28 起，没有给数据的“探究……”改由动手实验接。此前分享的链接仍恢复成当时的计算实验：
+  // 把题目写成带数据的问法，数值取链接里的参数，再照常核对。
+  const lawFocus = question => ({ focus: !/电压/.test(question) ? "current" : !/电流/.test(question) ? "voltage" : "both" });
+  const MOVED = {
+    gravityMassLab: ["gravityMass"], massVolumeLab: ["massVolume"], buoyancyLab: ["buoyancyFactors"], reflectionLab: ["lightReflection"],
+    seriesLawsLab: ["seriesLaws", lawFocus], parallelLawsLab: ["parallelLaws", lawFocus]
+  };
+  function questionBeforeMove(data, plan) {
+    const [template, fixedFrom] = own(MOVED, plan.templateId || "") ? MOVED[plan.templateId] : [];
+    if (template !== data.template || !Array.isArray(data.params) || data.params.length !== 2 || !data.params.every(Number.isFinite)) return "";
+    const old = GENERIC_TEMPLATES[template];
+    return old.question(...data.params, old.fixedWithDefaults(fixedFrom?.(data.question)));
+  }
+
   // Returned data is reconstructed by trusted parsers, not merged from the URL.
   function prepare(data) {
     keys(data, ["v", "subject", "question", "grade", "template", "params", "mode"], "分享数据");
@@ -162,10 +176,13 @@
       if (typeof data.mode.locked !== "boolean") fail("学段锁定模式无效");
       if (!data.mode.locked && data.mode.level !== data.grade) fail("未锁定的实验讲法必须与所选学段一致");
     }
-    const plan = planLocalExperiment(data.question, {
+    const planFor = question => planLocalExperiment(question, {
       subject: data.subject, physicsTemplate: data.template, presetQuestion: "",
       gradeLevel: data.mode.level || data.grade
     });
+    let plan = planFor(data.question);
+    const restated = plan.ok ? questionBeforeMove(data, plan) : "";
+    if (restated) { data = { ...data, question: restated }; plan = planFor(restated); }
     if (!plan.ok) fail(`题目不能在本地恢复：${plan.parse?.message || "未匹配到本地实验"}`);
     const templateId = plan.kind === "extra" ? plan.templateId : plan.kind;
     if (plan.subject !== data.subject || templateId !== data.template) fail("题目与分享学科或模板不一致");
