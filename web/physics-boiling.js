@@ -11,6 +11,7 @@
   const { part, button } = Reading.ui;
   const STEP = 0.5, AFTER = 4.5; // 每 0.5min 记一次；沸腾后再记 4.5min
   const LOW = 86, SPAN = 18, TOP = 26, UNIT = 18; // 放大的温度计：86～104℃
+  // 烧杯里的温度计按 −10～110℃ 画，液柱和放大图读同一个温度
   const range = count => Array.from({ length: count }, (_, index) => index);
 
   function setup(p1, p2) {
@@ -56,7 +57,7 @@
         ${part("bubbles", bubbles, "g")}
         <path class="rl-water-line" d="M92 ${level}H208"/><path class="rl-beaker" d="M82 134H92V270a8 8 0 0 0 8 8H200a8 8 0 0 0 8-8V134H218"/>
         ${part("steam", boiling ? '<path class="rl-steam" d="M112 122q-9-13 0-26t0-26M188 122q-9-13 0-26t0-26"/>' : "", "g")}
-        <rect class="rl-tube" x="145" y="52" width="10" height="196" rx="5"/><path class="rl-column" d="M150 240V96"/><circle class="rl-bulb" cx="150" cy="244" r="8"/>
+        <rect class="rl-tube" x="145" y="52" width="10" height="196" rx="5"/>${part("thread", '<path class="rl-column" d="M150 240V66"/>', "g", `class="rl-rise" data-live-style style="transform-origin: 150px 240px; transform: scaleY(${n2((now + 10) / 120 * 1000) / 1000}); transition-duration: .5s"`)}<circle class="rl-bulb" cx="150" cy="244" r="8"/>
         ${part("clock", `<text class="rl-scale-text" x="250" y="44">${s.data.length ? `${time} min` : "未计时"}</text>`, "g")}
         <text class="rl-caption" x="250" y="70">模拟数据</text>
         <text class="rl-caption" x="396" y="24" text-anchor="end">放大</text>

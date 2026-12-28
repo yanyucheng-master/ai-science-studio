@@ -248,6 +248,8 @@
   const about = value => (exactPlaces(value) === null ? "约 " : "");
   const mark = value => (exactPlaces(value) === null ? "≈" : "");
   const fmtInput = value => fmt(value, 3);
+  // 除不尽的结果留三位有效数字、至少两位小数；能写准的照原数
+  const short = value => fmt(value, Math.max(2, 2 - Math.floor(Math.log10(Math.abs(value) || 1))));
   const gravityClause = (fixed = {}) => `（g 取 ${fmtInput(fixed.g ?? G)}N/kg）`;
   const guard = () => window.MasterLabQuestionGuard;
   const tokensOf = (tokens, cls) => tokens.filter(token => token.cls === cls);
@@ -537,11 +539,10 @@
       const xi = lensX + v * s;
       const visible = Math.abs(v) <= 2.6 * base + 0.01 && hImg <= 175;
       if (v > 0 && visible) {
-        const crowded = xi - lensX < 95;
-        const labelX = crowded ? Math.max(xi + 36, lensX + 2 * f * s + 16) : xi;
-        const labelY = crowded ? axisY + 50 : Math.min(axisY + hImg + 30, 386);
+        // 实像在主光轴下方、F 以外；光线过了 F 都在轴的下方，名称写在轴的上方就不会被光线穿过
+        const last = xi > 650;
         image = `<line class="dg-image" x1="${n2(xi)}" y1="${axisY}" x2="${n2(xi)}" y2="${n2(axisY + hImg)}" marker-end="url(#dgArrowBlue)"/>
-          <text class="dg-label dg-blue" x="${n2(labelX)}" y="${n2(labelY)}" text-anchor="${crowded ? "start" : "middle"}">像（实像）</text>`;
+          <text class="dg-label dg-blue" x="${n2(last ? xi + 8 : xi - 8)}" y="${axisY - 14}" text-anchor="${last ? "end" : "start"}">像（实像）</text>`;
       } else if (v < 0 && visible) {
         image = `<line class="dg-image dg-virtual" x1="${n2(xi)}" y1="${axisY}" x2="${n2(xi)}" y2="${n2(axisY - hImg)}" marker-end="url(#dgArrowBlue)"/>
           <text class="dg-label dg-blue" x="${n2(xi - 8)}" y="${n2(axisY - hImg - 8)}" text-anchor="end">像（虚像）</text>`;
@@ -963,12 +964,12 @@
         <text class="dg-value-text" x="180" y="150" text-anchor="middle">U = ${fmt(voltage,6)} V</text>
         <text class="dg-label" x="227" y="189" text-anchor="middle">R₁ = ${fmt(r1,6)} Ω</text>
         <text class="dg-label" x="227" y="308" text-anchor="middle">R₂ = ${fmt(r2,6)} Ω</text>
-        <text class="dg-value-text" x="135" y="264" text-anchor="middle">I₁ ${eq(i1)} ${fmt(i1,6)} A</text>
-        <text class="dg-value-text" x="135" y="390" text-anchor="middle">I₂ ${eq(i2)} ${fmt(i2,6)} A</text>
+        <text class="dg-value-text" x="135" y="264" text-anchor="middle">I₁ ${eq(i1)} ${short(i1)} A</text>
+        <text class="dg-value-text" x="135" y="390" text-anchor="middle">I₂ ${eq(i2)} ${short(i2)} A</text>
         ${[32,328].map(x=>`<circle cx="${x}" cy="212" r="4.5" fill="#445a78"/>`).join("")}
         <path d="M280 256H318" opacity="${current>0?1:0}" stroke="#2563c9" stroke-width="${n2(Math.max(.8,5*i1/maxI))}" marker-end="url(#dgArrowBlue)"/>
         <path d="M280 382H318" opacity="${current>0?1:0}" stroke="#1b9270" stroke-width="${n2(Math.max(.8,5*i2/maxI))}" marker-end="url(#dgArrowGreen)"/>
-        <text class="dg-value-text" x="180" y="445" text-anchor="middle">干路 I ${eq(current)} ${fmt(current,6)} A</text>`,360,468);
+        <text class="dg-value-text" x="180" y="445" text-anchor="middle">干路 I ${eq(current)} ${short(current)} A</text>`,360,468);
     }
     return diagram("parallel-diagram", "两个电阻并联：干路电流在节点分流，经两条支路后汇合", `
       ${caption("并联电路 · 分流与汇合",380,32)}
@@ -1241,15 +1242,15 @@
           metrics: [r1, r2, current],
           metricUnit: "A",
           facts: [
-            fact("干路电流", `${mark(current)}${fmt(current, 6)} A`),
-            fact("支路电流", `I₁ ${eq(i1)} ${fmt(i1, 6)} A；I₂ ${eq(i2)} ${fmt(i2, 6)} A`),
-            fact("总电阻", `${mark(equivalentResistance)}${fmt(equivalentResistance, 6)} Ω`)
+            fact("干路电流", `${mark(current)}${short(current)} A`),
+            fact("支路电流", `I₁ ${eq(i1)} ${short(i1)} A；I₂ ${eq(i2)} ${short(i2)} A`),
+            fact("总电阻", `${mark(equivalentResistance)}${short(equivalentResistance)} Ω`)
           ],
           formula: "U₁ = U₂ = U；I = I₁ + I₂；1/R并 = 1/R₁ + 1/R₂",
-          formulaDetail: `I₁ = U/R₁ = ${fmt(voltage, 6)}/${fmt(r1, 6)} ${eq(i1)} ${fmt(i1, 6)} A；I₂ = U/R₂ = ${fmt(voltage, 6)}/${fmt(r2, 6)} ${eq(i2)} ${fmt(i2, 6)} A；I = I₁ + I₂ ${eq(current)} ${fmt(current, 6)} A；R并 = R₁R₂/(R₁ + R₂) ${eq(equivalentResistance)} ${fmt(equivalentResistance, 6)} Ω`,
-          conclusion: `两支路电压均为 ${fmt(voltage, 6)}V；干路电流${about(current)}${fmt(current, 6)}A。电源电压不变时，改变一个支路的阻值，另一支路电流不变；总电阻小于任一支路电阻。`,
+          formulaDetail: `I₁ = U/R₁ = ${fmt(voltage, 6)}/${fmt(r1, 6)} ${eq(i1)} ${short(i1)} A；I₂ = U/R₂ = ${fmt(voltage, 6)}/${fmt(r2, 6)} ${eq(i2)} ${short(i2)} A；I = I₁ + I₂ ${eq(current)} ${short(current)} A；R并 = R₁R₂/(R₁ + R₂) ${eq(equivalentResistance)} ${short(equivalentResistance)} Ω`,
+          conclusion: `两支路电压均为 ${fmt(voltage, 6)}V；干路电流${about(current)}${short(current)}A。电源电压不变时，改变一个支路的阻值，另一支路电流不变；总电阻小于任一支路电阻。`,
           explanation: "模型忽略电源内阻、导线和电流表的电阻。箭头粗细比较两支路电流，光点只示意电流方向，不代表电荷的实际漂移速度。总电阻由并联电压规律、电流规律和欧姆定律推导得出。",
-          readout: `I ${eq(current)} ${fmt(current, 6)}A`,
+          readout: `I ${eq(current)} ${short(current)}A`,
           badge: "并联电路"
         };
       },

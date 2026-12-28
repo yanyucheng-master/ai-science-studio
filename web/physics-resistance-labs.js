@@ -208,7 +208,7 @@
       const { s, setup: { source } } = c, now = reading(c);
       const face = (name, meter, x, ranges, picked, value) => {
         const chosen = ranges.find(item => item.terminal === picked), share = chosen ? Math.min(1.06, value / chosen.max) : 0;
-        return `<svg x="${x}" y="6" width="258" height="142" viewBox="16 0 528 292">${Meters.dial(Meters.METERS[meter])}${part(`${name}Hand`, '<path class="rl-pointer" d="M280 272V78"/>', "g", `class="rl-pointer-group" data-live-style style="transform: rotate(${n2(-Meters.SWEEP + 2 * Meters.SWEEP * share)}deg)"`)}<circle class="rl-hub" cx="280" cy="272" r="9"/></svg>`;
+        return `<svg class="rl-dial-small" x="${x}" y="6" width="258" height="142" viewBox="16 0 528 292">${Meters.dial(Meters.METERS[meter])}${part(`${name}Hand`, '<path class="rl-pointer" d="M280 272V78"/>', "g", `class="rl-pointer-group" data-live-style style="transform: rotate(${n2(-Meters.SWEEP + 2 * Meters.SWEEP * share)}deg)"`)}<circle class="rl-hub" cx="280" cy="272" r="9"/></svg>`;
       };
       return `<svg class="rl-meter" viewBox="0 0 560 400" role="group" aria-label="电流表、电压表和电路：待测电阻器与电流表、滑动变阻器串联，电压表并联在电阻器两端。开关${s.closed ? "闭合" : "断开"}">
           ${face("amp", "ammeter", 14, RANGES.amp, s.amp, now.amps)}${face("volt", "voltmeter", 288, RANGES.volt, s.volt, now.volts)}

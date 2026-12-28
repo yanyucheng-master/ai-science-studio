@@ -28,6 +28,8 @@
 .rl-major { stroke-width: 2.8; }
 .rl-minor { stroke-width: 1.5; }
 .rl-scale text { font-size: 21px; font-weight: 600; fill: #17365f; }
+.rl-dial-small .rl-scale text { font-size: 32px; }
+.rl-dial-small .rl-scale text:nth-child(n + 5) { transform: translateY(8px); }
 .rl-letter { font-size: 34px; font-weight: 700; fill: #17365f; }
 .rl-pointer { fill: none; stroke: #d9412f; stroke-width: 2.6; stroke-linecap: round; }
 .rl-pointer-group { transform-box: view-box; transform-origin: 280px 272px; transition: transform .55s cubic-bezier(.3, 1.25, .5, 1); }

@@ -100,3 +100,27 @@ test('二力平衡：拉力差越大走得越快，一直加速，两盘和小�
   const twist = open('twoForceBalance', 1, 2); twist.act('right', '2'); twist.act('twist', 'yes'); twist.act('release');
   const angle = ms => Number(twist.at(ms).cartTop.match(/rotate\((-?[\d.]+)deg/)[1]); assert.ok(near(angle(0), -32, 0.01)); assert.equal(angle(5000), 0); assert.ok([200, 400, 600].some(ms => angle(ms) > 5), '应当摆过平衡位置');
 });
+
+test('教材图示的演示：小车经过半程和到底的时刻与题目一致；匀速拉动是等距的；热量随时间成正比', () => {
+  const { registry } = loadTemplateRegistry();
+  const seen = (id, q) => { const t = registry[id], parsed = t.parseQuestion(q, { gradeLevel: 'junior' }); assert.equal(parsed.ok, true, parsed.message); return [t.demo, t.model(parsed.p1, parsed.p2, t.fixedWithDefaults(parsed.fixed))]; };
+  const [cart, run] = seen('cartSpeed', registry.cartSpeed.question(90, 3, {}));
+  const total = cart.total(run), at = time => cart.position(run, time);
+  assert.deepEqual([total, at(0), at(total)], [run.t1, 0, 1]); assert.ok(near(at(run.t2) * run.s1, run.s2, 1e-9));
+  const steps = [0, 1, 2, 3, 4].map(index => at(total * index / 4)); steps.slice(2).forEach((value, index) => assert.ok(value - steps[index + 1] > steps[index + 1] - steps[index], '应当越走越快'));
+  for (const id of ['friction', 'efficiency']) { const { demo } = registry[id], end = demo.total({}); assert.deepEqual([0, 0.25, 0.5, 1, 2].map(part => demo.position({}, end * part)), [0, 0.25, 0.5, 1, 1], id); }
+  const [heat, joule] = seen('jouleHeating', '电流2A，电阻5Ω，通电60s，求热量。');
+  assert.deepEqual([0, 30, 60, 90].map(time => heat.position(joule, time)), [0, 600, 1200, 1200]);
+  // 声音：空气质点只在原位附近振动，频率越高振动越快，响度大则摆幅大
+  const { position: air } = registry.sound.demo, swing = amp => Math.max(...Array.from({ length: 100 }, (_, index) => Math.abs(air(1.36, 250, amp, 300, index / 25000))));
+  assert.ok(swing(100) > swing(20)); assert.ok(near(air(1.36, 250, 50, 300, 0.001), air(1.36, 250, 50, 300, 0.001 + 1 / 250), 1e-9));
+});
+
+test('水沸腾：烧杯里的温度计和放大图同升同停；盐水数据不合实际时图旁有提醒', () => {
+  const kit = open('waterBoiling', 1, 1), heights = () => [...kit.html().matchAll(/scaleY\(([\d.]+)\)/g)].map(match => Number(match[1]));
+  const start = heights(); assert.equal(start.length, 2);
+  kit.s().data = [90, 95]; const warm = heights(); assert.ok(warm[0] > start[0] && warm[1] > start[1]);
+  const { registry } = loadTemplateRegistry(), brine = registry.brineDensity;
+  assert.match(brine.visual(brine.model(145, 100, { m1: 150 })), /dg-warn/); assert.doesNotMatch(brine.visual(brine.model(95, 50, { m1: 150 })), /dg-warn/);
+  const total = registry.parallelCircuit.model(4, 8, { voltage: 6 }).facts.map(item => JSON.stringify(item)).join(); assert.match(total, /2\.67 Ω/); assert.doesNotMatch(total, /2\.666667/);
+});

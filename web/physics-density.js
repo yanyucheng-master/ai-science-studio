@@ -256,7 +256,7 @@
   const BRINE_NEED = "测盐水的密度需要三个量：杯和盐水的总质量、杯和剩余盐水的质量、量筒中盐水的体积，例如：总质量 150g，剩余 95g，倒出的体积 50cm³。";
 
   function brineDiagram(model) {
-    const { m1, m2, volume, mass, rho, max } = model;
+    const { m1, m2, volume, mass, rho, max, odd } = model;
     const rest = 0.86 * clamp(m2 / m1, 0.12, 1);
     return diagram("dg-brine-density", `杯和盐水 ${fmt(m1, 2)} 克，倒入量筒 ${fmt(volume, 2)} 立方厘米，杯和剩余盐水 ${fmt(m2, 2)} 克`, `
       ${caption("倒入量筒的盐水：m = m₁ − m₂", 380, 30)}
@@ -270,7 +270,7 @@
       ${balance(484, 250, beaker(rest), `m₂ = ${fmt(m2, 2)} g`)}
       <text class="dg-small" x="484" y="78" text-anchor="middle">③ 杯和剩余盐水</text>
       ${table(604, 116, 150, [{ text: "m = m₁ − m₂" }, { text: `  = ${fmt(mass, 2)} g` }, { text: "ρ = m / V" }, { text: `${eq(rho)} ${fmt(rho, 2)} g/cm³`, strong: true }])}
-      <text class="dg-note" x="380" y="380" text-anchor="middle">先称总质量，再倒出一部分，最后称剩余：杯壁沾的盐水不影响结果</text>`, 760, 396);
+      ${odd ? `<text class="dg-note dg-warn" x="380" y="380" text-anchor="middle">食盐水的密度一般在 1.0–1.2 g/cm³ 之间，这组数据不符合实际，请核对读数</text>` : `<text class="dg-note" x="380" y="380" text-anchor="middle">先称总质量，再倒出一部分，最后称剩余：杯壁沾的盐水不影响结果</text>`}`, 760, 396);
   }
 
   const brineDensity = {
@@ -319,7 +319,7 @@
       const rho = mass / volume;
       const odd = rho < 1 || rho > 1.2;
       return {
-        m1, m2, volume, mass, rho,
+        m1, m2, volume, mass, rho, odd,
         max: CYLINDERS.find(value => value >= Math.max(100, volume)) ?? 5000,
         visual: "visual-brine-density",
         metrics: [m2, volume, rho],
