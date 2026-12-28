@@ -70,6 +70,7 @@
     quadratic: "<path d='M4 3v18M2.5 15h19'/><path d='M7.5 4c2 10.5 4 14 6.5 14s4.5-3.5 6.5-14'/><circle cx='14' cy='18' r='1.1' fill='black'/>",
     linearSystem: "<path d='M4 3v17h17'/><path d='M6 17 20 5M6 7l14 9'/><circle cx='12.7' cy='11.3' r='1.3' fill='black'/>",
     pythagoras: "<path d='M9 13h6L9 8.5z'/><path d='M9 13v6h6v-6M9 8.5H4.5V13H9'/><path d='m9 8.5 4.5-6 6 4.5L15 13'/>",
+    ellipseDefinition: "<ellipse cx='12' cy='12' rx='10' ry='6'/><path d='M5 12 12 6l7 6'/><circle cx='5' cy='12' r='1'/><circle cx='19' cy='12' r='1'/>",
     unitCircle: "<path d='M2 12h20M12 2v20'/><circle cx='12' cy='12' r='7.5'/><path d='m12 12 5.75-4.82'/><circle cx='17.75' cy='7.18' r='1.2' fill='black'/><path d='M15 12a3 3 0 0 0-.7-1.93'/>",
     tangent: "<path d='M4 6Q12 28 20 6'/><path d='M12.5 19.1 20.5 8.1'/><circle cx='16' cy='14.25' r='1.15' fill='black'/>",
     // ---------- 生物 ----------
@@ -77,6 +78,7 @@
     mendel: "<rect x='4.5' y='4.5' width='15' height='15' rx='1.2'/><path d='M12 4.5v15M4.5 12h15'/><circle cx='8.25' cy='8.25' r='1.6' fill='black'/><circle cx='15.75' cy='8.25' r='1.6' fill='black'/><circle cx='8.25' cy='15.75' r='1.6' fill='black'/><circle cx='15.75' cy='15.75' r='1.6'/>",
     microscope: "<path d='M4 21h15M16 21v-5a5 5 0 0 0-5-5'/><path d='M6 16h8'/><path d='M8.2 3.2h3.6l-.6 7.6H8.8z'/><path d='M10 10.8v2.6'/>",
     population: "<path d='M4 3v17h17'/><path d='M4 6.5h16' stroke-dasharray='2 2'/><path d='M5 18.5c4 0 5-1 7-5.5s3.5-6.2 8-6.5'/>",
+    plantPlasmolysis: "<rect x='2' y='4' width='20' height='16' rx='5'/><ellipse cx='12' cy='12' rx='6' ry='4'/>",
     leafDisks: "<path d='M5 7v11.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V7'/><path d='M5 10h14'/><ellipse cx='9' cy='11.7' rx='1.8' ry='.8'/><ellipse cx='15' cy='13.8' rx='1.8' ry='.8'/><ellipse cx='11.5' cy='17.6' rx='1.8' ry='.8'/><path d='M8 2.5l1 2.4M12 2v2.6M16 2.5l-1 2.4'/>",
     cellPlant: "<rect x='3' y='4' width='18' height='16' rx='2.2'/><circle cx='8.5' cy='9.5' r='2.3'/><rect x='12' y='9.5' width='6' height='7.5' rx='2.6'/><ellipse cx='7.6' cy='16' rx='1.7' ry='.9'/><ellipse cx='15.4' cy='6.8' rx='1.7' ry='.9'/>",
     cellAnimal: "<path d='M12 3.5c4.5 0 8.5 3.2 8.5 8 0 5-3.6 9-8.8 9-4.6 0-8.2-3.4-8.2-8.3C3.5 7.1 7.1 3.5 12 3.5z'/><circle cx='10.6' cy='11.6' r='3'/><circle cx='10.6' cy='11.6' r='.95' fill='black'/><ellipse cx='16.3' cy='15.6' rx='1.9' ry='1' transform='rotate(-30 16.3 15.6)'/><circle cx='16.6' cy='8.4' r='.8' fill='black'/>",

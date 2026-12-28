@@ -40,7 +40,7 @@ function loadTutor(fetchImpl = () => { throw new Error('Unexpected network reque
     globalThis.tutorTest = { readSseChat, extractJsonObject, fallbackChatFromText,
       completeTutorChat, apiRequest, personalRequestConfig, updatePersonalSettings, errorMessage, state,
       getAnswerPresentation, structuredToHistoryText, chatSystemPrompt, ACTIONS,
-      contextScope, gatewayChatRequest, selectResponseLevel, softValidateChat, composeQuotedMessage,
+      continuesTopic, contextScope, gatewayChatRequest, selectResponseLevel, softValidateChat, composeQuotedMessage,
       savedSession, savedQuotes, contextSnapshot, boundedHistory, readSessionStore,
       requestWithQueue, BUSY_RETRY_DELAYS_MS, partialChatContent, checkedTutorChat, answerPlainText, wantsDiagram };`), sandbox);
   const api = sandbox.tutorTest;
@@ -847,4 +847,13 @@ test('web: copied answers keep readable formulas and the conditions they used', 
   assert.match(copied, /关键公式：\\\(s = \\frac\{v_\{0\}\^\{2\}\}\{2a\}\\\)/);
   assert.match(copied, /题目：刹车题/);
   assert.match(copied, /参数：初速度 20；减速度 5/);
+});
+
+test('a request for solution steps follows the experiment, but a new problem starts its own topic', () => {
+  const { state, continuesTopic } = loadTutor();
+  state.context = { subject: '物理', originalQuestion: '汽车初速度20m/s，减速度大小5m/s²，求刹车距离。' };
+  assert.equal(continuesTopic('请完整解答，写出必要步骤和最终结论。'), true);
+  assert.equal(continuesTopic('完整讲解，给出详细步骤及答案'), true);
+  assert.equal(continuesTopic('请完整解答，写出必要步骤和最终结论。一辆汽车初速度10m/s，求刹车距离。'), false);
+  assert.equal(continuesTopic('请完整解答：电流2A，电阻5Ω，通电60s，求热量。'), false);
 });

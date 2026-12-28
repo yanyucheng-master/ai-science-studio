@@ -3723,6 +3723,8 @@
     const prior = state.context?.originalQuestion;
     if (prior && diagramQuestion(message, prior) !== message) return true;
     if (/^(?:请|能否|可以)?(?:解释|说明|分析)?(?:为什么|为何|怎么得到|这里|这一步)/.test(message)) return true;
+    // 只要求补充解答格式时仍跟随当前实验。带新题干或数值的请求不继承旧条件。
+    if (prior && /^(?:请|请你|帮我|能否)?完整(?:解答|讲解)[，,。\s]*(?:写出|列出|给出)(?:必要|详细|完整)?步骤(?:和|及|与)(?:最终)?(?:结论|答案)[。！!？?\s]*$/.test(message)) return true;
     if (/^(?:请|给我|请给|查看|我要|只要).{0,8}(?:完整步骤|最终答案|关键提示)/.test(message) && message.length < 40) return true;
     if (/^(?:换(?:一|个|道)?题|下一题|新题|另(?:一|有)道题)/.test(message)) return false;
     // A complete set of givens beats a reference embedded in a later sub-question.
