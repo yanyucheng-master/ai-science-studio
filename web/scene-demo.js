@@ -24,8 +24,8 @@
     tell(demo.note?.(model) || "");
     const step = () => {
       if (running !== turn) return;
-      // 换了题或改了参数：图已经重画成新的静止画面
-      if (!svg.isConnected || template()?.id !== id) { stop(demo.label); tell(""); return; }
+      // 换了题或改了参数：图已经重画成新的静止画面，按钮要写现在这个实验的名称
+      if (!svg.isConnected || template()?.id !== id) { stop(template()?.demo?.label || ""); tell(""); return; }
       const now = performance.now();
       time = Math.min(total, time + Math.min(now - last, 100) / 1000 * rate);
       last = now;

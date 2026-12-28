@@ -1,6 +1,8 @@
 // 实验里的运动必须由这道题的数据算出（2026-12-28）：力不同快慢就不同，匀速就是等距，演示结束前不给出结果。
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFileSync } from 'node:fs';
 import { loadTemplateRegistry } from '../scripts/helpers/template-registry.js';
 
 const near = (a, b, gap) => Math.abs(a - b) <= gap;
@@ -123,4 +125,21 @@ test('水沸腾：烧杯里的温度计和放大图同升同停；盐水数据�
   const { registry } = loadTemplateRegistry(), brine = registry.brineDensity;
   assert.match(brine.visual(brine.model(145, 100, { m1: 150 })), /dg-warn/); assert.doesNotMatch(brine.visual(brine.model(95, 50, { m1: 150 })), /dg-warn/);
   const total = registry.parallelCircuit.model(4, 8, { voltage: 6 }).facts.map(item => JSON.stringify(item)).join(); assert.match(total, /2\.67 Ω/); assert.doesNotMatch(total, /2\.666667/);
+});
+
+test('演示播放中换到别的实验：旧演示停下，新按钮显示新实验的名称', () => {
+  const source = readFileSync(new URL('../../web/scene-demo.js', import.meta.url), 'utf8');
+  const button = { textContent: '' }, note = { textContent: '' }, frames = []; let click, now = 0, drawn = 0;
+  const lab = (id, label) => ({ id, demo: { label, again: `再${label}`, total: () => 5, draw: () => { drawn += 1; } } });
+  const svg = () => ({ isConnected: true, dataset: {} }), page = { template: lab('a', '放开小车'), svg: svg() };
+  vm.runInNewContext(source, {
+    document: { addEventListener: (_, run) => { click = run; }, querySelector: name => name === '[data-demo-play]' ? button : note },
+    state: { hasGenerated: true }, elements: { genericPhysicsVisual: { querySelector: () => page.svg } }, performance: { now: () => now },
+    activeGenericTemplate: () => page.template, activeGenericId: () => page.template.id, buildGenericContent: () => ({ model: {} }),
+    requestAnimationFrame: run => frames.push(run), cancelAnimationFrame: () => {}
+  });
+  click({ target: { closest: () => true } }); assert.equal(button.textContent, '再放开小车');
+  now = 50; frames.shift()(); assert.equal(drawn, 2);
+  page.svg.isConnected = false; page.template = lab('b', '拉动木块'); page.svg = svg(); button.textContent = '拉动木块';
+  now = 100; frames.shift()(); assert.equal(button.textContent, '拉动木块'); assert.equal(drawn, 2); assert.equal(frames.length, 0);
 });
