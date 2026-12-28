@@ -344,6 +344,17 @@ async function exercise(width, height) {
   await submit(await entry.inputValue());
   await ready(p);
   await verify(p);
+  if (width === 390) {
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await step(3);
+    await step(4);
+    assert.equal(await p.evaluate(() => document.querySelector(".pl-lab").motion != null), true);
+    await hit(".phone-back");
+    await p.waitForFunction(() => !state.hasGenerated);
+    await hit('.grade-switch:visible [data-grade="junior"]');
+    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await p.evaluate(() => document.querySelector(".pl-lab")?.motion ?? null), null);
+  }
   await p.context().close();
   console.log(width, height, "布局、交互、上下文、重置、收藏、独立分享及刷新通过");
 }

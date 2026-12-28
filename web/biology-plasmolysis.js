@@ -362,6 +362,7 @@
     if (step === s.step) return;
     const forward = step === s.step + 1;
     cancelAnimationFrame(box.motion);
+    box.motion = null;
     s.step = step;
     s.loss = step === 3 || step === 4 ? 1 : 0;
     const { activity, feedback, svg } = view(s);
@@ -414,6 +415,12 @@
       const duration = drip ? 2700 : step === 0 ? 750 : 2000;
       function animate(now) {
         if (!box.isConnected || box.session.data !== s || s.step !== step) return;
+        box.motion = null;
+        // 手机返回改题后旧装片仍在 DOM 中。离场即停，重进时重绘当前步。
+        if (!state.hasGenerated || activeGenericId() !== "plantPlasmolysis") {
+          s.step = -1;
+          return;
+        }
         const t = Math.max(0, Math.min(1, (now - start) / duration));
         if (drip) {
           const cycle = Math.min(2, Math.floor(t * 3));
