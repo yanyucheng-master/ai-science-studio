@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const Q = window.MasterLabJouleQuestions;
-  const { clear, learning } = window.MasterLabJoule;
+  const { clear, learning, pour } = window.MasterLabJoule;
   const host = Object.freeze({
     active: () => state.hasGenerated && activeGenericId() === "jouleHeating",
     seek: seekExperimentStep,
@@ -87,6 +87,26 @@
     document.querySelector(selector)?.addEventListener("click", saveComparison);
   }
 
+  // 闭合开关后，两侧液柱在同一段时间里一起升高；换题、重置或系统设为减少动态效果时直接停在终态
+  const RISE_MS = 2600;
+  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  let rising = 0;
+  function rise() {
+    const ticket = ++rising,
+      signature = learning.signature,
+      from = performance.now();
+    learning.level = calm?.matches ? 1 : 0;
+    const step = () => {
+      if (ticket !== rising || learning.level === 1) return;
+      const root = document.querySelector(".joule-lab");
+      const going = root && host.active() && learning.observed && learning.signature === signature;
+      learning.level = going ? Math.min(1, (performance.now() - from) / RISE_MS) : 1;
+      if (going) pour(root);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   let pending = null;
   const input = document.querySelector("#questionInput");
   document.querySelector("#favoriteList")?.addEventListener("click", (event) => {
@@ -164,6 +184,7 @@
       );
     } else if (b.hasAttribute("data-joule-observe")) {
       learning.observed = true;
+      rise();
       host.seek(2);
     } else if (b.hasAttribute("data-joule-check")) {
       learning.checked = true;

@@ -18,6 +18,25 @@
     { key: "equal", text: "两个力相等、小车摆正", hit: (left, right, twist) => left === right && !twist },
     { key: "twist", text: "两个力相等、小车扭转一个角度", hit: (left, right, twist) => left === right && twist }
   ];
+  /* 放手以后的运动。每个钩码 50 g，小车 1 kg；绳子不伸长，小车走多远，托盘就升降多远，画面上最多 REACH。
+     扭转后两个力不在一条直线上，小车一边转一边摆动，逐渐停在两个力共线的位置 */
+  const REACH = 50, ROAD = 0.5, SWING = { angle: 32, wave: 7, fade: 1.9, time: 2.2 };
+  function tripOf({ s, setup: { left, turn } }) {
+    const diff = s.right - left, a = 9.8 * diff / (20 + left + s.right), run = diff ? Math.sqrt(2 * ROAD / Math.abs(a)) : 0;
+    return {
+      a, total: Math.max(run, s.twist ? SWING.time : diff ? 0 : 0.6),
+      shift: time => a * Math.min(time, run) ** 2 / 2 / ROAD * REACH,
+      angle: time => !s.twist || time >= SWING.time ? 0 : turn * SWING.angle * Math.exp(-SWING.fade * time) * Math.cos(SWING.wave * time) * Math.min(1, (SWING.time - time) / 0.4)
+    };
+  }
+  // 小车、两侧拉力和托盘的位置；从上面看，绳子拴在小车两端，扭转后两个力平行但不在一条直线上
+  function places(shift, angle) {
+    const turned = angle * Math.PI / 180, ax = 34 * Math.cos(turned), ay = 34 * Math.sin(turned), at = (x, y) => `transform: translate(${n2(x)}px, ${n2(y)}px)`;
+    return {
+      cartTop: `${at(280 + shift, 72)} rotate(${n2(angle)}deg)`, pullLeft: at(280 + shift - ax, 72 - ay), pullRight: at(280 + shift + ax, 72 + ay),
+      cartSide: at(280 + shift, 216), panLeft: at(52, 354 - shift), panRight: at(508, 354 + shift)
+    };
+  }
   const force = {
     id: "twoForceBalance", menuTitle: "探究二力平衡的条件", menuMeta: "加钩码 · 扭转小车 · 放手看", block: "力学",
     textbook: [{ book: "人教版 物理 八年级下册", chapter: "第八章 运动和力", section: "第2节 二力平衡", pages: [24, 25] }],
@@ -37,21 +56,32 @@
     },
     ask: (p1, p2) => `探究二力平衡的条件：小车放在光滑的水平桌面上，左盘放 ${p1 + 1} 个相同的钩码，改变右盘的钩码数，再把小车${p2 === 1 ? "顺时针" : "逆时针"}扭转一个角度后释放，观察小车的运动状态`,
     setup: (p1, p2) => ({ left: p1 + 1, turn: p2 === 1 ? 1 : -1 }),
-    initial: () => ({ right: 1, twist: false, result: "", rows: [] }),
-    act({ s, setup: { left } }, action, value) {
-      const change = () => { s.result = ""; s.note = null; };
+    initial: () => ({ right: 1, twist: false, moving: false, result: "", rows: [] }),
+    act(c, action, value) {
+      const { s, setup: { left } } = c, change = () => { s.result = ""; s.note = null; };
+      if (s.moving && action !== "settle") return { keep: true };
       if (action === "right") { s.right = Number(value); change(); }
       else if (action === "twist") { s.twist = value === "yes"; change(); }
       else if (action === "hold") change();
-      else if (action === "release") {
+      else if (action === "release" && !s.result) {
+        s.moving = true; s.note = null;
+        return { later: "settle", delay: tripOf(c).total * 1000 + 150, motion: true };
+      } else if (action === "settle" && s.moving) {
         const diff = s.right - left;
+        s.moving = false;
         s.result = diff ? (diff > 0 ? "right" : "left") : s.twist ? "turn" : "still";
-        const text = { right: "小车向右运动，运动状态改变。", left: "小车向左运动，运动状态改变。", turn: "小车转动起来，直到两个力在同一直线上，运动状态改变。", still: "小车保持静止，运动状态不变。" }[s.result];
+        const text = { right: "小车向右越走越快，运动状态改变。走到桌边时用手接住。", left: "小车向左越走越快，运动状态改变。走到桌边时用手接住。", turn: "小车转动起来，直到两个力在同一直线上，运动状态改变。", still: "小车保持静止，运动状态不变。" }[s.result];
         s.note = { tone: s.result === "still" ? "good" : "info", text };
         const cells = [diff ? "不相等" : "相等", "相反", s.twist ? "不在" : "在", s.result === "still" ? "不变" : "改变"];
         const key = `${left}-${s.right}-${s.twist}`;
         if (!s.rows.some(item => item.key === key)) s.rows = [...s.rows, { key, right: s.right, twist: s.twist, cells }];
       }
+    },
+    leave(s) { s.moving = false; },
+    frame(c, elapsed) {
+      if (!c.s.moving) return null;
+      const trip = tripOf(c), time = elapsed / 1000;
+      return places(trip.shift(time), trip.angle(time));
     },
     waiting({ s, setup: { left } }) {
       const rest = KINDS.filter(kind => !s.rows.some(item => kind.hit(left, item.right, item.twist)));
@@ -64,32 +94,32 @@
       { key: "line", label: "作用线", wrap: true, options: [["on", "在同一直线上"], ["off", "不在同一直线上也行"]], answer: "on", hint: "钩码数相等，但把小车扭转以后放手，小车保持静止了吗？" }
     ],
     stage({ s, setup: { left, turn } }) {
-      const shift = s.result === "right" ? 66 : s.result === "left" ? -66 : 0;
-      const angle = s.twist && !s.result ? turn * 32 : s.twist && s.result !== "turn" ? turn * 8 : 0;
-      const pile = count => range(count).map(index => `<rect class="rl-weight" x="-13" y="${-15 - index * 14}" width="26" height="12" rx="3"/>`).join("");
-      const pan = '<path class="rl-string" d="M0 -190V-74M0 -74L-28 0M0 -74L28 0"/><path class="rl-pan" d="M-34 0H34L26 9H-26Z"/>';
+      const shift = s.result === "right" ? REACH : s.result === "left" ? -REACH : 0, held = !s.moving && !s.result;
+      const place = places(shift, s.twist && !s.result ? turn * SWING.angle : 0);
+      // 停着的时候才带过渡：拉回来按住、扭转小车
+      const live = name => `data-live-style style="${place[name]}${s.moving ? "" : "; transition: transform .35s ease-in-out"}"`;
+      const pile = count => range(count).map(index => `<rect class="rl-weight" x="-13" y="${-11 - index * 10}" width="26" height="9" rx="2.5"/>`).join("");
+      const pan = '<path class="rl-string" d="M0 -190V-54M0 -54L-28 0M0 -54L28 0"/><path class="rl-pan" d="M-34 0H34L26 9H-26Z"/>';
       const wheel = x => `<circle class="rl-pulley" cx="${x}" cy="232" r="16"/><circle class="rl-hub" cx="${x}" cy="232" r="3"/>`;
-      const arrow = (x1, y1, size, name, side) => `<path class="rl-force" d="M${x1} ${y1}h${side * size}m${-side * 9} -7l${side * 9} 7l${-side * 9} 7"/><text class="rl-force-text" x="${x1 + side * (size + 4)}" y="${y1 - 11}" text-anchor="middle">${name}</text>`;
-      // 从上面看：绳子拴在小车两端，扭转后两个力平行但不在一条直线上
-      const turnPart = angle * Math.PI / 180, ax = 34 * Math.cos(turnPart), ay = 34 * Math.sin(turnPart);
-      return `<svg class="rl-meter" viewBox="0 0 560 400" role="img" aria-label="光滑桌面上的小车，左盘 ${left} 个钩码，右盘 ${s.right} 个钩码，${s.twist ? "小车被扭转一个角度" : "小车摆正"}，${s.result ? "已放手" : "用手按住"}">
-          <defs><clipPath id="rl-pull-clip"><rect x="64" y="180" width="432" height="60"/></clipPath><clipPath id="rl-pan-clip"><rect x="0" y="232" width="560" height="168"/></clipPath></defs>
+      const pull = (size, name, side) => `<path class="rl-string" d="M0 0H${side * 400}"/><path class="rl-force" d="M0 0h${side * size}m${-side * 9} -7l${side * 9} 7l${-side * 9} 7"/><text class="rl-force-text" x="${side * (size + 4)}" y="-11" text-anchor="middle">${name}</text>`;
+      return `<svg class="rl-meter" viewBox="0 0 560 416" role="img" aria-label="光滑桌面上的小车，左盘 ${left} 个钩码，右盘 ${s.right} 个钩码，${s.twist ? "小车被扭转一个角度" : "小车摆正"}，${held ? "用手按住" : "已放手"}">
+          <defs><clipPath id="rl-pull-clip"><rect x="64" y="180" width="432" height="60"/></clipPath><clipPath id="rl-pan-clip"><rect x="0" y="232" width="560" height="184"/></clipPath><clipPath id="rl-top-clip"><rect x="96" y="12" width="368" height="120"/></clipPath></defs>
           <text class="rl-caption" x="14" y="26">从上面看</text><rect class="rl-table-top" x="96" y="12" width="368" height="120" rx="8"/>
-          ${part("top", `<path class="rl-string" d="M96 ${n2(72 - ay)}H${n2(280 + shift - ax)}M${n2(280 + shift + ax)} ${n2(72 + ay)}H464"/>${arrow(n2(280 + shift - ax), n2(72 - ay), 18 + left * 13, "F₁", -1)}${arrow(n2(280 + shift + ax), n2(72 + ay), 18 + s.right * 13, "F₂", 1)}`, "g")}
-          ${part("cartTop", '<rect class="rl-cart" x="-40" y="-20" width="80" height="40" rx="6"/><circle class="rl-hub" r="3"/>', "g", `class="rl-cart-move" data-live-style style="transform: translate(${280 + shift}px, 72px) rotate(${angle}deg)"`)}
+          <g clip-path="url(#rl-top-clip)">${part("pullLeft", part("forceLeft", pull(18 + left * 10, "F₁", -1), "g"), "g", live("pullLeft"))}${part("pullRight", part("forceRight", pull(18 + s.right * 10, "F₂", 1), "g"), "g", live("pullRight"))}</g>
+          ${part("cartTop", '<rect class="rl-cart" x="-40" y="-20" width="80" height="40" rx="6"/><circle class="rl-hub" r="3"/>', "g", live("cartTop"))}
           <text class="rl-caption" x="14" y="166">从侧面看</text>
           <path class="rl-table" d="M84 246H476"/><path class="rl-table-leg" d="M120 250V392M440 250V392"/>
-          <g clip-path="url(#rl-pull-clip)">${part("cartSide", '<path class="rl-string" d="M-420 0H420"/><rect class="rl-cart" x="-40" y="-14" width="80" height="24" rx="6"/><circle class="rl-wheel" cx="-22" cy="16" r="8"/><circle class="rl-wheel" cx="22" cy="16" r="8"/>', "g", `class="rl-cart-move" data-live-style style="transform: translate(${280 + shift}px, 216px)"`)}</g>
+          <g clip-path="url(#rl-pull-clip)">${part("cartSide", '<path class="rl-string" d="M-420 0H420"/><rect class="rl-cart" x="-40" y="-14" width="80" height="24" rx="6"/><circle class="rl-wheel" cx="-22" cy="16" r="8"/><circle class="rl-wheel" cx="22" cy="16" r="8"/>', "g", live("cartSide"))}</g>
           ${wheel(68)}${wheel(492)}
           <g clip-path="url(#rl-pan-clip)">
-          ${part("panLeft", `${pan}${part("pileLeft", pile(left), "g")}`, "g", `class="rl-cart-move" data-live-style style="transform: translate(52px, ${340 - shift * 0.5}px)"`)}
-          ${part("panRight", `${pan}${part("pileRight", pile(s.right), "g")}`, "g", `class="rl-cart-move" data-live-style style="transform: translate(508px, ${340 + shift * 0.5}px)"`)}</g>
-          ${part("hand", s.result ? "" : '<text class="rl-caption" x="280" y="194" text-anchor="middle">用手按住</text>', "g")}
+          ${part("panLeft", `${pan}${part("pileLeft", pile(left), "g")}`, "g", live("panLeft"))}
+          ${part("panRight", `${pan}${part("pileRight", pile(s.right), "g")}`, "g", live("panRight"))}</g>
+          ${part("hand", held || shift ? `<text class="rl-caption" x="280" y="194" text-anchor="middle">${shift ? "用手接住" : "用手按住"}</text>` : "", "g")}
         </svg>`;
     },
     panel({ s, setup: { left, turn } }) {
-      return `${part("set", `<h4>1. 设置两个力</h4><p class="rl-help">左盘放了 ${left} 个钩码。每个钩码的质量相同。</p>${row("right", "右盘钩码", RIGHT.map(count => [String(count), String(count)]), String(s.right), s.solved)}${row("twist", "小车", [["no", "摆正"], ["yes", `${turn > 0 ? "顺时针" : "逆时针"}扭转`]], s.twist ? "yes" : "no", s.solved)}`)}
-        ${part("go", `<h4>2. 放手，看运动状态</h4><div class="rl-actions">${button("release", "放手", { primary: !s.result, disabled: Boolean(s.result) || s.solved })}${button("hold", "拉回来按住", { disabled: !s.result || s.solved })}</div>`)}
+      return `${part("set", `<h4>1. 设置两个力</h4><p class="rl-help">左盘放了 ${left} 个钩码。每个钩码的质量相同。</p>${row("right", "右盘钩码", RIGHT.map(count => [String(count), String(count)]), String(s.right), s.solved || s.moving)}${row("twist", "小车", [["no", "摆正"], ["yes", `${turn > 0 ? "顺时针" : "逆时针"}扭转`]], s.twist ? "yes" : "no", s.solved || s.moving)}`)}
+        ${part("go", `<h4>2. 放手，看运动状态</h4><div class="rl-actions">${button("release", "放手", { primary: !s.result, disabled: Boolean(s.result) || s.moving || s.solved })}${button("hold", "拉回来按住", { disabled: !s.result || s.solved })}</div>`)}
         ${Explore.noteBox(s)}
         ${part("record", Explore.table(["大小", "方向", "同一直线上", "运动状态"], s.rows.map(item => item.cells), "每放手一次，这里记下一行。"))}`;
     },
@@ -216,5 +246,5 @@
   };
 
   kit.register({ [force.id]: Explore.define(force), [lever.id]: Explore.define(lever) });
-  window.MasterLabBalance = Object.freeze({ force, lever });
+  window.MasterLabBalance = Object.freeze({ force, lever, tripOf });
 })();

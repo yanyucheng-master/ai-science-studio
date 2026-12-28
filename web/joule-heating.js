@@ -11,9 +11,10 @@
         /[&<>"']/g,
         (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
       );
-  const learning = { prediction: "", checked: false, observed: false, signature: "" };
+  // level：闭合开关后液柱升到终态的几分之几，由 joule-heating-ui.js 逐帧推进
+  const learning = { prediction: "", checked: false, observed: false, level: 1, signature: "" };
   function clear() {
-    Object.assign(learning, { prediction: "", checked: false, observed: false, signature: "" });
+    Object.assign(learning, { prediction: "", checked: false, observed: false, level: 1, signature: "" });
   }
   function model(a, r, f) {
     const m = C.model(a, r, f),
@@ -105,20 +106,34 @@
     return m;
   }
   const txt = (x, y, value) => `<text x="${x}" y="${y}" text-anchor="middle">${value}</text>`;
-  function vessel(x, r, i, high, observed) {
-    const d = observed && i > 0 ? (high ? 24 : 11) : 0,
+  // 液柱只作定性比较：发热多的一侧高度差大，两侧同时开始、按同样的时间升高
+  const liquidPath = (u, d) =>
+    `M${u} ${214 + d}V268Q${u} 280 ${u + 12} 280Q${u + 24} 280 ${u + 24} 268V${214 - d}`;
+  function vessel(x, r, i, high, closed) {
+    const rise = closed && i > 0 ? (high ? 24 : 11) : 0,
+      d = Number((rise * learning.level).toFixed(2)),
       u = x + 160;
     return `<g>
       <rect x="${x}" y="158" width="135" height="102" rx="7" class="jl-glass"/>
       <path d="M${x} 158H${x + 135}" class="jl-lid"/>
       <path d="M${x + 25} 158V216H${x + 39}l4 -6 8 12 8 -12 8 12 8 -12 8 12 8 -12 4 6H${x + 95}V158" class="jl-wire"/>
       <path d="M${x + 120} 158H${u}V268Q${u} 280 ${u + 12} 280Q${u + 24} 280 ${u + 24} 268V118" class="jl-tube"/>
-      <path d="M${u} ${214 + d}V268Q${u} 280 ${u + 12} 280Q${u + 24} 280 ${u + 24} 268V${214 - d}" class="jl-liquid"/>
+      <path d="${liquidPath(u, d)}" class="jl-liquid" data-joule-liquid="${u}" data-rise="${rise}"/>
       ${txt(x + 66, 245, `R=${r}Ω`)}
       ${txt(x + 66, 145, `I=${n(i)}A`)}
       ${txt(u + 12, 307, "U形管")}</g>`;
   }
-  function diagram(m) {
+  // 只改两段液柱，不重画整张图
+  function pour(root) {
+    for (const path of root.querySelectorAll("[data-joule-liquid]")) {
+      path.setAttribute(
+        "d",
+        liquidPath(Number(path.dataset.jouleLiquid), Number((path.dataset.rise * learning.level).toFixed(2))),
+      );
+    }
+  }
+  // 第 4 步讲的是闭合以后的结果，没有观察过就直接点到这一步时，图也画成闭合后的样子
+  function diagram(m, step = 0) {
     if (m.view === "calculation")
       return `<svg viewBox="0 0 550 200" role="img" aria-label="指定纯电阻的课堂理想电路">
       <path d="M70 65H245M305 65H480V150H282M268 150H70V65" class="jl-wire"/>
@@ -128,7 +143,7 @@
       ${txt(275, 110, `${m.holds}`)}
       ${txt(275, 190, "纯电阻、阻值不变；不模拟温升")}</svg>`;
     const g = m.pair,
-      o = learning.observed && m.seconds > 0,
+      o = (learning.observed || step === 3) && m.seconds > 0,
       high = g.Q2 > g.Q1;
     return `<svg viewBox="0 0 550 330" role="img" aria-label="${m.view === "resistance" ? "同电流同时间5Ω与10Ω串联对照" : "容器内均5Ω，右侧外并5Ω分流"}">
       <path d="M55 158V60H155M190 60H229M241 60H410V158M125 158V85H340V158" class="jl-wire"/>
@@ -141,7 +156,7 @@
         g.external
           ? `<path d="M340 158V110H356M399 110H410V158" class="jl-wire"/>
       <rect data-joule-external x="356" y="103" width="43" height="14" class="jl-glass"/>
-      ${txt(377, 96, "外置5Ω")}`
+      ${txt(452, 92, "外置5Ω")}`
           : txt(260, 111, "同一串联回路")
       }</svg>`;
   }
@@ -151,6 +166,7 @@
       learning.signature = sig;
       learning.checked = false;
       learning.observed = false;
+      learning.level = 1;
     }
     const stepButtons = m.steps
       .map(
@@ -233,7 +249,7 @@
       b.setAttribute("aria-current", i === step ? "step" : "false"),
     );
     el.querySelector("[data-joule-explanation]").textContent = m.steps[step][1] + " " + m.steps[step][2];
-    el.querySelector("[data-joule-diagram]").innerHTML = diagram(m);
+    el.querySelector("[data-joule-diagram]").innerHTML = diagram(m, step);
     const feedback = el.querySelector("[data-joule-feedback]");
     if (feedback) feedback.textContent = predictionFeedback(m);
   }
@@ -348,5 +364,5 @@
     }),
   };
   kit.register({ jouleHeating: t });
-  window.MasterLabJoule = Object.freeze({ clear, model, learning, comparison: Q.comparison });
+  window.MasterLabJoule = Object.freeze({ clear, model, learning, pour, comparison: Q.comparison });
 })();

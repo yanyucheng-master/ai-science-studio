@@ -238,7 +238,6 @@ path.rl-hit { fill: none; stroke-width: 18; }
 .rl-pulley { fill: #e6edf6; stroke: #7189a9; stroke-width: 2.4; }
 .rl-cart { fill: #5b8ede; stroke: #2f5ea8; stroke-width: 1.8; }
 .rl-wheel { fill: #333c4a; }
-.rl-cart-move { transform-box: view-box; transition: transform .9s cubic-bezier(.45, 0, .7, 1); }
 .rl-force { fill: none; stroke: #d9412f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .rl-force-text { font-size: 17px; font-weight: 700; fill: #b83224; }
 .rl-lever-beam { fill: #f2d7a0; stroke: #a9761a; stroke-width: 1.6; }
@@ -278,6 +277,7 @@ path.rl-strand { stroke: #2f6fed; }
 .rl-hand-shape { fill: #f7d3b5; stroke: #b9835a; stroke-width: 1.6; stroke-linejoin: round; }
 .rl-buzz { animation: rl-buzz .12s linear infinite alternate; }
 @keyframes rl-buzz { from { transform: translateY(-1.5px); } to { transform: translateY(2.5px); } }
+.rl-stopper { fill: #8a6d47; }
 .rl-board { transform-box: view-box; transform-origin: 92px 190px; }
 .rl-cart-text { font-size: 15px; font-weight: 700; fill: #fff; }
 .rl-stretch { transform-box: view-box; transform-origin: 0 0; transition: transform .7s cubic-bezier(.3, 1.6, .5, 1); }
@@ -312,4 +312,4 @@ path.rl-strand { stroke: #2f6fed; }
   .rl-panel { order: 2; }
   .rl-circuit { order: 3; width: 100%; margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .rl-pointer-group, .rl-move, .rl-glide, .rl-kick, .rl-cart-move, .rl-tip-move, .rl-stretch { transition: none; } .rl-buzz { animation: none; } .rl-needle-swing { animation: none; } .rl-bubble:is(.is-small, .is-big) { animation: none; transform: translateY(calc(var(--rise) * var(--at))) scale(var(--size)); } }
+@media (prefers-reduced-motion: reduce) { .rl-pointer-group, .rl-move, .rl-glide, .rl-kick, .rl-tip-move, .rl-stretch { transition: none; } .rl-meter [data-live-style] { transition: none !important; } .rl-buzz { animation: none; } .rl-needle-swing { animation: none; } .rl-bubble:is(.is-small, .is-big) { animation: none; transform: translateY(calc(var(--rise) * var(--at))) scale(var(--size)); } }

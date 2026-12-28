@@ -41,7 +41,10 @@
        params：两个 { label, desc, options: [文字…] }；of(题目) → [第几项, 第几项]；ask(p1, p2) → 题目；example：写题的例子
        tokens、used：题目里允许出现的量（类别，见 physics-extra.js 的 tokensOf），默认一个都不允许
        setup(p1, p2) → 这道题的固定条件；initial(c) → 操作的初始状态
-       act(c, 操作, 值) → { later, delay, animate }；c = { p1, p2, s, setup }
+       act(c, 操作, 值) → { later, delay, motion, keep }；c = { p1, p2, s, setup }
+         motion：开始一段运动，每帧由 frame 给出零件的位置，delay 到了执行 later；keep：装置正在动，这次点按不打断它
+       frame(c, 毫秒) → { 零件名: 样式文字 或 { 属性: 值 } }，由物理量按时间算出，停下时返回 null。
+         运动的快慢必须来自这道题的数据，不能写成固定时长的 CSS 过渡；结果（读数、结论）放在 later 里给出
        waiting(c) → 还差哪些观察（文字，"" 表示看够了）；leave(s)：中途换题时停下还在进行的过程
        questions(c) → [{ key, label, options: [[值, 文字]…], answer, hint, wrap }]；或者自己写 form(c, 锁住) 和 judge(c, 填的值)
        stage(c)、panel(c) → 画面和操作区；panel 里可以自己放 noteBox（放几处时配 noteAt）；questionTitle：结论这一步的标题
@@ -82,13 +85,13 @@
         }
         if (action.startsWith("say-")) {
           if (!s.solved) { s.picks = { ...s.picks, [action.slice(4)]: value }; s.feedback = null; }
-          return {};
+          return { keep: true };
         }
         const before = s.note, outcome = lab.act(c, action, value) || {};
         if (s.note !== before) s.noteAt = lab.noteAt?.[action] || "note";
         return outcome;
       },
-      frame: (p1, p2) => { const c = open(p1, p2); return lab.frame?.(c) ?? null; },
+      frame: (p1, p2, elapsed) => { const c = open(p1, p2); return lab.frame?.(c, elapsed) ?? null; },
       leave: (p1, p2) => lab.leave?.(open(p1, p2).s),
       // “换一题”：先换第一项，再换第二项
       next: (p1, p2) => lab.next?.(p1, p2) || (p1 < sizes[0] ? [p1 + 1, p2] : [1, p2 < sizes[1] ? p2 + 1 : 1])
