@@ -257,6 +257,7 @@ path.rl-strand { stroke: #2f6fed; }
 /* 高中实验：坐标纸、纸带、弹簧、力的图示 */
 .rl-paper { display: block; width: 100%; max-width: 420px; height: auto; margin: 8px auto 4px; }
 .rl-grid-fine { fill: none; stroke: #eaf1fa; stroke-width: .8; }
+.rl-later { color: #7c8aa0; }
 .rl-counter { align-items: center; }
 .reading-lab .rl-counter button { flex: 0 0 52px; font-size: 20px; line-height: 1; }
 .rl-row + .rl-table-wrap { margin-top: 10px; }

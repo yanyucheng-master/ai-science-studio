@@ -336,7 +336,7 @@
         return `<div><h4>1. 按电路图连线</h4>${diagram(target, p1, s.solved)}<p class="rl-help rl-tip">点一个接线柱，再点另一个，连上一根导线。点两次导线可以拆掉它。</p>
         ${part("wiring", `<div class="rl-actions">${button("check", s.checked ? "已检查，连接无误" : "检查电路", { primary: !s.checked && s.wires.length > 0, disabled: s.checked || s.solved })}${button("clear", "全部拆掉", { disabled: !s.wires.length || s.solved })}</div>`)}</div>
         ${Explore.noteBox(s)}
-        ${part("switches", `<h4>2. 闭合开关，观察灯泡</h4>${switches.map(name => row(name, `开关 ${name}`, [["open", "断开"], ["closed", "闭合"]], s.closed[name] ? "closed" : "open", !s.checked)).join("")}${s.checked ? `<p class="rl-help rl-state">${stateText(target, s)}</p>` : ""}`)}`;
+        ${part("switches", Explore.step("2. 闭合开关，观察灯泡", s.checked, `${switches.map(name => row(name, `开关 ${name}`, [["open", "断开"], ["closed", "闭合"]], s.closed[name] ? "closed" : "open", !s.checked)).join("")}${s.checked ? `<p class="rl-help rl-state">${stateText(target, s)}</p>` : ""}`, "检查电路无误以后再闭合。"))}`;
       },
       solution: c => lab.solution({ ...c, all: lab.choices.every((_, index) => layouts.some((__, at) => Reading.peek(lab.id, index + 1, at + 1)?.solved)) }),
       readout: "电路连接无误",

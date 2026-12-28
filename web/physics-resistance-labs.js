@@ -118,8 +118,8 @@
     panel({ s, setup: { right } }) {
       return `${part("ends-help", `<h4>1. 选两个接线柱</h4><p class="rl-help">点图中的 A、B、C、D，选两个接入电路。要求：滑片向${right ? "右" : "左"}移时灯变亮。红色的是接入电路的电阻丝。</p>`)}
         ${Explore.noteBox(s)}
-        ${part("power", `<h4>2. 接通电路，移动滑片</h4>${row("power", "开关 S", [["open", "断开"], ["closed", "闭合"]], s.closed ? "closed" : "open", !s.checked)}`)}
-        ${part("slider", slider("slide", "滑片 P", { min: 0, max: END, value: s.slide }))}`;
+        ${part("power", Explore.step("2. 接通电路，移动滑片", s.checked, row("power", "开关 S", [["open", "断开"], ["closed", "闭合"]], s.closed ? "closed" : "open", !s.checked), "接线柱选对以后再接通。"))}
+        ${part("slider", s.checked ? slider("slide", "滑片 P", { min: 0, max: END, value: s.slide }) : "")}`;
     },
     solution: ({ setup: { right } }) => `滑动变阻器要和用电器串联，接线柱一上一下。下面接 ${right ? "B" : "A"}，滑片向${right ? "右" : "左"}移动时，接入的电阻丝变短，电阻变小，电流变大，灯变亮。接通电路前，滑片要放在接入电阻最大的位置。`,
     law: "接入的电阻丝越短，电阻越小",

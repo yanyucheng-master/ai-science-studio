@@ -220,11 +220,11 @@
     panel({ s }) {
       const off = !s.leveled || s.solved;
       return `${part("level", `<h4>1. 调平衡螺母</h4>${row("nut", "两端螺母", [["left", "向左调"], ["right", "向右调"]], "", s.leveled)}`)}
-        ${part("weights", `<h4>2. 挂钩码，记录平衡的数据</h4>${slider("ln", "左侧个数", { min: 1, max: MAX, value: s.ln, disabled: off })}${slider("lx", "左侧格数", { min: 1, max: MAX, value: s.lx, disabled: off })}${slider("rn", "右侧个数", { min: 0, max: MAX, value: s.rn, disabled: off })}${slider("rx", "右侧格数", { min: 1, max: MAX, value: s.rx, disabled: off })}`)}
+        ${part("weights", Explore.step("2. 挂钩码，记录平衡的数据", s.leveled, `${slider("ln", "左侧个数", { min: 1, max: MAX, value: s.ln, disabled: off })}${slider("lx", "左侧格数", { min: 1, max: MAX, value: s.lx, disabled: off })}${slider("rn", "右侧个数", { min: 0, max: MAX, value: s.rn, disabled: off })}${slider("rx", "右侧格数", { min: 1, max: MAX, value: s.rx, disabled: off })}`, "杠杆在水平位置平衡以后再挂。"))}
         ${part("now", s.leveled ? `<p class="rl-help rl-state">左侧 ${s.ln} 个，第 ${s.lx} 格；右侧 ${s.rn} 个，第 ${s.rx} 格。</p>` : "")}
-        ${part("save", `<div class="rl-actions">${button("record", "记录这一组", { primary: s.leveled && s.rn > 0 && s.rn * s.rx === s.ln * s.lx, disabled: off })}</div>`)}
+        ${part("save", !s.leveled ? "" : `<div class="rl-actions">${button("record", "记录这一组", { primary: s.leveled && s.rn > 0 && s.rn * s.rx === s.ln * s.lx, disabled: off })}</div>`)}
         ${Explore.noteBox(s)}
-        ${part("record", Explore.table(["动力<br>F₁ (N)", "动力臂<br>l₁ (m)", "阻力<br>F₂ (N)", "阻力臂<br>l₂ (m)"], s.rows.map(item => [newton(item.rn), metre(item.rx), newton(item.ln), metre(item.lx)]), "右侧是动力 F₁，左侧是阻力 F₂。平衡后点“记录这一组”。"))}`;
+        ${part("record", Explore.table(["动力<br>F₁ (N)", "动力臂<br>l₁ (m)", "阻力<br>F₂ (N)", "阻力臂<br>l₂ (m)"], s.rows.map(item => [newton(item.rn), metre(item.rx), newton(item.ln), metre(item.lx)]), s.leveled ? "右侧是动力 F₁，左侧是阻力 F₂。平衡后点“记录这一组”。" : ""))}`;
     },
     solution: () => "要使杠杆平衡，需要满足：动力 × 动力臂 = 阻力 × 阻力臂，即 F₁l₁ = F₂l₂。",
     law: "F₁l₁ = F₂l₂",

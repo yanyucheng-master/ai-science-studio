@@ -15,6 +15,8 @@
   const table = (head, rows, empty = "") => rows.length
     ? `<div class="rl-table-wrap"><table class="rl-record"><thead><tr>${head.map(cell => `<th data-no-formula>${cell}</th>`).join("")}</tr></thead><tbody>${rows.map(cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
     : empty ? `<p class="rl-help">${empty}</p>` : "";
+  // 做到哪一步展开哪一步：前面没做完时，后面的步骤只留标题和一句说明
+  const step = (title, ready, body, hint = "") => ready ? `<h4>${title}</h4>${body}` : `<h4 class="rl-later">${title}</h4>${hint ? `<p class="rl-help">${hint}</p>` : ""}`;
   // 提示放在哪一处：默认 "note"；操作区很长时，lab.noteAt 写明 { 操作: 位置 }，提示就出现在那一步旁边
   const noteBox = (s, place = "note") => `<div role="status">${part(place, (s.noteAt || "note") === place ? note(s.note) : "")}</div>`;
   // 一加一减的计数按钮，值是 "less" 或 "more"
@@ -47,7 +49,8 @@
          运动的快慢必须来自这道题的数据，不能写成固定时长的 CSS 过渡；结果（读数、结论）放在 later 里给出
        waiting(c) → 还差哪些观察（文字，"" 表示看够了）；leave(s)：中途换题时停下还在进行的过程
        questions(c) → [{ key, label, options: [[值, 文字]…], answer, hint, wrap }]；或者自己写 form(c, 锁住) 和 judge(c, 填的值)
-       stage(c)、panel(c) → 画面和操作区；panel 里可以自己放 noteBox（放几处时配 noteAt）；questionTitle：结论这一步的标题
+       stage(c)、panel(c) → 画面和操作区；panel 里可以自己放 noteBox（放几处时配 noteAt），
+         后面的步骤用 step(标题, 能不能做, 内容, 说明) 写，没轮到时只显示标题；questionTitle：结论这一步的标题
        solution(c)、intro、how、howDetail、after、readout、facts(c)、context(c)、copy(model)、next(p1, p2) */
   function define(lab) {
     const sizes = lab.params.map(param => param.options.length);
@@ -100,8 +103,8 @@
     const need = `${lab.menuTitle}：可以直接写“${lab.menuTitle}”，也可以写明${lab.example}。`;
     function conclusionForm(c) {
       const { s } = c, left = s.solved ? "" : lab.waiting(c), locked = Boolean(left);
-      const body = lab.form ? lab.form(c, locked) : `${lab.questions(c).map(item => row(`say-${item.key}`, item.label, item.options, s.solved ? item.answer : s.picks[item.key], locked || s.solved).replace('class="rl-row"', `class="rl-row${item.wrap ? " rl-row-wrap" : ""}"`)).join("")}${s.solved ? "" : `<div class="rl-actions rl-submit">${button("answer", "核对", { primary: true, disabled: locked })}</div>`}`;
-      return `<h4>${lab.questionTitle}</h4>${left ? `<p class="rl-help">${left}</p>` : ""}${body}`;
+      const body = locked ? "" : lab.form ? lab.form(c, locked) : `${lab.questions(c).map(item => row(`say-${item.key}`, item.label, item.options, s.solved ? item.answer : s.picks[item.key], locked || s.solved).replace('class="rl-row"', `class="rl-row${item.wrap ? " rl-row-wrap" : ""}"`)).join("")}${s.solved ? "" : `<div class="rl-actions rl-submit">${button("answer", "核对", { primary: true, disabled: locked })}</div>`}`;
+      return step(lab.questionTitle, !locked, body, left);
     }
     function visual(c) {
       const { s, p1, p2 } = c, panel = lab.panel(c);
@@ -160,5 +163,5 @@
     };
   }
 
-  window.MasterLabExplore = Object.freeze({ define, table, noteBox, counter, calcForm, checkCalc });
+  window.MasterLabExplore = Object.freeze({ define, table, step, noteBox, counter, calcForm, checkCalc });
 })();

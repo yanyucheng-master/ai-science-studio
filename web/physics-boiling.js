@@ -119,7 +119,7 @@
       const cells = (from, to) => `<tr><th>时间/min</th>${range(to - from).map(index => `<td>${timeOf(from + index)}</td>`).join("")}</tr><tr><th>温度/℃</th>${range(to - from).map(index => `<td>${s.data[from + index] ?? ""}</td>`).join("")}</tr>`;
       return `${part("heat", `<h4>1. 加热，每隔 0.5min 记录水温</h4><div class="rl-actions">${button("start", s.data.length ? (s.running ? "正在记录…" : "记录完毕") : "点燃酒精灯，开始记录", { primary: !s.data.length, disabled: s.data.length > 0 })}${button("boil", "水沸腾了", { primary: s.running && s.mark === null, disabled: !s.data.length || s.mark !== null })}</div>`)}
         ${Explore.noteBox(s)}
-        ${part("record", `<h4>2. 看记录和图像</h4>${graph(c)}<div class="rl-table-wrap"><table class="rl-record rl-record-wide">${cells(0, half)}${cells(half, c.setup.count)}</table></div>${s.done ? `<div class="rl-actions rl-submit">${button("lamp", s.off ? "继续加热" : "撤去酒精灯", { primary: !s.cooled })}</div>` : ""}`)}`;
+        ${part("record", Explore.step("2. 看记录和图像", s.data.length > 0, `${graph(c)}<div class="rl-table-wrap"><table class="rl-record rl-record-wide">${cells(0, half)}${cells(half, c.setup.count)}</table></div>${s.done ? `<div class="rl-actions rl-submit">${button("lamp", s.off ? "继续加热" : "撤去酒精灯", { primary: !s.cooled })}</div>` : ""}`, "点燃酒精灯以后，这里画出温度图像。"))}`;
     },
     solution: ({ p2, setup: { point } }) => `水在沸腾前，温度不断升高；沸腾后，温度保持不变，这时的温度就是沸点，这次是 ${point}℃。沸腾过程中要不断吸热，撤去酒精灯，沸腾就停止。${p2 === 2 ? "当地大气压比标准大气压低，所以沸点低于 100℃。" : ""}`,
     facts: ({ setup: { point, boilAt } }) => [["沸点", `${point} ℃`], ["开始沸腾", `第 ${boilAt} min`]],
