@@ -70,8 +70,44 @@
     return null;
   }
 
-  function ask(issue, isCurrent) {
-    if (activeDialog || !document.body) return Promise.resolve(null);
+  // 题目没给 g 时直接取值并在题后注明，不弹窗询问（2026-12-29 用户决定）：
+  // 追问沿用原题给出的 g；加速度与 μ 恰好对应某个常用 g 时取那个值；其余取 10。
+  // 地球以外的环境不能套用，返回 null，请学生补充。
+  function defaultGravity(question) {
+    const G = guard();
+    if (/星球|月球|月面|火星|木星|金星|水星|土星|天体/.test(question)) return null;
+    const brake = G.brakingOf(question);
+    if (brake.simpleModel && brake.accelValues.length === 1 && brake.muValues.length === 1) {
+      const matched = [10, 9.8].find(value => G.approx(brake.acceleration, brake.mu * value));
+      if (matched) return matched;
+    }
+    return 10;
+  }
+
+  // 补上可以默认处理的条件；返回补充后的题目和仍需学生修改的问题（没有则为 null）
+  function settle(question, options = {}) {
+    const G = guard();
+    let prepared = String(question || "").trim();
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const issue = inspect(prepared, options);
+      if (issue?.code === "MISSING_GRAVITY") {
+        // 追问所在的原题已经给出 g：条件齐全，不必改写追问
+        if (options.contextQuestion && Number.isFinite(G.gravityOf(options.contextQuestion, { allowAny: true }).value)) {
+          return { question: prepared, issue: null };
+        }
+        const gravity = defaultGravity(`${options.contextQuestion || ""}${prepared}`);
+        if (!gravity) return { question: prepared, issue: { ...issue, message: "题目不在地球表面的环境中，请补充当地重力加速度的数值与单位。" } };
+        prepared += `\n（题目未给出 g，默认取 g = ${gravity}m/s²。）`;
+      } else if (issue?.code === "BRAKE_MODEL_REQUIRED" && issue.allowBackground) {
+        prepared += `\n（${G.BRAKE_BACKGROUND_CONFIRMATION}）`;
+      } else return { question: prepared, issue };
+    }
+    return { question: prepared, issue: inspect(prepared, options) };
+  }
+
+  // 条件互相矛盾或无法识别，默认值也解决不了：说明原因，请学生改题
+  function explain(issue) {
+    if (activeDialog || !document.body) return Promise.resolve();
     return new Promise(resolve => {
       const previousFocus = document.activeElement;
       const dialog = document.createElement("dialog");
@@ -81,67 +117,49 @@
       dialog.setAttribute("aria-describedby", "questionConditionsDescription");
       const heading = document.createElement("h2");
       heading.id = "questionConditionsTitle";
-      heading.textContent = issue.code === "MISSING_GRAVITY" ? "确认重力加速度" : "请先核对题目条件";
+      heading.textContent = "请先核对题目条件";
       const description = document.createElement("p");
       description.id = "questionConditionsDescription";
       description.textContent = issue.message;
       const actions = document.createElement("div");
       actions.className = "question-conditions-actions";
-      const finish = value => {
+      const finish = () => {
         if (activeDialog !== dialog) return;
         activeDialog = null;
-        window.removeEventListener("hashchange", cancel);
-        window.removeEventListener("pagehide", cancel);
+        window.removeEventListener("hashchange", finish);
+        window.removeEventListener("pagehide", finish);
         if (dialog.open) dialog.close();
         dialog.remove();
         if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
-        resolve(isCurrent() ? value : null);
+        resolve();
       };
-      const cancel = () => finish(null);
-      const button = (label, value, primary = false) => {
-        const element = document.createElement("button");
-        element.type = "button";
-        element.textContent = label;
-        if (primary) { element.className = "is-primary"; element.autofocus = true; }
-        element.addEventListener("click", () => finish(value));
-        actions.append(element);
-      };
-      if (issue.code === "MISSING_GRAVITY") {
-        button("是，取 10 m/s²", "10", true);
-        button("取 9.8 m/s²", "9.8");
-      } else if (issue.code === "BRAKE_MODEL_REQUIRED" && issue.allowBackground) {
-        button("按已给加速度，μ 仅作背景", "background", true);
-      }
-      button("返回补充或修改", null);
+      const back = document.createElement("button");
+      back.type = "button";
+      back.textContent = "返回修改题目";
+      back.className = "is-primary";
+      back.autofocus = true;
+      back.addEventListener("click", finish);
+      actions.append(back);
       dialog.append(heading, description, actions);
-      dialog.addEventListener("cancel", event => { event.preventDefault(); cancel(); });
-      dialog.addEventListener("close", cancel);
-      window.addEventListener("hashchange", cancel);
-      window.addEventListener("pagehide", cancel);
+      dialog.addEventListener("cancel", event => { event.preventDefault(); finish(); });
+      dialog.addEventListener("close", finish);
+      window.addEventListener("hashchange", finish);
+      window.addEventListener("pagehide", finish);
       document.body.append(dialog);
       activeDialog = dialog;
-      try { dialog.showModal(); } catch { cancel(); }
+      try { dialog.showModal(); } catch { finish(); }
     });
   }
 
-  async function resolve(question, { isCurrent = () => true, forExperiment = false } = {}) {
-    if (activeDialog) return { ok: false, cancelled: true };
-    let prepared = String(question || "").trim();
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      if (!isCurrent()) return { ok: false, cancelled: true };
-      const issue = inspect(prepared, { forExperiment });
-      if (!issue) return { ok: true, question: prepared, changed: prepared !== String(question).trim() };
-      if (issue.code === "INVALID_TEMPLATE_INPUT") {
-        window.setRecognitionFeedback?.(issue, true);
-        return { ok: false, cancelled: true, issue };
-      }
-      const answer = await ask(issue, isCurrent);
-      if (!answer) return { ok: false, cancelled: true, issue };
-      prepared += answer === "background" ? `\n（${guard().BRAKE_BACKGROUND_CONFIRMATION}）`
-        : `\n（用户确认：g = ${answer}m/s²。）`;
-    }
-    return { ok: false, cancelled: true };
+  async function resolve(question, { isCurrent = () => true, forExperiment = false, contextQuestion = "" } = {}) {
+    if (activeDialog || !isCurrent()) return { ok: false, cancelled: true };
+    if (!guard()) return { ok: false };
+    const { question: prepared, issue } = settle(question, { forExperiment, contextQuestion });
+    if (!issue) return { ok: true, question: prepared, changed: prepared !== String(question || "").trim() };
+    if (issue.code === "INVALID_TEMPLATE_INPUT") window.setRecognitionFeedback?.(issue, true);
+    else await explain(issue);
+    return { ok: false, cancelled: true, issue };
   }
 
-  window.MasterLabQuestionConditions = Object.freeze({ inspect, resolve, templateInputIssue, gravityReason, get pending() { return Boolean(activeDialog); } });
+  window.MasterLabQuestionConditions = Object.freeze({ inspect, settle, resolve, templateInputIssue, gravityReason, get pending() { return Boolean(activeDialog); } });
 })();

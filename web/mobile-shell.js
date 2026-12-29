@@ -515,16 +515,6 @@
     new MutationObserver(leaveFloatingOnPhone).observe(tutorWorkspace, { attributes: true, attributeFilter: ["class"] });
   }
 
-  /* ---------- 提示文字：手机上收藏列表在下方，不在右侧 ---------- */
-  if (typeof window.showToast === "function") {
-    const showToastOriginal = window.showToast;
-    window.showToast = function (message, ...rest) {
-      if (selectingPreset && phoneLabLayout()) return;
-      const text = isPhone() && message === "已收藏到右侧实验列表" ? "已收藏，可在下方“已收藏的实验”中找到" : message;
-      return showToastOriginal.call(this, text, ...rest);
-    };
-  }
-
   /* ---------- 示意图里的公式标注：跨过手机断点后按新字号重排 ---------- */
   // ScienceFormula 把带上下标的 SVG 文字拆成 tspan，位置和字号按排版当时的字号写死；
   // 手机样式会放大示意图文字，横竖屏切换跨过断点时需按现在的字号重排一次，否则字形还停在旧位置。

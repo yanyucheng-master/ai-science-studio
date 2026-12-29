@@ -218,5 +218,4 @@ function toggleCurrentFavorite(event) {
     trigger.classList.add("favorite-pulse");
     window.setTimeout(() => trigger.classList.remove("favorite-pulse"), 520);
   }
-  showToast(state.favorite ? "已收藏到右侧实验列表" : "已取消收藏");
 }

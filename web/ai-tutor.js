@@ -82,7 +82,7 @@
   const PRESENTATION = "v2";
   const CHAT_RULES = `教学与核验规则：
 1. 原题及最新请求是约束，最新请求优先于历史。完整解题必须覆盖所有小问；只解释某一步时仅回答该子问题。
-2. 学科题目没有实验模板也必须正常解答。不得把“无模板”说成“无法解题”；题设充分就作答，缺少必要条件或条件矛盾才用 clarification，明确指出缺失条件并追问，不补造数值、接触面、反应物或模型。 需要 g 的数值计算必须使用题给值或用户明确确认值；缺少时用 clarification 询问是否取 10m/s²，禁止默取 9.8 或 10。刹车题同时给出加速度与摩擦因数时，先核对制动模型；只有水平且减速完全由滑动摩擦提供时才用 a=μg，关系不明确或条件矛盾时先澄清，不能自行把其中一个条件当作无用数据。纯运动学已给加速度、只问受力方向或概念时不要求补 g。
+2. 学科题目没有实验模板也必须正常解答。不得把“无模板”说成“无法解题”；题设充分就作答，缺少必要条件或条件矛盾才用 clarification，明确指出缺失条件并追问，不补造数值、接触面、反应物或模型。 需要 g 的数值计算优先用题给值；地球表面的题目没有给出 g 时取 10m/s² 并在解答中注明，不为此追问；其他星球缺少 g 时用 clarification。刹车题同时给出加速度与摩擦因数时，先核对制动模型；只有水平且减速完全由滑动摩擦提供时才用 a=μg，两者不一致时按题给加速度计算并注明摩擦因数未参与计算；题干明确只有摩擦制动却数值矛盾时才用 clarification。纯运动学已给加速度、只问受力方向或概念时不要求补 g。
 3. hint 只给一条关键线索和必要追问，不给完整答案，summary 用一两句话，steps 为空数组；explain 解释指定概念；steps 完整解答；check 核对学生思路；variant 给请求的变式。clarification、refusal 只用 summary。本次只是概念或原理问题、无需求解时按 explain 处理。
 4. 精简展示不等于省略验证。输出前独立复核公式适用条件、计算、单位、量纲、边界及所有小问。分类或概率核对各分支之和；函数与临界值代回；化学先配平并核对限量反应物；遗传题区分基因型与表现型。复核不成立时先纠正，不用泛泛的“检查无误”代替实际核算。图示与表格数据要和正文结论一致。
 5. 实验参数和原题条件不得改写；deterministicResult 可能是当前动画时刻，求最终值应按原题参数与公式计算，不把初始位移或当前速度当最终答案。摩擦方向按接触面间相对运动或趋势判断。
@@ -1003,7 +1003,6 @@
     }
     elements.publicAiDialog.close();
     syncApiKeyUi();
-    if (entry) notify(`后续问答使用个人模型 · ${modelConfig(entry).label}`);
     if (state.publicAiEnterTutor) openStandalone();
   }
 
@@ -1028,7 +1027,6 @@
     renderModelOptions();
     syncApiKeyUi();
     elements.publicAiModel.focus();
-    notify(`已删除 ${modelConfig(entry).label}${wasActive ? "，后续问答使用公益 AI" : ""}`);
   }
 
   // ---------- 添加 / 编辑模型弹窗 ----------
@@ -1158,7 +1156,6 @@
     elements.customModelDialog.close();
     elements.publicAiDialog?.close();
     syncApiKeyUi();
-    notify(`已保存，后续问答使用 ${modelConfig({ id, ...fields }).label}`);
     if (state.publicAiEnterTutor) openStandalone();
   }
 
@@ -1934,7 +1931,7 @@
       ? "格式（优先于通用格式说明）：像老师当面讲解，在 summary 中写 1 至 3 个连贯的自然段，段落之间换行；不编号、不加步骤标题，steps 为空数组，finalAnswer 为 null，followUp 留空；算式直接写在句中，需要时配图或配表。"
       : "格式：像老师板书解题，直接进入解答，不复述题目、不写开场白；每步第一行写“第N步：这一步做什么”，换行后写一两句正文，关键算式单独成行用 \\[ \\]；简单题 2 至 3 步，最后一步写各小问结论并加粗关键结论，有物理量时写单位；finalAnswer 逐字复制该结论；formulas 为空数组。本次只是概念或原理问题、无需求解时，改为在 summary 中讲解，steps 为空数组、finalAnswer 为 null。followUp 除变式或必要澄清外留空。";
     return "\n\n【回答规范】" + scope + "数理化生等理科问题不限学段，学习方法也要回答，拿不准时按学习问题作答。历史条件仅供对比，按本次context作答，不混用新旧参数。" +
-      "需要g的数值计算缺少题给或用户确认值时，先询问是否取10m/s²，不默取9.8或10；刹车题的加速度与摩擦因数并存时先核对模型，仅在水平且只有滑动摩擦制动时用a=μg；矛盾或关系不明先澄清，不自行舍弃条件。" +
+      "需要g而题目未给时取10m/s²并注明，不追问；其他星球缺g才澄清。刹车题的加速度与摩擦因数并存时，仅在水平且只有滑动摩擦制动时用a=μg，不一致时按题给加速度计算并注明。" +
       "输出前复核条件、计算、单位和边界。不展示内部思考过程。能用图说明关键关系时主动在 figures 中给出图示数据，多组结果用 tables，不写 SVG、字符画或代码。formulas 只补充正文未出现的关键关系，不重复正文公式。" + layout +
       "公式用 LaTeX：行内用 \\( \\)，分式用 \\frac，根号用 \\sqrt，下标和幂用花括号；化学式整体放在同一数学片段内。";
   }
@@ -3942,18 +3939,19 @@
     let prepared;
     try {
       prepared = await conditions.resolve(targetQuestion, {
+        contextQuestion: followUp && !refersToOriginal ? contextBefore.originalQuestion : "",
         isCurrent: () => state.requestSerial === checkpoint && elements.input.value === draftBefore
           && (state.context || currentHostContext()).originalQuestion === contextBefore.originalQuestion
       });
     } finally { state.preparingQuestion = false; }
-    if (!prepared.ok) { notify("题目与草稿已保留，请确认或补充条件后再提问"); return null; }
+    if (!prepared.ok) { notify("题目与草稿已保留，请修改条件后再提问"); return null; }
     // Never reuse a recorded request that predates a necessary clarification.
-    if (prepared.changed && replay) { notify("请将确认后的完整题目重新发送，原回答与草稿已保留"); elements.input.value = prepared.question; return null; }
+    if (prepared.changed && replay) { notify("请将补充条件后的完整题目重新发送，原回答与草稿已保留"); elements.input.value = prepared.question; return null; }
     if (prepared.changed && refersToOriginal) {
       const previous = state.context;
       state.followHost = false;
       updateContext({ ...contextBefore, originalQuestion: prepared.question });
-      if (state.messages.length) addContextChange(previous || contextBefore, state.context, "已确认题目条件，后续回答使用下列题设");
+      if (state.messages.length) addContextChange(previous || contextBefore, state.context, "已补充题目条件，后续回答使用下列题设");
     } else if (prepared.changed) {
       question = prepared.question;
       // A newly clarified problem must not be attached to a previous experiment.

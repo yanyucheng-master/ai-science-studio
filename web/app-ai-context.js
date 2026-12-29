@@ -215,7 +215,6 @@ function applyAIParameterPatch(patch) {
     switchBiologyCellType(Number(patch.nextValue) === 0 ? "animal" : "plant");
     saveCurrentSubjectSnapshot();
     dispatchAIContextChanged("parameters");
-    showToast("已按确认切换细胞模型");
     return { ok: true };
   }
   const bindings = {
@@ -247,6 +246,5 @@ function applyAIParameterPatch(patch) {
   updateParameters(true, { syncQuestion: true });
   saveCurrentSubjectSnapshot();
   dispatchAIContextChanged();
-  showToast("已按确认应用 AI 导师的参数建议");
   return { ok: true };
 }

@@ -256,7 +256,6 @@ function preselectBrakeQuestion() {
   setActiveSubjectTab("物理");
   clearRecognitionFeedback();
   updatePhysicsPresetOption();
-  showToast("已预选默认刹车距离题目");
 }
 
 function preselectSolenoidQuestion() {
@@ -285,7 +284,6 @@ function preselectSolenoidQuestion() {
   setActiveSubjectTab("物理");
   clearRecognitionFeedback();
   updatePhysicsPresetOption();
-  showToast("已预选默认通电螺线管题目");
 }
 
 function preselectBoardSliderQuestion() {
@@ -303,7 +301,6 @@ function preselectBoardSliderQuestion() {
   setActiveSubjectTab("物理");
   clearRecognitionFeedback();
   updatePhysicsPresetOption();
-  showToast("已预选木板—滑块相对运动题目");
 }
 
 function preselectProjectileQuestion() {
@@ -322,7 +319,6 @@ function preselectProjectileQuestion() {
   setActiveSubjectTab("物理");
   clearRecognitionFeedback();
   updatePhysicsPresetOption();
-  showToast("已预选默认平抛运动题目");
 }
 
 function preselectCircuitQuestion() {
@@ -340,7 +336,6 @@ function preselectCircuitQuestion() {
   setActiveSubjectTab("物理");
   clearRecognitionFeedback();
   updatePhysicsPresetOption();
-  showToast("已预选默认欧姆定律题目");
 }
 
 // 预选任一学科的通用模板：重置固定条件，按模板默认参数填入题目
@@ -359,7 +354,6 @@ function preselectGenericQuestion(id) {
   setActiveSubjectTab(subject);
   clearRecognitionFeedback();
   updatePhysicsPresetOption();
-  showToast(`已预选${template.menuTitle}`);
 }
 
 // 化学、数学、生物的专用实验预选：与切换学科时的默认题一致，只是换成菜单里选中的那一项
@@ -368,7 +362,6 @@ function preselectChemistryQuestion() {
   pauseExperiment();
   applyWaitingState("化学", { presetQuestion: true });
   $("#problemText").textContent = "已预选铁与硫酸铜定量反应，点击“生成实验”后将生成反应过程与定量结论。";
-  showToast("已预选铁与硫酸铜定量反应");
 }
 
 function preselectMathTangentQuestion() {
@@ -383,7 +376,6 @@ function preselectMathTangentQuestion() {
   $("#problemText").textContent = "已预选函数切线斜率题，点击“生成实验”后将生成函数图像与切线。";
   setActiveSubjectTab("数学");
   clearRecognitionFeedback();
-  showToast("已预选函数切线斜率题");
 }
 
 function preselectBiologyQuestion(type) {
@@ -402,7 +394,6 @@ function preselectBiologyQuestion(type) {
   $("#problemText").textContent = `已预选${CELL_TYPE_LABELS[state.cellType]}结构识别（${CELL_LEVEL_LABELS[state.cellLevel]}），点击“生成实验”后将生成细胞模型。`;
   setActiveSubjectTab("生物");
   clearRecognitionFeedback();
-  showToast(`已预选${CELL_TYPE_LABELS[state.cellType]}结构识别`);
 }
 
 function applyPhysicsPresetChoice(option) {

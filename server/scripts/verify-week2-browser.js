@@ -205,7 +205,7 @@ try {
     check(s.level === 'junior' && s.pressed.join() === 'junior' && s.stored === 'junior', '学段为初中并保存', s);
     check(s.input === leverQuestion && s.template === 'lever', '未改动的默认题换成初中默认题（杠杆）', s.input);
     check(!s.favorites.length && s.favoritesEmpty, '切换初中不自动填入收藏', s);
-    check(s.toast === '已切换到初中学段', '切换提示', s.toast);
+    check(s.toast === '', '切换学段不弹出提示', s.toast);
     check(await page.evaluate(key => localStorage.getItem(key), FAVORITES_KEY) === null, '切换学段不写入收藏');
     const menu = await openMenu(page);
     check(menu.head === '初中 · 物理实验', '菜单标题', menu.head);

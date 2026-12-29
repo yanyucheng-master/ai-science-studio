@@ -355,7 +355,7 @@ async function generateExperiment(options = {}) {
         isCurrent: () => $("#questionInput").value === inputBefore && state.subject === subjectBefore });
     } finally { experimentConditionsPending = false; }
     if (!prepared?.ok) {
-      showToast(prepared?.cancelled ? "已保留题目，请补充或确认条件后再生成" : "条件检查组件未加载，请刷新后重试");
+      showToast(prepared?.cancelled ? "已保留题目，请修改条件后再生成" : "条件检查组件未加载，请刷新后重试");
       return;
     }
     if (prepared.changed) {
@@ -586,6 +586,5 @@ async function buildLocalExperiment(plan, displayQuestion, options, phonePage) {
     else setTimeout(focusExperimentCard, 80);
     scheduleReasoningAutoAdvance();
   }
-  if (!options.shared && !phonePage) showToast(boardSliderParse ? "木板—滑块实验已生成，点击播放观察相对运动" : solenoidParse ? "通电螺线管实验已生成，可反转电流或插入铁芯观察" : projectileParse ? "平抛实验已生成，点击播放观察轨迹" : circuitParse ? "欧姆定律电路已生成，可调电压和电阻观察电流" : genericParse?.templateId === "leafDisks" ? "高中光合作用教材流程已生成，可播放或回看六步操作": genericParse?.templateId === "photosynthesis" ? "教材光合作用实验已生成，可播放或回看六步操作" : genericParse ? `${GENERIC_TEMPLATES[genericParse.templateId].subject}典型题模板已生成，可拖动参数观察变化` : detected === "生物" ? "生物模型已生成，可拖动旋转或点击结构识别" : `${detected}实验已生成，点击播放开始观察`);
   return true;
 }

@@ -928,7 +928,6 @@ function selectBioOrganelle(id) {
   setCellAutoRotate(false);
   renderCellDetail(id);
   setReasoningStep(2, `<span>结构识别</span>已选中${selectedOrganelle().name}，继续关联它的主要功能。`);
-  showToast(`已选中：${selectedOrganelle().name}`);
 }
 
 function resetBiologyCellModel({ animate = false } = {}) {
@@ -988,7 +987,6 @@ function switchBiologyCellLevel(level, options = {}) {
   updateGradeTag();
   if (state.hasGenerated) dispatchAIContextChanged("parameters");
   setReasoningStep(2, `<span>学段切换</span>已切换到${CELL_LEVEL_LABELS[next]}（${CELL_LEVEL_SOURCES[next]}），共 ${currentCellOrganelles().length} 个结构。`);
-  if (options.announce !== false) showToast(`已切换到${CELL_LEVEL_LABELS[next]}`);
 }
 
 function biologyTemplateRecognition() {

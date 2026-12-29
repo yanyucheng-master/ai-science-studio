@@ -965,7 +965,7 @@ function parsePhysicsBrakeCore(text) {
     aAbs,
     givenMu: conditions?.backgroundConfirmed ? conditions.mu : undefined,
     gravity: checkedGravity,
-    conditionNote: conditions?.backgroundConfirmed ? `经用户确认，μ = ${smartNumber(conditions.mu, 3)} 为背景信息，按已给加速度计算，不采用 a = μg${Number.isFinite(checkedGravity) ? `；g = ${checkedGravity}m/s² 仅用于条件核对` : ""}。` : "",
+    conditionNote: conditions?.backgroundConfirmed ? `μ = ${smartNumber(conditions.mu, 3)} 作为背景信息，按题给加速度计算，不采用 a = μg${Number.isFinite(checkedGravity) ? `；g = ${checkedGravity}m/s² 仅用于条件核对` : ""}。` : "",
     stopTime: model.stopTime,
     stopDistance: model.stopDistance,
     message: `已识别：初速度 ${smartNumber(v0)}m/s，刹车加速度 ${smartNumber(aAbs)}m/s²`

@@ -754,7 +754,6 @@
     state.playbackRate = rate;
     const button = $("#playbackButton");
     if (button) button.textContent = `${rate}×`;
-    if (typeof showToast === "function") showToast(`播放速度已调整为 ${rate}×`);
   }
   function stepBy(delta) {
     if (!generated()) return false;

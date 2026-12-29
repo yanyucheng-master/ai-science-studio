@@ -128,7 +128,7 @@ function applyGradeLevelToExperiment(level = state.gradeLevel) {
   }
   if (state.subject === "生物" && !state.cellLevelLocked && normalizeCellLevel(level) !== state.cellLevel) {
     const ours = state.generatedQuestion === buildBiologyQuestionText();
-    switchBiologyCellLevel(level, { updateQuestion: ours, announce: false });
+    switchBiologyCellLevel(level, { updateQuestion: ours });
   }
 }
 
@@ -159,7 +159,7 @@ function setGradeLevel(level, options = {}) {
   syncGradeSwitches();
   if (!changed) return;
   applyGradeLevelToPage();
-  if (options.announce !== false) {
-    showToast(saved ? `已切换到${GRADE_LEVEL_LABELS[next]}学段` : `已切换到${GRADE_LEVEL_LABELS[next]}学段（当前浏览器无法长期保存这项设置）`);
+  if (!saved && options.announce !== false) {
+    showToast(`已切换到${GRADE_LEVEL_LABELS[next]}学段（当前浏览器无法长期保存这项设置）`);
   }
 }

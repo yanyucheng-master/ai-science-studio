@@ -78,7 +78,7 @@
       if (requestSerial === serial) { pending = null; panel.setAttribute('aria-busy', 'false'); $('instantCancel').hidden = true; }
     }
   }
-  $('instantCancel').addEventListener('click', () => { dismiss(); window.MasterLabAIHost?.showToast('已取消图示生成，原实验仍然保留。'); });
+  $('instantCancel').addEventListener('click', () => { dismiss(); });
   $('instantBack').addEventListener('click', () => { dismiss(); window.MasterLabAIHost?.restoreRetainedExperiment(); contextEvent(); });
   $('instantAsk').addEventListener('click', () => { if (current) window.MasterLabAITutor.explainQuestion(current.question, current.scene.subject); });
   $('instantExpand').addEventListener('click', () => {

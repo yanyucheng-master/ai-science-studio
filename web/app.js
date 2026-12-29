@@ -1211,17 +1211,14 @@ $$(".subject-tab").forEach(button => {
       // 手机首页与电脑一样：切换学科后放入该学科的例题。已生成过的实验从实验库或例题重新打开，
       // 不在首页直接跳进实验页（手机实验页需要经过返回历史）。
       applyWaitingState(targetSubject, { presetQuestion: true });
-      showToast(`已切换到${targetSubject}例题，点击生成实验`);
       return;
     }
     saveCurrentSubjectSnapshot();
     if (state.generatedSubjects.has(targetSubject)) {
       applySubject(targetSubject, true, { restore: true });
-      showToast(`已切换到${targetSubject}实验`);
       return;
     }
     applyWaitingState(targetSubject, { presetQuestion: true });
-    showToast(`已切换到${targetSubject}预设题，点击生成实验`);
   });
 });
 
@@ -1258,7 +1255,6 @@ elements.cellLabelButton?.addEventListener("click", event => {
   event.stopPropagation();
   state.cellLabelsVisible = !state.cellLabelsVisible;
   updateCellModelMode();
-  showToast(state.cellLabelsVisible ? "已显示结构标注" : "已隐藏标注，可自测识图");
 });
 
 $$(".cell-structure-tag").forEach(tag => {
@@ -1327,7 +1323,6 @@ elements.cellResetButton?.addEventListener("click", event => {
   clearReasoningTimers();
   resetBiologyCellModel({ animate: true });
   syncBiologyRotationUi();
-  showToast(`已重置${CELL_TYPE_LABELS[state.cellType] || "细胞"}观察视角`);
 });
 
 elements.cellAutoButton?.addEventListener("click", event => {
@@ -1335,7 +1330,6 @@ elements.cellAutoButton?.addEventListener("click", event => {
   if (state.subject !== "生物") return;
   clearReasoningTimers();
   setCellAutoRotate(!state.cellAutoRotate);
-  showToast(state.cellAutoRotate ? `${CELL_TYPE_LABELS[state.cellType] || "细胞"}模型开始自动旋转` : "已暂停自动旋转");
 });
 
 $("#generateButton").addEventListener("click", () => generateExperiment());
@@ -1363,24 +1357,20 @@ $("#solenoidStage")?.addEventListener("click", event => {
   if (action === "view") {
     state.solenoidViewEnd = state.solenoidViewEnd === "left" ? "right" : "left";
     refreshSolenoidAfterControl(true);
-    showToast(`已切换为从${solenoidViewText(state.solenoidViewEnd)}观察`);
   }
   if (action === "reverse") {
     state.solenoidWindingDirection = state.solenoidWindingDirection === "counterclockwise" ? "clockwise" : "counterclockwise";
     refreshSolenoidAfterControl(true);
     setReasoningStep(3, `<span>电流反转</span>电流方向反向，磁感线方向与小磁针同步反转，N/S 极交换；磁性强弱不因方向反转而减弱。`);
-    showToast("电流已反转：磁极交换，强弱基本不变");
   }
   if (action === "core") {
     state.solenoidHasCore = !state.solenoidHasCore;
     refreshSolenoidAfterControl(true);
-    showToast(state.solenoidHasCore ? "已插入铁芯：磁性明显增强" : "已拔出铁芯：磁性回到线圈状态");
   }
   if (action === "pause") {
     state.solenoidPaused = !state.solenoidPaused;
     updateScene();
     button.textContent = state.solenoidPaused ? "继续动画" : "暂停动画";
-    showToast(state.solenoidPaused ? "已暂停磁感线与电流动画" : "动画已继续");
   }
   if (action === "reset") {
     state.p1 = 0.5;
@@ -1395,7 +1385,6 @@ $("#solenoidStage")?.addEventListener("click", event => {
     refreshSolenoidAfterControl(true);
     const pauseButton = $("#solenoidStage")?.querySelector('[data-solenoid-action="pause"]');
     if (pauseButton) pauseButton.textContent = "暂停动画";
-    showToast("已恢复螺线管默认实验");
   }
 });
 
@@ -1454,7 +1443,6 @@ $("#hintButton").addEventListener("click", () => {
     const content = buildGenericContent(generic.id);
     setReasoningStep(2, `<span>AI 提示</span>${content.hint.replace(/<[^>]+>/g, "")}`);
     hideMentorFeedback();
-    showToast("AI 导师已给出当前题型公式提示");
     return;
   }
   if (state.subject === "物理") {
@@ -1463,23 +1451,18 @@ $("#hintButton").addEventListener("click", () => {
       setReasoningStep(1, `<span>AI 提示</span>木板本身也在运动，先把观察量改成 xA − xB，而不是滑块对地位移。`);
       elements.mentorFeedback.className = "mentor-feedback show challenge";
       elements.mentorFeedback.innerHTML = `<span>进一步追问</span><strong>两个摩擦力大小相等，为什么滑块和木板的加速度不一定相等？</strong>`;
-      showToast("AI 导师已提示关注相对位移");
     } else if (state.physicsTemplate === "solenoid") {
       setReasoningStep(2, `<span>AI 提示</span>先分清：电流绕向决定磁极方向，电流大小、匝数和铁芯影响磁性强弱。`);
       hideMentorFeedback();
-      showToast("AI 导师已给出安培定则提示");
     } else if (state.physicsTemplate === "projectile") {
       setReasoningStep(2, `<span>AI 提示</span>把平抛拆成两个方向：水平匀速，竖直自由落体。先由高度求时间，再求水平位移。`);
       hideMentorFeedback();
-      showToast("AI 导师已给出平抛分解提示");
     } else if (state.physicsTemplate === "circuit") {
       setReasoningStep(2, `<span>AI 提示</span>确认是纯电阻电路后，直接用 I = U / R；注意电压、电阻和电流单位。`);
       hideMentorFeedback();
-      showToast("AI 导师已给出欧姆定律提示");
     } else {
       setReasoningStep(2, `<span>AI 提示</span>题目没有给时间 t，先找不含 t 的速度—位移公式。`);
       showMentorFormulaFeedback();
-      showToast("核心公式已浮现");
     }
     return;
   }
@@ -1493,11 +1476,9 @@ $("#hintButton").addEventListener("click", () => {
         : "先抓植物细胞特征：有细胞壁、叶绿体和液泡，成熟细胞有很大的中央液泡。");
     setReasoningStep(4, `<span>AI 提示</span>${tip}`);
     hideMentorFeedback();
-    showToast("AI 导师已给出结构识别提示");
     return;
   }
   hideMentorFeedback();
-  showToast("AI 导师给出了一条启发式提示");
 });
 
 $("#challengeButton").addEventListener("click", () => {
@@ -1517,7 +1498,6 @@ $("#challengeButton").addEventListener("click", () => {
     const fixed = template.fixedWithDefaults(state.extraFixed?.[template.id]);
     if (template.parameter && template.params.every((param, index) => template.parameter(param, index, fixed).locked)) {
       setReasoningStep(4, `<span>教材追问</span>${buildGenericContent().challenge}`);
-      showToast("按教材流程回看并解释操作目的");
       return;
     }
     const custom = template.variant?.(state.p1, state.p2, fixed);
@@ -1537,7 +1517,6 @@ $("#challengeButton").addEventListener("click", () => {
     setReasoningStep(4, `<span>变式挑战</span>${content.model.conclusion}`);
     elements.mentorMessage.innerHTML = `我已生成同类型变式：<strong>${content.recognitionText}</strong>。请用 <strong>${content.model.formula}</strong> 解释变化。`;
     hideMentorFeedback();
-    showToast(`${template.subject}模板变式题已同步`);
     return;
   }
 
@@ -1557,7 +1536,6 @@ $("#challengeButton").addEventListener("click", () => {
         ? `初速度改为 <strong>5m/s</strong> 后，最大相对位移恰好等于木板长度 <strong>${boardSliderNumber(model.boardLength)}m</strong>；滑块到达右端时与木板达到共同速度 <strong>${aboutText(model.commonSpeed)}${boardSliderNumber(model.commonSpeed)}m/s</strong>。`
         : `初速度改为 <strong>5m/s</strong> 后，最大相对位移为 <strong>${aboutText(model.relativeStopDistance)}${boardSliderNumber(model.relativeStopDistance)}m</strong>，仍小于木板长度；二者在 <strong>${aboutText(model.syncTime)}${boardSliderNumber(model.syncTime)}s</strong> 后以 <strong>${aboutText(model.commonSpeed)}${boardSliderNumber(model.commonSpeed)}m/s</strong> 共同匀速运动。`;
     hideMentorFeedback();
-    showToast(model.outcome === "fall" ? `木板—滑块变式已同步：${aboutText(model.exitTime)}${boardSliderNumber(model.exitTime)}s 从右端滑出` : `木板—滑块变式已同步：${model.outcomeLabel}`);
     return;
   }
 
@@ -1574,7 +1552,6 @@ $("#challengeButton").addEventListener("click", () => {
     const currentUp = content.model.current > before.current;
     setReasoningStep(4, `<span>变式挑战</span>电流${currentUp ? "增大" : "减小"}且方向反转：N/S 极交换，磁性${currentUp ? "增强" : "减弱"}。`);
     elements.mentorMessage.innerHTML = `现在电流为 <strong>${formatAmp(content.model.current)}A</strong>，方向已反转，匝数和铁芯不变。结论：<strong>N、S 极交换</strong>（左端 ${content.model.leftPole} 极、右端 ${content.model.rightPole} 极）；电流${currentUp ? "增大" : "减小"}，磁性${currentUp ? "增强" : "减弱"}，当前为<strong>${content.model.strengthLevel}</strong>。`;
-    showToast(`电磁变式已同步：磁极交换，磁性${currentUp ? "增强" : "减弱"}`);
     return;
   }
 
@@ -1590,7 +1567,6 @@ $("#challengeButton").addEventListener("click", () => {
     setReasoningStep(4, `<span>变式挑战</span>水平速度${speedUp ? "增大" : "减小"}，落地时间不变，水平位移随 v₀ ${speedUp ? "增大" : "减小"}。`);
     elements.mentorMessage.innerHTML = `我已把水平速度从 <strong>${smartNumber(previous.speed)}m/s</strong> 改为 <strong>${smartNumber(next.speed)}m/s</strong>。高度不变，所以落地时间仍为 <strong>${aboutText(next.fallTime)}${smartNumber(next.fallTime, 2)}s</strong>，水平位移变为 <strong>${aboutText(next.range)}${smartNumber(next.range, 1)}m</strong>。`;
     hideMentorFeedback();
-    showToast("平抛变式题已同步");
     return;
   }
 
@@ -1606,7 +1582,6 @@ $("#challengeButton").addEventListener("click", () => {
     setReasoningStep(3, `<span>变式挑战</span>电阻不变时，电压${voltageUp ? "增大" : "减小"}，电流按比例${voltageUp ? "增大" : "减小"}。`);
     elements.mentorMessage.innerHTML = `电阻保持 <strong>${smartNumber(next.resistance)}Ω</strong>，电压变为 <strong>${smartNumber(next.voltage)}V</strong>，所以电流变为 <strong>${aboutText(next.current)}${smartNumber(next.current, 2)}A</strong>。`;
     hideMentorFeedback();
-    showToast("欧姆定律变式题已同步");
     return;
   }
 
@@ -1621,7 +1596,6 @@ $("#challengeButton").addEventListener("click", () => {
     setReasoningStep(4, `<span>变式挑战</span>${muUp ? "μ 增大使减速度增大，停止距离缩短。" : "μ 减小使减速度减小，停止距离变长。"}`);
     elements.mentorMessage.innerHTML = `动摩擦因数从 <strong>${smartNumber(previous.mu, 2)}</strong> 变为 <strong>${smartNumber(next.mu, 2)}</strong>，减速度由 <strong>${plainNumber(previous.aAbs, 2)}m/s²</strong> ${muUp ? "增至" : "减至"} <strong>${plainNumber(next.aAbs, 2)}m/s²</strong>，停止距离${muUp ? "缩短" : "变长"}为 <strong>${aboutText(next.stopDistance)}${smartNumber(next.stopDistance)}m</strong>。`;
     hideMentorFeedback();
-    showToast(`摩擦制动变式已同步：停止距离 ${aboutText(next.stopDistance)}${smartNumber(next.stopDistance)}m`);
     return;
   }
 
@@ -1636,7 +1610,6 @@ $("#challengeButton").addEventListener("click", () => {
     setReasoningStep(4, `<span>变式挑战</span>${kUp ? "k 增大，时间常数 τ=m/k 与极限位移 mv₀/k 同时减小。" : "k 减小，时间常数 τ=m/k 与极限位移 mv₀/k 同时增大。"}`);
     elements.mentorMessage.innerHTML = `阻力系数从 <strong>${smartNumber(previous.k)}kg/s</strong> ${kUp ? "增至" : "减至"} <strong>${smartNumber(next.k)}kg/s</strong>，时间常数由 <strong>${aboutText(previous.tau)}${smartNumber(previous.tau, 2)}s</strong> ${kUp ? "减至" : "增至"} <strong>${aboutText(next.tau)}${smartNumber(next.tau, 2)}s</strong>，极限位移变为 <strong>${aboutText(next.stopDistance)}${smartNumber(next.stopDistance)}m</strong>。`;
     hideMentorFeedback();
-    showToast(`线性阻力变式已同步：极限位移 ${aboutText(next.stopDistance)}${smartNumber(next.stopDistance)}m`);
     return;
   }
 
@@ -1661,7 +1634,6 @@ $("#challengeButton").addEventListener("click", () => {
     showMentorChallengeFeedback(previous, next);
     syncFavoriteState();
     dispatchAIContextChanged("parameters");
-    showToast(`变式题已同步：停止距离 ${aboutText(next.stopDistance)}${smartNumber(next.stopDistance)}m`);
     return;
   }
 
@@ -1678,7 +1650,6 @@ $("#challengeButton").addEventListener("click", () => {
     const amount = index === 0 || form.level === "junior" ? `${formatGram(next)}g` : `${formatMol(next)}mol`;
     setReasoningStep(4, `<span>变式挑战</span>${content.conclusion}`);
     elements.mentorMessage.innerHTML = `${index === 0 ? "铁粉" : "硫酸铜"}${next > current ? "增加" : "减少"}到 <strong>${amount}</strong> 后：${content.conclusion}`;
-    showToast("化学变式题已同步");
     return;
   }
 
@@ -1692,7 +1663,6 @@ $("#challengeButton").addEventListener("click", () => {
     const cuAbout = eqSign(m.cuMol, 4) === "≈" || eqSign(m.cuMass, 3) === "≈" ? "约 " : "";
     setReasoningStep(3, `<span>变式挑战</span>铁粉${verb}到 ${formatGram(m.feMass)}g，重新判断限量反应物。`);
     elements.mentorMessage.innerHTML = `铁粉${verb}到 <strong>${formatGram(m.feMass)}g</strong> 后，n(Fe) ${eqSign(m.feMol, 4)} ${formatMol(m.feMol)}mol，CuSO₄ 仍为 ${formatMol(m.cuso4Mol)}mol，所以 <strong>${chemistryReactionJudgement(m).short}</strong>，生成 Cu <strong>${cuAbout}${formatMol(m.cuMol)}mol / ${formatGram(m.cuMass)}g</strong>。`;
-    showToast("化学变式题已同步");
     return;
   }
 
@@ -1705,7 +1675,6 @@ $("#challengeButton").addEventListener("click", () => {
     const kEq = eqSign(slope, 4);
     setReasoningStep(3, `<span>变式挑战</span>x = ${formatMathNumber(nextX)} 时，代入 y′ = ${model.derivativeText}，得到 k ${kEq} ${formatMathNumber(slope)}。`);
     elements.mentorMessage.innerHTML = `如果 <strong>x = ${formatMathNumber(nextX)}</strong>，代入 <strong>y′ = ${model.derivativeText}</strong>，可得切线斜率 <strong>k ${kEq} ${formatMathNumber(slope)}</strong>。`;
-    showToast(`数学变式题已同步：k ${kEq} ${formatMathNumber(slope)}`);
     return;
   }
 
@@ -1718,7 +1687,6 @@ $("#challengeButton").addEventListener("click", () => {
     elements.mentorMessage.innerHTML = nextType === "animal"
       ? "已切换到 <strong>动物细胞</strong>。请对比：动物细胞没有哪些结构？细胞壁、叶绿体和液泡分别承担什么功能？"
       : "已切换到 <strong>植物细胞</strong>。请对比：植物细胞中的细胞壁、叶绿体和液泡分别对应什么功能？";
-    showToast(`AI 导师已切换到${label}对比模型`);
     return;
   }
 
@@ -1732,7 +1700,6 @@ $("#challengeButton").addEventListener("click", () => {
   updateParameters();
   elements.mentorMessage.innerHTML = challengeMessage;
   hideMentorFeedback();
-  showToast("变式挑战已加载");
 });
 
 $("#favoriteList")?.addEventListener("click", event => {
@@ -1741,14 +1708,12 @@ $("#favoriteList")?.addEventListener("click", event => {
   applyWaitingState(item.dataset.subject);
   $("#questionInput").value = item.dataset.question;
   window.scrollTo({ top: 0, behavior: motionPreference.matches ? "auto" : "smooth" });
-  showToast(`${item.dataset.subject}收藏实验已载入，点击生成实验开始建模`);
 });
 
 $("#playbackButton").addEventListener("click", event => {
   const rates = [1, 1.5, 2, 0.5];
   state.playbackRate = rates[(rates.indexOf(state.playbackRate) + 1) % rates.length];
   event.currentTarget.textContent = `${state.playbackRate}×`;
-  showToast(`播放速度已调整为 ${state.playbackRate}×`);
 });
 
 elements.fullscreenButtons.forEach(button => {

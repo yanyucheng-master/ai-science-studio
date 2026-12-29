@@ -141,7 +141,7 @@ function brakeStrictCheck(text, result) {
   const issue = window.MasterLabQuestionConditions?.inspect(text, { forExperiment: true });
   if (issue) return { ok: false, ...issue };
   if (result.mode === "constant" && questionGuard()?.brakingOf(text).muValues.length
-    && !questionGuard().brakingOf(text).backgroundConfirmed) return { ok: false, message: "摩擦因数的用途尚未经用户确认。" };
+    && !questionGuard().brakingOf(text).backgroundConfirmed) return { ok: false, message: "题给加速度与摩擦因数的关系尚未核对。" };
   if (result.mode === "linear_drag") {
     return strictTemplateCheck(text, QUESTION_SPECS.brakeLinearDrag, [
       { cls: "speed", value: result.v0 },

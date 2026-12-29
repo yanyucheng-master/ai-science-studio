@@ -192,8 +192,8 @@
   }
 
   // A coefficient and an independently stated acceleration are different givens.
-  // Only the student can authorize treating the coefficient as background data.
-  const BRAKE_BACKGROUND_CONFIRMATION = "用户确认：本题采用已给加速度；摩擦因数为背景信息，不能据此反推加速度。";
+  // 两者不一致时按题给加速度计算，并把这句话写在题后（旧题里带“用户确认：”前缀的同样识别）。
+  const BRAKE_BACKGROUND_CONFIRMATION = "本题采用已给加速度；摩擦因数为背景信息，不能据此反推加速度。";
   function brakingOf(text) {
     const source = normalize(text);
     const candidate = /刹车|制动|停车|停下|停止距离|减速/.test(source)

@@ -176,6 +176,9 @@
       if (typeof data.mode.locked !== "boolean") fail("学段锁定模式无效");
       if (!data.mode.locked && data.mode.level !== data.grade) fail("未锁定的实验讲法必须与所选学段一致");
     }
+    // 旧链接里的题目可能没写 g：与直接生成时一样补上默认条件
+    const settled = window.MasterLabQuestionConditions?.settle(data.question, { forExperiment: true });
+    if (settled && !settled.issue && settled.question !== data.question) data = { ...data, question: settled.question };
     const planFor = question => planLocalExperiment(question, {
       subject: data.subject, physicsTemplate: data.template, presetQuestion: "",
       gradeLevel: data.mode.level || data.grade
@@ -508,7 +511,6 @@
       if (!restored) fail("实验生成未完成，请手动重试");
       activeImportKey = importKey;
       if (location.href === href) focusExperimentCard();
-      showToast("已恢复分享实验、学段与参数，动画从初始暂停状态开始");
     } catch (error) {
       // Unexpected rendering failures leave an explicit waiting surface, never a default experiment.
       state.gradeLevel = previousGrade;

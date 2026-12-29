@@ -34,7 +34,6 @@ function load() {
     dialog: () => body.children.findLast(node => node.isConnected && node.tagName === 'dialog'), events };
 }
 const buttons = fixture => fixture.dialog().children.find(node => node.tagName === 'div').children;
-const nextTurn = () => new Promise(resolve => setImmediate(resolve));
 
 test('missing g is unknown; invalid or contradictory g values are never rounded or defaulted', () => {
   const { guard } = load();
@@ -74,49 +73,59 @@ test('an experiment needing g also stops when the question only requests an anim
   assert.equal(conditions.inspect(question, { forExperiment: true }).code, 'MISSING_GRAVITY');
 });
 
-test('the screenshot problem first confirms g, then the model, and retains both confirmations', async () => {
+test('the screenshot problem is settled without a dialog: g defaults to 10, then the given acceleration is used', async () => {
   const fixture = load();
-  const pending = fixture.conditions.resolve(original);
-  assert.match(fixture.dialog().children[0].textContent, /重力加速度/);
-  buttons(fixture)[0].click();
-  await nextTurn();
-  assert.match(fixture.dialog().children[1].textContent, /μg = 4 m\/s²/);
-  buttons(fixture)[0].click();
-  const result = await pending;
+  const result = await fixture.conditions.resolve(original, { forExperiment: true });
   assert.equal(result.ok, true);
+  assert.equal(result.changed, true);
+  assert.equal(fixture.dialog(), undefined);
   assert(result.question.startsWith(original));
-  assert.match(result.question, /用户确认：g = 10m\/s²/);
+  assert.match(result.question, /默认取 g = 10m\/s²/);
   assert.equal(fixture.guard.brakingOf(result.question).backgroundConfirmed, true);
-  assert.equal(fixture.conditions.inspect(result.question), null);
-  assert.equal(fixture.conditions.pending, false);
+  assert.equal(fixture.conditions.inspect(result.question, { forExperiment: true }), null);
 });
 
-test('cancel, Escape, route changes and stale questions never count as approval', async () => {
-  for (const action of ['button', 'escape', 'route', 'stale']) {
+test('default g: 10 unless the braking data match 9.8; follow-ups keep the g of their problem; other planets still need a value', async () => {
+  const { conditions, guard, dialog } = load();
+  const projectile = conditions.settle('小球以12m/s从20m高的平台水平抛出，求落地时间。');
+  assert.equal(projectile.issue, null);
+  assert.equal(guard.gravityOf(projectile.question).value, 10);
+  const matched = conditions.settle('汽车以20m/s行驶，刹车加速度大小4.9m/s²，摩擦因数0.5，求刹车距离。');
+  assert.equal(guard.gravityOf(matched.question).value, 9.8);
+  assert.equal(guard.brakingOf(matched.question).backgroundConfirmed, false);
+  const given = '小球从20m高处平抛，取g=9.8m/s²，求落地时间。';
+  assert.equal(conditions.settle(given).question, given);
+  const followUp = '质量2kg的物体，求它受到的重力。';
+  assert.deepEqual({ ...conditions.settle(followUp, { contextQuestion: given }) }, { question: followUp, issue: null });
+  const pending = conditions.resolve('月球表面有一个质量2kg的物体，求它受到的重力。');
+  assert.match(dialog().children[1].textContent, /当地重力加速度/);
+  dialog().dispatchEvent(new Event('cancel', { cancelable: true }));
+  assert.equal((await pending).ok, false);
+});
+
+test('old problems carrying the previous confirmation wording are still recognised', () => {
+  const { conditions, guard } = load();
+  const old = original + '\n（用户确认：g = 10m/s²。）\n（用户确认：本题采用已给加速度；摩擦因数为背景信息，不能据此反推加速度。）';
+  assert.equal(guard.brakingOf(old).backgroundConfirmed, true);
+  assert.equal(conditions.settle(old, { forExperiment: true }).question, old);
+});
+
+test('contradictions no default can settle still stop, and closing the notice never counts as approval', async () => {
+  const contradiction = original + '汽车仅受滑动摩擦力制动，取g=10m/s²。';
+  for (const action of ['button', 'escape', 'route']) {
     const fixture = load();
-    let current = true;
-    const pending = fixture.conditions.resolve(original, { isCurrent: () => current });
-    if (action === 'button') buttons(fixture).at(-1).click();
+    const pending = fixture.conditions.resolve(contradiction);
+    assert.equal(fixture.conditions.pending, true);
+    assert.equal((await fixture.conditions.resolve(original)).ok, false, 'no second request while the notice is open');
+    if (action === 'button') buttons(fixture)[0].click();
     if (action === 'escape') fixture.dialog().dispatchEvent(new Event('cancel', { cancelable: true }));
     if (action === 'route') fixture.events.dispatchEvent(new Event('hashchange'));
-    if (action === 'stale') { current = false; buttons(fixture)[0].click(); }
     const result = await pending;
     assert.equal(result.ok, false, action);
     assert.equal(result.cancelled, true, action);
     assert.equal(fixture.conditions.pending, false, action);
   }
-});
-
-test('one question never supplies a default g to another, and duplicate submissions do not approve a dialog', async () => {
-  const fixture = load();
-  const first = fixture.conditions.resolve('小球从20m高处平抛，求落地时间。');
-  assert.equal((await fixture.conditions.resolve(original)).ok, false);
-  buttons(fixture)[1].click();
-  assert.match((await first).question, /9.8m\/s²/);
-  const second = fixture.conditions.resolve(original);
-  assert.match(fixture.dialog().children[1].textContent, /是否取 g = 10/);
-  buttons(fixture).at(-1).click();
-  await second;
+  assert.equal((await load().conditions.resolve(original, { isCurrent: () => false })).ok, false);
 });
 
 test('friction-only contradictions cannot be bypassed by the background-data choice', () => {
@@ -166,7 +175,7 @@ test('the local brake parser rejects unresolved conditions, then computes from t
   assert.equal(result.mode, 'constant');
   assert.equal(result.stopDistance, 40);
   assert.equal(result.givenMu, 0.4);
-  assert.match(result.brakeAsk.conditionNote, /经用户确认/);
+  assert.match(result.brakeAsk.conditionNote, /按题给加速度计算/);
   assert.equal(parse(original + '取g=10m/s²。').ok, false, 'g alone must not discard the model conflict');
 });
 
