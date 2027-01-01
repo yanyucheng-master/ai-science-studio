@@ -9582,5 +9582,357 @@
   "target": "freeFall",
   "level": "senior",
   "note": "没有说明用什么方法，可能是单摆"
+ },
+ {
+  "q": "用游标卡尺测量长度",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "caliperReading",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "选测量爪"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "练习使用 50 分度的游标卡尺，第 8 题",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "caliperReading",
+  "level": "senior",
+  "answer": {
+   "p1": 8,
+   "p2": 3
+  },
+  "show": [
+   "找对齐的刻度线"
+  ],
+  "note": "指定分度和题号"
+ },
+ {
+  "q": "10 分度的游标卡尺为什么能准确到 0.1mm？",
+  "expect": "ai",
+  "target": "caliperReading",
+  "level": "senior",
+  "note": "问原理"
+ },
+ {
+  "q": "如图所示，游标卡尺的读数是多少？",
+  "expect": "ai",
+  "target": "caliperReading",
+  "level": "senior",
+  "note": "要看原图"
+ },
+ {
+  "q": "用螺旋测微器测量金属丝的直径",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "micrometerReading",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "检查零点"
+  ],
+  "note": "课本实验"
+ },
+ {
+  "q": "练习使用螺旋测微器，测量小圆柱的直径",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "micrometerReading",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 2
+  },
+  "show": [
+   "夹住物体"
+  ],
+  "note": "指定测量对象"
+ },
+ {
+  "q": "螺旋测微器使用时为什么要改用微调旋钮？",
+  "expect": "ai",
+  "target": "micrometerReading",
+  "level": "senior",
+  "note": "问原因"
+ },
+ {
+  "q": "用螺旋测微器测量一张 A4 纸的厚度",
+  "expect": "ai",
+  "target": "micrometerReading",
+  "level": "senior",
+  "note": "测量对象不在选项里"
+ },
+ {
+  "q": "练习使用多用电表",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "multimeterReading",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "使用前调零"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用多用电表的欧姆挡测量定值电阻的阻值",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "multimeterReading",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 3
+  },
+  "show": [
+   "欧姆调零"
+  ],
+  "note": "指定测电阻"
+ },
+ {
+  "q": "用多用电表测量通过小灯泡的电流",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "multimeterReading",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 2
+  },
+  "show": [
+   "断开电路，串联"
+  ],
+  "note": "指定测电流"
+ },
+ {
+  "q": "用多用电表测量二极管的正向电阻和反向电阻",
+  "expect": "ai",
+  "target": "multimeterReading",
+  "level": "senior",
+  "note": "没有二极管"
+ },
+ {
+  "q": "用多用电表检测电路故障，灯泡不亮的原因是什么？",
+  "expect": "ai",
+  "target": "multimeterReading",
+  "level": "senior",
+  "note": "故障分析"
+ },
+ {
+  "q": "用多用电表×10 挡测电阻，指针指在 20，电阻是多少欧？",
+  "expect": "ai",
+  "target": "multimeterReading",
+  "level": "senior",
+  "note": "给了数据的计算题"
+ },
+ {
+  "q": "观察电容器的充、放电现象",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "capacitorCharge",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "接 1"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "观察电容器充电和放电的现象，电源电压为 9V，用电容器乙",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "capacitorCharge",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "9 V"
+  ],
+  "note": "指定电源和电容器"
+ },
+ {
+  "q": "电容器充电后断开电源，增大两极板间的距离，电容怎样变化？",
+  "expect": "ai",
+  "target": "capacitorCharge",
+  "level": "senior",
+  "note": "概念题"
+ },
+ {
+  "q": "一个电容器所带电荷量为 4×10⁻⁶C，两极板间电压为 2V，求它的电容",
+  "expect": "ai",
+  "target": "capacitorCharge",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "研究导体电阻与长度、横截面积及材料的定量关系",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "wireFactors",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "分别测四段导体的电压"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "探究影响导体电阻的因素：长度、横截面积、材料，用乙组导体",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "wireFactors",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "120"
+  ],
+  "note": "另一种说法，指定导体"
+ },
+ {
+  "q": "把一根导线对折后，它的电阻变为原来的几分之几？",
+  "expect": "ai",
+  "target": "wireFactors",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "研究导体的电阻与温度的关系",
+  "expect": "ai",
+  "target": "wireFactors",
+  "level": "senior",
+  "note": "另一个演示实验"
+ },
+ {
+  "q": "测量金属丝的电阻率",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "resistivityLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "测有效长度和直径"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "测定金属丝乙的电阻率，用密绕法测直径",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "resistivityLab",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "金属丝乙"
+  ],
+  "note": "指定金属丝和方法"
+ },
+ {
+  "q": "用电流表和电压表测量金属丝的电阻率",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "resistivityLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "两接线柱之间"
+  ],
+  "note": "不能被初中的伏安法测电阻接走"
+ },
+ {
+  "q": "金属丝长 60cm，直径 0.5mm，电阻为 5Ω，求它的电阻率",
+  "expect": "ai",
+  "target": "resistivityLab",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "测量金属丝电阻率的实验中，为什么要测有效长度？",
+  "expect": "ai",
+  "target": "resistivityLab",
+  "level": "senior",
+  "note": "问原因"
+ },
+ {
+  "q": "电池电动势和内阻的测量",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "batteryEmf",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "测多组电压和电流"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "测定新干电池的电动势和内阻，列方程组处理数据",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "batteryEmf",
+  "level": "senior",
+  "answer": {
+   "p1": 3,
+   "p2": 2
+  },
+  "show": [
+   "列方程组"
+  ],
+  "note": "指定电池和方法"
+ },
+ {
+  "q": "用电阻箱和电压表测量电源的电动势和内阻",
+  "expect": "ai",
+  "target": "batteryEmf",
+  "level": "senior",
+  "note": "器材不同"
+ },
+ {
+  "q": "测量水果电池的电动势和内阻",
+  "expect": "ai",
+  "target": "batteryEmf",
+  "level": "senior",
+  "note": "参考案例 2，没有做"
+ },
+ {
+  "q": "电源电动势为 3V，内阻为 1Ω，外电阻为 5Ω，求路端电压",
+  "expect": "ai",
+  "target": "batteryEmf",
+  "level": "senior",
+  "note": "计算题"
  }
 ]

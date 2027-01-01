@@ -329,7 +329,9 @@ PR #20 的旧格式（`schemaVersion` 1）脚本也认，会自动转换后检�
 - **连线实验**已有连接串联、并联电路（`web/physics-wiring.js`）：点两个接线柱连一根导线，程序按节点判断短路、漏接和接错。流程也用 `explore-lab.js`。要加新的连线实验，先和 Claude 说，把里面的判断和画图提成公用再写。
 - **探究类实验**（先操作、记录现象，看够了再回答结论）共用 `web/explore-lab.js` 的 `define`，字段说明在函数上方。照 `web/physics-balance-labs.js` 里的二力平衡写：一次只改一个条件，自动记下一行；`waiting` 说明还差哪些观察，没看够不能作答；结论在答对以前不能写进结论、步骤和导师的上下文（测试见 `server/test/explore-labs.test.js`）。
 - **要记录数据、描点画线的实验**（2026-12-23 起，高中必修第一册 4 个）也用 `explore-lab.js` 的 `define`，写 `level: "senior"` 和 `stageName`。另有三样共用零件：`web/explore-graph.js` 的坐标纸（`paper` 画图，`slopeOf`、`fit` 判断学生转动的直线画得对不对）；`Explore.calcForm`、`checkCalc`（中途的计算题，算对才往下做，算错说明错因，不计入作答次数）；`noteAt`（操作区很长时，让提示出现在那一步旁边）。照 `web/physics-force-labs.js` 里的弹簧实验写。两个以上的可变量放在操作状态里，不占模板的两个参数。模拟数据要用 `Reading.series` 固定算出，同一条件人人相同，并在画面上写“模拟数据”。
-- **图线不过原点的实验**（2027-01-01 起，例如 v–t 图像）：坐标纸用 `lineOf`、`fitEnds`，学生用两个滑杆分别调直线的左右两端；同一张图上的其他几组数据写进 `paper` 的 `others`，由程序画好。照 `web/physics-motion-labs.js` 里的小车实验写。提示要随进度换位置时，`noteAt` 的值可以写成 `s => 位置`，同一个 `noteBox` 不能一会儿放这里一会儿放那里（局部更新只认零件名，不会搬位置）。
+- **图线不过原点的实验**（2027-01-01 起，例如 v–t 图像）：坐标纸用 `lineOf`、`fitEnds`（纵轴可以写 `min`，不从 0 开始），学生用两个滑杆分别调直线的左右两端；同一张图上的其他几组数据写进 `paper` 的 `others`，由程序画好。照 `web/physics-motion-labs.js` 里的小车实验写。提示要随进度换位置时，`noteAt` 的值可以写成 `s => 位置`，同一个 `noteBox` 不能一会儿放这里一会儿放那里（局部更新只认零件名，不会搬位置）。
+- **高中的仪器读数练习**（2027-01-01 起）：`reading-lab.js` 的 `define` 加了 `level`、`stageName`、`edition`；要估读的仪器写 `slack`（允许差多少）；第二项不同、量和单位也不同时写 `variants`。照 `web/physics-precision-readings.js` 写。用两只电表测数据的实验，表盘和滑动变阻器照 `web/physics-meter-labs.js` 写。
+- **零件名不能重复**：一个画面里的 `data-part` 重名，局部更新时会互相覆盖（例如电路图里的滑片和操作区的滑杆都叫 `slide`）。SVG 的 `<text>` 里面再放零件时，要给 `<text>` 加 `data-no-formula`，否则公式排版会把零件换掉，动画里的数字就不动了。测试见 `server/test/senior-electric-labs.test.js`。
 - **探究题和计算题分开**（2026-12-28 起）：题目给了数据的，由计算模板直接算出结果；只写“探究……”、没有给数据的，走动手实验，先操作后得结论。给计算模板写 `values` 时，缺数据就 `miss`，不要套默认数值。例子：`gravityMass` 和 `gravityMassLab`（`web/physics-inquiry-labs.js`）、`seriesLaws` 和 `seriesLawsLab`（`web/physics-circuit-law-labs.js`）。
 - **步骤一次只展开一步**：用 `Explore.step(标题, 能不能做, 内容, 说明)`，没轮到的步骤只显示标题和一句说明，不摆灰按钮。
 - **化学、生物、数学**：还没有覆盖表。可以做，出处照样要写全。

@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "d19966d7be42bdc7",
- "total": 923,
- "local": 426,
+ "bankHash": "25f067a050673797",
+ "total": 955,
+ "local": 442,
  "items": [
   {
    "index": 1,
@@ -15695,6 +15695,566 @@
    "templateId": "",
    "message": "算重力需要物体的质量和 g 的取值，例如：质量为 0.2kg 的钩码，g 取 9.8N/kg，求它所受的重力。",
    "planHash": "6959d167693dff47"
+  },
+  {
+   "index": 924,
+   "q": "用游标卡尺测量长度",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "caliperReading",
+   "message": "",
+   "planHash": "9b777346838cfffa",
+   "render": {
+    "subject": "物理",
+    "template": "caliperReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "a939cab4d258dea8",
+    "reasoning": "解题路径 4 / 4 读数练习 长度 = 主尺读数 + 游标尺读数 结果 示数待读出 1 已完成 选测量爪 测外径、厚度用外测量爪，测内径、槽宽用内测量爪 2 已完成 夹好物体 移动游标尺，使量爪刚好接触物体，拧紧紧固螺钉 3 已完成 读主尺 看游标尺零刻度线左边，主尺过了多少毫米 4 当前步骤 读游标尺 找到和主尺刻度线对齐的那一条，乘以每条代表的长度",
+    "errors": []
+   }
+  },
+  {
+   "index": 925,
+   "q": "练习使用 50 分度的游标卡尺，第 8 题",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "caliperReading",
+   "message": "",
+   "planHash": "a5d4d7142e7e2c1a",
+   "render": {
+    "subject": "物理",
+    "template": "caliperReading",
+    "p1": 8,
+    "p2": 3,
+    "sliders": [
+     8,
+     3
+    ],
+    "textHash": "9c6fc814560a0c06",
+    "reasoning": "解题路径 4 / 4 读数练习 长度 = 主尺读数 + 游标尺读数 结果 示数待读出 1 已完成 选测量爪 测外径、厚度用外测量爪，测内径、槽宽用内测量爪 2 已完成 夹好物体 移动游标尺，使量爪刚好接触物体，拧紧紧固螺钉 3 已完成 读主尺 看游标尺零刻度线左边，主尺过了多少毫米 4 当前步骤 读游标尺 找到和主尺刻度线对齐的那一条，乘以每条代表的长度",
+    "errors": []
+   }
+  },
+  {
+   "index": 926,
+   "q": "10 分度的游标卡尺为什么能准确到 0.1mm？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用游标卡尺测量长度：可以直接写“用游标卡尺测量长度”，也可以指定题号（1～40），例如“练习用游标卡尺测量长度，第 5 题”。",
+   "planHash": "57137162099e8d2f"
+  },
+  {
+   "index": 927,
+   "q": "如图所示，游标卡尺的读数是多少？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“如图”，超出“用游标卡尺测量长度”模板的建模范围。",
+   "planHash": "b886706d2e529515"
+  },
+  {
+   "index": 928,
+   "q": "用螺旋测微器测量金属丝的直径",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "micrometerReading",
+   "message": "",
+   "planHash": "c6eb316085ef9721",
+   "render": {
+    "subject": "物理",
+    "template": "micrometerReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "0a7e8dc8aa397465",
+    "reasoning": "解题路径 4 / 4 读数练习 直径 = 固定刻度读数 + 可动刻度读数 结果 示数待读出 1 已完成 检查零点 使测微螺杆 F 和测砧 A 接触，看可动刻度的左边缘是否对正零刻度线 2 已完成 夹住物体 先用旋钮 D，快靠近时改用微调旋钮 D′，听到“喀喀”声停止 3 已完成 读固定刻度 看整毫米刻度线和半毫米刻度线露出多少 4 当前步骤 读可动刻度 看固定刻度的横线对着第几格，估读到十分之几格，再乘 0.01 mm",
+    "errors": []
+   }
+  },
+  {
+   "index": 929,
+   "q": "练习使用螺旋测微器，测量小圆柱的直径",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "micrometerReading",
+   "message": "",
+   "planHash": "06d096138ae7addd",
+   "render": {
+    "subject": "物理",
+    "template": "micrometerReading",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "c59c24ef092ee162",
+    "reasoning": "解题路径 4 / 4 读数练习 直径 = 固定刻度读数 + 可动刻度读数 结果 示数待读出 1 已完成 检查零点 使测微螺杆 F 和测砧 A 接触，看可动刻度的左边缘是否对正零刻度线 2 已完成 夹住物体 先用旋钮 D，快靠近时改用微调旋钮 D′，听到“喀喀”声停止 3 已完成 读固定刻度 看整毫米刻度线和半毫米刻度线露出多少 4 当前步骤 读可动刻度 看固定刻度的横线对着第几格，估读到十分之几格，再乘 0.01 mm",
+    "errors": []
+   }
+  },
+  {
+   "index": 930,
+   "q": "螺旋测微器使用时为什么要改用微调旋钮？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“为什么”，超出“用螺旋测微器测量直径”模板的建模范围。",
+   "planHash": "e5019e2c8f4f24e2"
+  },
+  {
+   "index": 931,
+   "q": "用螺旋测微器测量一张 A4 纸的厚度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“纸”，超出“用螺旋测微器测量直径”模板的建模范围。",
+   "planHash": "dcad86c9ee7b52b9"
+  },
+  {
+   "index": 932,
+   "q": "练习使用多用电表",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "multimeterReading",
+   "message": "",
+   "planHash": "35bd58de4ac19556",
+   "render": {
+    "subject": "物理",
+    "template": "multimeterReading",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "ad2b8cba4216c13e",
+    "reasoning": "解题路径 4 / 4 读数练习 选对挡位，再看对应的刻度 结果 示数待读出 1 已完成 使用前调零 调整指针定位螺丝，使指针指到左端的零刻度 2 已完成 选挡位 选择开关旋到与被测物理量对应的位置，再选合适的量程或倍率 3 已完成 接表笔 把两支表笔并联在灯泡两端，红表笔接触电势较高的一端 4 当前步骤 读数 先看选择开关的位置，再看对应的刻度",
+    "errors": []
+   }
+  },
+  {
+   "index": 933,
+   "q": "用多用电表的欧姆挡测量定值电阻的阻值",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "multimeterReading",
+   "message": "",
+   "planHash": "a56e37eeced52347",
+   "render": {
+    "subject": "物理",
+    "template": "multimeterReading",
+    "p1": 1,
+    "p2": 3,
+    "sliders": [
+     1,
+     3
+    ],
+    "textHash": "bb84a6a37f247283",
+    "reasoning": "解题路径 4 / 4 读数练习 选对挡位，再看对应的刻度 结果 示数待读出 1 已完成 使用前调零 调整指针定位螺丝，使指针指到左端的零刻度 2 已完成 选挡位 选择开关旋到与被测物理量对应的位置，再选合适的量程或倍率 3 已完成 接表笔 先把两支表笔直接接触，调欧姆调零旋钮，再测电阻 4 当前步骤 读数 先看选择开关的位置，再看对应的刻度",
+    "errors": []
+   }
+  },
+  {
+   "index": 934,
+   "q": "用多用电表测量通过小灯泡的电流",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "multimeterReading",
+   "message": "",
+   "planHash": "7f244d887483613f",
+   "render": {
+    "subject": "物理",
+    "template": "multimeterReading",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "e3c012413b19c278",
+    "reasoning": "解题路径 4 / 4 读数练习 选对挡位，再看对应的刻度 结果 示数待读出 1 已完成 使用前调零 调整指针定位螺丝，使指针指到左端的零刻度 2 已完成 选挡位 选择开关旋到与被测物理量对应的位置，再选合适的量程或倍率 3 已完成 接表笔 断开电路，把多用电表串联进去，电流从红表笔流入 4 当前步骤 读数 先看选择开关的位置，再看对应的刻度",
+    "errors": []
+   }
+  },
+  {
+   "index": 935,
+   "q": "用多用电表测量二极管的正向电阻和反向电阻",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用电流表和电压表测量电阻：可以直接写“用电流表和电压表测量电阻”，也可以写明电阻器，例如“用电流表和电压表测量电阻器丙的电阻”。",
+   "planHash": "f11ba83a870b43e4"
+  },
+  {
+   "index": 936,
+   "q": "用多用电表检测电路故障，灯泡不亮的原因是什么？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前小灯泡功率模板需要灯泡两端的电压和通过的电流。",
+   "planHash": "a37cc35bab463ddd"
+  },
+  {
+   "index": 937,
+   "q": "用多用电表×10 挡测电阻，指针指在 20，电阻是多少欧？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用电流表和电压表测量电阻：可以直接写“用电流表和电压表测量电阻”，也可以写明电阻器，例如“用电流表和电压表测量电阻器丙的电阻”。",
+   "planHash": "f11ba83a870b43e4"
+  },
+  {
+   "index": 938,
+   "q": "观察电容器的充、放电现象",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "capacitorCharge",
+   "message": "",
+   "planHash": "26aa0499813b5082",
+   "render": {
+    "subject": "物理",
+    "template": "capacitorCharge",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "d0699996717e15e5",
+    "reasoning": "解题路径 4 / 4 观察实验 比较充电和放电时两只表的变化 结果 先做实验，再得出结论 1 已完成 充电 开关接 1，电源给电容器充电，观察电流表和电压表 2 已完成 断开 示数稳定后断开开关，再看电压表 3 已完成 放电 开关接 2，电容器对电阻 R 放电，观察两只表 4 当前步骤 得出结论 说出电流、电压怎样变化，能量到哪里去了",
+    "errors": []
+   }
+  },
+  {
+   "index": 939,
+   "q": "观察电容器充电和放电的现象，电源电压为 9V，用电容器乙",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "capacitorCharge",
+   "message": "",
+   "planHash": "1caa5b866e1d2985",
+   "render": {
+    "subject": "物理",
+    "template": "capacitorCharge",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "ee03b9ea0f784be8",
+    "reasoning": "解题路径 4 / 4 观察实验 比较充电和放电时两只表的变化 结果 先做实验，再得出结论 1 已完成 充电 开关接 1，电源给电容器充电，观察电流表和电压表 2 已完成 断开 示数稳定后断开开关，再看电压表 3 已完成 放电 开关接 2，电容器对电阻 R 放电，观察两只表 4 当前步骤 得出结论 说出电流、电压怎样变化，能量到哪里去了",
+    "errors": []
+   }
+  },
+  {
+   "index": 940,
+   "q": "电容器充电后断开电源，增大两极板间的距离，电容怎样变化？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "观察电容器的充、放电现象：可以直接写“观察电容器的充、放电现象”，也可以写明电源电压和电容器，例如“观察电容器的充、放电现象，电源电压为 9V，用电容器乙”。",
+   "planHash": "3f6324247e3dfe43"
+  },
+  {
+   "index": 941,
+   "q": "一个电容器所带电荷量为 4×10⁻⁶C，两极板间电压为 2V，求它的电容",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "观察电容器的充、放电现象：可以直接写“观察电容器的充、放电现象”，也可以写明电源电压和电容器，例如“观察电容器的充、放电现象，电源电压为 9V，用电容器乙”。",
+   "planHash": "3f6324247e3dfe43"
+  },
+  {
+   "index": 942,
+   "q": "研究导体电阻与长度、横截面积及材料的定量关系",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "wireFactors",
+   "message": "",
+   "planHash": "60d9dfb24527ad97",
+   "render": {
+    "subject": "物理",
+    "template": "wireFactors",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "fd7703feb72ed241",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量，比较电压之比 结果 先做实验，再得出结论 1 已完成 连接电路 四段导体串联，b、c、d 各有一个因素和 a 不同 2 已完成 测电压 保持滑片不动，用电压表分别测四段导体两端的电压 3 已完成 多测几组 移动滑片，改变电流，再测一组 4 当前步骤 得出结论 算出电阻之比，和长度之比、横截面积之比对照",
+    "errors": []
+   }
+  },
+  {
+   "index": 943,
+   "q": "探究影响导体电阻的因素：长度、横截面积、材料，用乙组导体",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "wireFactors",
+   "message": "",
+   "planHash": "38b38128e32013b9",
+   "render": {
+    "subject": "物理",
+    "template": "wireFactors",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "2007ded7e2e51bd1",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量，比较电压之比 结果 先做实验，再得出结论 1 已完成 连接电路 四段导体串联，b、c、d 各有一个因素和 a 不同 2 已完成 测电压 保持滑片不动，用电压表分别测四段导体两端的电压 3 已完成 多测几组 移动滑片，改变电流，再测一组 4 当前步骤 得出结论 算出电阻之比，和长度之比、横截面积之比对照",
+    "errors": []
+   }
+  },
+  {
+   "index": 944,
+   "q": "把一根导线对折后，它的电阻变为原来的几分之几？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前物理演示支持欧姆定律纯电阻电路题，请给出电压、电流、电阻中的任意两个。",
+   "planHash": "ee8f63f34c27273d"
+  },
+  {
+   "index": 945,
+   "q": "研究导体的电阻与温度的关系",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "研究导体电阻与长度、横截面积及材料的定量关系：可以直接写“研究导体电阻与长度、横截面积及材料的定量关系”，也可以写明哪一组导体，例如“研究导体电阻与长度、横截面积及材料的定量关系，用乙组导体”。",
+   "planHash": "b4765b6088fee906"
+  },
+  {
+   "index": 946,
+   "q": "测量金属丝的电阻率",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "resistivityLab",
+   "message": "",
+   "planHash": "cb5aa6e9d47f51e3",
+   "render": {
+    "subject": "物理",
+    "template": "resistivityLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "6a6b30d162722e6a",
+    "reasoning": "解题路径 4 / 4 测量实验 由 R = ρl S 求电阻率 结果 先做实验，再得出结论 1 已完成 测长度 用刻度尺测接入电路的有效长度，反复测多次求平均值 2 已完成 测直径 用螺旋测微器在不同位置测 3 次，求平均值 3 已完成 测电阻 改变滑片的位置，测多组电压和电流，作 U–I 图像，由斜率求电阻 4 当前步骤 得出结论 算出电阻率，和表中的数值比较，判断材料",
+    "errors": []
+   }
+  },
+  {
+   "index": 947,
+   "q": "测定金属丝乙的电阻率，用密绕法测直径",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "resistivityLab",
+   "message": "",
+   "planHash": "dc4950f04222a8ee",
+   "render": {
+    "subject": "物理",
+    "template": "resistivityLab",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "5c16b234039c1bd9",
+    "reasoning": "解题路径 4 / 4 测量实验 由 R = ρl S 求电阻率 结果 先做实验，再得出结论 1 已完成 测长度 用刻度尺测接入电路的有效长度，反复测多次求平均值 2 已完成 测直径 把金属丝紧密缠绕在圆柱形物体上，用总宽度除以圈数 3 已完成 测电阻 改变滑片的位置，测多组电压和电流，作 U–I 图像，由斜率求电阻 4 当前步骤 得出结论 算出电阻率，和表中的数值比较，判断材料",
+    "errors": []
+   }
+  },
+  {
+   "index": 948,
+   "q": "用电流表和电压表测量金属丝的电阻率",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "resistivityLab",
+   "message": "",
+   "planHash": "cb5aa6e9d47f51e3",
+   "render": {
+    "subject": "物理",
+    "template": "resistivityLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "2d41d4d4014598d2",
+    "reasoning": "解题路径 4 / 4 测量实验 由 R = ρl S 求电阻率 结果 先做实验，再得出结论 1 已完成 测长度 用刻度尺测接入电路的有效长度，反复测多次求平均值 2 已完成 测直径 用螺旋测微器在不同位置测 3 次，求平均值 3 已完成 测电阻 改变滑片的位置，测多组电压和电流，作 U–I 图像，由斜率求电阻 4 当前步骤 得出结论 算出电阻率，和表中的数值比较，判断材料",
+    "errors": []
+   }
+  },
+  {
+   "index": 949,
+   "q": "金属丝长 60cm，直径 0.5mm，电阻为 5Ω，求它的电阻率",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "金属丝电阻率的测量：可以直接写“金属丝电阻率的测量”，也可以写明金属丝和测直径的方法，例如“测量金属丝乙的电阻率，用密绕法测直径”。",
+   "planHash": "8a54219c4f0fd4c6"
+  },
+  {
+   "index": 950,
+   "q": "测量金属丝电阻率的实验中，为什么要测有效长度？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用电流表和电压表测量电阻：可以直接写“用电流表和电压表测量电阻”，也可以写明电阻器，例如“用电流表和电压表测量电阻器丙的电阻”。",
+   "planHash": "f11ba83a870b43e4"
+  },
+  {
+   "index": 951,
+   "q": "电池电动势和内阻的测量",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "batteryEmf",
+   "message": "",
+   "planHash": "456401245bc8fc6f",
+   "render": {
+    "subject": "物理",
+    "template": "batteryEmf",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "42e7221b135b3c02",
+    "reasoning": "解题路径 4 / 4 测量实验 E = U + Ir 结果 先做实验，再得出结论 1 已完成 连接电路 电池、开关、电流表、滑动变阻器串联，电压表测路端电压 2 已完成 多测几组 不断减小电阻，记下多组电压和电流 3 已完成 处理数据 作 U–I 图像，由截距和斜率求 E 和 r 4 当前步骤 得出结论 写出这节电池的电动势和内阻",
+    "errors": []
+   }
+  },
+  {
+   "index": 952,
+   "q": "测定新干电池的电动势和内阻，列方程组处理数据",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "batteryEmf",
+   "message": "",
+   "planHash": "f6e03f20cfe16d0b",
+   "render": {
+    "subject": "物理",
+    "template": "batteryEmf",
+    "p1": 3,
+    "p2": 2,
+    "sliders": [
+     3,
+     2
+    ],
+    "textHash": "454a90f0157faa86",
+    "reasoning": "解题路径 4 / 4 测量实验 E = U + Ir 结果 先做实验，再得出结论 1 已完成 连接电路 电池、开关、电流表、滑动变阻器串联，电压表测路端电压 2 已完成 多测几组 不断减小电阻，记下多组电压和电流 3 已完成 处理数据 每两组数据列一个方程组，求出几组 E 和 r 4 当前步骤 得出结论 写出这节电池的电动势和内阻",
+    "errors": []
+   }
+  },
+  {
+   "index": 953,
+   "q": "用电阻箱和电压表测量电源的电动势和内阻",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联动态模板需要识别电源电压和滑动变阻器阻值，例如：电源6V，滑变8Ω。",
+   "planHash": "ea8eb42a3476c89c"
+  },
+  {
+   "index": 954,
+   "q": "测量水果电池的电动势和内阻",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“水果”，超出“电池电动势和内阻的测量”模板的建模范围。",
+   "planHash": "11f218394be7d7dd"
+  },
+  {
+   "index": 955,
+   "q": "电源电动势为 3V，内阻为 1Ω，外电阻为 5Ω，求路端电压",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "电池电动势和内阻的测量：可以直接写“电池电动势和内阻的测量”，也可以写明电池和处理数据的方法，例如“测量新干电池的电动势和内阻，作 U–I 图像”。",
+   "planHash": "0943d82de7e252bb"
   }
  ]
 }

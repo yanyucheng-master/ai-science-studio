@@ -161,6 +161,9 @@
   /* ---------- 由仪器说明生成通用模板 ----------
      lab：
        id、name、menuTitle、menuMeta、title、block、textbook、keywords、require、forbid、supported
+       level、stageName、edition：高中仪器写 "senior"、学段标签和 "2019 版"，默认是初中
+       variants：第二项不同、量和单位也不同时写 [{ symbol, units }…]，代替 symbol 和 units
+       slack(题, 状态)：要估读的仪器允许差多少（基准单位）；差在这个范围内算对
        second：{ label, desc, options: [文字…], of(题目) → 第几项, phrase(第几项) → 写进题目的话 }
        doing：题目最后一句；symbol、units（第一个是基准单位）、compound（分几格填）、signed(第几项)
        puzzle(题号, 第几项) → 这道题的固定条件（至少有 truth）
@@ -175,14 +178,14 @@
     const count = second.options.length;
     const place = value => Math.min(count, Math.max(1, Math.round(value) || 1));
     const numberOf = value => Math.min(COUNT, Math.max(1, Math.round(value) || 1));
-    const unitNames = Object.keys(lab.units);
+    const kindOf = choice => lab.variants?.[place(choice) - 1] || { symbol: lab.symbol, units: lab.units };
     const truthOf = (s, question) => lab.truth ? lab.truth(s, question) : question.truth;
     const open = (p1, p2) => {
       const number = numberOf(p1), choiceIndex = place(p2);
       const question = lab.puzzle(number, choiceIndex);
       return { number, choiceIndex, question, s: session(lab.id, number, choiceIndex, () => lab.initial(question, number, choiceIndex)) };
     };
-    const need = `${lab.menuTitle}：可以直接写“${lab.menuTitle}”，也可以指定题号（1～${COUNT}），例如“练习${lab.menuTitle}，第 5 题”。`;
+    const need = `${lab.menuTitle}：可以直接写“${lab.menuTitle}”，也可以指定题号（1～${COUNT}），例如“${/^练习/.test(lab.menuTitle) ? "" : "练习"}${lab.menuTitle}，第 5 题”。`;
 
     labs[lab.id] = Object.freeze({
       act(action, value, p1, p2) {
@@ -200,7 +203,9 @@
         }
         if (action === "answer") {
           if (s.solved || !lab.ready(s, question)) return {};
-          const spec = { ...value, truth: truthOf(s, question), units: lab.units, mistakes: read => lab.mistake(s, question, read) };
+          const { units } = kindOf(choiceIndex), truth = truthOf(s, question), typed = lab.slack ? readNumber(value.text) * units[value.unit] : NaN;
+          const close = lab.slack && Math.abs(typed - truth) <= lab.slack(question, s) + 1e-9;
+          const spec = { ...value, truth: close ? typed : truth, units, mistakes: read => lab.mistake(s, question, read) };
           return { full: submit(s, lab.compound ? checkCompound(spec) : check(spec)) };
         }
         return lab.act(s, action, value, question) || {};
@@ -212,13 +217,13 @@
 
     function visual(model) {
       const { s, question, p1, p2 } = model;
-      const about = s.solved ? lab.describe(s, question) : null;
+      const about = s.solved ? lab.describe(s, question) : null, kind = kindOf(p2);
       return `<section class="reading-lab" data-lab="${lab.id}" data-key="${p1}:${p2}" data-solved="${s.solved}" aria-label="${lab.menuTitle}">
       <div class="rl-stage">${lab.stage(s, question, p2)}</div>
       <div class="rl-panel">
         ${lab.panel(s, question, p2)}
         <div role="status">${part("note", note(s.note))}</div>
-        <div class="rl-answer"><h4>${typeof lab.readStep === "function" ? lab.readStep(p2) : lab.readStep}. 读数</h4>${part("form", answerForm({ label: `${lab.symbol} =`, units: lab.units, ready: lab.ready(s, question), record: s, compound: lab.compound, signed: lab.signed?.(p2) }))}</div>
+        <div class="rl-answer"><h4>${typeof lab.readStep === "function" ? lab.readStep(p2) : lab.readStep}. 读数</h4>${part("form", answerForm({ label: `${kind.symbol} =`, units: kind.units, ready: lab.ready(s, question), record: s, compound: lab.compound, signed: lab.signed?.(p2) }))}</div>
         <div role="status">${part("feedback", feedback(s, { solution: about ? `${about.solution}${lab.after || ""}` : "", hint: lab.hint }))}</div>
         ${part("footer", footer(s, lab.footnote?.(p2)), "div", `class="rl-footer"`)}
       </div>
@@ -228,13 +233,13 @@
     return {
       id: lab.id,
       subject: "物理",
-      level: "junior",
+      level: lab.level || "junior",
       menuTitle: lab.menuTitle,
       menuMeta: lab.menuMeta,
-      stage: "初中核心",
+      stage: lab.stageName || "初中核心",
       block: lab.block,
       title: lab.title,
-      textbook: lab.textbook.map(item => ({ edition: "2024 年审核通过", ...item })),
+      textbook: lab.textbook.map(item => ({ edition: lab.edition || "2024 年审核通过", ...item })),
       defaults: [1, 1],
       keywords: lab.keywords,
       params: [
@@ -254,11 +259,11 @@
         asks: { supported: lab.supported }
       },
       failMessage: need,
-      question: (number, value) => `练习${lab.menuTitle}（第 ${number} 题）：${second.phrase(place(value))}，${lab.doing}`,
+      question: (number, value) => `${/^练习/.test(lab.menuTitle) ? "" : "练习"}${lab.menuTitle}（第 ${number} 题）：${second.phrase(place(value))}，${lab.doing}`,
       given: (number, value) => `第 ${number} 题；${second.phrase(place(value))}`,
       model(p1, p2) {
         const { number, choiceIndex, question, s } = open(p1, p2);
-        const about = s.solved ? lab.describe(s, question) : null;
+        const about = s.solved ? lab.describe(s, question) : null, kind = kindOf(choiceIndex), unitNames = Object.keys(kind.units);
         const all = about && lab.same && second.options.every((_, index) => peek(lab.id, number, index + 1)?.solved);
         return {
           p1: number, p2: choiceIndex, question, s,
@@ -269,7 +274,7 @@
           conclusion: about ? `${about.solution}${all ? lab.same : ""}` : lab.intro,
           formula: lab.how,
           formulaDetail: about ? about.detail : lab.howDetail,
-          readout: about ? `${lab.symbol} = ${about.value}` : "示数待读出",
+          readout: about ? `${kind.symbol} = ${about.value}` : "示数待读出",
           badge: "读数练习",
           contextParameters: about ? `${lab.name}读数练习第${number}题，学生已完成。` : `${lab.name}读数练习第${number}题，学生还没有读出示数。程序不提供示数，不要猜测或代答，只讲${lab.teach}和读数方法。`
         };

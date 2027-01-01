@@ -26,10 +26,10 @@
   }
   // 学生用两个滑杆（0～100）调直线左右两端的高低；两端对应横轴的 0 和 xMax
   const ENDS = Object.freeze({ min: 0, max: 100 });
-  const lineOf = (left, right, xMax, yMax) => ({ start: left / 100 * yMax, slope: (right - left) / 100 * yMax / xMax });
+  const lineOf = (left, right, xMax, yMax, yMin = 0) => ({ start: yMin + left / 100 * (yMax - yMin), slope: (right - left) / 100 * (yMax - yMin) / xMax });
   // 两端和最佳直线相差都在纵轴的 1.5% 以内，算画好了；没画好时先说相差大的那一端
-  function fitEnds(points, line, xMax, yMax) {
-    const best = bestLine(points), off = [line.start - best.start, line.start + line.slope * xMax - best.start - best.slope * xMax].map(value => value / yMax);
+  function fitEnds(points, line, xMax, yMax, yMin = 0) {
+    const best = bestLine(points), off = [line.start - best.start, line.start + line.slope * xMax - best.start - best.slope * xMax].map(value => value / (yMax - yMin));
     if (off.every(value => Math.abs(value) <= 0.015)) return { ok: true, text: "数据点大致均匀地分布在直线两侧，画好了。" };
     const side = Math.abs(off[0]) >= Math.abs(off[1]) ? 0 : 1;
     return { ok: false, text: `直线的${side ? "右" : "左"}端偏${off[side] > 0 ? "高" : "低"}了，数据点没有均匀地分布在它的两侧。` };
@@ -43,21 +43,21 @@
     }, `M${n2(points[0][0])} ${n2(points[0][1])}`);
   }
 
-  /* x、y：{ name: 坐标轴名称, max, step, places: 刻度的小数位 }；points：[[x, y]…]
+  /* x、y：{ name: 坐标轴名称, max, step, places: 刻度的小数位 }；y 可以写 min，纵轴从 min 开始；points：[[x, y]…]
      slope：过原点直线的斜率，null 表示不画；line：不过原点的直线 { start, slope }；curve：画平滑曲线；
      others：同一张图上另外几组 [{ points, line, name }]，由程序画好，用浅色；label：给读屏软件的说明 */
   function paper({ x, y, points, slope = null, line = null, curve = false, others = [], label }) {
-    const px = value => LEFT + value / x.max * (RIGHT - LEFT), py = value => BOTTOM - value / y.max * (BOTTOM - TOP);
-    const lines = (axis, draw) => range(Math.round(axis.max / axis.step * 5) + 1).map(index => draw(index * axis.step / 5, index % 5 === 0)).join("");
+    const px = value => LEFT + value / x.max * (RIGHT - LEFT), low = y.min || 0, py = value => BOTTOM - (value - low) / (y.max - low) * (BOTTOM - TOP);
+    const lines = (axis, draw) => range(Math.round((axis.max - (axis.min || 0)) / axis.step * 5) + 1).map(index => draw((axis.min || 0) + index * axis.step / 5, index % 5 === 0)).join("");
     const grid = lines(x, (value, main) => `<path class="${main ? "rl-grid" : "rl-grid-fine"}" d="M${n2(px(value))} ${TOP}V${BOTTOM}"/>${main && value ? `<text class="rl-axis-text" x="${n2(px(value))}" y="${BOTTOM + 18}" text-anchor="middle">${value.toFixed(x.places)}</text>` : ""}`)
-      + lines(y, (value, main) => `<path class="${main ? "rl-grid" : "rl-grid-fine"}" d="M${LEFT} ${n2(py(value))}H${RIGHT}"/>${main && value ? `<text class="rl-axis-text" x="${LEFT - 6}" y="${n2(py(value) + 5)}" text-anchor="end">${value.toFixed(y.places)}</text>` : ""}`);
+      + lines(y, (value, main) => `<path class="${main ? "rl-grid" : "rl-grid-fine"}" d="M${LEFT} ${n2(py(value))}H${RIGHT}"/>${main && value > low ? `<text class="rl-axis-text" x="${LEFT - 6}" y="${n2(py(value) + 5)}" text-anchor="end">${value.toFixed(y.places)}</text>` : ""}`);
     const reach = slope === null ? null : slope * x.max <= y.max ? [x.max, slope * x.max] : [y.max / slope, y.max];
     const placed = points.map(([a, b]) => [px(a), py(b)]);
     const straight = ({ start, slope: rise }) => `M${LEFT} ${n2(py(start))}L${RIGHT} ${n2(py(start + rise * x.max))}`;
     const extra = others.map(item => `<path class="rl-plot-other" d="${straight(item.line)}"/>${item.points.map(([a, b]) => `<circle class="rl-plot-other-dot" cx="${n2(px(a))}" cy="${n2(py(b))}" r="2.6"/>`).join("")}<text class="rl-axis-text" x="${RIGHT - 2}" y="${n2(Math.max(TOP + 10, py(item.line.start + item.line.slope * x.max) - 5))}" text-anchor="end">${item.name}</text>`).join("");
     return `<svg class="rl-paper" viewBox="0 0 360 272" role="img" aria-label="${label}">
       ${grid}<path class="rl-axis" d="M${LEFT} ${TOP - 14}V${BOTTOM}H${RIGHT + 10}M${LEFT - 4} ${TOP - 8}l4 -7 4 7M${RIGHT + 4} ${BOTTOM - 4}l7 4 -7 4"/>
-      <text class="rl-axis-text" x="${LEFT + 10}" y="18" data-no-formula>${y.name}</text><text class="rl-axis-text" x="${RIGHT + 10}" y="${BOTTOM + 34}" text-anchor="end" data-no-formula>${x.name}</text><text class="rl-axis-text" x="${LEFT - 6}" y="${BOTTOM + 16}" text-anchor="end">0</text>
+      <text class="rl-axis-text" x="${LEFT + 10}" y="18" data-no-formula>${y.name}</text><text class="rl-axis-text" x="${RIGHT + 10}" y="${BOTTOM + 34}" text-anchor="end" data-no-formula>${x.name}</text><text class="rl-axis-text" x="${LEFT - 6}" y="${BOTTOM + 16}" text-anchor="end">0</text>${low ? `<text class="rl-axis-text" x="${LEFT - 6}" y="${BOTTOM + 1}" text-anchor="end">${low.toFixed(y.places)}</text>` : ""}
       ${extra}${line ? `<path class="rl-plot" d="${straight(line)}"/>` : ""}${reach ? `<path class="rl-plot" d="M${LEFT} ${BOTTOM}L${n2(px(reach[0]))} ${n2(py(reach[1]))}"/>` : ""}${curve && placed.length > 1 ? `<path class="rl-plot" d="${smooth(placed)}"/>` : ""}
       ${placed.map(([a, b]) => `<path class="rl-plot-dot" d="M${n2(a - 4)} ${n2(b - 4)}l8 8m0 -8l-8 8"/>`).join("")}
     </svg>`;

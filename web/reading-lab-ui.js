@@ -35,7 +35,7 @@
     }
   }
   // 需要实时走动的零件（秒表的指针、小车、纸带）：每帧只改它们的样式或属性；离开这道题就停下。
-  // lab.frame 收到开始以来的毫秒数，返回 { 零件名: 样式文字 或 { 属性: 值 } }，返回 null 就停
+  // lab.frame 收到开始以来的毫秒数，返回 { 零件名: 样式文字 或 { 属性: 值 } }，属性写 text 时换掉文字；返回 null 就停
   function animate(lab) {
     const p1 = state.p1, p2 = state.p2, ticket = ++playing, from = performance.now();
     const step = () => {
@@ -45,7 +45,10 @@
       if (!changes) return;
       for (const [name, change] of Object.entries(changes)) {
         const element = document.querySelector(`.reading-lab [data-part="${name}"]`);
-        for (const [key, value] of Object.entries(typeof change === "string" ? { style: change } : change)) element?.setAttribute(key, value);
+        for (const [key, value] of Object.entries(typeof change === "string" ? { style: change } : change)) {
+          if (!element) continue;
+          if (key === "text") element.textContent = value; else element.setAttribute(key, value);
+        }
       }
       requestAnimationFrame(step);
     };

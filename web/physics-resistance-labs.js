@@ -108,7 +108,7 @@
           <g transform="translate(130 52)"><path class="rl-gap" d="M-7 -20H7V20H-7Z"/><path class="rl-symbol-line" d="M-6 -18V18"/><path class="rl-battery" d="M6 -10V10"/><text class="rl-caption" y="42" text-anchor="middle">3 V</text></g>
           <g transform="translate(220 52)"><path class="rl-gap" d="M-20 -14H20V6H-20Z"/><circle class="rl-node" cx="-18" r="4"/><circle class="rl-node" cx="18" r="4"/>${part("switch", '<path class="rl-symbol-line" d="M-18 0H16"/>', "g", `class="rl-lever-group rl-lever-small" data-live-style style="transform: rotate(${s.closed ? 0 : -28}deg)"`)}<text class="rl-caption" y="32" text-anchor="middle">S</text></g>
           <g transform="translate(320 52)">${part("glow", `<circle class="rl-bulb-glow" r="38" style="opacity: ${n2(glow * 100) / 100}"/>`, "g")}<circle class="rl-symbol" r="18"/><path class="rl-symbol-line" d="M-13 -13L13 13M-13 13L13 -13"/><text class="rl-caption" y="46" text-anchor="middle">小灯泡</text></g>
-          <g transform="translate(424 52)"><circle class="rl-symbol" r="18"/><text class="rl-scale-text" y="8" text-anchor="middle">A</text><text class="rl-caption" y="46" text-anchor="middle">${part("amps", s.closed ? `${amps.toFixed(2)} A` : "0 A", "tspan")}</text></g>
+          <g transform="translate(424 52)"><circle class="rl-symbol" r="18"/><text class="rl-scale-text" y="8" text-anchor="middle">A</text><text data-no-formula class="rl-caption" y="46" text-anchor="middle">${part("amps", s.closed ? `${amps.toFixed(2)} A` : "0 A", "tspan")}</text></g>
           ${part("leads", `${lead(first, 60, -1)}${lead(second, 500, 1)}`, "g")}
           ${rheostat(300, s.slide, { active: now && now.share > 0 ? [now.from, now.to] : null })}
           <path class="rl-metal rl-metal-thin" d="M118 346V313M442 346V313"/><text class="rl-caption" x="280" y="342" text-anchor="middle">${most}Ω ${limit}A</text>
@@ -151,7 +151,7 @@
     textbook: [{ book: "人教版 物理 九年级全一册", chapter: "第十七章 欧姆定律", section: "第3节 电阻的测量", pages: [101, 102] }],
     keywords: /伏安法|测量?.{0,12}电阻/,
     require: [/伏安法|电流表和电压表|电压表和电流表/, /测.{0,12}(?:电阻|阻值)/],
-    forbid: /如图|为什么|怎样|如何|怎么|什么|哪些|哪个|能否|是否|错误|原因|判断|故障|小灯泡|灯泡|灯丝|内阻|内接|外接|电源电动势|规律|关系|多用|功率|只用|缺|示数|R1|R2|R₁|R₂|\d+(?:\.\d+)?\s*(?:Ω|欧|V|伏|A|安|W|瓦)/,
+    forbid: /如图|为什么|怎样|如何|怎么|什么|哪些|哪个|能否|是否|错误|原因|判断|故障|小灯泡|灯泡|灯丝|内阻|电阻率|金属丝|内接|外接|电源电动势|规律|关系|多用|功率|只用|缺|示数|R1|R2|R₁|R₂|\d+(?:\.\d+)?\s*(?:Ω|欧|V|伏|A|安|W|瓦)/,
     supported: /电阻|阻值|平均值|伏安法/,
     params: [
       { label: "待测电阻器", desc: "四个电阻器，阻值不同", options: ["甲", "乙", "丙", "丁"] },
@@ -270,5 +270,5 @@
   }
 
   kit.register({ [use.id]: Explore.define(use), [measure.id]: Explore.define(measure) });
-  window.MasterLabResistance = Object.freeze({ use, measure, segment, reading, mean });
+  window.MasterLabResistance = Object.freeze({ use, measure, segment, reading, mean, rheostat });
 })();
