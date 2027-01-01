@@ -237,3 +237,14 @@ test('the 水 in 水平 is not a liquid: solid pressure questions are not asked 
     assert.equal(conditions.inspect(question, { forExperiment: true })?.code, 'MISSING_GRAVITY', question);
   }
 });
+
+test('experiments that measure the acceleration from a tape are not given a default g', () => {
+  const { conditions } = load();
+  for (const question of [
+    '用打点计时器测量自由落体加速度，重物质量为 200g',
+    '验证机械能守恒定律，重物质量为 200g，比较动能的增加量和重力势能的减少量'
+  ]) assert.equal(conditions.settle(question, { forExperiment: true }).question, question);
+  // 计算题照旧补上 g
+  const sum = '重物质量为 2kg，从 5m 高处自由下落，求落地时的动能。';
+  assert.match(conditions.settle(sum, { forExperiment: true }).question, /默认取 g = 10m\/s²/);
+});

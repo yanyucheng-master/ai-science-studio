@@ -17,7 +17,7 @@
     : empty ? `<p class="rl-help">${empty}</p>` : "";
   // 做到哪一步展开哪一步：前面没做完时，后面的步骤只留标题和一句说明
   const step = (title, ready, body, hint = "") => ready ? `<h4>${title}</h4>${body}` : `<h4 class="rl-later">${title}</h4>${hint ? `<p class="rl-help">${hint}</p>` : ""}`;
-  // 提示放在哪一处：默认 "note"；操作区很长时，lab.noteAt 写明 { 操作: 位置 }，提示就出现在那一步旁边
+  // 提示放在哪一处：默认 "note"；操作区很长时，lab.noteAt 写明 { 操作: 位置 或 s => 位置 }，提示就出现在那一步旁边
   const noteBox = (s, place = "note") => `<div role="status">${part(place, (s.noteAt || "note") === place ? note(s.note) : "")}</div>`;
   // 一加一减的计数按钮，值是 "less" 或 "more"
   const counter = (action, label, text, { less = true, more = true } = {}) => `<div class="rl-row"><span>${label}</span><div class="rl-choices rl-counter" role="group" aria-label="${label}">${[["less", "−", less, "减少"], ["more", "＋", more, "增加"]].map(([value, sign, on, name]) => `<button type="button" data-reading-action="${action}" data-value="${value}" aria-label="${label}${name}"${on ? "" : " disabled"}>${sign}</button>`).join(`<output>${text}</output>`)}</div></div>`;
@@ -91,7 +91,8 @@
           return { keep: true };
         }
         const before = s.note, outcome = lab.act(c, action, value) || {};
-        if (s.note !== before) s.noteAt = lab.noteAt?.[action] || "note";
+        const spot = lab.noteAt?.[action];
+        if (s.note !== before) s.noteAt = (typeof spot === "function" ? spot(s) : spot) || "note";
         return outcome;
       },
       frame: (p1, p2, elapsed) => { const c = open(p1, p2); return lab.frame?.(c, elapsed) ?? null; },

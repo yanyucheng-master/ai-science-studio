@@ -13,6 +13,8 @@
     const numericAsk = /计算|算出|估算|试求|求出|求得|(?<![要需请追恳])求(?!助)|多少|多大|多远|多久|几秒|几米/.test(source)
       && /距离|位移|时间|速度|加速度|力|压强|压力|功|能|质量|示数|读数|深度|高度|密度|滑落|周期|频率|摆长|摩擦因数|摩擦系数|μ/.test(asks || source);
     if (!numericAsk && !forExperiment) return "";
+    // 用打点计时器做的实验由纸带测出加速度，不能先替学生取好 g（2027-01-01）
+    if (!numericAsk && (/打点计时器|纸带/.test(source) && /实验|探究|研究|验证|测/.test(source) || /验证机械能(?:是否)?守恒/.test(source))) return "";
     if (!numericAsk && !G.extractQuantities(source).some(token => ["mass", "speed", "length", "volume", "density", "coef"].includes(token.cls))) return "";
     const brake = G.brakingOf(source);
     if (brake.candidate) return !brake.backgroundConfirmed && (brake.muValues.length || /摩擦(?:因数|系数)|μ/.test(asks)) ? "核对摩擦制动条件" : "";

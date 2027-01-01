@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "bf9874b193c70e5b",
- "total": 885,
- "local": 406,
+ "bankHash": "d19966d7be42bdc7",
+ "total": 923,
+ "local": 426,
  "items": [
   {
    "index": 1,
@@ -13633,12 +13633,25 @@
    "index": 794,
    "q": "用打点计时器探究小车速度随时间变化的规律",
    "level": "senior",
-   "expect": "ai",
-   "ok": false,
-   "kind": "",
-   "templateId": "",
-   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
-   "planHash": "0f75b707d57f579b"
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "cartMotion",
+   "message": "",
+   "planHash": "85fb9722ad29fb60",
+   "render": {
+    "subject": "物理",
+    "template": "cartMotion",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "dbfd344a8d58c6ac",
+    "reasoning": "解题路径 4 / 4 探究实验 某点的瞬时速度，用前后两点间的平均速度代表 结果 先做实验，再得出结论 1 已完成 打纸带 小车停在靠近打点计时器的位置，先启动计时器，再放开小车 2 已完成 算速度 舍掉开头过密的点，每隔 0.1 s 取一个计数点，算出各点的瞬时速度 3 已完成 换条件 增减槽码，更换纸带，再做两次 4 当前步骤 得出结论 以 t 为横轴、v 为纵轴描点，画出图线",
+    "errors": []
+   }
   },
   {
    "index": 795,
@@ -15017,6 +15030,671 @@
    "templateId": "",
    "message": "题目包含“钢”，超出“声音的传播与音调响度”模板的建模范围。",
    "planHash": "8db01ab88ec39903"
+  },
+  {
+   "index": 886,
+   "q": "探究小车速度随时间变化的规律",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "cartMotion",
+   "message": "",
+   "planHash": "85fb9722ad29fb60",
+   "render": {
+    "subject": "物理",
+    "template": "cartMotion",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "63c18d6931a51563",
+    "reasoning": "解题路径 4 / 4 探究实验 某点的瞬时速度，用前后两点间的平均速度代表 结果 先做实验，再得出结论 1 已完成 打纸带 小车停在靠近打点计时器的位置，先启动计时器，再放开小车 2 已完成 算速度 舍掉开头过密的点，每隔 0.1 s 取一个计数点，算出各点的瞬时速度 3 已完成 换条件 增减槽码，更换纸带，再做两次 4 当前步骤 得出结论 以 t 为横轴、v 为纵轴描点，画出图线",
+    "errors": []
+   }
+  },
+  {
+   "index": 887,
+   "q": "探究小车速度随时间变化的规律，第一次挂 60g 槽码，再在小车上放重物做两次，画出 v-t 图像",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "cartMotion",
+   "message": "",
+   "planHash": "1ad66201a1a862eb",
+   "render": {
+    "subject": "物理",
+    "template": "cartMotion",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "61d035552357d4c1",
+    "reasoning": "解题路径 4 / 4 探究实验 某点的瞬时速度，用前后两点间的平均速度代表 结果 先做实验，再得出结论 1 已完成 打纸带 小车停在靠近打点计时器的位置，先启动计时器，再放开小车 2 已完成 算速度 舍掉开头过密的点，每隔 0.1 s 取一个计数点，算出各点的瞬时速度 3 已完成 换条件 在小车上放重物，更换纸带，再做两次 4 当前步骤 得出结论 以 t 为横轴、v 为纵轴描点，画出图线",
+    "errors": []
+   }
+  },
+  {
+   "index": 888,
+   "q": "用打点计时器研究小车速度与时间的关系，挂 80g 的槽码",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "cartMotion",
+   "message": "",
+   "planHash": "d26601fbcf70d5d8",
+   "render": {
+    "subject": "物理",
+    "template": "cartMotion",
+    "p1": 3,
+    "p2": 1,
+    "sliders": [
+     3,
+     1
+    ],
+    "textHash": "7de7073f6d9b3012",
+    "reasoning": "解题路径 4 / 4 探究实验 某点的瞬时速度，用前后两点间的平均速度代表 结果 先做实验，再得出结论 1 已完成 打纸带 小车停在靠近打点计时器的位置，先启动计时器，再放开小车 2 已完成 算速度 舍掉开头过密的点，每隔 0.1 s 取一个计数点，算出各点的瞬时速度 3 已完成 换条件 增减槽码，更换纸带，再做两次 4 当前步骤 得出结论 以 t 为横轴、v 为纵轴描点，画出图线",
+    "errors": []
+   }
+  },
+  {
+   "index": 889,
+   "q": "小车做匀变速直线运动，纸带上相邻计数点间隔 0.1s，x1=2.10cm，x2=2.52cm，求小车在计数点 1 的速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 890,
+   "q": "在探究小车速度随时间变化的规律的实验中，为什么要舍掉纸带开头的点？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 891,
+   "q": "探究小车速度随时间变化的规律，第一次挂 35g 的槽码",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 892,
+   "q": "用气垫导轨和光电门探究小车速度随时间变化的规律",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "测平均速度需要小车通过的路程和所用时间，例如：小车从斜面顶端滑下，通过 90cm 的路程用时 3s，求平均速度。",
+   "planHash": "0f75b707d57f579b"
+  },
+  {
+   "index": 893,
+   "q": "研究自由落体运动的规律",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "freeFall",
+   "message": "",
+   "planHash": "58b583e14f8800db",
+   "render": {
+    "subject": "物理",
+    "template": "freeFall",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "d325a194160a1987",
+    "reasoning": "解题路径 4 / 4 探究实验 由 v–t 图线的斜率求加速度 结果 先做实验，再得出结论 1 已完成 打纸带 打点计时器竖直固定，捏住纸带上端，先启动计时器，再松手 2 已完成 算速度 标出计数点，用前后两点间的平均速度代表中间点的瞬时速度 3 已完成 画图像 作出 v–t 图像，由斜率求加速度 4 当前步骤 得出结论 换质量不同的重物重做，比较加速度",
+    "errors": []
+   }
+  },
+  {
+   "index": 894,
+   "q": "用打点计时器测量自由落体加速度，重物质量为 200g",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "freeFall",
+   "message": "",
+   "planHash": "043cff947562a4c6",
+   "render": {
+    "subject": "物理",
+    "template": "freeFall",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "1052717190c021b4",
+    "reasoning": "解题路径 4 / 4 探究实验 由 v–t 图线的斜率求加速度 结果 先做实验，再得出结论 1 已完成 打纸带 打点计时器竖直固定，捏住纸带上端，先启动计时器，再松手 2 已完成 算速度 标出计数点，用前后两点间的平均速度代表中间点的瞬时速度 3 已完成 画图像 作出 v–t 图像，由斜率求加速度 4 当前步骤 得出结论 换质量不同的重物重做，比较加速度",
+    "errors": []
+   }
+  },
+  {
+   "index": 895,
+   "q": "利用重物下落和打点计时器测量重力加速度，每 3 个点取一个计数点",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "freeFall",
+   "message": "",
+   "planHash": "d677b61d2ec72e0e",
+   "render": {
+    "subject": "物理",
+    "template": "freeFall",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "216af87a1ceb3518",
+    "reasoning": "解题路径 4 / 4 探究实验 由 v–t 图线的斜率求加速度 结果 先做实验，再得出结论 1 已完成 打纸带 打点计时器竖直固定，捏住纸带上端，先启动计时器，再松手 2 已完成 算速度 标出计数点，用前后两点间的平均速度代表中间点的瞬时速度 3 已完成 画图像 作出 v–t 图像，由斜率求加速度 4 当前步骤 得出结论 换质量不同的重物重做，比较加速度",
+    "errors": []
+   }
+  },
+  {
+   "index": 896,
+   "q": "一个物体从 20m 高处自由下落，g 取 10m/s²，求落地时间",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前物理演示支持平抛运动模板，请输入含有水平速度和高度的平抛题。",
+   "planHash": "9eae2b80a41a8636"
+  },
+  {
+   "index": 897,
+   "q": "自由落体运动的加速度与物体的质量有关吗？请说明理由",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究加速度与力、质量的关系：可以直接写“探究加速度与力、质量的关系”，也可以写明研究哪一个关系，例如“探究加速度与质量的关系，小车质量为 0.8kg”。",
+   "planHash": "4cd755e35336355b"
+  },
+  {
+   "index": 898,
+   "q": "用单摆测量重力加速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "算重力需要物体的质量和 g 的取值，例如：质量为 0.2kg 的钩码，g 取 9.8N/kg，求它所受的重力。",
+   "planHash": "6959d167693dff47"
+  },
+  {
+   "index": 899,
+   "q": "用打点计时器研究自由落体运动的规律，重物质量为 50g",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用打点计时器测量速度：可以直接写“用打点计时器测量速度”，也可以写明计数点的取法，例如“用打点计时器测量纸带的平均速度和瞬时速度，每 3 个点取一个计数点”。",
+   "planHash": "f4429ca9a02aeb9c"
+  },
+  {
+   "index": 900,
+   "q": "验证机械能守恒定律",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "energyConservation",
+   "message": "",
+   "planHash": "41f8b66f8a36bb72",
+   "render": {
+    "subject": "物理",
+    "template": "energyConservation",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "a71e0743731c1e3a",
+    "reasoning": "解题路径 4 / 4 验证实验 比较 ½mv 2 的增加量和 mgh 的减少量 结果 先做实验，再得出结论 1 已完成 打纸带 两个限位孔在同一条竖直线上，先启动计时器，再松手 2 已完成 算速度 量出各点到 O 点的距离，用相邻两点间的平均速度代表中间点的瞬时速度 3 已完成 比较能量 算出重力势能的减少量 mgΔh 和动能的增加量 4 当前步骤 得出结论 换几个终点，看两个量是不是总接近",
+    "errors": []
+   }
+  },
+  {
+   "index": 901,
+   "q": "用重物自由下落验证机械能守恒定律，重物质量为 0.3kg，g 取 9.8m/s²",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "energyConservation",
+   "message": "",
+   "planHash": "f56b9dc868e11207",
+   "render": {
+    "subject": "物理",
+    "template": "energyConservation",
+    "p1": 3,
+    "p2": 1,
+    "sliders": [
+     3,
+     1
+    ],
+    "textHash": "e24ec00bae59a21e",
+    "reasoning": "解题路径 4 / 4 验证实验 比较 ½mv 2 的增加量和 mgh 的减少量 结果 先做实验，再得出结论 1 已完成 打纸带 两个限位孔在同一条竖直线上，先启动计时器，再松手 2 已完成 算速度 量出各点到 O 点的距离，用相邻两点间的平均速度代表中间点的瞬时速度 3 已完成 比较能量 算出重力势能的减少量 mgΔh 和动能的增加量 4 当前步骤 得出结论 换几个终点，看两个量是不是总接近",
+    "errors": []
+   }
+  },
+  {
+   "index": 902,
+   "q": "用打点计时器验证机械能守恒定律，重物质量为 200g，从下落途中的点 A 开始比较动能和重力势能的变化",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "energyConservation",
+   "message": "",
+   "planHash": "f3d07ed678d575b0",
+   "render": {
+    "subject": "物理",
+    "template": "energyConservation",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "56ea88fac7a887c2",
+    "reasoning": "解题路径 4 / 4 验证实验 比较 ½mv 2 的增加量和 mgh 的减少量 结果 先做实验，再得出结论 1 已完成 打纸带 两个限位孔在同一条竖直线上，先启动计时器，再松手 2 已完成 算速度 量出各点到 O 点的距离，用相邻两点间的平均速度代表中间点的瞬时速度 3 已完成 比较能量 算出重力势能的减少量 mgΔh 和动能的增加量 4 当前步骤 得出结论 换几个终点，看两个量是不是总接近",
+    "errors": []
+   }
+  },
+  {
+   "index": 903,
+   "q": "小球从光滑圆弧轨道上滑下，用机械能守恒定律求它到最低点的速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "验证机械能守恒定律：可以直接写“验证机械能守恒定律”，也可以写明重物的质量和起始位置，例如“验证机械能守恒定律，重物质量为 200g，从第一个点 O 开始比较”。",
+   "planHash": "8a62cf3034f45b6a"
+  },
+  {
+   "index": 904,
+   "q": "验证机械能守恒定律的实验中，为什么不需要测量重物的质量？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“为什么”，超出“验证机械能守恒定律”模板的建模范围。",
+   "planHash": "2a8385611563e333"
+  },
+  {
+   "index": 905,
+   "q": "用气垫导轨和光电门验证机械能守恒定律",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“气垫”，超出“验证机械能守恒定律”模板的建模范围。",
+   "planHash": "776277524b4bc5bc"
+  },
+  {
+   "index": 906,
+   "q": "用打点计时器验证机械能守恒定律，重物质量为 200g，g 取 10m/s²",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用打点计时器测量速度：可以直接写“用打点计时器测量速度”，也可以写明计数点的取法，例如“用打点计时器测量纸带的平均速度和瞬时速度，每 3 个点取一个计数点”。",
+   "planHash": "f4429ca9a02aeb9c"
+  },
+  {
+   "index": 907,
+   "q": "探究平抛运动的特点",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "projectileLab",
+   "message": "",
+   "planHash": "fbb6b8acfd2eeb2e",
+   "render": {
+    "subject": "物理",
+    "template": "projectileLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "85b0da496cc396c5",
+    "reasoning": "解题路径 4 / 4 探究实验 把曲线运动分解为两个方向的直线运动 结果 先做实验，再得出结论 1 已完成 研究竖直方向 用小锤击打金属片，使 A 球平抛、B 球自由下落，比较落地的先后 2 已完成 描轨迹 斜槽末端调水平，每次从同一位置释放钢球，上下移动挡板，记下多个位置 3 已完成 研究水平方向 由竖直方向的规律确定相等的时间间隔，量出对应的水平位移 4 当前步骤 得出结论 看相等时间内的水平位移有什么特点，算出初速度",
+    "errors": []
+   }
+  },
+  {
+   "index": 908,
+   "q": "用斜槽描绘小球做平抛运动的轨迹，相等的时间间隔取 0.04s",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "projectileLab",
+   "message": "",
+   "planHash": "17f00746ecb9740b",
+   "render": {
+    "subject": "物理",
+    "template": "projectileLab",
+    "p1": 1,
+    "p2": 2,
+    "sliders": [
+     1,
+     2
+    ],
+    "textHash": "d4da578df4a2b0ee",
+    "reasoning": "解题路径 4 / 4 探究实验 把曲线运动分解为两个方向的直线运动 结果 先做实验，再得出结论 1 已完成 研究竖直方向 用小锤击打金属片，使 A 球平抛、B 球自由下落，比较落地的先后 2 已完成 描轨迹 斜槽末端调水平，每次从同一位置释放钢球，上下移动挡板，记下多个位置 3 已完成 研究水平方向 由竖直方向的规律确定相等的时间间隔，量出对应的水平位移 4 当前步骤 得出结论 看相等时间内的水平位移有什么特点，算出初速度",
+    "errors": []
+   }
+  },
+  {
+   "index": 909,
+   "q": "研究平抛运动的规律，钢球从斜槽上较高的位置释放",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "projectileLab",
+   "message": "",
+   "planHash": "4409c055a9fe40fc",
+   "render": {
+    "subject": "物理",
+    "template": "projectileLab",
+    "p1": 3,
+    "p2": 1,
+    "sliders": [
+     3,
+     1
+    ],
+    "textHash": "add7295edbc565ea",
+    "reasoning": "解题路径 4 / 4 探究实验 把曲线运动分解为两个方向的直线运动 结果 先做实验，再得出结论 1 已完成 研究竖直方向 用小锤击打金属片，使 A 球平抛、B 球自由下落，比较落地的先后 2 已完成 描轨迹 斜槽末端调水平，每次从同一位置释放钢球，上下移动挡板，记下多个位置 3 已完成 研究水平方向 由竖直方向的规律确定相等的时间间隔，量出对应的水平位移 4 当前步骤 得出结论 看相等时间内的水平位移有什么特点，算出初速度",
+    "errors": []
+   }
+  },
+  {
+   "index": 910,
+   "q": "描绘平抛运动轨迹的实验中，斜槽末端为什么必须水平？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前物理演示支持平抛运动模板，请输入含有水平速度和高度的平抛题。",
+   "planHash": "9eae2b80a41a8636"
+  },
+  {
+   "index": 911,
+   "q": "平抛运动的轨迹经过点 x=20cm、y=19.6cm，g 取 9.8m/s²，求初速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前物理演示支持平抛运动模板，请输入含有水平速度和高度的平抛题。",
+   "planHash": "9eae2b80a41a8636"
+  },
+  {
+   "index": 912,
+   "q": "用频闪照相研究平抛运动的特点",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前物理演示支持平抛运动模板，请输入含有水平速度和高度的平抛题。",
+   "planHash": "9eae2b80a41a8636"
+  },
+  {
+   "index": 913,
+   "q": "探究向心力大小的表达式",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "centripetalForce",
+   "message": "",
+   "planHash": "e8e4d264cb3ebebb",
+   "render": {
+    "subject": "物理",
+    "template": "centripetalForce",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "7e95c64de06e2e72",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量 结果 先做实验，再得出结论 1 已完成 装球和皮带 两个球分别放进长槽和短槽，皮带套在选好的塔轮上 2 已完成 匀速转动 匀速转动手柄，两个槽随塔轮转动，等标尺稳定 3 已完成 比较格数 数出两边标尺露出的格数，算出比值 4 当前步骤 得出结论 改变要研究的量，再做几次，看向心力怎样变化",
+    "errors": []
+   }
+  },
+  {
+   "index": 914,
+   "q": "用向心力演示器探究向心力大小与角速度的关系",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "centripetalForce",
+   "message": "",
+   "planHash": "a11d1aa889303d3a",
+   "render": {
+    "subject": "物理",
+    "template": "centripetalForce",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "42be58773b7a422d",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量 结果 先做实验，再得出结论 1 已完成 装球和皮带 两个球分别放进长槽和短槽，皮带套在选好的塔轮上 2 已完成 匀速转动 匀速转动手柄，两个槽随塔轮转动，等标尺稳定 3 已完成 比较格数 数出两边标尺露出的格数，算出比值 4 当前步骤 得出结论 改变要研究的量，再做几次，看向心力怎样变化",
+    "errors": []
+   }
+  },
+  {
+   "index": 915,
+   "q": "探究向心力大小与半径的关系，手柄转得较快",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "centripetalForce",
+   "message": "",
+   "planHash": "831606dd1da267c6",
+   "render": {
+    "subject": "物理",
+    "template": "centripetalForce",
+    "p1": 3,
+    "p2": 2,
+    "sliders": [
+     3,
+     2
+    ],
+    "textHash": "edba5ab6c5670629",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量 结果 先做实验，再得出结论 1 已完成 装球和皮带 两个球分别放进长槽和短槽，皮带套在选好的塔轮上 2 已完成 匀速转动 匀速转动手柄，两个槽随塔轮转动，等标尺稳定 3 已完成 比较格数 数出两边标尺露出的格数，算出比值 4 当前步骤 得出结论 改变要研究的量，再做几次，看向心力怎样变化",
+    "errors": []
+   }
+  },
+  {
+   "index": 916,
+   "q": "探究向心力大小与半径、角速度、质量的关系",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "centripetalForce",
+   "message": "",
+   "planHash": "e8e4d264cb3ebebb",
+   "render": {
+    "subject": "物理",
+    "template": "centripetalForce",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "7bf0167fb873c7d5",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量 结果 先做实验，再得出结论 1 已完成 装球和皮带 两个球分别放进长槽和短槽，皮带套在选好的塔轮上 2 已完成 匀速转动 匀速转动手柄，两个槽随塔轮转动，等标尺稳定 3 已完成 比较格数 数出两边标尺露出的格数，算出比值 4 当前步骤 得出结论 改变要研究的量，再做几次，看向心力怎样变化",
+    "errors": []
+   }
+  },
+  {
+   "index": 917,
+   "q": "质量为 0.1kg 的小球做匀速圆周运动，半径为 0.5m，角速度为 4rad/s，求向心力",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究向心力大小的表达式：可以直接写“探究向心力大小的表达式”，也可以写明研究哪一个关系，例如“探究向心力大小与角速度的关系，手柄转得较慢”。",
+   "planHash": "e3b51df84136c333"
+  },
+  {
+   "index": 918,
+   "q": "用圆锥摆粗略验证向心力的表达式",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前题目没有匹配到本地实验模板。",
+   "planHash": "db93c2a92014a467"
+  },
+  {
+   "index": 919,
+   "q": "汽车转弯时向心力的大小与哪些因素有关？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究向心力大小的表达式：可以直接写“探究向心力大小的表达式”，也可以写明研究哪一个关系，例如“探究向心力大小与角速度的关系，手柄转得较慢”。",
+   "planHash": "e3b51df84136c333"
+  },
+  {
+   "index": 920,
+   "q": "验证机械能守恒",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "energyConservation",
+   "message": "",
+   "planHash": "41f8b66f8a36bb72",
+   "render": {
+    "subject": "物理",
+    "template": "energyConservation",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "9511321411efe4c8",
+    "reasoning": "解题路径 4 / 4 验证实验 比较 ½mv 2 的增加量和 mgh 的减少量 结果 先做实验，再得出结论 1 已完成 打纸带 两个限位孔在同一条竖直线上，先启动计时器，再松手 2 已完成 算速度 量出各点到 O 点的距离，用相邻两点间的平均速度代表中间点的瞬时速度 3 已完成 比较能量 算出重力势能的减少量 mgΔh 和动能的增加量 4 当前步骤 得出结论 换几个终点，看两个量是不是总接近",
+    "errors": []
+   }
+  },
+  {
+   "index": 921,
+   "q": "研究平抛运动",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "projectileLab",
+   "message": "",
+   "planHash": "fbb6b8acfd2eeb2e",
+   "render": {
+    "subject": "物理",
+    "template": "projectileLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "40dc012e7284c421",
+    "reasoning": "解题路径 4 / 4 探究实验 把曲线运动分解为两个方向的直线运动 结果 先做实验，再得出结论 1 已完成 研究竖直方向 用小锤击打金属片，使 A 球平抛、B 球自由下落，比较落地的先后 2 已完成 描轨迹 斜槽末端调水平，每次从同一位置释放钢球，上下移动挡板，记下多个位置 3 已完成 研究水平方向 由竖直方向的规律确定相等的时间间隔，量出对应的水平位移 4 当前步骤 得出结论 看相等时间内的水平位移有什么特点，算出初速度",
+    "errors": []
+   }
+  },
+  {
+   "index": 922,
+   "q": "用重物下落测重力加速度，重物质量为 100g",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "freeFall",
+   "message": "",
+   "planHash": "58b583e14f8800db",
+   "render": {
+    "subject": "物理",
+    "template": "freeFall",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "aa91ab92d4f08c1c",
+    "reasoning": "解题路径 4 / 4 探究实验 由 v–t 图线的斜率求加速度 结果 先做实验，再得出结论 1 已完成 打纸带 打点计时器竖直固定，捏住纸带上端，先启动计时器，再松手 2 已完成 算速度 标出计数点，用前后两点间的平均速度代表中间点的瞬时速度 3 已完成 画图像 作出 v–t 图像，由斜率求加速度 4 当前步骤 得出结论 换质量不同的重物重做，比较加速度",
+    "errors": []
+   }
+  },
+  {
+   "index": 923,
+   "q": "测定重力加速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "算重力需要物体的质量和 g 的取值，例如：质量为 0.2kg 的钩码，g 取 9.8N/kg，求它所受的重力。",
+   "planHash": "6959d167693dff47"
   }
  ]
 }

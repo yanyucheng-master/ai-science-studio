@@ -180,7 +180,8 @@ try {
     check(menu.items.filter(item => item.group === 'mine').every(item => item.level !== 'junior') && menu.items.filter(item => item.group === 'other').every(item => item.level === 'junior'), '高中实验在前，初中实验在折叠组', menu.items);
     check(!menu.items.some(item => item.id === 'brake'), '当前实验（刹车）不重复列出');
     check(menu.other && !menu.other.open && /^初中实验（\d+ 个）$/.test(menu.other.text) && menu.other.reachable, '初中实验折叠组可见', menu.other);
-    check(menu.items.filter(item => item.group === 'mine').every(item => item.visible), '高中实验一屏内可见', menu.items.filter(item => item.group === 'mine'));
+    // 高中实验从 2027-01-01 起超过一屏：放不下时必须能滚动，并有“向下滚动查看更多”的提示
+    check(menu.items.filter(item => item.group === 'mine').every(item => item.visible) || (menu.scrollable && menu.hint), '高中实验一屏内可见，或有滚动提示', menu.items.filter(item => item.group === 'mine'));
     check(menu.viewportFits, '菜单不超出视口', menu);
     await page.locator('#physicsPresetDropdown').screenshot({ path: resolve(output, '1366-menu-senior.png') });
     await page.locator('#physicsPresetDropdown details.preset-other > summary').click();

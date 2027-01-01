@@ -7720,10 +7720,18 @@
 },
 {
  "q": "用打点计时器探究小车速度随时间变化的规律",
- "expect": "ai",
- "target": "tapeVelocity",
+ "expect": "local",
+ "kind": "extra",
+ "templateId": "cartMotion",
  "level": "senior",
- "note": "另一个学生实验，还没有模板"
+ "answer": {
+  "p1": 1,
+  "p2": 1
+ },
+ "show": [
+  "靠近打点计时器"
+ ],
+ "note": "另一个学生实验；2027-01-01 起由新模板接住"
 },
 {
  "q": "用频率为 60Hz 的电源，打点计时器测量纸带的瞬时速度",
@@ -9156,5 +9164,423 @@
    }
   ],
   "from": "physics-optics-sound-boundary-candidates.json#SND-02"
+ },
+ {
+  "q": "探究小车速度随时间变化的规律",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "cartMotion",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "打出纸带"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "探究小车速度随时间变化的规律，第一次挂 60g 槽码，再在小车上放重物做两次，画出 v-t 图像",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "cartMotion",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "60 g"
+  ],
+  "note": "指定槽码和改变的条件"
+ },
+ {
+  "q": "用打点计时器研究小车速度与时间的关系，挂 80g 的槽码",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "cartMotion",
+  "level": "senior",
+  "answer": {
+   "p1": 3,
+   "p2": 1
+  },
+  "show": [
+   "80 g"
+  ],
+  "note": "另一种说法"
+ },
+ {
+  "q": "小车做匀变速直线运动，纸带上相邻计数点间隔 0.1s，x1=2.10cm，x2=2.52cm，求小车在计数点 1 的速度",
+  "expect": "ai",
+  "target": "cartMotion",
+  "level": "senior",
+  "note": "给了数据的计算题"
+ },
+ {
+  "q": "在探究小车速度随时间变化的规律的实验中，为什么要舍掉纸带开头的点？",
+  "expect": "ai",
+  "target": "cartMotion",
+  "level": "senior",
+  "note": "问原因"
+ },
+ {
+  "q": "探究小车速度随时间变化的规律，第一次挂 35g 的槽码",
+  "expect": "ai",
+  "target": "cartMotion",
+  "level": "senior",
+  "note": "没有这种槽码"
+ },
+ {
+  "q": "用气垫导轨和光电门探究小车速度随时间变化的规律",
+  "expect": "ai",
+  "target": "cartMotion",
+  "level": "senior",
+  "note": "装置不同"
+ },
+ {
+  "q": "研究自由落体运动的规律",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "freeFall",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "靠近计时器"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用打点计时器测量自由落体加速度，重物质量为 200g",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "freeFall",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "重物 200 g"
+  ],
+  "note": "指定重物；题目没给 g，不能补上默认值"
+ },
+ {
+  "q": "利用重物下落和打点计时器测量重力加速度，每 3 个点取一个计数点",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "freeFall",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 2
+  },
+  "show": [
+   "重物停在"
+  ],
+  "note": "指定计数点间隔"
+ },
+ {
+  "q": "一个物体从 20m 高处自由下落，g 取 10m/s²，求落地时间",
+  "expect": "ai",
+  "target": "freeFall",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "自由落体运动的加速度与物体的质量有关吗？请说明理由",
+  "expect": "ai",
+  "target": "freeFall",
+  "level": "senior",
+  "note": "概念题"
+ },
+ {
+  "q": "用单摆测量重力加速度",
+  "expect": "ai",
+  "target": "freeFall",
+  "level": "senior",
+  "note": "另一个学生实验，队友在做"
+ },
+ {
+  "q": "用打点计时器研究自由落体运动的规律，重物质量为 50g",
+  "expect": "ai",
+  "target": "freeFall",
+  "level": "senior",
+  "note": "没有这种重物"
+ },
+ {
+  "q": "验证机械能守恒定律",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "energyConservation",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "在同一竖直线上"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用重物自由下落验证机械能守恒定律，重物质量为 0.3kg，g 取 9.8m/s²",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "energyConservation",
+  "level": "senior",
+  "answer": {
+   "p1": 3,
+   "p2": 1
+  },
+  "show": [
+   "重物 300 g"
+  ],
+  "note": "指定质量和 g"
+ },
+ {
+  "q": "用打点计时器验证机械能守恒定律，重物质量为 200g，从下落途中的点 A 开始比较动能和重力势能的变化",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "energyConservation",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "比较 A 到 D"
+  ],
+  "note": "指定起始位置"
+ },
+ {
+  "q": "小球从光滑圆弧轨道上滑下，用机械能守恒定律求它到最低点的速度",
+  "expect": "ai",
+  "target": "energyConservation",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "验证机械能守恒定律的实验中，为什么不需要测量重物的质量？",
+  "expect": "ai",
+  "target": "energyConservation",
+  "level": "senior",
+  "note": "问原因"
+ },
+ {
+  "q": "用气垫导轨和光电门验证机械能守恒定律",
+  "expect": "ai",
+  "target": "energyConservation",
+  "level": "senior",
+  "note": "参考案例 2，装置不同"
+ },
+ {
+  "q": "用打点计时器验证机械能守恒定律，重物质量为 200g，g 取 10m/s²",
+  "expect": "ai",
+  "target": "energyConservation",
+  "level": "senior",
+  "note": "实验按 9.8 计算，g 不同不能接"
+ },
+ {
+  "q": "探究平抛运动的特点",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "projectileLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "比较平抛和自由下落"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用斜槽描绘小球做平抛运动的轨迹，相等的时间间隔取 0.04s",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "projectileLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 2
+  },
+  "show": [
+   "描出平抛运动的轨迹"
+  ],
+  "note": "指定时间间隔"
+ },
+ {
+  "q": "研究平抛运动的规律，钢球从斜槽上较高的位置释放",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "projectileLab",
+  "level": "senior",
+  "answer": {
+   "p1": 3,
+   "p2": 1
+  },
+  "show": [
+   "小锤击打"
+  ],
+  "note": "指定释放的位置"
+ },
+ {
+  "q": "描绘平抛运动轨迹的实验中，斜槽末端为什么必须水平？",
+  "expect": "ai",
+  "target": "projectileLab",
+  "level": "senior",
+  "note": "问原因"
+ },
+ {
+  "q": "平抛运动的轨迹经过点 x=20cm、y=19.6cm，g 取 9.8m/s²，求初速度",
+  "expect": "ai",
+  "target": "projectileLab",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "用频闪照相研究平抛运动的特点",
+  "expect": "ai",
+  "target": "projectileLab",
+  "level": "senior",
+  "note": "课本方案一，没有做"
+ },
+ {
+  "q": "探究向心力大小的表达式",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "centripetalForce",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "装好两个球和皮带"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用向心力演示器探究向心力大小与角速度的关系",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "centripetalForce",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "向心力与角速度的关系"
+  ],
+  "note": "指定研究的量"
+ },
+ {
+  "q": "探究向心力大小与半径的关系，手柄转得较快",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "centripetalForce",
+  "level": "senior",
+  "answer": {
+   "p1": 3,
+   "p2": 2
+  },
+  "show": [
+   "向心力与半径的关系"
+  ],
+  "note": "指定研究的量和转速"
+ },
+ {
+  "q": "探究向心力大小与半径、角速度、质量的关系",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "centripetalForce",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "向心力与质量的关系"
+  ],
+  "note": "课标必做实验的名称，从第一项做起"
+ },
+ {
+  "q": "质量为 0.1kg 的小球做匀速圆周运动，半径为 0.5m，角速度为 4rad/s，求向心力",
+  "expect": "ai",
+  "target": "centripetalForce",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "用圆锥摆粗略验证向心力的表达式",
+  "expect": "ai",
+  "target": "centripetalForce",
+  "level": "senior",
+  "note": "装置不同"
+ },
+ {
+  "q": "汽车转弯时向心力的大小与哪些因素有关？",
+  "expect": "ai",
+  "target": "centripetalForce",
+  "level": "senior",
+  "note": "概念题"
+ },
+ {
+  "q": "验证机械能守恒",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "energyConservation",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "在同一竖直线上"
+  ],
+  "note": "常见的简写"
+ },
+ {
+  "q": "研究平抛运动",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "projectileLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "比较平抛和自由下落"
+  ],
+  "note": "常见的简写"
+ },
+ {
+  "q": "用重物下落测重力加速度，重物质量为 100g",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "freeFall",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "重物停在"
+  ],
+  "note": "没有写打点计时器的说法"
+ },
+ {
+  "q": "测定重力加速度",
+  "expect": "ai",
+  "target": "freeFall",
+  "level": "senior",
+  "note": "没有说明用什么方法，可能是单摆"
  }
 ]

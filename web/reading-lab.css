@@ -297,6 +297,25 @@ path.rl-strand { stroke: #2f6fed; }
 .rl-diagonal-tick { fill: none; stroke: #1c8f63; stroke-width: 1.2; }
 .rl-diagonal-text { paint-order: stroke; stroke: #fff; stroke-width: 3; }
 
+/* 高中实验：v–t 图像的几条图线、重物下落、平抛、向心力演示器（2027-01-01） */
+.rl-plot-other { fill: none; stroke: #8fa6c8; stroke-width: 2; stroke-dasharray: 7 4; }
+.rl-plot-other-dot { fill: #8fa6c8; }
+.rl-tape-number { font-size: 15px; font-weight: 700; fill: #17365f; }
+.rl-clip-block { fill: #b06a00; }
+.rl-ball-a { fill: #d9412f; stroke: #9c2a1c; stroke-width: 1.6; }
+.rl-ball-b { fill: #2f6fed; stroke: #1d49a4; stroke-width: 1.6; }
+.rl-ghost { fill: rgba(23, 54, 95, .1); stroke: #8d99ab; stroke-width: 1.4; }
+.rl-rail-line { fill: none; stroke: #5d7698; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.rl-print { fill: #17243a; }
+.rl-board-n { fill: #e8c468; stroke: #a9761a; stroke-width: 1.4; }
+.rl-slot-line { fill: none; stroke: #7189a9; stroke-width: 15; stroke-linecap: round; opacity: .55; }
+.rl-belt { fill: none; stroke: #333c4a; stroke-width: 2.6; }
+.rl-band-red { fill: #d9412f; stroke: #9c2a1c; stroke-width: .8; }
+.rl-band-white { fill: #fff; stroke: #9c2a1c; stroke-width: .8; }
+.rl-sleeve { fill: #55647f; stroke: #17365f; stroke-width: 1.6; }
+
+.rl-table-wrap + form { margin-top: 12px; }
+
 .rl-wrap { flex-wrap: wrap; }
 .rl-wrap button { flex: 1 1 calc(50% - 4px); }
 .rl-weights { margin-top: 8px; flex-wrap: wrap; }

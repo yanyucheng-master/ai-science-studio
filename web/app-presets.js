@@ -84,6 +84,7 @@ function currentPhysicsPresetKey() {
   const questionText = $("#questionInput")?.value || "";
   if (state.physicsTemplate === "solenoid" || isSolenoidQuestion(questionText)) return "solenoid";
   if (state.physicsTemplate === "boardSlider" || isPhysicsBoardSliderQuestion(questionText)) return "boardSlider";
+  if (state.physicsTemplate === "projectileLab") return "projectileLab";
   if (state.physicsTemplate === "projectile" || /平抛|水平抛|水平速度|水平位移|落地|抛出|平台/.test(questionText)) return "projectile";
   if (isExtraPhysicsTemplate()) return state.physicsTemplate;
   const extra = identifyExtraPhysicsTemplate(questionText);
