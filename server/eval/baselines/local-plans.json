@@ -1,9 +1,9 @@
 {
  "note": "本地方案快照：由 server/scripts/snapshot-local-plans.js 生成；只在有意改变行为并核对差异后用 --write 更新。",
  "bank": "server/eval/local-template-bank.json",
- "bankHash": "25f067a050673797",
- "total": 955,
- "local": 442,
+ "bankHash": "c9e1165fe6f0fb1c",
+ "total": 997,
+ "local": 464,
  "items": [
   {
    "index": 1,
@@ -16255,6 +16255,754 @@
    "templateId": "",
    "message": "电池电动势和内阻的测量：可以直接写“电池电动势和内阻的测量”，也可以写明电池和处理数据的方法，例如“测量新干电池的电动势和内阻，作 U–I 图像”。",
    "planHash": "0943d82de7e252bb"
+  },
+  {
+   "index": 956,
+   "q": "验证动量守恒定律",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "momentumLab",
+   "message": "",
+   "planHash": "b6ce7fa3e2294ff2",
+   "render": {
+    "subject": "物理",
+    "template": "momentumLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "5512c3b1b66450a1",
+    "reasoning": "解题路径 4 / 4 验证实验 v = d Δt ，p = mv 结果 先做实验，再得出结论 1 已完成 调平导轨 打开气源，把滑块放在导轨上，调节支脚，使滑块能在任何位置静止 2 已完成 碰撞 两滑块碰撞端装弹性碰撞架，碰撞后随即分开，用光电门和数字计时器记下遮光时间 3 已完成 算速度和动量 v = d Δt ，先规定正方向，方向相反的速度取负值，再算总动量 4 当前步骤 得出结论 比较前后的总动量，再比较总动能",
+    "errors": []
+   }
+  },
+  {
+   "index": 957,
+   "q": "用气垫导轨验证动量守恒定律，碰撞后两滑块粘在一起",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "momentumLab",
+   "message": "",
+   "planHash": "42edcbf84f753692",
+   "render": {
+    "subject": "物理",
+    "template": "momentumLab",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "8bd110b507fb2b89",
+    "reasoning": "解题路径 4 / 4 验证实验 v = d Δt ，p = mv 结果 先做实验，再得出结论 1 已完成 调平导轨 打开气源，把滑块放在导轨上，调节支脚，使滑块能在任何位置静止 2 已完成 碰撞 两滑块碰撞端装撞针和橡皮泥，碰撞后粘在一起，用光电门和数字计时器记下遮光时间 3 已完成 算速度和动量 v = d Δt ，先规定正方向，方向相反的速度取负值，再算总动量 4 当前步骤 得出结论 比较前后的总动量，再比较总动能",
+    "errors": []
+   }
+  },
+  {
+   "index": 958,
+   "q": "研究小车碰撞前后动能的变化",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "momentumLab",
+   "message": "",
+   "planHash": "b6ce7fa3e2294ff2",
+   "render": {
+    "subject": "物理",
+    "template": "momentumLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "a342180e3a9f6b47",
+    "reasoning": "解题路径 4 / 4 验证实验 v = d Δt ，p = mv 结果 先做实验，再得出结论 1 已完成 调平导轨 打开气源，把滑块放在导轨上，调节支脚，使滑块能在任何位置静止 2 已完成 碰撞 两滑块碰撞端装弹性碰撞架，碰撞后随即分开，用光电门和数字计时器记下遮光时间 3 已完成 算速度和动量 v = d Δt ，先规定正方向，方向相反的速度取负值，再算总动量 4 当前步骤 得出结论 比较前后的总动量，再比较总动能",
+    "errors": []
+   }
+  },
+  {
+   "index": 959,
+   "q": "质量为 2kg 的小球以 3m/s 的速度与静止的质量为 1kg 的小球发生弹性碰撞，求碰撞后两球的速度",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "暂未识别该刹车题，请输入初速度，并给出刹车加速度、动摩擦因数，或线性阻力模型中的质量 m 与系数 k。",
+   "planHash": "274b15fd4b13ef33"
+  },
+  {
+   "index": 960,
+   "q": "用斜槽和两个小球验证动量守恒定律",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“斜槽”，超出“验证动量守恒定律”模板的建模范围。",
+   "planHash": "c3c6b5bad73502d4"
+  },
+  {
+   "index": 961,
+   "q": "测量玻璃的折射率",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "refractiveIndex",
+   "message": "",
+   "planHash": "684cc3ca5c27e64c",
+   "render": {
+    "subject": "物理",
+    "template": "refractiveIndex",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "1697671c8cf99f11",
+    "reasoning": "解题路径 4 / 4 测量实验 用大头针确定光路 结果 先做实验，再得出结论 1 已完成 插 A、B 描出玻璃砖的两边，在一侧插两枚大头针，确定入射光线 2 已完成 插 C、D 在另一侧透过玻璃砖看，C 挡住 A、B 的像，D 把前三个都挡住 3 已完成 画光路，量角 移开玻璃砖，连出 AO、OO′、O′D，作法线，量出入射角和折射角 4 当前步骤 得出结论 换几个入射角，画出 sin θ 1 –sin θ 2 图像",
+    "errors": []
+   }
+  },
+  {
+   "index": 962,
+   "q": "用插针法测定玻璃砖乙的折射率，第一次的入射角取 45°",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "refractiveIndex",
+   "message": "",
+   "planHash": "45eb74f08dac43b1",
+   "render": {
+    "subject": "物理",
+    "template": "refractiveIndex",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "cc56d7be27165b6d",
+    "reasoning": "解题路径 4 / 4 测量实验 用大头针确定光路 结果 先做实验，再得出结论 1 已完成 插 A、B 描出玻璃砖的两边，在一侧插两枚大头针，确定入射光线 2 已完成 插 C、D 在另一侧透过玻璃砖看，C 挡住 A、B 的像，D 把前三个都挡住 3 已完成 画光路，量角 移开玻璃砖，连出 AO、OO′、O′D，作法线，量出入射角和折射角 4 当前步骤 得出结论 换几个入射角，画出 sin θ 1 –sin θ 2 图像",
+    "errors": []
+   }
+  },
+  {
+   "index": 963,
+   "q": "光从空气射入玻璃，入射角为 60°，折射角为 35°，求玻璃的折射率",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "反射定律实验需要入射角，例如：一束光射到平面镜上，入射角为 40°，求反射角。",
+   "planHash": "b6432d4145a9097b"
+  },
+  {
+   "index": 964,
+   "q": "测量玻璃折射率的实验中，为什么大头针要插得远一些？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“为什么”，超出“测量玻璃的折射率”模板的建模范围。",
+   "planHash": "cc9bb9d8db195ba2"
+  },
+  {
+   "index": 965,
+   "q": "用双缝干涉测量光的波长",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "doubleSlit",
+   "message": "",
+   "planHash": "bac885805b5e6886",
+   "render": {
+    "subject": "物理",
+    "template": "doubleSlit",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "f493414fa395f6d1",
+    "reasoning": "解题路径 4 / 4 测量实验 测多条亮条纹间的距离，再求相邻两条的间距 结果 先做实验，再得出结论 1 已完成 调光路 先取下双缝，使光束沿遮光筒的轴线把屏照亮，再放单缝、双缝和滤光片 2 已完成 测条纹 转动手轮，使分划板中心刻线与亮条纹的中心对齐，记下读数，再对齐另一条 3 已完成 算波长 Δx = a n − 1 ，λ = Δx· d l 4 当前步骤 得出结论 换滤光片的颜色，换双缝，比较条纹的间距",
+    "errors": []
+   }
+  },
+  {
+   "index": 966,
+   "q": "用双缝干涉测量光的波长，用绿色滤光片，双缝间的距离为 0.36mm",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "doubleSlit",
+   "message": "",
+   "planHash": "d85be5f85d73caf8",
+   "render": {
+    "subject": "物理",
+    "template": "doubleSlit",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "01ace87b1dd5a082",
+    "reasoning": "解题路径 4 / 4 测量实验 测多条亮条纹间的距离，再求相邻两条的间距 结果 先做实验，再得出结论 1 已完成 调光路 先取下双缝，使光束沿遮光筒的轴线把屏照亮，再放单缝、双缝和滤光片 2 已完成 测条纹 转动手轮，使分划板中心刻线与亮条纹的中心对齐，记下读数，再对齐另一条 3 已完成 算波长 Δx = a n − 1 ，λ = Δx· d l 4 当前步骤 得出结论 换滤光片的颜色，换双缝，比较条纹的间距",
+    "errors": []
+   }
+  },
+  {
+   "index": 967,
+   "q": "双缝间距为 0.3mm，双缝到屏的距离为 1.2m，相邻亮条纹间距为 2.4mm，求光的波长",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用双缝干涉测量光的波长：可以直接写“用双缝干涉测量光的波长”，也可以写明滤光片和双缝间的距离，例如“用双缝干涉测量光的波长，用绿色滤光片，双缝间的距离为 0.36mm”。",
+   "planHash": "e647af73a07d6475"
+  },
+  {
+   "index": 968,
+   "q": "双缝干涉实验中，把红光换成蓝光，条纹间距怎样变化？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用双缝干涉测量光的波长：可以直接写“用双缝干涉测量光的波长”，也可以写明滤光片和双缝间的距离，例如“用双缝干涉测量光的波长，用绿色滤光片，双缝间的距离为 0.36mm”。",
+   "planHash": "e647af73a07d6475"
+  },
+  {
+   "index": 969,
+   "q": "用油膜法估测油酸分子的大小",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "oilFilm",
+   "message": "",
+   "planHash": "1bb18c972f723e72",
+   "render": {
+    "subject": "物理",
+    "template": "oilFilm",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "43f5af68ecae0030",
+    "reasoning": "解题路径 4 / 4 估测实验 测出宏观量，算出微观量 结果 先做实验，再得出结论 1 已完成 测体积 用注射器把 1 mL 油酸酒精溶液一滴一滴地滴入烧杯，记下滴数，算出 1 滴中纯油酸的体积 2 已完成 形成油膜 在水面均匀地撒薄薄一层爽身粉，滴 1 滴溶液，等形状稳定后描下轮廓 3 已完成 测面积 数出轮廓内的方格数，乘以一个方格的面积 4 当前步骤 算直径 油膜的体积除以面积，得到厚度",
+    "errors": []
+   }
+  },
+  {
+   "index": 970,
+   "q": "用油膜法估测油酸分子的大小，1mL 油酸配成 1000mL 溶液",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "oilFilm",
+   "message": "",
+   "planHash": "c86c029e31327538",
+   "render": {
+    "subject": "物理",
+    "template": "oilFilm",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "48d0fe10a4dc56dd",
+    "reasoning": "解题路径 4 / 4 估测实验 测出宏观量，算出微观量 结果 先做实验，再得出结论 1 已完成 测体积 用注射器把 1 mL 油酸酒精溶液一滴一滴地滴入烧杯，记下滴数，算出 1 滴中纯油酸的体积 2 已完成 形成油膜 在水面均匀地撒薄薄一层爽身粉，滴 1 滴溶液，等形状稳定后描下轮廓 3 已完成 测面积 数出轮廓内的方格数，乘以一个方格的面积 4 当前步骤 算直径 油膜的体积除以面积，得到厚度",
+    "errors": []
+   }
+  },
+  {
+   "index": 971,
+   "q": "用油膜法估测分子大小时，撒爽身粉的作用是什么？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "题目包含“什么”，超出“用油膜法估测油酸分子的大小”模板的建模范围。",
+   "planHash": "41c83fc42cca8a72"
+  },
+  {
+   "index": 972,
+   "q": "已知油酸酒精溶液的浓度为 0.1%，1 滴溶液的体积为 0.02mL，油膜面积为 250cm²，求油酸分子的直径",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "用油膜法估测油酸分子的大小：可以直接写“用油膜法估测油酸分子的大小”，也可以写明溶液的配制，例如“用油膜法估测油酸分子的大小，1mL 油酸配成 1000mL 溶液，第 2 次”。",
+   "planHash": "3db7221737ca1c97"
+  },
+  {
+   "index": 973,
+   "q": "探究气体等温变化的规律",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "boyleLab",
+   "message": "",
+   "planHash": "08aec70746e8d65c",
+   "render": {
+    "subject": "物理",
+    "template": "boyleLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "882b5f8f271dfa3d",
+    "reasoning": "解题路径 4 / 4 探究实验 保持气体的质量和温度不变 结果 先做实验，再得出结论 1 已完成 封闭空气柱 柱塞上涂润滑油，把一段空气柱封闭在注射器里 2 已完成 推拉柱塞 缓慢地压和拉，记下空气柱的长度和压强 3 已完成 画图像 先画 p–V 图像，再以 1 V 为横轴画图像 4 当前步骤 得出结论 看哪一种图线过原点，说出压强与体积的关系",
+    "errors": []
+   }
+  },
+  {
+   "index": 974,
+   "q": "用压强传感器探究气体等温变化的规律，空气柱原来长 12cm",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "boyleLab",
+   "message": "",
+   "planHash": "b5ee24d9c9d40eb3",
+   "render": {
+    "subject": "物理",
+    "template": "boyleLab",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "4f5396060d0ecbf2",
+    "reasoning": "解题路径 4 / 4 探究实验 保持气体的质量和温度不变 结果 先做实验，再得出结论 1 已完成 封闭空气柱 柱塞上涂润滑油，把一段空气柱封闭在注射器里 2 已完成 推拉柱塞 缓慢地压和拉，记下空气柱的体积和压强 3 已完成 画图像 先画 p–V 图像，再以 1 V 为横轴画图像 4 当前步骤 得出结论 看哪一种图线过原点，说出压强与体积的关系",
+    "errors": []
+   }
+  },
+  {
+   "index": 975,
+   "q": "探究一定质量的气体在温度不变时压强与体积的关系",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "boyleLab",
+   "message": "",
+   "planHash": "08aec70746e8d65c",
+   "render": {
+    "subject": "物理",
+    "template": "boyleLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "1eb216a30ca97677",
+    "reasoning": "解题路径 4 / 4 探究实验 保持气体的质量和温度不变 结果 先做实验，再得出结论 1 已完成 封闭空气柱 柱塞上涂润滑油，把一段空气柱封闭在注射器里 2 已完成 推拉柱塞 缓慢地压和拉，记下空气柱的长度和压强 3 已完成 画图像 先画 p–V 图像，再以 1 V 为横轴画图像 4 当前步骤 得出结论 看哪一种图线过原点，说出压强与体积的关系",
+    "errors": []
+   }
+  },
+  {
+   "index": 976,
+   "q": "一定质量的气体，压强为 1×10⁵Pa 时体积为 2L，等温压缩到 1L，求压强",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前液体压强模板需要一个深度值。",
+   "planHash": "b0280824f08538bf"
+  },
+  {
+   "index": 977,
+   "q": "探究气体等压变化的规律",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前题目没有匹配到本地实验模板。",
+   "planHash": "c9fd73de94187b76"
+  },
+  {
+   "index": 978,
+   "q": "探究影响感应电流方向的因素",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "lenzLab",
+   "message": "",
+   "planHash": "0a58b09ad08e9c8d",
+   "render": {
+    "subject": "物理",
+    "template": "lenzLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "0c5719cf3ba0cade",
+    "reasoning": "解题路径 4 / 4 探究实验 比较两个磁场的方向 结果 先做实验，再得出结论 1 已完成 查清指针 用电池试出电流从左、右接线柱流入时指针的偏转方向 2 已完成 插入、抽出 N 极和 S 极各插入、抽出一次，记下指针的偏转方向 3 已完成 判断方向 由指针和绕向判断感应电流的方向，再用右手螺旋定则判断它的磁场方向 4 当前步骤 得出结论 分磁通量增大、减小两种情况，比较两个磁场的方向",
+    "errors": []
+   }
+  },
+  {
+   "index": 979,
+   "q": "用实验探究楞次定律，线圈乙，磁体动得较快",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "lenzLab",
+   "message": "",
+   "planHash": "abe36c1a85fe5e29",
+   "render": {
+    "subject": "物理",
+    "template": "lenzLab",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "d60fe38553225827",
+    "reasoning": "解题路径 4 / 4 探究实验 比较两个磁场的方向 结果 先做实验，再得出结论 1 已完成 查清指针 用电池试出电流从左、右接线柱流入时指针的偏转方向 2 已完成 插入、抽出 N 极和 S 极各插入、抽出一次，记下指针的偏转方向 3 已完成 判断方向 由指针和绕向判断感应电流的方向，再用右手螺旋定则判断它的磁场方向 4 当前步骤 得出结论 分磁通量增大、减小两种情况，比较两个磁场的方向",
+    "errors": []
+   }
+  },
+  {
+   "index": 980,
+   "q": "条形磁体的 N 极插入闭合线圈，判断感应电流的方向",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "研究磁体周围磁场的方向：可以直接写“研究磁体周围磁场的方向”，也可以写明磁体的形状，例如“研究蹄形磁体周围磁场的方向”。",
+   "planHash": "fb9af28213f6cd07"
+  },
+  {
+   "index": 981,
+   "q": "用楞次定律解释磁体靠近铝环时铝环被推开的现象",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "研究磁体周围磁场的方向：可以直接写“研究磁体周围磁场的方向”，也可以写明磁体的形状，例如“研究蹄形磁体周围磁场的方向”。",
+   "planHash": "fb9af28213f6cd07"
+  },
+  {
+   "index": 982,
+   "q": "探究变压器原、副线圈电压与匝数的关系",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "transformerLab",
+   "message": "",
+   "planHash": "e147862422b867d3",
+   "render": {
+    "subject": "物理",
+    "template": "transformerLab",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "6463f6c54f86f763",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量：一次只改变一个线圈的匝数 结果 先做实验，再得出结论 1 已完成 装变压器 铁芯装成闭合的，原线圈接低压交流电源 2 已完成 测电压 先用交流电压挡的最大量程试测，再换合适的量程，读出副线圈的电压 3 已完成 列表比较 算出匝数之比和电压之比 4 当前步骤 得出结论 看电压随匝数怎样变化，两个比值有什么关系",
+    "errors": []
+   }
+  },
+  {
+   "index": 983,
+   "q": "探究变压器原、副线圈电压与匝数的关系，改变原线圈的匝数，原线圈电压为 6V",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "transformerLab",
+   "message": "",
+   "planHash": "37666a60d7f3af95",
+   "render": {
+    "subject": "物理",
+    "template": "transformerLab",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "a94585ff58472bd3",
+    "reasoning": "解题路径 4 / 4 探究实验 控制变量：一次只改变一个线圈的匝数 结果 先做实验，再得出结论 1 已完成 装变压器 铁芯装成闭合的，原线圈接低压交流电源 2 已完成 测电压 先用交流电压挡的最大量程试测，再换合适的量程，读出副线圈的电压 3 已完成 列表比较 算出匝数之比和电压之比 4 当前步骤 得出结论 看电压随匝数怎样变化，两个比值有什么关系",
+    "errors": []
+   }
+  },
+  {
+   "index": 984,
+   "q": "理想变压器原线圈 1100 匝，接 220V 交流电，副线圈 180 匝，求副线圈的电压",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究变压器原、副线圈电压与匝数的关系：可以直接写“探究变压器原、副线圈电压与匝数的关系”，也可以写明改变哪个线圈和原线圈的电压，例如“探究变压器原、副线圈电压与匝数的关系，改变原线圈的匝数，原线圈电压为 6V”。",
+   "planHash": "28ce3d4abb24fd31"
+  },
+  {
+   "index": 985,
+   "q": "变压器为什么不能改变直流电压？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "探究变压器原、副线圈电压与匝数的关系：可以直接写“探究变压器原、副线圈电压与匝数的关系”，也可以写明改变哪个线圈和原线圈的电压，例如“探究变压器原、副线圈电压与匝数的关系，改变原线圈的匝数，原线圈电压为 6V”。",
+   "planHash": "28ce3d4abb24fd31"
+  },
+  {
+   "index": 986,
+   "q": "观察光敏电阻特性",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "sensorResistor",
+   "message": "",
+   "planHash": "1995ee91ddf6c975",
+   "render": {
+    "subject": "物理",
+    "template": "sensorResistor",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "2d801de7e311aa1c",
+    "reasoning": "解题路径 4 / 4 探究实验 电阻值 = 指针读数 × 倍率 结果 先做实验，再得出结论 1 已完成 接元件 多用电表选欧姆挡，选好倍率并调零，把元件接到两支表笔之间 2 已完成 改变光照 分别在遮光、自然光和阳光直射时测量 3 已完成 对比 换成普通电阻，重做一遍 4 当前步骤 得出结论 比较两种元件的阻值变化",
+    "errors": []
+   }
+  },
+  {
+   "index": 987,
+   "q": "用多用电表观察热敏电阻的特性",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "sensorResistor",
+   "message": "",
+   "planHash": "3f18bc4c22aec595",
+   "render": {
+    "subject": "物理",
+    "template": "sensorResistor",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "b378f760bdd3b311",
+    "reasoning": "解题路径 4 / 4 探究实验 电阻值 = 指针读数 × 倍率 结果 先做实验，再得出结论 1 已完成 接元件 多用电表选欧姆挡，选好倍率并调零，把元件接到两支表笔之间 2 已完成 改变温度 分别在冷水中、室温下和用手捏住时测量 3 已完成 对比 换成金属热电阻，重做一遍 4 当前步骤 得出结论 比较两种元件的阻值变化",
+    "errors": []
+   }
+  },
+  {
+   "index": 988,
+   "q": "光敏电阻和定值电阻串联在电路中，光照增强时电压表的示数怎样变化？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前串联电路模板需要电源电压以及 R₁、R₂ 的阻值。",
+   "planHash": "ec7dcaaa7002df03"
+  },
+  {
+   "index": 989,
+   "q": "热敏电阻的阻值随温度变化的图像如图所示，求 40℃ 时的阻值",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "观察光敏电阻和热敏电阻的特性：可以直接写“观察光敏电阻和热敏电阻的特性”，也可以写明哪一种元件，例如“观察热敏电阻的特性，用元件乙”。",
+   "planHash": "a97c0b2744066df6"
+  },
+  {
+   "index": 990,
+   "q": "制作门窗防盗报警装置",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "doorAlarm",
+   "message": "",
+   "planHash": "e39957064543294c",
+   "render": {
+    "subject": "物理",
+    "template": "doorAlarm",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "9f70a57cf129e6c2",
+    "reasoning": "解题路径 4 / 4 制作与调试 传感器 → 控制电路 → 执行装置 结果 先做实验，再得出结论 1 已完成 检查干簧管 用磁体靠近、离开干簧管，观察簧片的动作 2 已完成 连接电路 干簧管接在继电器线圈的回路里，指示灯和蜂鸣器分别接两个触点 3 已完成 调试 闭合开关，把门关紧和打开，看指示灯和蜂鸣器 4 当前步骤 总结原理 说出门的位置怎样一步步变成报警声",
+    "errors": []
+   }
+  },
+  {
+   "index": 991,
+   "q": "利用传感器制作门窗防盗报警装置，用常闭型干簧管",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "doorAlarm",
+   "message": "",
+   "planHash": "aea3fe20b433bbc7",
+   "render": {
+    "subject": "物理",
+    "template": "doorAlarm",
+    "p1": 2,
+    "p2": 1,
+    "sliders": [
+     2,
+     1
+    ],
+    "textHash": "3484e258194cf357",
+    "reasoning": "解题路径 4 / 4 制作与调试 传感器 → 控制电路 → 执行装置 结果 先做实验，再得出结论 1 已完成 检查干簧管 用磁体靠近、离开干簧管，观察簧片的动作 2 已完成 连接电路 干簧管接在继电器线圈的回路里，指示灯和蜂鸣器分别接两个触点 3 已完成 调试 闭合开关，把门关紧和打开，看指示灯和蜂鸣器 4 当前步骤 总结原理 说出门的位置怎样一步步变成报警声",
+    "errors": []
+   }
+  },
+  {
+   "index": 992,
+   "q": "门窗防盗报警装置中，干簧管的作用是什么？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "制作门窗防盗报警装置：可以直接写“制作门窗防盗报警装置”，也可以写明干簧管的类型，例如“制作门窗防盗报警装置，用常闭型干簧管”。",
+   "planHash": "63a23b508bf06e02"
+  },
+  {
+   "index": 993,
+   "q": "设计一个火灾报警装置",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "当前题目没有匹配到本地实验模板。",
+   "planHash": "c9fd73de94187b76"
+  },
+  {
+   "index": 994,
+   "q": "制作光控开关",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "lightSwitch",
+   "message": "",
+   "planHash": "8cc76e6b344d4a2e",
+   "render": {
+    "subject": "物理",
+    "template": "lightSwitch",
+    "p1": 1,
+    "p2": 1,
+    "sliders": [
+     1,
+     1
+    ],
+    "textHash": "a3bb916dd4aaa285",
+    "reasoning": "解题路径 4 / 4 制作与调试 光敏电阻与 R 1 串联分压 结果 先做实验，再得出结论 1 已完成 连接电路 R 1 与光敏电阻串联，中间接三极管的基极；发光二极管串联限流电阻，接集电极 2 已完成 白天不亮 在较强的光照下，基极电压低，三极管不导通 3 已完成 调节 R 1 慢慢减弱光照，看灯在什么照度时亮，再调节 R 1 4 当前步骤 总结原理 说出光照的变化怎样一步步变成灯的亮灭",
+    "errors": []
+   }
+  },
+  {
+   "index": 995,
+   "q": "利用传感器制作光控路灯，用继电器控制小灯泡，天更暗才亮",
+   "level": "senior",
+   "expect": "local",
+   "ok": true,
+   "kind": "extra",
+   "templateId": "lightSwitch",
+   "message": "",
+   "planHash": "d439c4899c175f3b",
+   "render": {
+    "subject": "物理",
+    "template": "lightSwitch",
+    "p1": 2,
+    "p2": 2,
+    "sliders": [
+     2,
+     2
+    ],
+    "textHash": "7468eccbbf433f80",
+    "reasoning": "解题路径 4 / 4 制作与调试 光敏电阻与 R 1 串联分压 结果 先做实验，再得出结论 1 已完成 连接电路 R 1 与光敏电阻串联，中间接三极管的基极；继电器线圈接集电极，触点控制小灯泡 2 已完成 白天不亮 在较强的光照下，基极电压低，三极管不导通 3 已完成 调节 R 1 慢慢减弱光照，看灯在什么照度时亮，再调节 R 1 4 当前步骤 总结原理 说出光照的变化怎样一步步变成灯的亮灭",
+    "errors": []
+   }
+  },
+  {
+   "index": 996,
+   "q": "光控开关中，把可调电阻的阻值调大，路灯会怎样？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "制作光控开关：可以直接写“制作光控开关”，也可以写明用什么模仿路灯和什么时候亮，例如“制作光控开关，用继电器控制小灯泡，天更暗才亮”。",
+   "planHash": "e8bb3d834ff6267d"
+  },
+  {
+   "index": 997,
+   "q": "楼道里的声控光控开关是怎样工作的？",
+   "level": "senior",
+   "expect": "ai",
+   "ok": false,
+   "kind": "",
+   "templateId": "",
+   "message": "制作光控开关：可以直接写“制作光控开关”，也可以写明用什么模仿路灯和什么时候亮，例如“制作光控开关，用继电器控制小灯泡，天更暗才亮”。",
+   "planHash": "e8bb3d834ff6267d"
   }
  ]
 }

@@ -9934,5 +9934,475 @@
   "target": "batteryEmf",
   "level": "senior",
   "note": "计算题"
+ },
+ {
+  "q": "验证动量守恒定律",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "momentumLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "调平气垫导轨"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用气垫导轨验证动量守恒定律，碰撞后两滑块粘在一起",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "momentumLab",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "撞针和橡皮泥"
+  ],
+  "note": "指定粘连的情况"
+ },
+ {
+  "q": "研究小车碰撞前后动能的变化",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "momentumLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "总动能"
+  ],
+  "note": "第 5 节的实验，用同一装置"
+ },
+ {
+  "q": "质量为 2kg 的小球以 3m/s 的速度与静止的质量为 1kg 的小球发生弹性碰撞，求碰撞后两球的速度",
+  "expect": "ai",
+  "target": "momentumLab",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "用斜槽和两个小球验证动量守恒定律",
+  "expect": "ai",
+  "target": "momentumLab",
+  "level": "senior",
+  "note": "参考案例 2，没有做"
+ },
+ {
+  "q": "测量玻璃的折射率",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "refractiveIndex",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "插大头针"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用插针法测定玻璃砖乙的折射率，第一次的入射角取 45°",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "refractiveIndex",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "玻璃砖乙"
+  ],
+  "note": "指定玻璃砖和入射角"
+ },
+ {
+  "q": "光从空气射入玻璃，入射角为 60°，折射角为 35°，求玻璃的折射率",
+  "expect": "ai",
+  "target": "refractiveIndex",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "测量玻璃折射率的实验中，为什么大头针要插得远一些？",
+  "expect": "ai",
+  "target": "refractiveIndex",
+  "level": "senior",
+  "note": "问原因"
+ },
+ {
+  "q": "用双缝干涉测量光的波长",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "doubleSlit",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "调光路"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用双缝干涉测量光的波长，用绿色滤光片，双缝间的距离为 0.36mm",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "doubleSlit",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "绿色滤光片"
+  ],
+  "note": "指定滤光片和双缝"
+ },
+ {
+  "q": "双缝间距为 0.3mm，双缝到屏的距离为 1.2m，相邻亮条纹间距为 2.4mm，求光的波长",
+  "expect": "ai",
+  "target": "doubleSlit",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "双缝干涉实验中，把红光换成蓝光，条纹间距怎样变化？",
+  "expect": "ai",
+  "target": "doubleSlit",
+  "level": "senior",
+  "note": "概念题"
+ },
+ {
+  "q": "用油膜法估测油酸分子的大小",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "oilFilm",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "测 1 滴溶液中纯油酸的体积"
+  ],
+  "note": "课本实验名称，不能判成化学"
+ },
+ {
+  "q": "用油膜法估测油酸分子的大小，1mL 油酸配成 1000mL 溶液",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "oilFilm",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "1 mL 油酸配成 1000 mL"
+  ],
+  "note": "指定溶液"
+ },
+ {
+  "q": "用油膜法估测分子大小时，撒爽身粉的作用是什么？",
+  "expect": "ai",
+  "target": "oilFilm",
+  "level": "senior",
+  "note": "问原因"
+ },
+ {
+  "q": "已知油酸酒精溶液的浓度为 0.1%，1 滴溶液的体积为 0.02mL，油膜面积为 250cm²，求油酸分子的直径",
+  "expect": "ai",
+  "target": "oilFilm",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "探究气体等温变化的规律",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "boyleLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "封闭一段空气柱"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用压强传感器探究气体等温变化的规律，空气柱原来长 12cm",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "boyleLab",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "压强传感器"
+  ],
+  "note": "“做一做”的说法"
+ },
+ {
+  "q": "探究一定质量的气体在温度不变时压强与体积的关系",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "boyleLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "推拉柱塞"
+  ],
+  "note": "另一种说法"
+ },
+ {
+  "q": "一定质量的气体，压强为 1×10⁵Pa 时体积为 2L，等温压缩到 1L，求压强",
+  "expect": "ai",
+  "target": "boyleLab",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "探究气体等压变化的规律",
+  "expect": "ai",
+  "target": "boyleLab",
+  "level": "senior",
+  "note": "另一个规律"
+ },
+ {
+  "q": "探究影响感应电流方向的因素",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "lenzLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "查清指针偏转与电流方向的关系"
+  ],
+  "note": "课本实验名称，不能被初中的感应电流实验接走"
+ },
+ {
+  "q": "用实验探究楞次定律，线圈乙，磁体动得较快",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "lenzLab",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "线圈乙"
+  ],
+  "note": "另一种说法，指定线圈"
+ },
+ {
+  "q": "条形磁体的 N 极插入闭合线圈，判断感应电流的方向",
+  "expect": "ai",
+  "target": "lenzLab",
+  "level": "senior",
+  "note": "判断题"
+ },
+ {
+  "q": "用楞次定律解释磁体靠近铝环时铝环被推开的现象",
+  "expect": "ai",
+  "target": "lenzLab",
+  "level": "senior",
+  "note": "解释现象"
+ },
+ {
+  "q": "探究变压器原、副线圈电压与匝数的关系",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "transformerLab",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "装变压器"
+  ],
+  "note": "课本实验名称，不能判成通电螺线管"
+ },
+ {
+  "q": "探究变压器原、副线圈电压与匝数的关系，改变原线圈的匝数，原线圈电压为 6V",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "transformerLab",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "改变原线圈的匝数"
+  ],
+  "note": "指定条件"
+ },
+ {
+  "q": "理想变压器原线圈 1100 匝，接 220V 交流电，副线圈 180 匝，求副线圈的电压",
+  "expect": "ai",
+  "target": "transformerLab",
+  "level": "senior",
+  "note": "计算题"
+ },
+ {
+  "q": "变压器为什么不能改变直流电压？",
+  "expect": "ai",
+  "target": "transformerLab",
+  "level": "senior",
+  "note": "问原因"
+ },
+ {
+  "q": "观察光敏电阻特性",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "sensorResistor",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "用手掌遮光"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "用多用电表观察热敏电阻的特性",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "sensorResistor",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "放进冷水"
+  ],
+  "note": "不能被多用电表读数练习接走"
+ },
+ {
+  "q": "光敏电阻和定值电阻串联在电路中，光照增强时电压表的示数怎样变化？",
+  "expect": "ai",
+  "target": "sensorResistor",
+  "level": "senior",
+  "note": "电路分析"
+ },
+ {
+  "q": "热敏电阻的阻值随温度变化的图像如图所示，求 40℃ 时的阻值",
+  "expect": "ai",
+  "target": "sensorResistor",
+  "level": "senior",
+  "note": "要看原图"
+ },
+ {
+  "q": "制作门窗防盗报警装置",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "doorAlarm",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "检查干簧管"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "利用传感器制作门窗防盗报警装置，用常闭型干簧管",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "doorAlarm",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 1
+  },
+  "show": [
+   "常闭型"
+  ],
+  "note": "指定干簧管"
+ },
+ {
+  "q": "门窗防盗报警装置中，干簧管的作用是什么？",
+  "expect": "ai",
+  "target": "doorAlarm",
+  "level": "senior",
+  "note": "问原理"
+ },
+ {
+  "q": "设计一个火灾报警装置",
+  "expect": "ai",
+  "target": "doorAlarm",
+  "level": "senior",
+  "note": "传感器不同"
+ },
+ {
+  "q": "制作光控开关",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "lightSwitch",
+  "level": "senior",
+  "answer": {
+   "p1": 1,
+   "p2": 1
+  },
+  "show": [
+   "光敏电阻接在"
+  ],
+  "note": "课本实验名称"
+ },
+ {
+  "q": "利用传感器制作光控路灯，用继电器控制小灯泡，天更暗才亮",
+  "expect": "local",
+  "kind": "extra",
+  "templateId": "lightSwitch",
+  "level": "senior",
+  "answer": {
+   "p1": 2,
+   "p2": 2
+  },
+  "show": [
+   "二极管 D"
+  ],
+  "note": "指定电路和要求"
+ },
+ {
+  "q": "光控开关中，把可调电阻的阻值调大，路灯会怎样？",
+  "expect": "ai",
+  "target": "lightSwitch",
+  "level": "senior",
+  "note": "问原理"
+ },
+ {
+  "q": "楼道里的声控光控开关是怎样工作的？",
+  "expect": "ai",
+  "target": "lightSwitch",
+  "level": "senior",
+  "note": "另一种电路"
  }
 ]

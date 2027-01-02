@@ -338,6 +338,74 @@ path.rl-strand { stroke: #2f6fed; }
 .rl-wire-nicu { stroke: #c9a227; }
 .rl-wire-mncu { stroke: #b0672f; }
 
+/* 高中选择性必修：气垫导轨、折射率、双缝干涉、油膜、等温变化（2027-01-02） */
+.rl-glider-b { fill: #e0a63a; stroke: #a9761a; stroke-width: 1.8; }
+.rl-flag { fill: #17243a; }
+.rl-clay { fill: #b0672f; }
+.rl-gate { fill: none; stroke: #44546e; stroke-width: 7; stroke-linejoin: round; }
+.rl-timer-text { font-size: 20px; font-weight: 700; fill: #17365f; }
+.rl-air { fill: none; stroke: #6aa6dd; stroke-width: 2; stroke-linecap: round; }
+.rl-glass { fill: rgba(120, 180, 230, .28); stroke: #6a9cc8; stroke-width: 1.6; }
+.rl-edge { fill: none; stroke: #17365f; stroke-width: 2; }
+.rl-pin { fill: #17243a; stroke: #fff; stroke-width: 1.5; }
+.rl-angle { fill: none; stroke: #b83224; stroke-width: 2; }
+.rl-seen-far, .rl-seen-near, .rl-seen-now { fill: none; stroke-width: 5; stroke-linecap: round; }
+.rl-seen-far { stroke: #9fb1c9; }
+.rl-seen-near { stroke: #2f6fed; }
+.rl-seen-now { stroke: #17243a; stroke-width: 6; }
+.rl-slit { fill: none; stroke: #17243a; stroke-width: 6; }
+.rl-tube-dark { fill: rgba(23, 36, 58, .14); stroke: #44546e; stroke-width: 2; }
+.rl-screen { fill: none; stroke: #7189a9; stroke-width: 4; }
+.rl-hair { fill: none; stroke: #fff; stroke-width: 1.8; }
+.rl-fringe-text { font-size: 15px; font-weight: 700; fill: #fff; paint-order: stroke; stroke: #14171d; stroke-width: 4; }
+.rl-small-names .rl-caption { font-size: 16px; }
+.rl-water-drop { fill: #6aa6dd; }
+.rl-tray { fill: #e6edf6; stroke: #8ea3bf; stroke-width: 2; }
+.rl-powder { fill: none; stroke: #7d8da3; stroke-width: 1.6; }
+.rl-powder.is-thick { stroke: #f8f4ea; stroke-width: 9; }
+.rl-film { fill: #cfe6fb; stroke: #d79a12; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.rl-plate-grid { fill: none; stroke: #44546e; stroke-width: .9; }
+.rl-trace { fill: none; stroke: #d9412f; stroke-width: 2.4; }
+.rl-cell-full { fill: rgba(255, 196, 48, .45); }
+.rl-gas { fill: #d8ecff; }
+.rl-gas.is-hot { fill: #ffd9cc; }
+.rl-hose { fill: none; stroke: #55647f; stroke-width: 7; stroke-linejoin: round; }
+
+/* 高中选择性必修第二册：感应电流的方向、变压器、传感器、报警装置、光控开关（2027-01-02） */
+.rl-coil-back { fill: #f3f6fb; stroke: #c98d1c; stroke-width: 2.4; }
+.rl-coil-tube { fill: rgba(230, 237, 246, .62); stroke: #9fb1c9; stroke-width: 1.2; }
+.rl-coil-wire { fill: none; stroke: #c98d1c; stroke-width: 4; stroke-linecap: round; }
+.rl-iron-core { fill: #b7c1cd; stroke: #616b78; stroke-width: 1.6; stroke-linejoin: round; }
+.rl-bobbin { fill: #fff3cd; stroke: #c8a24b; stroke-width: 1.4; }
+.rl-turn { fill: none; stroke: #b0672f; stroke-width: 2.6; }
+.rl-flux { fill: none; stroke: #1c8f63; stroke-width: 1.8; stroke-dasharray: 8 6; }
+.rl-sensor { fill: #f7e3c0; stroke: #a9761a; stroke-width: 2; }
+.rl-sensor.is-heat { fill: #6d4b3a; stroke: #3d2a20; }
+.rl-sensor-line { fill: none; stroke: #b83224; stroke-width: 2.6; stroke-linejoin: round; }
+.rl-sensor-ring, .rl-tube-ring { fill: none; stroke: #17365f; stroke-width: 1.6; }
+.rl-rays path { fill: none; stroke: #e0a63a; stroke-width: 2.6; stroke-linecap: round; }
+.rl-rays.is-strong path { stroke: #f08c00; stroke-width: 4; }
+.rl-sun { fill: #ffc43a; stroke: #e0911c; stroke-width: 2; }
+.rl-moon { fill: #f4efcf; }
+.rl-reed-glass { fill: rgba(255, 255, 255, .75); stroke: #6a9cc8; stroke-width: 1.8; }
+.rl-reed { fill: none; stroke: #44546e; stroke-width: 3.4; stroke-linecap: round; }
+.rl-door { fill: #e9cfa0; stroke: #8a6a3a; stroke-width: 1.8; }
+.rl-relay { fill: #fff; stroke: #17365f; stroke-width: 2.4; }
+.rl-relay.is-on { fill: #ffe28a; }
+.rl-relay-arm { stroke-width: 4; }
+.rl-diode { fill: #dfe7f2; stroke: #17365f; stroke-width: 2; stroke-linejoin: round; }
+.rl-diode.is-lit { fill: #35d07f; }
+.rl-diode.is-red.is-lit { fill: #ff5a46; }
+.rl-glow.is-green { fill: rgba(53, 208, 127, .4); }
+.rl-horn { fill: #cfd9e8; stroke: #17365f; stroke-width: 2; }
+.rl-horn.is-on { fill: #ff8a73; }
+.rl-sound { fill: none; stroke: #d9412f; stroke-width: 2.6; stroke-linecap: round; }
+.rl-thin-ray { stroke-width: 2; }
+.rl-lamp-post { fill: none; stroke: #55647f; stroke-width: 5; stroke-linejoin: round; }
+.rl-lamp-head { fill: #55647f; }
+.rl-lamp-head.is-on { fill: #ffd34d; }
+.rl-lamp-light { fill: rgba(255, 224, 120, .45); }
+
 .rl-wrap { flex-wrap: wrap; }
 .rl-wrap button { flex: 1 1 calc(50% - 4px); }
 .rl-weights { margin-top: 8px; flex-wrap: wrap; }

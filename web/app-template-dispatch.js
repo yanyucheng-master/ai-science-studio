@@ -178,6 +178,8 @@ function planLocalExperiment(question, context = {}) {
 
 // 只提磁极、磁感线而说的是条形、蹄形磁体时，不是螺线管题，交给通用模板
 function isSolenoidQuestion(question) {
+  // 变压器、感应电流的方向也会提到线圈和铁芯，但都不是判断通电螺线管的磁极（2027-01-02）
+  if (/变压器|楞次|感应电流.{0,4}方向/.test(question)) return false;
   return /螺线管|电磁铁|安培定则|线圈|匝|铁芯/.test(question)
     || (/磁极|磁感线/.test(question) && !/(?:条形|蹄形)磁(?:体|铁)|磁(?:体|铁)周围/.test(question));
 }

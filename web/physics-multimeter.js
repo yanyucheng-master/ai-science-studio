@@ -74,7 +74,7 @@
     textbook: [{ book: "人教版 物理 必修第三册", chapter: "第十一章 电路及其应用", section: "5 实验：练习使用多用电表", pages: [72, 73] }],
     keywords: /多用电表|万用表|多用表/,
     require: [/多用电表|万用表|多用表/, /练习|使用|测|读数|读出/],
-    forbid: /如图|多少|指在|指着|[×xX*]\s*1|为什么|怎样|如何|怎么|什么|哪些|哪个|注意|区别|能否|是否|错误|正确|误差|原因|原理|说法|下列|某|故障|检测|断路|短路|二极管|人体|数字式|内阻|改装|表头|满偏|黑箱|交流|交变|\d+(?:\.\d+)?\s*(?:Ω|欧|kΩ|V|伏|A|mA|安)/,
+    forbid: /如图|多少|指在|指着|[×xX*]\s*1|为什么|怎样|如何|怎么|什么|哪些|哪个|注意|区别|能否|是否|错误|正确|误差|原因|原理|说法|下列|某|故障|检测|断路|短路|二极管|光敏|热敏|人体|数字式|内阻|改装|表头|满偏|黑箱|交流|交变|\d+(?:\.\d+)?\s*(?:Ω|欧|kΩ|V|伏|A|mA|安)/,
     supported: /测|使用|练习|示数|读数|读出|电压|电流|电阻|阻值/,
     second: {
       label: "测什么", desc: "三种测量，接法和挡位都不同", options: TASKS.map(task => task.name),
@@ -199,5 +199,5 @@
     })
   };
   kit.register({ [lab.id]: Reading.define(lab) });
-  window.MasterLabMultimeter = Object.freeze({ lab, state, ohmShare, DIAL, MIDDLE });
+  window.MasterLabMultimeter = Object.freeze({ lab, state, ohmShare, angle, face, DIAL, MIDDLE });
 })();

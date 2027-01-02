@@ -225,6 +225,8 @@ function chemistryStrictCheck(text, result) {
 }
 
 function detectSubjectStrict(question) {
+  // 油膜法要用“溶液”，双缝干涉要用“目镜”，都是高中物理实验（2027-01-02）
+  if (/油膜|油酸.{0,12}分子|双缝/.test(question)) return "物理";
   if (/化学|硝酸钾|KNO[₃3]|氢氧化钠|NaOH|碳酸钙|CaCO[₃3]|盐酸|HCl|氯化钠|NaCl|反应物|生成物|充分反应|恰好反应|完全反应|化学方程式|浓度|溶液|铁粉|硫酸铜|CuSO|Fe\b|生成铜|生成 Cu|物质的量|\dmol/i.test(question)) return "化学";
   if (isPhysicsBoardSliderQuestion(question)) return "物理";
   if (/(?:f|F)(?:阻)?\s*(?:=|＝)\s*-?\s*k\s*v|阻力.{0,12}(?:速度|速率).{0,8}成正比|(?:质量|m\s*(?:=|＝)).{0,12}(?:kg|千克|吨).{0,24}(?:初速度|速度)|(?:动摩擦因数|摩擦系数|车轮抱死)/i.test(question)) return "物理";
