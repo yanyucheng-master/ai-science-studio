@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>用单摆测量重力加速度 · 大师实验室</title>
+    <link rel="stylesheet" href="lab.css" />
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#2259e7" />
+            <path d="M12 8h12M18 8l-7 14M18 8l7 14" stroke="white" stroke-width="2" fill="none" />
+            <path d="M8 24q10 8 20 0" fill="none" stroke="#93ccff" stroke-width="1.6" />
+            <circle cx="11" cy="22" r="3.6" fill="#ffc34b" />
+            <circle cx="25" cy="22" r="3" fill="white" /></svg
+          >大师实验室
+        </div>
+        <span class="course">高中物理　/　机械振动</span>
+        <button id="help" class="quiet"><span aria-hidden="true">ⓘ</span> 实验指南</button>
+        <button id="reset" class="quiet"><span aria-hidden="true">↺</span> 重置</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>用单摆测量重力加速度</h1>
+        <ol id="steps" aria-label="实验进度">
+          <li><b>1</b>测摆长</li>
+          <li><b>2</b>计时</li>
+          <li><b>3</b>计算与核对</li>
+        </ol>
+      </div>
+      <div class="bench">
+        <section class="instrument card" aria-label="单摆装置">
+          <div class="view" id="view">
+            <span id="state"></span><span class="simulation">小角度仿真</span>
+            <svg id="rig" viewBox="0 0 460 380" role="img" aria-labelledby="rigTitle">
+              <title id="rigTitle">单摆装置和刻度尺</title>
+              <defs>
+                <linearGradient id="metal">
+                  <stop stop-color="#8296ad" />
+                  <stop offset=".34" stop-color="white" />
+                  <stop offset=".63" stop-color="#c4d4e0" />
+                  <stop offset="1" stop-color="#778ca7" />
+                </linearGradient>
+                <linearGradient id="rail" x2="0" y2="1">
+                  <stop stop-color="#8fa5c0" />
+                  <stop offset=".4" stop-color="#edf6ff" />
+                  <stop offset="1" stop-color="#7288a6" />
+                </linearGradient>
+                <linearGradient id="clamp" x2=".15" y2="1">
+                  <stop stop-color="#4b81f5" />
+                  <stop offset="1" stop-color="#1849ad" />
+                </linearGradient>
+                <radialGradient id="brass" cx=".33" cy=".22" r=".79">
+                  <stop stop-color="#fffce6" />
+                  <stop offset=".24" stop-color="#ffe093" />
+                  <stop offset=".55" stop-color="#ffb52e" />
+                  <stop offset=".88" stop-color="#bd5e08" />
+                  <stop offset="1" stop-color="#ed9935" />
+                </radialGradient>
+                <marker
+                  id="tip"
+                  viewBox="0 0 8 8"
+                  refX="7"
+                  refY="4"
+                  markerWidth="5"
+                  markerHeight="5"
+                  orient="auto"
+                >
+                  <path fill="#2259e7" d="M0 0l8 4-8 4z" />
+                </marker>
+              </defs>
+              <ellipse cx="268" cy="357" rx="146" ry="9" fill="#18397e" opacity=".08" />
+              <path d="M139 341h236l20 11v6H119v-6Z" fill="#243858" />
+              <path d="M139 341h236l20 11H119Z" fill="#475d79" />
+              <rect x="153" y="31" width="13" height="314" rx="4" fill="url(#metal)" stroke="#6d86a3" />
+              <rect x="138" y="330" width="43" height="16" rx="4" fill="#273e5e" />
+              <rect x="144" y="328" width="31" height="9" rx="2" fill="url(#clamp)" />
+              <rect x="131" y="47" width="143" height="10" rx="4" fill="url(#rail)" stroke="#7e92aa" />
+              <g fill="url(#clamp)" stroke="#1a459f">
+                <rect x="146" y="38" width="27" height="28" rx="5" />
+                <rect x="216" y="43" width="28" height="22" rx="3" />
+                <path d="M220 65h20l-6 8h-8Z" />
+              </g>
+              <circle cx="159.5" cy="52" r="7" fill="url(#metal)" stroke="#133986" />
+              <path d="M156 55l7-6" stroke="#425475" stroke-width="2" />
+              <path d="M230 73V44m-9 7h18" stroke="#103784" stroke-width="2" />
+              <path d="M230 73V330" stroke-dasharray="4 4" stroke="#829bbb" />
+              <path d="M235 73h44" stroke="#71829c" />
+              <text x="284" y="78">悬点</text>
+              <g id="scale"></g>
+              <g id="measurement">
+                <path id="dimension" fill="none" stroke="#3263db" stroke-width="1.5" />
+                <path id="level" stroke="#3263db" fill="none" stroke-dasharray="4 3" />
+                <circle id="lens" cx="230" r="13" fill="none" stroke="#2f68da" stroke-dasharray="3 2" />
+                <path id="leader" stroke="#7fa1dd" fill="none" />
+                <g id="readout" transform="translate(348 306)">
+                  <rect width="103" height="32" x="-51.5" y="-16" rx="7" fill="#2259e7" />
+                  <text id="reading" text-anchor="middle" y="5" style="fill: white; font-weight: 700"></text>
+                </g>
+                <g transform="translate(348 180)">
+                  <circle r="61" stroke="#c3d2ed" fill="white" />
+                  <path d="M-10 -44V0m20-44V0" stroke="#d7deea" stroke-dasharray="3 3" />
+                  <path d="M0-60V-24" stroke="#465671" stroke-width="2" />
+                  <circle r="24" fill="url(#brass)" stroke="#c37c26" />
+                  <circle r="2" fill="#6b3600" />
+                  <path d="M-27-24h-11v48h11M-41 0h6" stroke="#445574" fill="none" />
+                  <path id="zoomLine" stroke="#144bc5" fill="none" stroke-width="1.6" />
+                  <text
+                    id="zoomLabel"
+                    y="46"
+                    text-anchor="middle"
+                    style="fill: #1746bd; font-weight: bold"
+                  ></text>
+                </g>
+                <text x="348" y="266" text-anchor="middle">球径 2.0 cm</text>
+                <text x="348" y="105" text-anchor="middle" class="small">局部放大</text>
+              </g>
+              <g id="track">
+                <path id="arc" fill="none" stroke="#b6cbfa" stroke-linecap="round" stroke-width="8" />
+                <path id="arcEdge" fill="none" stroke="#3c70d4" stroke-dasharray="3 2" />
+                <path id="arrow" stroke-width="3" stroke="#2259e7" marker-end="url(#tip)" />
+                <text id="zero" x="230" text-anchor="middle">平衡位置</text>
+                <g transform="translate(347 124)" text-anchor="middle">
+                  <text class="small" y="-28">最近过零</text>
+                  <text id="lastArrow" class="big"></text>
+                  <text id="lastEvent" y="26"></text>
+                  <text class="small" y="62">起计方向</text>
+                  <text class="big" id="startArrow" y="92"></text>
+                </g>
+              </g>
+              <g id="pendulum">
+                <path id="string" stroke-width="1.8" stroke="#253956" />
+                <circle id="ball" cx="230" r="10" fill="url(#brass)" stroke="#b76912" />
+                <circle id="center" cx="230" r="1.8" fill="#653000" />
+              </g>
+              <circle cx="230" cy="73" r="4" fill="#203b70" />
+            </svg>
+          </div>
+          <div id="under"></div>
+        </section>
+        <section class="card task" aria-label="当前任务">
+          <div id="measure">
+            <h2>量到哪里？</h2>
+            <p>调整线长，选择尺子的终点，读出摆长。</p>
+            <label for="length" class="row">摆线长度 <output id="lineValue"></output></label>
+            <input id="length" type="range" min="49" max="99" step="1" value="79" />
+            <div class="row limits"><span>49 cm</span><span>99 cm</span></div>
+            <div class="field">测量终点</div>
+            <div class="segment" id="endpoints" role="group" aria-label="测量终点">
+              <button data-end="-1">球顶</button><button data-end="0">球心</button
+              ><button data-end="1">球底</button>
+            </div>
+            <form id="lengthForm">
+              <label class="field" for="L">摆长 L</label>
+              <div class="entry">
+                <input
+                  id="L"
+                  inputmode="decimal"
+                  placeholder="填写读数"
+                  autocomplete="off"
+                  aria-describedby="lengthHint"
+                />
+                <select id="lengthUnit" aria-label="摆长单位">
+                  <option>m</option>
+                  <option>cm</option>
+                </select>
+              </div>
+              <div class="feedback" id="lengthHint" role="status"></div>
+              <button class="primary full">确认摆长，去计时 <span aria-hidden="true">→</span></button>
+            </form>
+          </div>
+          <div id="timing" hidden>
+            <h2>测多次全振动的时间</h2>
+            <p id="instruction" role="status"></p>
+            <div class="row">
+              <label for="goal">目标次数 N</label>
+              <select id="goal">
+                <option>5</option>
+                <option>10</option>
+                <option>20</option>
+                <option selected>30</option>
+                <option>40</option>
+                <option>50</option>
+              </select>
+            </div>
+            <div class="clock">
+              <div>
+                <small>仿真秒表 t</small>
+                <div><strong id="time">0.0</strong> s</div>
+              </div>
+              <div>
+                <small>全振动次数</small>
+                <div><strong id="count">0</strong> 次</div>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="action" class="primary"></button>
+              <button id="pause"></button>
+            </div>
+            <div class="actions">
+              <button id="cross">下一次过零</button><button id="finish">到目标次数</button>
+            </div>
+            <div class="row links">
+              <button id="edit">重新量摆长</button><button id="again">重新计时</button>
+            </div>
+          </div>
+          <div id="calculate" hidden>
+            <h2>用记录计算 g</h2>
+            <p id="origin"></p>
+            <div class="formula">T = t / N　　g = 4π²L / T²</div>
+            <p class="note">以秒和 m/s² 各保留两位小数，中间的 T 不要先取近似值。</p>
+            <form id="answerForm">
+              <div class="answerRow">
+                <label for="period">周期 T</label>
+                <div class="entry">
+                  <input
+                    id="period"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="填写数值"
+                    aria-describedby="periodHint"
+                  />
+                  <select id="pUnit" aria-label="周期单位">
+                    <option>s</option>
+                    <option>ms</option>
+                    <option>min</option>
+                  </select>
+                </div>
+              </div>
+              <div id="periodHint" class="feedback" role="status"></div>
+              <div class="answerRow">
+                <label for="gravity">重力加速度 g</label>
+                <div class="entry">
+                  <input
+                    id="gravity"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="填写数值"
+                    aria-describedby="gravityHint"
+                  />
+                  <select id="gUnit" aria-label="加速度单位">
+                    <option>m/s²</option>
+                    <option>cm/s²</option>
+                    <option>m/s</option>
+                  </select>
+                </div>
+              </div>
+              <div id="gravityHint" class="feedback" role="status"></div>
+              <div class="actions">
+                <button class="primary" id="check">逐项核对</button
+                ><button type="button" id="retry">重试</button>
+              </div>
+            </form>
+            <div class="actions">
+              <button id="newRun">换摆长重测</button><button id="repeat">再测一次</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="card notebook">
+        <div class="row">
+          <h2>实验记录 <small id="total"></small></h2>
+          <button id="example">用示例数据练习</button>
+        </div>
+        <p id="blank">停表后点「记录并计算」，再换摆长比较。也可直接练习 30 次用时 53.8 s 的示例。</p>
+        <table hidden id="records">
+          <thead>
+            <tr>
+              <th>记录</th>
+              <th>L / m</th>
+              <th>N / 次</th>
+              <th>t / s</th>
+              <th>T / s</th>
+              <th>g / (m/s²)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="mean" hidden></p>
+      </section>
+      <footer>理想小角模型 · 本页数据仅用于练习，刷新或重置后清空。</footer>
+    </main>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <form method="dialog">
+        <div class="row">
+          <h2 id="guideTitle">实验指南</h2>
+          <button>关闭</button>
+        </div>
+      </form>
+      <h3>固定悬点，读准摆长</h3>
+      <p>
+        摆长从悬点量到球心。尺子量到球顶时，还要加上半径。计时画面中的摆球和指针放大显示，以标尺和放大图的端点为准。
+      </p>
+      <h3>看到同向过零才加一次</h3>
+      <p>
+        在左侧 4° 处静止释放。按下「准备计时」，下次通过平衡位置时自动起表，记为第 0
+        次。反向过零只过了半个周期。同向回来才记满一次。
+      </p>
+      <p>
+        可提前预约在下次同向过零停表，到目标次数也会自动停表。逐次过零和直达目标按同一个仿真时钟前进。加速只缩短等待，离开页面会暂停。减少动态效果时用按键逐次观察。
+      </p>
+      <h3>分组计算，检查误差</h3>
+      <p>
+        本页采用小角度简谐近似，忽略空气阻力、悬点摩擦和线的伸长。仿真自动对准过零时刻，秒表取到 0.1
+        s。多测几组，先逐组算 g 再求平均。
+      </p>
+      <p>
+        真实实验还会受摆角过大、悬点移动、视差、反应时间和漏计影响。测几十次能减小起停反应时间占比，不能消除量错摆长造成的偏差。
+      </p>
+      <p class="note">人教版高中物理 · 选择性必修第一册 · 第二章第 5 节 · 第 51–53 页</p>
+    </dialog>
+  </body>
+</html>
